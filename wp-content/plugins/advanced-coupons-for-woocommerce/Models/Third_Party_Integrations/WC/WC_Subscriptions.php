@@ -419,25 +419,45 @@ class WC_Subscriptions extends Base_Model implements Model_Interface {
     /**
      * Retrieve the store credit amount from renewal order.
      *
+     * Returned in the site currency, which is what the ledger entries and the customer balance are
+     * both kept in. The order's own figures are in the order currency, so on a multi-currency site
+     * they have to be converted before they are compared with a balance or written to the ledger.
+     *
+     * The conversion is told which currency to read the order's figures as. Left to itself,
+     * `acfw_filter_amount` converts from whichever currency the current request has selected, and
+     * the order's own currency plays no part: most of this runs from the subscriptions cron, where
+     * the selected currency is the base one, so a renewal in another currency came through
+     * unconverted. The free plugin's admin order path names the order currency for the same
+     * reason.
+     *
+     * The currency reaches the converter as the filter's third argument, so only an integration
+     * registered for three arguments receives it: Aelia, WPML and WOOCS are, and each honours
+     * `user_currency`. WooCommerce Payments registers for two (ACFWF `WC_Payments.php`), so on
+     * that one the figures are still read as the request's selected currency.
+     *
      * @since 4.6.7
+     * @since 4.1.1 Convert to the site currency, reading the order's figures as the order's own
+     *              currency, so the ledger entry matches every other writer.
      * @access private
      *
      * @param \WC_Order $renewal_order The renewal order object.
      * @param bool      $is_after_tax  Whether the store credit was applied after tax.
-     * @return float
+     * @return float Store credit amount for the renewal order, in the site currency.
      */
     private function _get_store_credit_amount( $renewal_order, $is_after_tax ) {
+        $currency = array( 'user_currency' => $renewal_order->get_currency() );
+
         if ( $is_after_tax ) {
             // After tax: read from metadata.
             $sc_data = $renewal_order->get_meta( ACFWF_Constants::STORE_CREDITS_ORDER_PAID, true );
             if ( is_array( $sc_data ) && ! empty( $sc_data['amount'] ) ) {
-                return floatval( $sc_data['amount'] );
+                return (float) apply_filters( 'acfw_filter_amount', floatval( $sc_data['amount'] ), true, $currency );
             }
         } else {
             // Before tax: look for the coupon with code 'store credit'.
             foreach ( $renewal_order->get_items( 'coupon' ) as $coupon ) {
                 if ( $coupon->get_code() === \ACFWF()->Store_Credits_Checkout->get_store_credit_coupon_code() ) {
-                    return floatval( $coupon->get_discount() );
+                    return (float) apply_filters( 'acfw_filter_amount', floatval( $coupon->get_discount() ), true, $currency );
                 }
             }
         }

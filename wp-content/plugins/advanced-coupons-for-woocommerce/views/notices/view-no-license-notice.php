@@ -81,7 +81,7 @@ if ( ! defined( 'ABSPATH' ) ) {
         <div class="activate-license-form">
             <div class="acfw-form-field license-key-field">
                 <label><?php esc_html_e( 'License Key:', 'advanced-coupons-for-woocommerce' ); ?></label>
-                <input type="password" name="license-key" placeholder="<?php esc_attr_e( 'Enter your license key', 'advanced-coupons-for-woocommerce' ); ?>" required />
+                <input type="password" name="license-key" autocomplete="new-password" placeholder="<?php esc_attr_e( 'Enter your license key', 'advanced-coupons-for-woocommerce' ); ?>" required />
             </div>
             <div class="acfw-form-field activation-email-field">
                 <label><?php esc_html_e( 'License Email:', 'advanced-coupons-for-woocommerce' ); ?></label>

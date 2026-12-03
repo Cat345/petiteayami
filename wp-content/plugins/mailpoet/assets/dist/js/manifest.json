@@ -26,6 +26,7 @@
   "newsletter_editor.js": "newsletter_editor.js",
   "settings.js": "settings.js",
   "tags.js": "tags.js",
+  "email_templates.js": "email_templates.js",
   "custom_fields.js": "custom_fields.js",
   "runtime.js": "runtime.js",
   "commons.js": "commons.js",

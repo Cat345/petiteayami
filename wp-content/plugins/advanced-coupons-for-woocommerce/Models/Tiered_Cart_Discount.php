@@ -1173,6 +1173,7 @@ class Tiered_Cart_Discount extends Base_Model implements Model_Interface, Initia
      * Work out whether an item may take a share of the tier discount.
      *
      * @since 4.1
+     * @since 4.2 Exclude out of stock and backordered items when the coupon has that enabled.
      * @access private
      *
      * @param array|\WC_Order_Item_Product $cart_item Cart item data, or an order item.
@@ -1205,6 +1206,11 @@ class Tiered_Cart_Discount extends Base_Model implements Model_Interface, Initia
         }
 
         if ( $coupon->get_exclude_sale_items( 'edit' ) && array_intersect( $product_ids, $this->_get_sale_product_ids() ) ) {
+            return false;
+        }
+
+        // an order item is never excluded, so recalculating a placed order keeps what the customer paid.
+        if ( ! $cart_item instanceof \WC_Order_Item_Product && \ACFWP()->Exclude_Out_Of_Stock_Items->is_product_excluded( $product, $coupon ) ) {
             return false;
         }
 

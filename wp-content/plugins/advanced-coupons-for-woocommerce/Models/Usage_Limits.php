@@ -283,6 +283,190 @@ class Usage_Limits extends Base_Model implements Model_Interface, Initiable_Inte
         <?php
     }
 
+    /**
+     * Resolve an admin-typed identifier into the set of `_used_by` values it may be stored as.
+     *
+     * A positive integer is treated as a WP user ID, a string containing `@` is validated as an
+     * email address, and anything else is treated as a user login. When the identifier resolves
+     * to a real `WP_User`, both the numeric user ID and the lowercased account email are
+     * returned, because WooCommerce records the user ID for a logged-in shopper and the billing
+     * email for a guest — one customer can hold `_used_by` rows under either.
+     *
+     * @since 4.2
+     * @access private
+     *
+     * @param mixed $identifier User ID, username, or email address as typed by the admin.
+     * @return array|\WP_Error Array of `_used_by` values to match, or WP_Error when the identifier does not resolve.
+     */
+    private function _resolve_usage_identifiers( $identifier ) {
+
+        if ( ! is_scalar( $identifier ) ) {
+            return new \WP_Error( 'acfw_invalid_usage_identifier', __( 'Please enter a valid user ID, username, or email address.', 'advanced-coupons-for-woocommerce' ) );
+        }
+
+        $identifier = trim( (string) $identifier );
+
+        if ( '' === $identifier ) {
+            return new \WP_Error( 'acfw_invalid_usage_identifier', __( 'Please enter a valid user ID, username, or email address.', 'advanced-coupons-for-woocommerce' ) );
+        }
+
+        if ( ctype_digit( $identifier ) ) {
+
+            $user_id = absint( $identifier );
+
+            if ( $user_id <= 0 ) {
+                return new \WP_Error( 'acfw_invalid_usage_identifier', __( 'Please enter a valid user ID, username, or email address.', 'advanced-coupons-for-woocommerce' ) );
+            }
+
+            $user = get_user_by( 'id', $user_id );
+
+            if ( $user instanceof \WP_User ) {
+                return array( (string) $user->ID, strtolower( $user->user_email ) );
+            }
+
+            // A numeric identifier could also be a username on a store that allows numeric logins.
+            $user = get_user_by( 'login', $identifier );
+
+            if ( ! $user instanceof \WP_User ) {
+                return new \WP_Error( 'acfw_usage_identifier_not_found', __( 'No user was found with that ID.', 'advanced-coupons-for-woocommerce' ) );
+            }
+
+            return array( (string) $user->ID, strtolower( $user->user_email ) );
+        }
+
+        if ( false !== strpos( $identifier, '@' ) ) {
+
+            $email = sanitize_email( $identifier );
+
+            if ( ! $email || ! is_email( $email ) ) {
+                return new \WP_Error( 'acfw_invalid_usage_identifier', __( 'Please enter a valid email address.', 'advanced-coupons-for-woocommerce' ) );
+            }
+
+            $email = strtolower( $email );
+            $user  = get_user_by( 'email', $email );
+
+            if ( $user instanceof \WP_User ) {
+                return array( (string) $user->ID, strtolower( $user->user_email ) );
+            }
+
+            return array( $email );
+        }
+
+        $user = get_user_by( 'login', $identifier );
+
+        if ( ! $user instanceof \WP_User ) {
+            return new \WP_Error( 'acfw_usage_identifier_not_found', __( 'No user was found with that username.', 'advanced-coupons-for-woocommerce' ) );
+        }
+
+        return array( (string) $user->ID, strtolower( $user->user_email ) );
+    }
+
+    /**
+     * Reset one customer's usage of a coupon without affecting any other customer's usage.
+     *
+     * Deletes only this coupon's `_used_by` rows whose value matches the resolved identifiers,
+     * decrements `usage_count` by that many in a single atomic SQL statement floored at zero (so
+     * a concurrent `increase_usage_count()` is never lost), releases this coupon's unexpired
+     * tentative usage holds for the same identifiers, and invalidates WooCommerce's coupon
+     * caches exactly as its own `refresh_coupon_data()` does. The three writes run in one
+     * transaction: if any of them fails, all of them roll back and a WP_Error is returned.
+     *
+     * @since 4.2
+     * @access public
+     *
+     * @param int    $coupon_id  Coupon ID.
+     * @param string $identifier User ID, username, or email address as typed by the admin.
+     * @return array|\WP_Error Array with the removed `_used_by` row count, or WP_Error on failure.
+     */
+    public function reset_coupon_usage_for_user( $coupon_id, $identifier ) {
+
+        $coupon_id = absint( $coupon_id );
+
+        if ( ! $coupon_id || 'shop_coupon' !== get_post_type( $coupon_id ) || 'trash' === get_post_status( $coupon_id ) ) {
+            return new \WP_Error( 'acfw_invalid_coupon', __( 'Invalid coupon.', 'advanced-coupons-for-woocommerce' ) );
+        }
+
+        $identifiers = $this->_resolve_usage_identifiers( $identifier );
+
+        if ( is_wp_error( $identifiers ) ) {
+            return $identifiers;
+        }
+
+        global $wpdb;
+
+        $placeholders = implode( ', ', array_fill( 0, count( $identifiers ), '%s' ) );
+        $error        = new \WP_Error( 'acfw_usage_reset_failed', __( 'Could not reset the usage for that user. Please try again.', 'advanced-coupons-for-woocommerce' ) );
+
+        // Run the three writes as one unit, so a failed write never leaves usage_count out of step with the _used_by rows.
+        wc_transaction_query( 'start', true );
+
+        $removed_count = $wpdb->query(
+            $wpdb->prepare(
+                "DELETE FROM {$wpdb->postmeta} WHERE post_id = %d AND meta_key = '_used_by' AND meta_value IN ( $placeholders )", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- $placeholders is a fixed '%s, %s, ...' string, not user input.
+                array_merge( array( $coupon_id ), $identifiers )
+            )
+        );
+
+        if ( false === $removed_count ) {
+            wc_transaction_query( 'rollback', true );
+            return $error;
+        }
+
+        $removed_count = (int) $removed_count;
+
+        if ( $removed_count > 0 ) {
+
+            $updated = $wpdb->query(
+                $wpdb->prepare(
+                    "UPDATE {$wpdb->postmeta} SET meta_value = GREATEST( 0, meta_value - %d ) WHERE post_id = %d AND meta_key = 'usage_count'",
+                    $removed_count,
+                    $coupon_id
+                )
+            );
+
+            if ( false === $updated ) {
+                wc_transaction_query( 'rollback', true );
+                return $error;
+            }
+        }
+
+        // Release this coupon's unexpired tentative usage holds for the same identifiers, mirroring
+        // WC_Coupon_Data_Store_CPT::get_tentative_usage_query_for_user()'s own comparison.
+        $released_holds = $wpdb->query(
+            $wpdb->prepare( // phpcs:ignore WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber -- the sniff can't see $placeholders expands to N of the array's trailing %s placeholders.
+                "DELETE FROM {$wpdb->postmeta} WHERE post_id = %d AND meta_key LIKE %s AND meta_key > %s AND meta_value IN ( $placeholders )", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- $placeholders is a fixed '%s, %s, ...' string, not user input.
+                array_merge(
+                    array( $coupon_id, '_maybe_used_by_%', '_maybe_used_by_' . time() ),
+                    $identifiers
+                )
+            )
+        );
+
+        if ( false === $released_holds ) {
+            wc_transaction_query( 'rollback', true );
+            return $error;
+        }
+
+        wc_transaction_query( 'commit', true );
+
+        $released_holds = (int) $released_holds;
+
+        try {
+            $coupon = new \WC_Coupon( $coupon_id );
+            wp_cache_delete( $coupon->get_meta_cache_key(), 'coupons' );
+        } catch ( \Exception $e ) {
+            \WC_Cache_Helper::invalidate_cache_group( 'coupons' );
+        }
+
+        wp_cache_delete( $coupon_id, 'post_meta' );
+
+        return array(
+            'removed'     => $removed_count,
+            'released'    => $released_holds,
+            'usage_count' => (int) get_post_meta( $coupon_id, 'usage_count', true ),
+        );
+    }
+
     /*
     |--------------------------------------------------------------------------
     | AJAX Functions.
@@ -325,7 +509,73 @@ class Usage_Limits extends Base_Model implements Model_Interface, Initiable_Inte
         wp_die();
     }
 
+    /**
+     * AJAX handler that resets one customer's usage of a coupon.
+     *
+     * Rejects the request (deleting nothing) when the AJAX call, nonce, or capability checks
+     * fail, or when the Usage Limits module is disabled — the handler enforces the module gate
+     * itself rather than relying on the field being hidden.
+     *
+     * @since 4.2
+     * @access public
+     */
+    public function ajax_reset_coupon_usage_for_user() {
+        $nonce      = sanitize_key( $_POST['nonce'] ?? '' );
+        $coupon_id  = isset( $_POST['coupon_id'] ) ? absint( $_POST['coupon_id'] ) : 0;
+        $identifier = isset( $_POST['identifier'] ) ? sanitize_text_field( wp_unslash( $_POST['identifier'] ) ) : '';
 
+        if ( ! defined( 'DOING_AJAX' ) || ! DOING_AJAX ) {
+            $response = array(
+                'status'    => 'fail',
+                'error_msg' => __( 'Invalid AJAX call', 'advanced-coupons-for-woocommerce' ),
+            );
+        } elseif ( ! $nonce || ! wp_verify_nonce( $nonce, 'acfw_reset_coupon_usage_for_user' ) || ! current_user_can( 'manage_woocommerce' ) ) {
+            $response = array(
+                'status'    => 'fail',
+                'error_msg' => __( 'You are not allowed to do this', 'advanced-coupons-for-woocommerce' ),
+            );
+        } elseif ( ! \ACFWF()->Helper_Functions->is_module( Plugin_Constants::USAGE_LIMITS_MODULE ) ) {
+            $response = array(
+                'status'    => 'fail',
+                'error_msg' => __( 'The usage limits module is disabled.', 'advanced-coupons-for-woocommerce' ),
+            );
+        } else {
+
+            $result = $this->reset_coupon_usage_for_user( $coupon_id, $identifier );
+
+            if ( is_wp_error( $result ) ) {
+                $response = array(
+                    'status'    => 'fail',
+                    'error_msg' => $result->get_error_message(),
+                );
+            } elseif ( 0 === $result['removed'] && 0 === $result['released'] ) {
+                $response = array(
+                    'status'      => 'success',
+                    'notice_type' => 'noop',
+                    'message'     => __( 'No usage records were found for that user — nothing was reset.', 'advanced-coupons-for-woocommerce' ),
+                );
+            } elseif ( 0 === $result['removed'] ) {
+                $response = array(
+                    'status'      => 'success',
+                    'notice_type' => 'noop',
+                    'message'     => __( 'No usage records were found for that user, but a pending hold on their in-progress order was released.', 'advanced-coupons-for-woocommerce' ),
+                );
+            } else {
+                $response = array(
+                    'status'  => 'success',
+                    'message' => sprintf(
+                        /* Translators: %s: Count of removed usage records. */
+                        _n( 'Removed %s usage record for that user.', 'Removed %s usage records for that user.', $result['removed'], 'advanced-coupons-for-woocommerce' ),
+                        number_format_i18n( $result['removed'] )
+                    ),
+                );
+            }
+        }
+
+        @header( 'Content-Type: application/json; charset=' . get_option( 'blog_charset' ) ); // phpcs:ignore
+        echo wp_json_encode( $response );
+        wp_die();
+    }
 
 
 
@@ -367,6 +617,7 @@ class Usage_Limits extends Base_Model implements Model_Interface, Initiable_Inte
      */
     public function initialize() {
         add_action( 'wp_ajax_acfw_reset_coupon_usage_limit', array( $this, 'ajax_reset_coupon_usage_limit' ) );
+        add_action( 'wp_ajax_acfw_reset_coupon_usage_for_user', array( $this, 'ajax_reset_coupon_usage_for_user' ) );
     }
 
     /**

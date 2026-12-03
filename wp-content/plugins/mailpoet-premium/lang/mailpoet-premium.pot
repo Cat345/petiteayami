@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv3.
 msgid ""
 msgstr ""
-"Project-Id-Version: MailPoet Premium 5.45.0\n"
+"Project-Id-Version: MailPoet Premium 5.47.0\n"
 "Report-Msgid-Bugs-To: http://support.mailpoet.com/\n"
 "Last-Translator: MailPoet i18n (https://www.transifex.com/organization/wysija)\n"
 "Language-Team: MailPoet i18n <https://www.transifex.com/organization/wysija>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-02T18:32:19+00:00\n"
+"POT-Creation-Date: 2026-11-30T15:50:44+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
@@ -131,13 +131,13 @@ msgid "Remove tag"
 msgstr ""
 
 #. translators: automation action title
-#: lib/Automation/Integrations/MailPoetPremium/Actions/UnsubscribeAction.php:54
+#: lib/Automation/Integrations/MailPoetPremium/Actions/UnsubscribeAction.php:48
 #: lib/Subscriber/Stats/SubscriberNewsletterStatsRepository.php:287
 #: assets/dist/js/premium.js:2
 msgid "Unsubscribe"
 msgstr ""
 
-#: lib/Automation/Integrations/MailPoetPremium/Actions/UnsubscribeAction.php:104
+#: lib/Automation/Integrations/MailPoetPremium/Actions/UnsubscribeAction.php:100
 msgid "The user who last saved this automation is not allowed to manage automations."
 msgstr ""
 
@@ -776,30 +776,30 @@ msgid "The selected custom field must be a \"year, month, day\" date field."
 msgstr ""
 
 #. translators: automation trigger title
-#: lib/Automation/Integrations/MailPoetPremium/Triggers/ClicksEmailLinkTrigger.php:60
+#: lib/Automation/Integrations/MailPoetPremium/Triggers/ClicksEmailLinkTrigger.php:61
 msgid "Subscriber clicks a link in email"
 msgstr ""
 
-#: lib/Automation/Integrations/MailPoetPremium/Triggers/ClicksEmailLinkTrigger.php:84
+#: lib/Automation/Integrations/MailPoetPremium/Triggers/ClicksEmailLinkTrigger.php:85
 msgid "Please select a newsletter."
 msgstr ""
 
 #. translators: %d is the ID of the newsletter
-#: lib/Automation/Integrations/MailPoetPremium/Triggers/ClicksEmailLinkTrigger.php:91
+#: lib/Automation/Integrations/MailPoetPremium/Triggers/ClicksEmailLinkTrigger.php:92
 #, php-format
 msgid "Newsletter with ID '%d' not found."
 msgstr ""
 
-#: lib/Automation/Integrations/MailPoetPremium/Triggers/ClicksEmailLinkTrigger.php:98
+#: lib/Automation/Integrations/MailPoetPremium/Triggers/ClicksEmailLinkTrigger.php:99
 msgid "Please select an operator."
 msgstr ""
 
-#: lib/Automation/Integrations/MailPoetPremium/Triggers/ClicksEmailLinkTrigger.php:112
+#: lib/Automation/Integrations/MailPoetPremium/Triggers/ClicksEmailLinkTrigger.php:113
 msgid "Please select a link."
 msgstr ""
 
 #. translators: %d is the ID of the link
-#: lib/Automation/Integrations/MailPoetPremium/Triggers/ClicksEmailLinkTrigger.php:120
+#: lib/Automation/Integrations/MailPoetPremium/Triggers/ClicksEmailLinkTrigger.php:121
 #, php-format
 msgid "Link with ID '%d' not found."
 msgstr ""
@@ -1053,7 +1053,7 @@ msgstr ""
 
 #. translators: automation trigger title
 #: lib/Automation/Integrations/WooCommerceBookings/Triggers/BookingCreatedTrigger.php:43
-#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:366
+#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:381
 msgid "Booking Created"
 msgstr ""
 
@@ -1352,95 +1352,95 @@ msgstr ""
 msgid "Failed to render template \"%1$s\". Please ensure the template cache folder \"%2$s\" exists and has write permissions. Terminated with error: \"%3$s\""
 msgstr ""
 
-#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:210
+#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:225
 msgid "Subscription"
 msgstr ""
 
-#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:214
+#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:229
 msgid "Subscription ID"
 msgstr ""
 
-#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:224
+#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:239
 msgid "Subscription Created"
 msgstr ""
 
-#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:234
+#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:249
 msgid "Subscription Modified Date"
 msgstr ""
 
-#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:244
+#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:259
 msgid "Subscription Title"
 msgstr ""
 
-#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:254
+#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:269
 msgid "Subscription Status"
 msgstr ""
 
-#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:264
+#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:279
 msgid "Subscription Failed Payment Count"
 msgstr ""
 
-#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:274
+#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:289
 msgid "Subscription Payment Count"
 msgstr ""
 
-#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:284
+#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:299
 msgid "Subscription Total Initial Payment"
 msgstr ""
 
-#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:294
+#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:309
 msgid "Subscription Billing Period"
 msgstr ""
 
-#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:304
+#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:319
 msgid "Subscription Billing Interval"
 msgstr ""
 
-#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:314
+#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:329
 msgid "Subscription Requires Manual Renewal"
 msgstr ""
 
-#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:324
+#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:339
 msgid "Subscription Cancel Email Sent"
 msgstr ""
 
-#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:334
+#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:349
 msgid "Subscription Is in Trial Period"
 msgstr ""
 
-#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:352
+#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:367
 msgid "Booking"
 msgstr ""
 
-#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:356
+#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:371
 msgid "Booking ID"
 msgstr ""
 
-#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:376
+#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:391
 msgid "Booking Modified Date"
 msgstr ""
 
-#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:386
+#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:401
 msgid "Booking Status"
 msgstr ""
 
-#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:396
+#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:411
 msgid "Booking Persons Count"
 msgstr ""
 
-#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:406
+#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:421
 msgid "Booking Start Date"
 msgstr ""
 
-#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:416
+#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:431
 msgid "Booking End Date"
 msgstr ""
 
-#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:426
+#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:441
 msgid "Booking Product Name"
 msgstr ""
 
-#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:436
+#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:451
 msgid "Booking All Day"
 msgstr ""
 
@@ -1559,16 +1559,22 @@ msgid "MailPoet Premium cannot start because it is missing core files. Please re
 msgstr ""
 
 #. translators: %s is the MailPoet version.
-#: mailpoet_initializer.php:76
+#: mailpoet_initializer.php:82
 #, php-format
 msgid "You need to have MailPoet version %s or higher activated before using this version of MailPoet Premium."
 msgstr ""
 
-#: mailpoet_initializer.php:90
+#. translators: %s is the MailPoet version.
+#: mailpoet_initializer.php:97
+#, php-format
+msgid "MailPoet Premium features are off until MailPoet is updated to version %s. A new MailPoet version can take up to 24 hours to become available. Once MailPoet is updated, Premium features turn back on automatically."
+msgstr ""
+
+#: mailpoet_initializer.php:111
 msgid "You have an older version of the Premium plugin. The features have been disabled in order not to break MailPoet. Please update it in the Plugins page now."
 msgstr ""
 
-#: mailpoet_initializer.php:92
+#: mailpoet_initializer.php:113
 msgid "Your MailPoet Premium plugin is incompatible with the free MailPoet plugin. [link1]Register[/link1] your key or [link2]purchase one now[/link2] to update the Premium to the latest version."
 msgstr ""
 
@@ -2950,7 +2956,7 @@ msgid "Reason"
 msgstr ""
 
 #: assets/dist/js/premium.js:2
-msgid "Delivery timezone"
+msgid "Delivery time zone"
 msgstr ""
 
 #: assets/dist/js/premium.js:2

@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"PO-Revision-Date: 2026-11-24 08:22:18+0000\n"
+"PO-Revision-Date: 2026-11-30 15:48:32+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -9,270 +9,479 @@ msgstr ""
 "Language: ru\n"
 "Project-Id-Version: MailPoet - MailPoet\n"
 
+#: lib/Util/Notices/IISServerNotice.php:26
+msgid "MailPoet doesn’t officially support Microsoft IIS web servers. It may work, but we can’t help with problems specific to IIS. We recommend a web server powered by Apache or NGINX. [link]Read more about the requirements.[/link]"
+msgstr "MailPoet официально не поддерживает веб-серверы Microsoft IIS. Возможно, он будет работать, но мы не сможем оказать помощь в решении проблем, характерных для IIS. Мы рекомендуем использовать веб-сервер на базе Apache или NGINX. [link]Подробнее о системных требованиях.[/link]"
+
+#: lib/EmailEditor/Integrations/MailPoet/EmailPresets/RestApi/Endpoints/EmailPresetTrashEndpoint.php:14
+msgid "The email preset could not be moved to the trash."
+msgstr "Шаблон электронного письма не удалось переместить в корзину."
+
+#: lib/EmailEditor/Integrations/MailPoet/EmailPresets/RestApi/Endpoints/EmailPresetsPostEndpoint.php:22
+msgid "The email does not exist."
+msgstr "Такого адреса электронной почты не существует."
+
+#: lib/EmailEditor/Integrations/MailPoet/EmailPresets/RestApi/Endpoints/EmailPresetsEndpoint.php:44
+msgid "The preset name is required."
+msgstr "Название шаблона является обязательным."
+
+#: lib/EmailEditor/Integrations/MailPoet/EmailPresets/RestApi/Endpoints/EmailPresetsEndpoint.php:35
+#: lib/EmailEditor/Integrations/MailPoet/EmailPresets/RestApi/Endpoints/EmailPresetsEndpoint.php:52
+msgid "The email preset does not exist."
+msgstr "Шаблон электронного письма отсутствует."
+
+#: lib/EmailEditor/Integrations/MailPoet/EmailPresets/RestApi/Endpoints/EmailPresetRestoreEndpoint.php:17
+msgid "The email preset could not be restored."
+msgstr "Не удалось восстановить шаблон электронноого письма."
+
+#: lib/EmailEditor/Integrations/MailPoet/EmailPresets/RestApi/Endpoints/EmailPresetRestoreEndpoint.php:14
+msgid "The email preset is not in the trash."
+msgstr "Шаблон электронного письма отсутствует в корзине."
+
+#: lib/EmailEditor/Integrations/MailPoet/EmailPresets/RestApi/Endpoints/EmailPresetDeleteEndpoint.php:16
+msgid "The email preset could not be deleted."
+msgstr "Не удалось удалить шаблон электронноого письма."
+
+#: lib/EmailEditor/Integrations/MailPoet/EmailPresets/EmailPresetPostType.php:51
+msgid "Email preset"
+msgstr "Шаблон электронного письма"
+
+#: lib/EmailEditor/Integrations/MailPoet/EmailPresets/EmailPresetPostType.php:50
+msgid "Email presets"
+msgstr "Шаблоны электронных писем"
+
+#: lib/EmailEditor/Integrations/MailPoet/EmailPresets/EmailPresetPatterns.php:72
+msgid "Untitled preset"
+msgstr "Шаблон без названия"
+
+#: lib/EmailEditor/Integrations/MailPoet/EmailPresets/EmailPresetPatterns.php:67
+msgid "Emails you saved as presets."
+msgstr "Электронные письма, сохраненные вами в качестве шаблонов."
+
+#: lib/EmailEditor/Integrations/MailPoet/EmailPresets/EmailPresetPatterns.php:66
+msgctxt "Block pattern category"
+msgid "Your saved presets"
+msgstr "Ваши сохранённые шаблоны"
+
+#: lib/EmailEditor/Integrations/MailPoet/EmailEditorPreviewEmail.php:63
+msgid "This email preset does not exist."
+msgstr "Шаблон этого электронного письма не существует."
+
+#. translators: %s is the product name "MailPoet". Do not translate it.
+#: lib/AdminPages/PageRenderer.php:300
+msgid "You're chatting with AI from %s Support."
+msgstr "Вы общаетесь с ИИ службы поддержки %s."
+
+#: lib/Abilities/UpdateNewsletterDraftAbility.php:133
+msgid "The draft could not be saved, and part of the change may be there. Read it again before you retry, or ask the site owner to check the MailPoet logs."
+msgstr "Черновик не удалось сохранить, и, возможно, часть изменений осталась в нём. Прочитайте его ещё раз, прежде чем повторить попытку, или попросите владельца сайта проверить журналы MailPoet."
+
+#: lib/Abilities/UpdateNewsletterDraftAbility.php:95
+msgid "The draft changed since you read it, and nothing was saved. Read it again with mailpoet/get-newsletter-draft and tell the user what changed."
+msgstr "Черновик изменился с тех пор, как вы его прочитали, и ничего не было сохранено. Прочитайте его ещё раз с помощью mailpoet/get-newsletter-draft и сообщите пользователю, что именно изменилось."
+
+#: lib/Abilities/UpdateNewsletterDraftAbility.php:53
+msgid "Changes the subject, preheader, blocks or list_ids of a newsletter draft. It never sends or schedules. blocks replaces all the blocks, and there is no undo, so send the full content from mailpoet/get-newsletter-draft with your changes. Pass the version you read. It is refused if a person changed the draft since then, so read it again and tell them."
+msgstr "Изменяет тему, предзаголовок, блоки или идентификаторы списков (list_ids) черновика рассылки. При этом не отправляет и не планирует к отправке. Команда «blocks» заменяет все блоки, и отменить это действие невозможно, поэтому отправляйте полное содержимое из mailpoet/get-newsletter-draft с вашими изменениями. Укажите версию, которую вы прочитали. Запрос будет отклонен, если с того момента кто-то изменил черновик, поэтому прочитайте его ещё раз и сообщите об этом."
+
+#: lib/Abilities/UpdateNewsletterDraftAbility.php:52
+msgid "Update MailPoet newsletter draft"
+msgstr "Обновить черновик рассылки MailPoet"
+
+#: lib/Abilities/NewsletterDrafts.php:273
+msgid "Which fields lost personalization tags, shortcodes or HTML comments. Tell the user about them."
+msgstr "В каких полях отсутствуют метки персонализации, шорткоды или HTML-комментарии. Сообщите об этом пользователю."
+
+#: lib/Abilities/NewsletterDrafts.php:264
+msgid "Pass this to mailpoet/update-newsletter-draft."
+msgstr "Передайте это в mailpoet/update-newsletter-draft."
+
+#: lib/Abilities/NewsletterDrafts.php:236
+msgid "Nothing was saved. Fix these fields and try again."
+msgstr "Ничего не сохранилось. Исправьте эти поля и попробуйте ещё раз."
+
+#. translators: %s is a list of numeric IDs.
+#: lib/Abilities/NewsletterDrafts.php:179
+msgid "These lists do not exist or cannot be used: %s."
+msgstr "Этих списков не существует или их нельзя использовать: %s."
+
+#: lib/Abilities/NewsletterDrafts.php:161
+msgid "subject is empty after removing unsupported content."
+msgstr "тема осталась пустой после удаления неподдерживаемого контента."
+
+#: lib/Abilities/NewsletterDrafts.php:142
+msgid "Lists to preselect, from mailpoet/get-newsletter-draft-options. Ask the user which lists they want. A person still confirms the recipients when sending."
+msgstr "Списки для предварительного выбора из mailpoet/get-newsletter-draft-options. Спросите пользователя, какие списки он хочет выбрать. При отправке пользователь по-прежнему должен подтвердить список получателей."
+
+#: lib/Abilities/NewsletterDrafts.php:126
+msgid "This draft has content the block format cannot hold, such as a pattern, a personalization tag or extra styling. A person has to change it in the editor."
+msgstr "Этот черновик содержит контент, который не может быть отображен в формате блока, например шаблон, метку персонализации или дополнительные стилевые настройки. Для их изменения необходимо воспользоваться редактором."
+
+#: lib/Abilities/NewsletterDrafts.php:123
+msgid "This newsletter has started sending, so it cannot be changed."
+msgstr "Эта рассылка уже началась, поэтому её содержание изменить невозможно."
+
+#: lib/Abilities/NewsletterDrafts.php:120
+msgid "This newsletter is no longer a draft, so it cannot be changed."
+msgstr "Эта рассылка больше не является черновиком, поэтому её нельзя изменить."
+
+#: lib/Abilities/NewsletterDrafts.php:89
+msgid "There is no standard newsletter from the block email editor with this id. Find ids in mailpoet/get-newsletter-draft-options."
+msgstr "Стандартной рассылки из блочного редактора писем с таким идентификатором не существует. Идентификаторы можно найти в mailpoet/get-newsletter-draft-options."
+
+#: lib/Abilities/NewsletterDraftOptionsAbility.php:43
+msgid "Call this before writing a newsletter draft. Returns the subscriber lists with their subscribed counts, so you can ask the user which list the draft is for, the site colors to design with, and recent drafts to open with mailpoet/get-newsletter-draft."
+msgstr "Вызывайте перед созданием черновика рассылки. Возвращает списки подписчиков с количеством подписанных контактов, чтобы можно было спросить пользователя, для какого списка предназначен черновик, цвета сайта для оформления и последние черновики, которые можно открыть с помощью mailpoet/get-newsletter-draft."
+
+#: lib/Abilities/NewsletterDraftOptionsAbility.php:42
+msgid "Get MailPoet newsletter draft options"
+msgstr "Получить параметры черновика рассылки MailPoet"
+
+#: lib/Abilities/NewsletterDraftBlocks.php:473
+msgid "url must be a full http or https address."
+msgstr "URL должен быть полным адресом http или https."
+
+#. translators: %d is a number of characters.
+#: lib/Abilities/NewsletterDraftBlocks.php:462
+msgid "text is longer than %d characters."
+msgstr "текст длиннее %d символов."
+
+#: lib/Abilities/NewsletterDraftBlocks.php:458
+msgid "text is empty after removing unsupported content."
+msgstr "текст остался пустым после удаления неподдерживаемого контента."
+
+#. translators: %s is a field name.
+#: lib/Abilities/NewsletterDraftBlocks.php:245
+msgid "%s must be a hex color like #1a2b3c."
+msgstr "%s должен быть цветом в шестнадцатеричном формате, например #1a2b3c."
+
+#. translators: %1$s is a field name, %2$s is a block type.
+#: lib/Abilities/NewsletterDraftBlocks.php:222
+msgid "%1$s does not belong to the %2$s block."
+msgstr "%1$s не относится к блоку %2$s."
+
+#. translators: %1$s is a field name, %2$s is a block type.
+#: lib/Abilities/NewsletterDraftBlocks.php:216
+msgid "%1$s is required for the %2$s block."
+msgstr "%1$s обязателен для блока %2$s."
+
+#. translators: %s is the name of an input field, for example blocks[2].
+#: lib/Abilities/NewsletterDraftBlocks.php:165
+msgid "%s: personalization tags, shortcodes and HTML comments are not supported in drafts, so they were removed."
+msgstr "%s: метки персонализации, шорткоды и HTML-комментарии не поддерживаются в черновиках, поэтому они были удалены."
+
+#: lib/Abilities/NewsletterDraftBlocks.php:92
+msgid "heading: text (at most 300 characters), optional level, align. paragraph: text, which may use strong, em and a href, optional align. button: text (at most 100 characters), url, optional align. image: url, alt. list: items, each may use strong, em and a href, optional ordered. quote: text. spacer: height in pixels. section: blocks, one level, shown on a shared background. text_color and background_color work on all but image and spacer. Other fields are rejected."
+msgstr "заголовок: текст (не более 300 символов), необязательные уровень и выравнивание. абзац: текст, в котором можно использовать strong, em и a href, необязательное выравнивание. кнопка: текст (не более 100 символов), URL, необязательное выравнивание. изображение: URL, alt. список: элементы, в каждом из которых можно использовать strong, em и a href, необязательная нумерация. цитата: текст. отступ: высота в пикселях. секция: блоки, один уровень вложенности, отображаются на общем фоне. text_color и background_color работают для всех блоков, кроме изображения и отступа. Остальные поля отклоняются."
+
+#: lib/Abilities/GetNewsletterDraftAbility.php:39
+msgid "Reads a newsletter draft in the block format that mailpoet/create-newsletter-draft takes, with the version mailpoet/update-newsletter-draft needs. Find ids in mailpoet/get-newsletter-draft-options. If editable is false, reason says why. If it is still a draft, a person can change it in the editor at edit_url."
+msgstr "Считывает черновик рассылки в блочном формате, который принимает mailpoet/create-newsletter-draft, вместе с версией, необходимой для mailpoet/update-newsletter-draft. Идентификаторы можно найти в mailpoet/get-newsletter-draft-options. Если editable имеет значение false, причина указана в reason. Если рассылка всё ещё является черновиком, её можно изменить в редакторе по адресу edit_url."
+
+#: lib/Abilities/GetNewsletterDraftAbility.php:38
+msgid "Get MailPoet newsletter draft"
+msgstr "Получить черновик рассылки MailPoet"
+
+#: lib/Abilities/CreateNewsletterDraftAbility.php:227
+msgid "False when client_reference matched an existing newsletter."
+msgstr "False, если client_reference совпал с существующей рассылкой."
+
+#: lib/Abilities/CreateNewsletterDraftAbility.php:222
+msgid "The newsletter status. A new draft is always draft, but a repeated client_reference returns the current status."
+msgstr "Статус рассылки. У нового черновика статус всегда draft, но при повторном client_reference возвращается текущий статус."
+
+#: lib/Abilities/CreateNewsletterDraftAbility.php:208
+msgid "Your own ID for this draft. A repeated call with the same value returns the same draft instead of creating another."
+msgstr "Ваш собственный идентификатор этого черновика. Повторный вызов с тем же значением возвращает тот же черновик, а не создаёт новый."
+
+#: lib/Abilities/CreateNewsletterDraftAbility.php:116
+msgid "The draft could not be saved. Try again, or ask the site owner to check the MailPoet logs."
+msgstr "Не удалось сохранить черновик. Повторите попытку или попросите владельца сайта проверить журналы MailPoet."
+
+#: lib/Abilities/CreateNewsletterDraftAbility.php:96
+msgid "The block email editor is not available on this site, so no draft was created."
+msgstr "Блочный редактор писем недоступен на этом сайте, поэтому черновик не был создан."
+
+#: lib/Abilities/CreateNewsletterDraftAbility.php:74
+msgid "Creates one standard MailPoet newsletter as a draft from structured content and returns edit_url for a person to review. It never sends or schedules. Use it only when the user asks for a newsletter draft. First call mailpoet/get-newsletter-draft-options for the lists and site colors. Make it look designed: use sections with background colors, a colored button, images and short paragraphs."
+msgstr "Создаёт одну стандартную рассылку MailPoet в виде черновика из структурированного контента и возвращает edit_url, чтобы человек мог её проверить. Никогда не отправляет и не планирует отправку. Используйте, только если пользователь просит создать черновик рассылки. Сначала вызовите mailpoet/get-newsletter-draft-options, чтобы получить списки и цвета сайта. Сделайте оформление продуманным: используйте секции с цветным фоном, цветную кнопку, изображения и короткие абзацы."
+
+#: lib/Abilities/CreateNewsletterDraftAbility.php:73
+msgid "Create MailPoet newsletter draft"
+msgstr "Создать черновик рассылки MailPoet"
+
+#: views/form/editor.html:143
+msgid "Do not display on these posts/products"
+msgstr "Не отображать на этих записях/товарах"
+
+#: views/form/editor.html:142
+msgid "Do not display on these pages"
+msgstr "Не отображать на этих страницах"
+
 #: views/form/editor.html:135
 msgid "Display on these posts/products"
-msgstr ""
+msgstr "Отображать на этих записях/товарах"
 
 #: views/form/editor.html:134
 msgid "Display on these pages"
-msgstr ""
+msgstr "Отображать на этих страницах"
 
 #: lib/Abilities/UnsubscribeTrendAbility.php:164
 msgid "Counts per reason: normal (no longer interested), nosignup (did not sign up), inappropriate (inappropriate content), spam, other, unspecified (no reason given). Reasons are optional and one-click unsubscribes never have one, so a high unspecified count is normal."
-msgstr ""
+msgstr "Количество по причинам: normal (больше не интересно), nosignup (не подписывался), inappropriate (неприемлемое содержимое), spam, other, unspecified (причина не указана). Причины необязательны, а при отписке в один щелчок причина никогда не указывается, поэтому большое количество unspecified — это нормально."
 
 #: lib/Abilities/UnsubscribeTrendAbility.php:161
 msgid "Counts per source: newsletter (from an email), manage (the subscription management page), admin (an administrator), order_checkout (unchecked at WooCommerce checkout), automation, mp_api (another plugin through the MailPoet API), unknown."
-msgstr ""
+msgstr "Количество по источникам: newsletter (из письма), manage (страница управления подпиской), admin (администратор), order_checkout (флажок снят при оформлении заказа в WooCommerce), automation, mp_api (другой плагин через API MailPoet), unknown."
 
 #: lib/Abilities/UnsubscribeTrendAbility.php:158
 msgid "Counts per method: link (the unsubscribe link in an email), one_click (the unsubscribe button of the email client), unknown (not from an email, e.g. by an admin or through the API, or from before methods were tracked)."
-msgstr ""
+msgstr "Количество по способам: link (ссылка для отписки в письме), one_click (кнопка отписки в почтовом клиенте), unknown (не из письма, например администратором или через API, либо до того, как начали отслеживать способы)."
 
 #: lib/Abilities/UnsubscribeTrendAbility.php:61
 msgid "Monthly unsubscribe counts for all MailPoet emails, oldest first, in UTC calendar months ending with the current one. Counts are raw numbers, not rates. Use it to spot rising unsubscribes and to tell people leaving because of emails from unsubscribes made by the site. With detailed analytics (detailed_statistics_available), each month is also split by_method, by_source and by_reason; otherwise it has only its total."
-msgstr ""
+msgstr "Ежемесячное количество отписок для всех писем MailPoet, от самых старых к новым, по календарным месяцам в UTC, заканчивая текущим. Количество указано в абсолютных числах, а не в процентах. Используйте это, чтобы заметить рост отписок и отличить людей, отписавшихся из-за писем, от отписок, выполненных сайтом. При наличии подробной аналитики (detailed_statistics_available) каждый месяц также разбит по by_method, by_source и by_reason; в противном случае указан только итог."
 
 #: lib/Abilities/SendingStatusAbility.php:56
 msgid "Use this first when MailPoet emails are not sent or arrive late. Returns the sending method, whether sending is paused or waiting for a retry and the last error, the MailPoet Sending Service key state and restrictions, the plan limits for subscribers and email volume, and the state of the cron that sends emails. Reads stored state only, so key states can be a few hours old."
-msgstr ""
+msgstr "Используйте в первую очередь, если письма MailPoet не отправляются или приходят с опозданием. Возвращает способ отправки, приостановлена ли отправка или ожидает повторной попытки, последнюю ошибку, состояние ключа и ограничения службы отправки MailPoet, лимиты тарифа по подписчикам и объёму писем, а также состояние cron, который отправляет письма. Считывает только сохранённое состояние, поэтому данные о состоянии ключа могут быть устаревшими на несколько часов."
 
 #: lib/Abilities/RecentNewslettersAbility.php:201
 msgid "False when the plan does not include detailed analytics, so unsubscribe_reasons is left out."
-msgstr ""
+msgstr "False, если тариф не включает подробную аналитику, поэтому unsubscribe_reasons не указывается."
 
 #: lib/Abilities/RecentNewslettersAbility.php:62
 msgid "The most recently sent MailPoet newsletters (one-off campaigns, not automations or post notifications), newest first, with the summary statistics of the MailPoet campaign listing. Rates are percentages of tracked_sent. Judge performance by clicks and revenue first: opens are inflated by email clients that load images automatically (e.g. Apple Mail Privacy Protection), counted in machine_opens. Contains no subscriber data."
-msgstr ""
+msgstr "Последние отправленные рассылки MailPoet (разовые кампании, а не автоматизации или уведомления о публикации), от новых к старым, со сводной статистикой из списка кампаний MailPoet. Показатели указаны в процентах от tracked_sent. Оценивайте эффективность прежде всего по щелчкам и доходу: количество открытий завышено почтовыми клиентами, которые автоматически загружают изображения (например, Apple Mail Privacy Protection), такие открытия учитываются в machine_opens. Не содержит данных подписчиков."
 
 #: lib/Util/Notices/NonProductionSendingNotice.php:94
 msgid "Turn sending on"
-msgstr ""
+msgstr "Включить отправку"
 
 #: lib/Util/Notices/NonProductionSendingNotice.php:78
 msgid "If this is your live site, ask an administrator to turn sending on."
-msgstr ""
+msgstr "Если это ваш рабочий сайт, попросите администратора включить отправку."
 
 #: lib/Util/Notices/NonProductionSendingNotice.php:75
 msgid "If this is your live site, turn sending on. You can change this later in Settings › Advanced."
-msgstr ""
+msgstr "Если это ваш рабочий сайт, включите отправку. Это можно изменить позже в разделе «Настройки › Дополнительно»."
 
 #: lib/Util/Notices/NonProductionSendingNotice.php:71
 msgid "Newsletters, post notifications, automation emails and bulk confirmation resends wait in the queue. Sign-up confirmations, test emails, WordPress and WooCommerce emails, and the Premium “Send notification email” automation step still go out. Everything waiting in the queue goes out once sending is on."
-msgstr ""
+msgstr "Рассылки, уведомления о публикации, письма автоматизаций и массовая повторная отправка подтверждений ожидают в очереди. Подтверждения подписки, тестовые письма, письма WordPress и WooCommerce, а также шаг автоматизации Premium «Отправить письмо с уведомлением» по-прежнему отправляются. Всё, что ожидает в очереди, будет отправлено после включения отправки."
 
 #. translators: %1$s is the site environment type, for example "staging" or
 #. "local".
 #: lib/Util/Notices/NonProductionSendingNotice.php:68
 msgid "MailPoet isn’t sending emails because this is a %1$s site."
-msgstr ""
+msgstr "MailPoet не отправляет письма, потому что это сайт типа %1$s."
 
 #: lib/Subscription/Pages.php:702
 msgid "To manage your subscription, use the link in one of our emails."
-msgstr ""
+msgstr "Чтобы управлять подпиской, воспользуйтесь ссылкой в одном из наших писем."
 
 #: lib/Subscribers/RestApi/SubscribersFilterTrait.php:183
 msgid "The filter must be a valid date."
-msgstr ""
+msgstr "Фильтр должен содержать корректную дату."
 
 #: lib/Subscribers/RestApi/SubscribersFilterTrait.php:176
 msgid "The filter must contain up to 100 supported values."
-msgstr ""
+msgstr "Фильтр должен содержать не более 100 поддерживаемых значений."
 
 #: lib/Subscribers/RestApi/SubscribersFilterTrait.php:152
 msgid "The minimum score must be lower than or equal to the maximum score."
-msgstr ""
+msgstr "Минимальная оценка должна быть меньше максимальной или равна ей."
 
 #: lib/Subscribers/RestApi/SubscribersFilterTrait.php:145
 msgid "Score filters must be numbers."
-msgstr ""
+msgstr "Фильтры по оценке должны быть числами."
 
 #: lib/Subscribers/RestApi/SubscribersFilterTrait.php:121
 msgid "The filter must be an array of up to 100 supported values."
-msgstr ""
+msgstr "Фильтр должен быть массивом не более чем из 100 поддерживаемых значений."
 
 #: lib/Subscribers/RestApi/SubscribersFilterTrait.php:41
 msgid "The filter must be a list or tag ID."
-msgstr ""
+msgstr "Фильтр должен быть идентификатором списка или метки."
 
 #: lib/Subscribers/RestApi/SubscribersFilterTrait.php:32
 msgid "Unsupported subscribers filter."
-msgstr ""
+msgstr "Неподдерживаемый фильтр подписчиков."
 
-#: lib/Subscribers/RestApi/Endpoints/SubscribersListingEndpoint.php:101
+#: lib/Subscribers/RestApi/Endpoints/SubscribersListingEndpoint.php:104
 msgid "Unsupported subscribers group."
-msgstr ""
+msgstr "Неподдерживаемая группа подписчиков."
 
 #: lib/Config/UpdateFailureNotifier.php:106
 msgid "Full error"
-msgstr ""
+msgstr "Полный текст ошибки"
 
 #: lib/Config/UpdateFailureNotifier.php:99
 msgid "MailPoet could not start."
-msgstr ""
+msgstr "Не удалось запустить MailPoet."
 
 #: lib/Config/UpdateFailureNotifier.php:97
 msgid "MailPoet could not start. Please contact the site administrator."
-msgstr ""
+msgstr "Не удалось запустить MailPoet. Обратитесь к администратору сайта."
 
 #. translators: %s is the migration name
 #: lib/Config/UpdateFailureNotifier.php:85
 msgid "Full error: %s"
-msgstr ""
+msgstr "Полный текст ошибки: %s"
 
 #. translators: %1$s is the migration name, %2$d how many times it was
 #. retried, %3$s the error
 #: lib/Config/UpdateFailureNotifier.php:78
 msgid "%1$s (retries: %2$d): %3$s"
-msgstr ""
+msgstr "%1$s (повторных попыток: %2$d): %3$s"
 
 #: lib/Config/UpdateFailureNotifier.php:54
 #: lib/Config/UpdateFailureNotifier.php:101
 msgid "Include the full error when contacting MailPoet support."
-msgstr ""
+msgstr "При обращении в службу поддержки MailPoet укажите полный текст ошибки."
 
 #: lib/Config/UpdateFailureNotifier.php:53
 msgid "MailPoet retries the update on every page load. To retry it manually, run:"
-msgstr ""
+msgstr "MailPoet повторяет попытку обновления при каждой загрузке страницы. Чтобы повторить её вручную, выполните:"
 
 #: lib/Config/UpdateFailureNotifier.php:46
 msgid "MailPoet database update failed."
-msgstr ""
+msgstr "Не удалось обновить базу данных MailPoet."
 
 #: lib/Config/UpdateFailureNotifier.php:43
 msgid "MailPoet database update failed. Please contact the site administrator."
-msgstr ""
+msgstr "Не удалось обновить базу данных MailPoet. Обратитесь к администратору сайта."
 
 #: lib/API/JSON/v1/SendingQueue.php:557
 msgid "This email is not held."
-msgstr ""
+msgstr "Это письмо не задержано."
 
 #: lib/API/JSON/v1/SendingQueue.php:484
 msgid "Another issue of this post notification is being sent. Wait until it finishes, then send this one."
-msgstr ""
+msgstr "Сейчас отправляется другой выпуск этого уведомления о публикации. Дождитесь завершения, затем отправьте этот."
 
 #: lib/API/JSON/v1/SendingQueue.php:466
 msgid "This email couldn’t be updated. Reload the page and try again."
-msgstr ""
+msgstr "Не удалось обновить это письмо. Перезагрузите страницу и повторите попытку."
 
 #: lib/API/JSON/v1/SendingQueue.php:420
 msgid "Choose at least one email."
-msgstr ""
+msgstr "Выберите хотя бы одно письмо."
 
 #. translators: %s is the site environment type, for example "staging" or
 #. "local".
 #: lib/AdminPages/Pages/Help.php:117
 msgid "Sending is paused because this is a %s site."
-msgstr ""
+msgstr "Отправка приостановлена, потому что это сайт типа %s."
 
 #: lib/Abilities/UnsubscribeTrendAbility.php:171
 msgid "False when the plan does not include detailed analytics, so by_method, by_source and by_reason are left out."
-msgstr ""
+msgstr "False, если тариф не включает подробную аналитику, поэтому by_method, by_source и by_reason не указываются."
 
 #: lib/Abilities/UnsubscribeTrendAbility.php:155
 msgid "Calendar month as YYYY-MM."
-msgstr ""
+msgstr "Календарный месяц в формате YYYY-MM."
 
 #: lib/Abilities/UnsubscribeTrendAbility.php:70
 msgid "Number of calendar months to return, including the current one."
-msgstr ""
+msgstr "Количество возвращаемых календарных месяцев, включая текущий."
 
 #: lib/Abilities/UnsubscribeTrendAbility.php:60
 msgid "Get MailPoet unsubscribe trend"
-msgstr ""
+msgstr "Получить тенденцию отписок MailPoet"
 
 #: lib/Abilities/SendingStatusAbility.php:250
 msgid "The background task runner that sends emails. A last run long ago means emails are queued but not sent."
-msgstr ""
+msgstr "Фоновый обработчик задач, который отправляет письма. Если последний запуск был давно, письма стоят в очереди, но не отправляются."
 
 #: lib/Abilities/SendingStatusAbility.php:242
 msgid "Error message with subscriber names replaced by [subscriber] and email addresses by [email]."
-msgstr ""
+msgstr "Сообщение об ошибке, в котором имена подписчиков заменены на [subscriber], а адреса электронной почты — на [email]."
 
 #: lib/Abilities/SendingStatusAbility.php:241
 msgid "What failed, e.g. send, connect, authorization, pending_approval, email_limit_reached, subscriber_limit_reached."
-msgstr ""
+msgstr "Что именно не удалось, например send, connect, authorization, pending_approval, email_limit_reached, subscriber_limit_reached."
 
 #: lib/Abilities/SendingStatusAbility.php:234
 msgid "paused: sending stopped after an error and needs action in MailPoet settings. waiting_for_retry: a temporary error, MailPoet retries automatically. frequency_limit_reached: the configured sending frequency is used up and sending resumes on its own."
-msgstr ""
+msgstr "paused: отправка остановлена после ошибки и требует действий в настройках MailPoet. waiting_for_retry: временная ошибка, MailPoet повторит попытку автоматически. frequency_limit_reached: настроенная частота отправки исчерпана, отправка возобновится сама."
 
 #: lib/Abilities/SendingStatusAbility.php:223
 msgid "Emails sent in the current billing period, as last reported by the MailPoet Sending Service."
-msgstr ""
+msgstr "Письма, отправленные в текущем расчётном периоде, по последним данным службы отправки MailPoet."
 
 #: lib/Abilities/SendingStatusAbility.php:217
 msgid "When true, MailPoet stops sending until the plan is upgraded or subscribers are removed."
-msgstr ""
+msgstr "Если true, MailPoet прекращает отправку, пока не будет повышен тариф или не будут удалены подписчики."
 
 #: lib/Abilities/SendingStatusAbility.php:216
 msgid "Plan subscriber limit, null when unlimited."
-msgstr ""
+msgstr "Лимит подписчиков по тарифу, null при отсутствии ограничения."
 
 #: lib/Abilities/SendingStatusAbility.php:208
 msgid "Why the service refuses to send: email_volume_limit_reached, subscribers_limit_reached, insufficient_privileges, or null."
-msgstr ""
+msgstr "Причина, по которой служба отказывается отправлять письма: email_volume_limit_reached, subscribers_limit_reached, insufficient_privileges или null."
 
 #: lib/Abilities/SendingStatusAbility.php:207
 msgid "valid, invalid, expiring, already_used, valid_underprivileged, or null when no key is set."
-msgstr ""
+msgstr "valid, invalid, expiring, already_used, valid_underprivileged или null, если ключ не задан."
 
 #: lib/Abilities/SendingStatusAbility.php:201
 msgid "How emails are sent: MailPoet (MailPoet Sending Service), SMTP, PHPMail, AmazonSES, or SendGrid."
-msgstr ""
+msgstr "Способ отправки писем: MailPoet (служба отправки MailPoet), SMTP, PHPMail, AmazonSES или SendGrid."
 
 #: lib/Abilities/SendingStatusAbility.php:55
 msgid "Get MailPoet sending status"
-msgstr ""
+msgstr "Получить статус отправки MailPoet"
 
 #: lib/Abilities/RecentNewslettersAbility.php:194
 msgid "Counts per reason: normal (no longer interested), nosignup, inappropriate, spam, other, unspecified."
-msgstr ""
+msgstr "Количество по причинам: normal (больше не интересно), nosignup, inappropriate, spam, other, unspecified."
 
 #: lib/Abilities/RecentNewslettersAbility.php:188
 msgid "Opens MailPoet identified as automatic image loading rather than a person reading."
-msgstr ""
+msgstr "Открытия, которые MailPoet определил как автоматическую загрузку изображений, а не чтение письма человеком."
 
 #: lib/Abilities/RecentNewslettersAbility.php:186
 msgid "Unique subscribers who opened the email."
-msgstr ""
+msgstr "Уникальные подписчики, открывшие письмо."
 
 #: lib/Abilities/RecentNewslettersAbility.php:179
 msgid "WooCommerce revenue attributed to the email, as in MailPoet stats. Null when WooCommerce is not active or no order was attributed to the email."
-msgstr ""
+msgstr "Доход WooCommerce, связанный с письмом, как в статистике MailPoet. Null, если WooCommerce не активен или с письмом не связан ни один заказ."
 
 #: lib/Abilities/RecentNewslettersAbility.php:176
 #: lib/Abilities/RecentNewslettersAbility.php:187
 msgid "Percent of tracked_sent, null when nothing was tracked."
-msgstr ""
+msgstr "Процент от tracked_sent, null, если ничего не отслеживалось."
 
 #: lib/Abilities/RecentNewslettersAbility.php:175
 msgid "Unique subscribers who clicked a link."
-msgstr ""
+msgstr "Уникальные подписчики, щёлкнувшие по ссылке."
 
 #: lib/Abilities/RecentNewslettersAbility.php:174
 msgid "Recipients whose opens and clicks could be measured; the base for the rates."
-msgstr ""
+msgstr "Получатели, у которых можно было измерить открытия и щелчки; база для расчёта показателей."
 
 #: lib/Abilities/RecentNewslettersAbility.php:172
 msgid "The campaign report in MailPoet."
-msgstr ""
+msgstr "Отчёт о кампании в MailPoet."
 
 #: lib/Abilities/RecentNewslettersAbility.php:71
 msgid "How many newsletters to return."
-msgstr ""
+msgstr "Сколько рассылок вернуть."
 
 #: lib/Abilities/RecentNewslettersAbility.php:61
 msgid "List recent MailPoet newsletters"
-msgstr ""
+msgstr "Получить список последних рассылок MailPoet"
 
-#: lib/Abilities/AbilitiesRegistrar.php:50
-msgid "Read MailPoet email marketing data: sending health, subscriber limits, and email statistics."
-msgstr ""
+#: lib/Abilities/AbilitiesRegistrar.php:70
+msgid "MailPoet email marketing: sending health, subscriber limits and email statistics."
+msgstr "Email-маркетинг MailPoet: состояние отправки, лимиты подписчиков и статистика писем."
 
 #: views/settings_translations.html:161
 msgid "Choose what MailPoet records for diagnostics. “Errors only” records problems. “Everything” also records routine activity, which helps when troubleshooting; switch it back afterwards because the log grows fast. “Nothing” records only emergencies."
-msgstr ""
+msgstr "Выберите, что MailPoet записывает для диагностики. «Только ошибки» — записываются проблемы. «Всё» — также записываются обычные действия, что помогает при устранении неполадок; после этого верните прежнее значение, так как журнал быстро растёт. «Ничего» — записываются только аварийные ситуации."
 
 #. translators: %s is the list of campaign names
 #: lib/Util/Notices/SenderDomainPausedCampaignsNotice.php:184
@@ -301,56 +510,56 @@ msgstr[2] ""
 
 #: lib/Newsletter/RestApi/NewslettersFilterValidationTrait.php:112
 msgid "Unsupported list operator. Allowed values are: isAny, isNone."
-msgstr ""
+msgstr "Неподдерживаемый оператор списка. Допустимые значения: isAny, isNone."
 
 #: lib/Newsletter/RestApi/NewslettersFilterValidationTrait.php:89
 #: lib/Newsletter/RestApi/NewslettersFilterValidationTrait.php:103
 msgid "The list IDs filter must be an array of list IDs."
-msgstr ""
+msgstr "Фильтр идентификаторов списков должен быть массивом идентификаторов списков."
 
 #: lib/Newsletter/RestApi/NewslettersFilterValidationTrait.php:82
 msgid "The list filter must be a list ID."
-msgstr ""
+msgstr "Фильтр списка должен быть идентификатором списка."
 
 #: lib/Newsletter/RestApi/NewslettersFilterValidationTrait.php:66
 msgid "A status filter requires a supported email type."
-msgstr ""
+msgstr "Для фильтра по статусу требуется поддерживаемый тип письма."
 
 #. translators: %d is the maximum number of values a filter accepts.
 #: lib/Newsletter/RestApi/NewslettersFilterValidationTrait.php:56
 #: lib/Newsletter/RestApi/NewslettersFilterValidationTrait.php:95
 msgid "A filter accepts at most %d values."
-msgstr ""
+msgstr "Фильтр принимает не более %d значений."
 
 #: lib/Newsletter/RestApi/NewslettersFilterValidationTrait.php:28
 msgid "Unsupported newsletters filter."
-msgstr ""
+msgstr "Неподдерживаемый фильтр рассылок."
 
 #. translators: %s is a comma-separated list of allowed sending results.
 #: lib/Newsletter/RestApi/Endpoints/SendingStatusListingEndpoint.php:172
 msgid "Unsupported result filter. Allowed values are: %s."
-msgstr ""
+msgstr "Неподдерживаемый фильтр результата. Допустимые значения: %s."
 
 #: lib/Newsletter/RestApi/Endpoints/SendingStatusListingEndpoint.php:160
 msgid "Unsupported sending status filter."
-msgstr ""
+msgstr "Неподдерживаемый фильтр статуса отправки."
 
 #. translators: %s is a comma-separated list of allowed listing groups.
 #: lib/Newsletter/RestApi/Endpoints/NewslettersBulkActionEndpoint.php:258
 msgid "Unsupported group. Allowed values are: %s."
-msgstr ""
+msgstr "Неподдерживаемая группа. Допустимые значения: %s."
 
 #: lib/Newsletter/RestApi/Endpoints/NewslettersBulkActionEndpoint.php:249
 msgid "A listing group is required."
-msgstr ""
+msgstr "Требуется группа списка."
 
 #: lib/Newsletter/RestApi/Endpoints/NewslettersBulkActionEndpoint.php:235
 msgid "Unsupported email type."
-msgstr ""
+msgstr "Неподдерживаемый тип письма."
 
 #: lib/Newsletter/RestApi/Endpoints/NewslettersBulkActionEndpoint.php:230
 msgid "A supported email type is required."
-msgstr ""
+msgstr "Требуется поддерживаемый тип письма."
 
 #. translators: %1$s is the name of a filter option, %2$s is the number of
 #. matching items.
@@ -362,30 +571,30 @@ msgstr "%1$s (%2$s)"
 #. translators: %s is the name of a segment.
 #: lib/CustomFields/CustomFieldsRepository.php:544
 msgid "%s (in the trash)"
-msgstr ""
+msgstr "%s (в корзине)"
 
 #. translators: %s is a domain such as example.com.
-#: lib/API/JSON/v1/SendingQueue.php:650
+#: lib/API/JSON/v1/SendingQueue.php:667
 msgid "This email can’t be resumed yet. To make sure your campaigns reach your subscribers, authenticate %s or switch to another authenticated sender domain, then click Resume again."
-msgstr ""
+msgstr "Это письмо пока нельзя возобновить. Чтобы ваши кампании дошли до подписчиков, выполните аутентификацию %s или перейдите на другой аутентифицированный домен отправителя, а затем снова нажмите «Продолжить»."
 
 #. translators: %s is a domain such as gmail.com.
-#: lib/API/JSON/v1/SendingQueue.php:647
+#: lib/API/JSON/v1/SendingQueue.php:664
 msgid "This email can’t be resumed yet. To make sure your campaigns reach your subscribers, send it from an address on your own authenticated domain instead of %s, then click Resume again."
-msgstr ""
+msgstr "Это письмо пока нельзя возобновить. Чтобы ваши кампании дошли до подписчиков, отправьте его с адреса на вашем собственном аутентифицированном домене вместо %s, а затем снова нажмите «Продолжить»."
 
-#: lib/API/JSON/v1/SendingQueue.php:643
+#: lib/API/JSON/v1/SendingQueue.php:660
 msgid "This email can’t be resumed yet. To make sure your campaigns reach your subscribers, send it from an authenticated sender domain, then click Resume again."
-msgstr ""
+msgstr "Это письмо пока нельзя возобновить. Чтобы ваши кампании дошли до подписчиков, отправьте его с аутентифицированного домена отправителя, а затем снова нажмите «Продолжить»."
 
 #. translators: %s is a comma-separated list of segment names.
 #: lib/API/JSON/v1/CustomFields.php:58
 msgid "This custom field is used in these segments: %s. Remove it from these segments or delete the segments permanently first."
-msgstr ""
+msgstr "Это произвольное поле используется в следующих сегментах: %s. Сначала удалите его из этих сегментов или окончательно удалите сегменты."
 
 #: lib/Captcha/Validator/CaptchaValidator.php:135
 msgid "Too many incorrect attempts. Here’s a new CAPTCHA to try."
-msgstr ""
+msgstr "Слишком много неверных попыток. Вот новая CAPTCHA для повторной попытки."
 
 #: lib/Captcha/Validator/CaptchaValidator.php:76
 #: lib/Captcha/Validator/CaptchaValidator.php:81
@@ -394,7 +603,7 @@ msgstr "Проверка CAPTCHA не пройдена. Повторите по�
 
 #: lib/Captcha/CaptchaSessionLimitException.php:12
 msgid "Too many CAPTCHA requests from your network. Please wait a few minutes and try again."
-msgstr ""
+msgstr "Слишком много запросов CAPTCHA из вашей сети. Подождите несколько минут и повторите попытку."
 
 #: lib/Captcha/CaptchaFormRenderer.php:185
 msgid "Register"
@@ -402,19 +611,19 @@ msgstr "Регистрация"
 
 #: lib/Captcha/CaptchaFormRenderer.php:175
 msgid "This CAPTCHA page has already been used. Go back to the registration form to try again."
-msgstr ""
+msgstr "Эта страница CAPTCHA уже использована. Вернитесь к форме регистрации, чтобы повторить попытку."
 
 #: lib/Captcha/CaptchaFormRenderer.php:171
 msgid "This CAPTCHA page has expired. Go back to the registration form to try again."
-msgstr ""
+msgstr "Срок действия этой страницы CAPTCHA истёк. Вернитесь к форме регистрации, чтобы повторить попытку."
 
 #: lib/Captcha/CaptchaFormRenderer.php:105
 msgid "Please go back to the registration form and try again."
-msgstr ""
+msgstr "Вернитесь к форме регистрации и повторите попытку."
 
 #: lib/API/JSON/v1/DynamicSegments.php:170
 msgid "Segments with more than one condition need an active MailPoet Premium plugin that matches your MailPoet version. Please update MailPoet Premium and try again."
-msgstr ""
+msgstr "Для сегментов с несколькими условиями нужен активный плагин MailPoet Premium, версия которого соответствует вашей версии MailPoet. Обновите MailPoet Premium и повторите попытку."
 
 #: lib/Automation/Integrations/MailPoet/Templates/ClassicTemplateEmails.php:273
 msgid "To keep your subscription active, please sign in to your account and update your payment details. If you already updated them, you can ignore this message."
@@ -498,8 +707,8 @@ msgstr "Нет — я использую другую систему защит�
 msgid "Built-in CAPTCHA protects your subscription forms against bots. Alternatively, use reCAPTCHA by Google or Cloudflare Turnstile. Unprotected forms are often abused by bots and can hurt your deliverability."
 msgstr "Встроенная CAPTCHA защищает ваши формы подписки от ботов. В качестве альтернативы можно использовать reCAPTCHA от Google или Cloudflare Turnstile. Незащищенные формы часто становятся объектом злоупотреблений со стороны ботов, что может негативно повлиять на доставляемость ваших писем."
 
-#: views/homepage.html:73 views/segments/translations.html:181
-#: views/subscribers/subscribers.html:110
+#: views/subscribers/subscribers.html:110 views/segments/translations.html:181
+#: views/homepage.html:73
 msgid "Not enough tracked emails in the last year"
 msgstr "За последний год было отправлено недостаточно отслеживаемых писем"
 
@@ -528,16 +737,16 @@ msgstr "Письма с подтверждением можно удалить �
 msgid "Nobody is measured until they allow it, including subscribers already on your list. Use this for the consent rules in France and Italy. Until people answer, only a small share of your list can be measured, and your open and click rates will be based on that share."
 msgstr "Никто не учитывается в статистике, пока не даст на это согласие, в том числе и подписчики, уже входящие в ваш список. Используйте это в соответствии с правилами получения согласия, действующими во Франции и Италии. Пока люди не дадут ответ, в статистику будет включена лишь небольшая часть вашего списка, и показатели открываемости и кликабельности будут рассчитываться исходя из этой доли."
 
-#: views/emails/statsNotification.html:384
 #: views/emails/statsNotificationAutomatedEmails.html:287
+#: views/emails/statsNotification.html:384
 msgid "Your %1$s recipient is not tracked, so open and click rates cannot be measured."
 msgid_plural "None of your %1$s recipients are tracked, so open and click rates cannot be measured."
 msgstr[0] ""
 msgstr[1] ""
 msgstr[2] ""
 
-#: views/emails/statsNotification.html:382
 #: views/emails/statsNotificationAutomatedEmails.html:285
+#: views/emails/statsNotification.html:382
 msgid "%1$s of your recipients is not tracked, so open and click rates are based on the other %2$s."
 msgid_plural "%1$s of your recipients are not tracked, so open and click rates are based on the other %2$s."
 msgstr[0] ""
@@ -569,12 +778,12 @@ msgctxt "A state of the sending queue shown while the configured sending frequen
 msgid "Sending frequency limit reached — sending will resume once the interval passes"
 msgstr "Достигнут предел частоты отправки — отправка возобновится по истечении интервала"
 
-#: views/form/editor.html:185
+#: views/form/editor.html:187
 msgctxt "Button that inserts the tracking consent checkbox into the form"
 msgid "Add the checkbox"
 msgstr "Добавить флажок"
 
-#: views/form/editor.html:184
+#: views/form/editor.html:186
 msgid "Your tracking settings ask every subscriber for consent, so this form needs to include the \"Email activity tracking\" checkbox."
 msgstr "В ваших настройках отслеживания у каждого подписчика запрашивается согласие, поэтому в эту форму необходимо включить флажок «Отслеживание активности по электронной почте»."
 
@@ -628,7 +837,7 @@ msgctxt "block description"
 msgid "Displays the full content of each post. Blocks that cannot be rendered in emails are left out when the email is sent."
 msgstr "Отображает полный текст каждой публикации. Блоки, которые не могут быть отображены в электронных письмах, при отправке письма исключаются."
 
-#: lib/EmailEditor/Integrations/MailPoet/Blocks/BlockTypes/LatestPosts.php:1134
+#: lib/EmailEditor/Integrations/MailPoet/Blocks/BlockTypes/LatestPosts.php:1173
 msgid "No posts found."
 msgstr "Записи не найдены."
 
@@ -664,15 +873,15 @@ msgstr "Подписчики, отказавшиеся от отслеживан
 msgid "MailPoet has no open or click data for subscribers who opted out of tracking, so this filter counts them as not engaged."
 msgstr "У MailPoet отсутствуют данные об открытиях и переходах по ссылкам для подписчиков, отказавшихся от отслеживания, поэтому данный фильтр относит их к категории невовлечённых."
 
-#: views/form/editor.html:169
+#: views/form/editor.html:171
 msgid "This exact wording is stored with each subscriber as the record of what they agreed to."
 msgstr "Именно эта формулировка сохраняется в базе данных для каждого подписчика в качестве подтверждения того, с чем он согласился."
 
-#: views/form/editor.html:168
+#: views/form/editor.html:170
 msgid "Checkbox text"
 msgstr "Текст поля с флажком"
 
-#: views/form/editor.html:166
+#: views/form/editor.html:168
 msgid "Ask subscribers to allow tracking of email opens and link clicks. This is separate from the subscription opt-in and is always shown unchecked."
 msgstr "Попросите подписчиков разрешить отслеживание открытий писем и переходов по ссылкам. Этот пункт не связан с согласием на подписку и всегда отображается со снятым флажком."
 
@@ -753,12 +962,12 @@ msgstr "Вы отказались от отслеживая действий в 
 msgid "If you confirm, tracking of email opens and link clicks will stop. This is separate from unsubscribing: you will keep receiving emails."
 msgstr "Если вы подтвердите, отслеживание просмотров писем и переходов по ссылкам будет прекращено. Это не связано с отказом от подписки: вы по-прежнему будете получать письма."
 
-#: views/form/editor.html:165
+#: views/form/editor.html:167
 #: lib/Subscription/ManageSubscriptionFormRenderer.php:321
 msgid "Email activity tracking"
 msgstr "Отслеживание действий в электронной почте"
 
-#: views/form/editor.html:167
+#: views/form/editor.html:169
 #: lib/Subscription/ManageSubscriptionFormRenderer.php:232
 msgid "Allow tracking of email opens and link clicks"
 msgstr "Разрешить отслеживание открытий писем и переходов по ссылкам"
@@ -784,7 +993,7 @@ msgstr "Отказаться от отслеживания"
 msgid "Tracking opt-out link"
 msgstr "Ссылка для отказа от отслеживания"
 
-#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:328
+#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:343
 msgid "Tracking opt-out URL"
 msgstr "URL для отказа от отслеживания"
 
@@ -808,20 +1017,20 @@ msgstr "Использован резервный часовой пояс"
 msgid "Delivery timezone"
 msgstr "Часовой пояс доставки"
 
-#: views/form/editor.html:182
+#: views/form/editor.html:184
 msgctxt "a default value for a form close link"
 msgid "No thanks"
 msgstr "Нет, спасибо"
 
-#: views/form/editor.html:181
+#: views/form/editor.html:183
 msgid "Link or button used to dismiss a pop-up, slide-in or fixed bar form."
 msgstr "Ссылка или кнопка, используемая для закрытия всплывающего окна, выдвигающейся панели или фиксированной панели."
 
-#: views/form/editor.html:180
+#: views/form/editor.html:182
 msgid "Close button"
 msgstr "Кнопка \"Закрыть\""
 
-#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:177
+#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:192
 msgid "member"
 msgstr "член"
 
@@ -887,20 +1096,20 @@ msgstr "Фильтр неподдерживаемых статусов. Допу
 msgid "Unsupported forms filter."
 msgstr "Фильтр неподдерживаемых форм."
 
-#: lib/EmailEditor/Integrations/MailPoet/Patterns/PatternsController.php:344
+#: lib/EmailEditor/Integrations/MailPoet/Patterns/PatternsController.php:349
 msgid "A collection of booking email layouts."
 msgstr "Коллекция макетов писем резервации."
 
-#: lib/EmailEditor/Integrations/MailPoet/Patterns/PatternsController.php:343
+#: lib/EmailEditor/Integrations/MailPoet/Patterns/PatternsController.php:348
 msgctxt "Block pattern category"
 msgid "Bookings"
 msgstr "Бронирования"
 
-#: lib/EmailEditor/Integrations/MailPoet/Patterns/PatternsController.php:339
+#: lib/EmailEditor/Integrations/MailPoet/Patterns/PatternsController.php:344
 msgid "A collection of subscription email layouts."
 msgstr "Коллекция макетов писем для подписки."
 
-#: lib/EmailEditor/Integrations/MailPoet/Patterns/PatternsController.php:338
+#: lib/EmailEditor/Integrations/MailPoet/Patterns/PatternsController.php:343
 msgctxt "Block pattern category"
 msgid "Subscriptions"
 msgstr "Подписки"
@@ -1325,20 +1534,20 @@ msgstr "Фильтр неподдерживаемых пользовательс
 msgid "Automation template email pattern '%s' not found."
 msgstr "Шаблон автоматической рассылки '%s' не найден."
 
-#: lib/EmailEditor/Integrations/MailPoet/Patterns/PatternsController.php:334
+#: lib/EmailEditor/Integrations/MailPoet/Patterns/PatternsController.php:339
 msgid "A collection of review follow-up email layouts."
 msgstr "Подборка макетов писем для отслеживания отзывов."
 
-#: lib/EmailEditor/Integrations/MailPoet/Patterns/PatternsController.php:333
+#: lib/EmailEditor/Integrations/MailPoet/Patterns/PatternsController.php:338
 msgctxt "Block pattern category"
 msgid "Review"
 msgstr "Отзыв"
 
-#: lib/EmailEditor/Integrations/MailPoet/Patterns/PatternsController.php:315
+#: lib/EmailEditor/Integrations/MailPoet/Patterns/PatternsController.php:320
 msgid "A collection of celebration email layouts."
 msgstr "Подборка макетов поздравительных писем."
 
-#: lib/EmailEditor/Integrations/MailPoet/Patterns/PatternsController.php:314
+#: lib/EmailEditor/Integrations/MailPoet/Patterns/PatternsController.php:319
 msgctxt "Block pattern category"
 msgid "Celebrations"
 msgstr "Празднования"
@@ -1680,17 +1889,17 @@ msgstr "Рассылка MailPoet"
 msgid "MailPoet newsletter: %s"
 msgstr "Рассылка MailPoet: %s"
 
-#: views/homepage.html:76 views/segments/translations.html:184
-#: views/subscribers/subscribers.html:113
+#: views/subscribers/subscribers.html:113 views/segments/translations.html:184
+#: views/homepage.html:76
 msgid "Fewer than 3 emails sent in the last year"
 msgstr "За последний год было отправлено менее 3 писем"
 
-#: views/homepage.html:75 views/segments/translations.html:183
-#: views/subscribers/subscribers.html:112
+#: views/subscribers/subscribers.html:112 views/segments/translations.html:183
+#: views/homepage.html:75
 msgid "Not enough recent data."
 msgstr "Недостаточно свежих данных."
 
-#: views/homepage.html:74 views/segments/translations.html:182
+#: views/subscribers/subscribers.html:111 views/segments/translations.html:182
 msgid "Dormant"
 msgstr "Неактивный"
 
@@ -1770,7 +1979,7 @@ msgstr "%1$s должно быть целым числом, не превыша�
 msgid "Unsupported sort order. Allowed values are: %s."
 msgstr "Неподдерживаемый порядок сортировки. Допустимые значения: %s."
 
-#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:487
+#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:501
 msgid "Order Review URL"
 msgstr "URL просмотра заказа"
 
@@ -1804,7 +2013,7 @@ msgid "How was your experience?"
 msgstr "Каким был ваш опыт?"
 
 #: lib/Automation/Integrations/MailPoet/Actions/SendEmailAction.php:357
-#: lib/Cron/Workers/SendingQueue/Tasks/Newsletter.php:692
+#: lib/Cron/Workers/SendingQueue/Tasks/Newsletter.php:690
 msgid "Cannot send the email because WooCommerce cannot generate an order review link for this order."
 msgstr "Не удается отправить письмо, так как WooCommerce не может сгенерировать ссылку на страницу просмотра заказа для данного заказа."
 
@@ -2249,19 +2458,19 @@ msgstr "Неподдерживаемое поле сортировки. Допу
 
 #. translators: %d is the minimum number of hours required before the first
 #. timezone batch can send.
-#: lib/Newsletter/Sending/TimeZoneCampaignScheduler.php:476
+#: lib/Newsletter/Sending/TimeZoneCampaignScheduler.php:487
 msgid "Subscriber time zone scheduling requires at least %d hours of lead time."
 msgstr "Для планирования расписания с учетом часового пояса абонента требуется как минимум %d часов."
 
-#: lib/Newsletter/Sending/TimeZoneCampaignScheduler.php:471
+#: lib/Newsletter/Sending/TimeZoneCampaignScheduler.php:482
 msgid "Subscriber time zone scheduling cannot include time zones that have already passed."
 msgstr "При планировании по часовым поясам абонентов нельзя учитывать часовые пояса, время в которых уже прошло."
 
-#: lib/Newsletter/Sending/TimeZoneCampaignScheduler.php:405
+#: lib/Newsletter/Sending/TimeZoneCampaignScheduler.php:416
 msgid "Please enter a valid scheduled time."
 msgstr "Введите действительное запланированное время."
 
-#: lib/Newsletter/Sending/TimeZoneCampaignScheduler.php:390
+#: lib/Newsletter/Sending/TimeZoneCampaignScheduler.php:401
 msgid "Please enter a valid scheduled date."
 msgstr "Введите действительную запланированную дату."
 
@@ -2338,12 +2547,12 @@ msgstr "Необходимо указать как минимум один ид�
 msgid "Unsupported bulk action. Allowed values are: %s."
 msgstr "Неподдерживаемое массовое действие. Допустимые значения: %s."
 
-#: lib/Cron/Workers/SendingQueue/Tasks/Newsletter.php:449
+#: lib/Cron/Workers/SendingQueue/Tasks/Newsletter.php:447
 #: lib/EmailEditor/Integrations/MailPoet/Coupons/CouponBlockFailureTranslator.php:17
 msgid "Auto-generated coupon codes are only supported in regular newsletters and automation emails sent to one subscriber at a time. Remove the generated coupon block or use an existing coupon before sending this email."
 msgstr "Автоматически сгенерированные коды купонов поддерживаются только в обычных рассылках и автоматических письмах, отправляемых по одному подписчику за раз. Перед отправкой этого письма удалите блок сгенерированных купонов или используйте уже имеющийся купон."
 
-#: lib/Cron/Workers/SendingQueue/Tasks/Newsletter.php:448
+#: lib/Cron/Workers/SendingQueue/Tasks/Newsletter.php:446
 msgid "Recipient-restricted generated coupons are only supported in automation emails sent to one subscriber at a time. Disable recipient restriction, remove the generated coupon block, or use an existing coupon before sending this email."
 msgstr "Купоны, сгенерированные с ограничением по получателям, поддерживаются только в автоматических письмах, отправляемых по одному подписчику за раз. Перед отправкой этого письма отключите ограничение по получателям, удалите блок сгенерированных купонов или используйте уже имеющийся купон."
 
@@ -2374,7 +2583,7 @@ msgid "Invalid value for deleting unconfirmed subscribers."
 msgstr "Недопустимое значение для удаления неподтвержденных подписчиков."
 
 #: lib/API/JSON/v1/SendingQueue.php:174
-#: lib/Newsletter/NewsletterSaveController.php:509
+#: lib/Newsletter/NewsletterSaveController.php:510
 #: lib/Newsletter/Sending/TimeZoneCampaignScheduler.php:88
 msgid "This email can no longer be edited because one or more time zone batches have already started."
 msgstr "Это письмо больше нельзя редактировать, так как один или несколько пакетов заданий, связанных с часовыми поясами, уже запущены."
@@ -2391,7 +2600,7 @@ msgstr "Недопустимый пакет данных для экспорта
 msgid "Invalid import payload."
 msgstr "Недопустимый пакет данных для импорта. "
 
-#: lib/API/JSON/ResponseBuilders/SubscribersResponseBuilder.php:178
+#: lib/API/JSON/ResponseBuilders/SubscribersResponseBuilder.php:205
 #: lib/API/JSON/v1/SubscriberStats.php:227
 #: lib/Subscribers/ImportExport/PersonalDataExporters/SubscriberExporter.php:156
 msgid "No reason provided"
@@ -2860,29 +3069,29 @@ msgstr "Напоминание о заброшенном бронировани�
 msgid "Managed by MailPoet Sending Service"
 msgstr "Управление осуществляется службой рассылки MailPoet"
 
-#: lib/EmailEditor/Integrations/MailPoet/Patterns/PatternsController.php:300
+#: lib/EmailEditor/Integrations/MailPoet/Patterns/PatternsController.php:305
 msgid "A collection of event email layouts."
 msgstr "Коллекция макетов писем для мероприятий."
 
-#: lib/EmailEditor/Integrations/MailPoet/Patterns/PatternsController.php:299
+#: lib/EmailEditor/Integrations/MailPoet/Patterns/PatternsController.php:304
 msgctxt "Block pattern category"
 msgid "Events"
 msgstr "Мероприятия"
 
-#: lib/EmailEditor/Integrations/MailPoet/Patterns/PatternsController.php:295
+#: lib/EmailEditor/Integrations/MailPoet/Patterns/PatternsController.php:300
 msgid "A collection of educational campaign email layouts."
 msgstr "Коллекция макетов писем для образовательных кампаний."
 
-#: lib/EmailEditor/Integrations/MailPoet/Patterns/PatternsController.php:294
+#: lib/EmailEditor/Integrations/MailPoet/Patterns/PatternsController.php:299
 msgctxt "Block pattern category"
 msgid "Educational campaign"
 msgstr "Образовательная кампания"
 
-#: lib/EmailEditor/Integrations/MailPoet/Patterns/PatternsController.php:290
+#: lib/EmailEditor/Integrations/MailPoet/Patterns/PatternsController.php:295
 msgid "A collection of sales announcement email layouts."
 msgstr "Коллекция макетов писем с объявлениями о распродажах."
 
-#: lib/EmailEditor/Integrations/MailPoet/Patterns/PatternsController.php:289
+#: lib/EmailEditor/Integrations/MailPoet/Patterns/PatternsController.php:294
 msgctxt "Block pattern category"
 msgid "Sales announcements"
 msgstr "Объявления о распродажах"
@@ -2961,11 +3170,11 @@ msgstr "Приглашаем вас 🎉 Присоединяйтесь к на�
 msgid "Join us for EVENT NAME"
 msgstr "Присоединитесь к нам на НАЗВАНИЕ МЕРОПРИЯТИЯ"
 
-#: lib/EmailEditor/Integrations/MailPoet/Patterns/PatternsController.php:324
+#: lib/EmailEditor/Integrations/MailPoet/Patterns/PatternsController.php:329
 msgid "A collection of post-purchase email layouts."
 msgstr "Коллекция макетов писем, рассылаемых после покупки."
 
-#: lib/EmailEditor/Integrations/MailPoet/Patterns/PatternsController.php:323
+#: lib/EmailEditor/Integrations/MailPoet/Patterns/PatternsController.php:328
 msgctxt "Block pattern category"
 msgid "Post-purchase"
 msgstr "После покупки"
@@ -3062,24 +3271,24 @@ msgctxt "automation template category title"
 msgid "Bookings"
 msgstr "Бронирования"
 
-#: lib/EmailEditor/Integrations/MailPoet/Patterns/PatternsController.php:329
+#: lib/EmailEditor/Integrations/MailPoet/Patterns/PatternsController.php:334
 msgid "A collection of abandoned cart email layouts."
 msgstr "Коллекция макетов писем о брошенных корзинах."
 
-#: lib/EmailEditor/Integrations/MailPoet/Patterns/PatternsController.php:328
+#: lib/EmailEditor/Integrations/MailPoet/Patterns/PatternsController.php:333
 msgctxt "Block pattern category"
 msgid "Abandoned cart"
 msgstr "Брошенная корзина"
 
-#: lib/EmailEditor/Integrations/MailPoet/Patterns/PatternsController.php:310
+#: lib/EmailEditor/Integrations/MailPoet/Patterns/PatternsController.php:315
 msgid "A collection of welcome email layouts."
 msgstr "Коллекция макетов приветственных писем."
 
-#: lib/EmailEditor/Integrations/MailPoet/Patterns/PatternsController.php:305
+#: lib/EmailEditor/Integrations/MailPoet/Patterns/PatternsController.php:310
 msgid "A collection of newsletter email layouts."
 msgstr "Коллекция макетов писем с рассылками."
 
-#: lib/EmailEditor/Integrations/MailPoet/Patterns/PatternsController.php:304
+#: lib/EmailEditor/Integrations/MailPoet/Patterns/PatternsController.php:309
 msgctxt "Block pattern category"
 msgid "Newsletter"
 msgstr "Рассылка"
@@ -3322,18 +3531,18 @@ msgstr "Недействительное значение статуса."
 #: lib/Router/Endpoints/Subscription.php:109
 #: lib/Router/Endpoints/Subscription.php:131
 #: lib/Util/Notices/NonProductionSendingNotice.php:49
-#: lib/Util/Notices/PermanentNotices.php:251
+#: lib/Util/Notices/PermanentNotices.php:258
 msgid "Security check failed."
 msgstr "Проверка безопасности не удалась."
 
-#: lib/Config/Hooks.php:718 lib/Util/Notices/PermanentNotices.php:242
+#: lib/Config/Hooks.php:718 lib/Util/Notices/PermanentNotices.php:249
 msgid "Unauthorized"
 msgstr "Неавторизированный"
 
 #: lib/Config/Hooks.php:717
-#: lib/EmailEditor/Integrations/MailPoet/EmailEditorPreviewEmail.php:40
+#: lib/EmailEditor/Integrations/MailPoet/EmailEditorPreviewEmail.php:55
 #: lib/Util/Notices/NonProductionSendingNotice.php:41
-#: lib/Util/Notices/PermanentNotices.php:241
+#: lib/Util/Notices/PermanentNotices.php:248
 msgid "You do not have permission to perform this action."
 msgstr "У вас недостаточно прав для выполнения данного действия."
 
@@ -3357,7 +3566,7 @@ msgstr "пять звезд"
 msgid "(No subject)"
 msgstr "(Нет темы)"
 
-#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:280
+#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:295
 msgid "Site Description"
 msgstr "Описание сайта"
 
@@ -3384,7 +3593,7 @@ msgctxt "subscriber name placeholder"
 msgid "there"
 msgstr "там"
 
-#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:164
+#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:179
 msgid "Activation Link"
 msgstr "Ссылка активации"
 
@@ -3524,19 +3733,19 @@ msgstr "Лента RSS"
 msgid "Show legacy icon sets"
 msgstr "Показать старые наборы иконок"
 
-#: views/layout.html:191
+#: views/layout.html:194
 msgid "Contact support"
 msgstr "Связь со службой поддержки"
 
-#: views/layout.html:182
+#: views/layout.html:185
 msgid "How can I help you today?"
 msgstr "Чем я могу вам помочь сегодня?"
 
-#: views/layout.html:181
+#: views/layout.html:184
 msgid "Chat with our AI assistant"
 msgstr "Пообщайтесь с нашим ИИ-помощником"
 
-#: views/layout.html:180
+#: views/layout.html:183
 msgid "MailPoet support"
 msgstr "Поддержка MailPoet"
 
@@ -3819,7 +4028,7 @@ msgstr "Это письмо создано с помощью нового ред
 
 #. translators: %1$s is the plugin name (MailPoet or MailPoet Premium), %2$s,
 #. %3$s, and %4$s are PHP version (e.g. "8.1.30")
-#: mailpoet.php:106
+#: mailpoet.php:100
 msgid "%1$s requires PHP version %2$s or newer (%3$s recommended). You are running version %4$s."
 msgstr "%1$s требуется PHP версии %2$s или новее (рекомендуется%3$s). У вас запущена версия %4$s."
 
@@ -3829,19 +4038,19 @@ msgstr "%1$s требуется PHP версии %2$s или новее (рек�
 msgid "You received this email because you are subscribed to the <!--[mailpoet/site-title]-->"
 msgstr "Вы получили это письмо, потому что подписаны на <!--[mailpoet/site-title]-->"
 
-#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:319
+#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:334
 msgid "View in browser URL"
 msgstr "URL для просмотра в браузере"
 
-#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:310
+#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:325
 msgid "Manage subscription URL"
 msgstr "URL управления подпиской"
 
-#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:301
+#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:316
 msgid "Unsubscribe URL"
 msgstr "URL-адрес для отмены подписки"
 
-#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:270
+#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:285
 msgid "Site Title"
 msgstr "Название сайта"
 
@@ -3856,8 +4065,8 @@ msgstr "Служба отправки MailPoet была временно при�
 msgid "Failed to resend! The email is not active. Please activate it first."
 msgstr "Не удалось отправить повторно! Почта неактивна. Пожалуйста, сперва активируйте почту."
 
-#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:138
-#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:148
+#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:153
+#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:163
 msgid "subscriber"
 msgstr "подписчик"
 
@@ -3885,7 +4094,7 @@ msgstr "Удалить брендинг MailPoet"
 msgid "Business"
 msgstr "Бизнес"
 
-#: lib/EmailEditor/Integrations/MailPoet/EmailEditorPreviewEmail.php:55
+#: lib/EmailEditor/Integrations/MailPoet/EmailEditorPreviewEmail.php:79
 msgid "Missing required data"
 msgstr "Отсутствуют обязательные данные"
 
@@ -4081,7 +4290,7 @@ msgstr "Запланированная отправка заданий"
 msgid "Total cancelled tasks"
 msgstr "Всего отмененных заданий"
 
-#: lib/Config/Hooks.php:728 lib/Util/Notices/PermanentNotices.php:252
+#: lib/Config/Hooks.php:728 lib/Util/Notices/PermanentNotices.php:259
 msgid "Error"
 msgstr "Ошибка"
 
@@ -4089,7 +4298,7 @@ msgstr "Ошибка"
 msgid "Read the guide"
 msgstr "Прочтите руководство"
 
-#: views/layout.html:160
+#: views/layout.html:161
 msgid "There is an issue with the connection to the MailPoet Sending Service"
 msgstr "Возникла проблема с подключением к службе отправки MailPoet"
 
@@ -4105,15 +4314,15 @@ msgstr "Встроенный в WordPress cron отключен с помощь�
 msgid "The plugin has encountered an unexpected error. Please reload the page. If that does not help, [link]re-install the MailPoet Plugin.[/link]"
 msgstr "Плагин столкнулся с непредвиденной ошибкой. Пожалуйста, перезагрузите страницу. Если это не поможет, [link]переустановите плагин MailPoet[/link]."
 
-#: views/layout.html:154
+#: views/layout.html:155
 msgid "There is an issue with the MailPoet task scheduler"
 msgstr "Существует проблема с планировщиком задач MailPoet"
 
-#: views/layout.html:152
+#: views/layout.html:153
 msgid "Upgrade the plan"
 msgstr "Обновить тарифный план"
 
-#: views/layout.html:150
+#: views/layout.html:151
 msgid "You are not allowed to use the MailPoet sending service with your current API key. Kindly upgrate to a [link]MailPoet sending plan[/link] or switch your [link]sending method[/link]."
 msgstr "Вы не можете использовать сервис отправки MailPoet с вашим текущим ключом API. Пожалуйста, перейдите на [link]тарифный план отправки MailPoet[link] или измените способ [link]отправки[link]."
 
@@ -4126,7 +4335,7 @@ msgstr "Пожалуйста, обратитесь к %1$s за дополнит
 msgid "Manage help"
 msgstr "Помощь в управлении"
 
-#: lib/EmailEditor/Integrations/MailPoet/Patterns/PatternsController.php:309
+#: lib/EmailEditor/Integrations/MailPoet/Patterns/PatternsController.php:314
 msgctxt "Block pattern category"
 msgid "Welcome"
 msgstr "Добро пожаловать"
@@ -4304,8 +4513,9 @@ msgstr "Нам жаль, что вы уходите. Могли бы вы под
 msgid "We're sorry to see you leave. Could you tell us more why are you deactivating MailPoet?"
 msgstr "Нам жаль, что вы уходите. Могли бы вы сказать нам, почему отключаете MailPoet?"
 
+#: lib/Abilities/UpdateNewsletterDraftAbility.php:142
 #: lib/Automation/Integrations/MailPoet/Templates/EmailFactory.php:135
-#: lib/Newsletter/NewsletterSaveController.php:549
+#: lib/Newsletter/NewsletterSaveController.php:559
 msgid "New Email"
 msgstr "Новое письмо"
 
@@ -4396,15 +4606,15 @@ msgstr "Брошенная корзина"
 msgid "Email link"
 msgstr "Ссылка на электронную почту"
 
-#: lib/Automation/Integrations/MailPoet/Fields/NewsletterLinkFieldsFactory.php:30
+#: lib/Automation/Integrations/MailPoet/Fields/NewsletterLinkFieldsFactory.php:32
 msgid "Link ID"
 msgstr "ID ссылки"
 
-#: lib/Automation/Integrations/MailPoet/Fields/NewsletterLinkFieldsFactory.php:22
+#: lib/Automation/Integrations/MailPoet/Fields/NewsletterLinkFieldsFactory.php:24
 msgid "Created"
 msgstr "Создано"
 
-#: lib/Automation/Integrations/MailPoet/Fields/NewsletterLinkFieldsFactory.php:14
+#: lib/Automation/Integrations/MailPoet/Fields/NewsletterLinkFieldsFactory.php:15
 msgid "Link URL"
 msgstr "Адрес ссылки"
 
@@ -4668,27 +4878,27 @@ msgstr "1 звезда"
 msgid "any"
 msgstr "любой"
 
-#: views/layout.html:130
+#: views/layout.html:131
 msgid "Act now to ensure seamless service to your growing audience."
 msgstr "Действуйте сейчас, чтобы обеспечить бесперебойное обслуживание растущей аудитории."
 
-#: views/layout.html:129
+#: views/layout.html:130
 msgid "To continue using MailPoet without interruption, it’s time to upgrade your plan."
 msgstr "Пришло время обновить тарифный план, чтобы продолжать пользоваться MailPoet без перебоев."
 
-#: views/layout.html:126
+#: views/layout.html:127
 msgid "Congratulations, you now have more subscribers than your plan’s limit!"
 msgstr "Поздравляем, теперь у вас больше подписчиков, чем предусмотрено вашим тарифным планом!"
 
-#: views/layout.html:125
+#: views/layout.html:126
 msgid "Congratulations on reaching over [subscribersLimit] subscribers!"
 msgstr "Поздравляем с превышением количества подписчиков [subscribersLimit]!"
 
-#: views/layout.html:124
+#: views/layout.html:125
 msgid "Action required: Upgrade your plan!"
 msgstr "Требуется действие: обновите свой план!"
 
-#: views/layout.html:123
+#: views/layout.html:124
 msgid "Action required: Upgrade your plan for more than [subscribersLimit] subscribers!"
 msgstr "Требуется действие: обновите свой план для более чем [subscribersLimit] подписчиков!"
 
@@ -5117,15 +5327,15 @@ msgstr "не заканчивается на"
 msgid "does not start with"
 msgstr "не начинается с"
 
-#: views/layout.html:140
+#: views/layout.html:141
 msgid "Refresh monthly email limit"
 msgstr "Обновлять ежемесячный лимит электронных писем"
 
-#: views/layout.html:138
+#: views/layout.html:139
 msgid "You have sent more emails this month than your MailPoet plan includes, and sending has been temporarily paused."
 msgstr "В этом месяце вы отправили больше писем, чем предусмотрено вашим тарифным планом MailPoet, и отправка писем была временно приостановлена."
 
-#: views/layout.html:136
+#: views/layout.html:137
 msgid "Congratulations, you sent a lot of emails this month!"
 msgstr "Поздравляем! В этом месяце вы отправили много писем!"
 
@@ -5297,11 +5507,11 @@ msgctxt "Subscriber engagement score"
 msgid "engagement score"
 msgstr "показатель вовлеченности"
 
-#: views/layout.html:133
+#: views/layout.html:134
 msgid "Refresh subscriber limit"
 msgstr "Обновить лимит подписчиков"
 
-#: views/layout.html:131
+#: views/layout.html:132
 msgid "Alternatively, [link]check how to manage your subscribers[/link] to keep your numbers below your plan’s limit."
 msgstr "Кроме того, [ссылка]проверьте, как управлять своими подписчиками[/ссылка], чтобы не превышать лимит вашего тарифного плана."
 
@@ -5497,7 +5707,7 @@ msgstr "MailPoet готов отправлять маркетинговые эл
 msgid "Upgrade plan"
 msgstr "Обновить план"
 
-#: views/homepage.html:60 views/upgrade_tiers.html:92
+#: views/upgrade_tiers.html:92 views/homepage.html:60
 msgid "Priority support"
 msgstr "Приоритетная поддержка"
 
@@ -5647,7 +5857,7 @@ msgstr "Не удалось скопировать в буфер обмена."
 msgid "Copied to clipboard."
 msgstr "Скопировано в буфер обмена."
 
-#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:290
+#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:305
 #: lib/Newsletter/Shortcodes/ShortcodesHelper.php:136
 msgid "Homepage URL"
 msgstr "URL главной страницы"
@@ -5674,8 +5884,8 @@ msgstr "Автогенерируемый купон от MailPoet для эле�
 msgid "Apply styles to all coupons"
 msgstr "Применить стили ко всем купонам"
 
-#: views/newsletter/templates/blocks/coupon/settings.hbs:1
 #: views/newsletter/templates/blocks/coupon/widget.hbs:4
+#: views/newsletter/templates/blocks/coupon/settings.hbs:1
 msgid "Coupon"
 msgstr "Купон"
 
@@ -6082,9 +6292,9 @@ msgstr "Ссылка на главную страницу"
 msgid "Site title"
 msgstr "Название сайта"
 
-#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:272
-#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:282
-#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:292
+#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:287
+#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:297
+#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:307
 #: lib/Newsletter/Shortcodes/ShortcodesHelper.php:122
 msgid "Site"
 msgstr "Сайт"
@@ -6443,21 +6653,21 @@ msgstr "Невозможно отписаться от списка с ID '%d'."
 msgid "Failed to save subscriber custom fields: %s"
 msgstr "Не удалось сохранить пользовательские поля подписчика: %s"
 
-#: views/layout.html:142
+#: views/layout.html:143
 msgid "To help your audience and MailPoet authenticate you as the domain owner, please add the following DNS records to your domain’s DNS and click “Verify the DNS records”. Please note that it may take up to 24 hours for DNS changes to propagate after you make the change. [link]Read the guide[/link]."
 msgstr "Чтобы помочь вашей аудитории и MailPoet распознать вас как владельца домена, добавьте следующие записи DNS в DNS вашего домена и нажмите \"Проверить записи DNS\". Обратите внимание, что для распространения изменений DNS после внесения изменений может потребоваться до 24 часов. [link]Читайте руководство[link]."
 
-#: views/form/editor.html:223
+#: views/form/editor.html:225
 msgctxt "A label for the error message color"
 msgid "Error"
 msgstr "Ошибка"
 
-#: views/form/editor.html:222
+#: views/form/editor.html:224
 msgctxt "A label for the success message color"
 msgid "Success"
 msgstr "Успешно"
 
-#: views/form/editor.html:220
+#: views/form/editor.html:222
 msgctxt "Settings in the divider block"
 msgid "Background"
 msgstr "Фон"
@@ -6638,7 +6848,7 @@ msgctxt "Subscriber tag"
 msgid "tag"
 msgstr "метка"
 
-#: views/form/editor.html:228 views/subscribers/importExport/import.html:147
+#: views/form/editor.html:230 views/subscribers/subscribers.html:127
 msgid "Add new tag"
 msgstr "Создать метку"
 
@@ -6654,7 +6864,7 @@ msgstr "Метки"
 msgid "Send email"
 msgstr "Отправить письмо"
 
-#: views/layout.html:117
+#: views/layout.html:118
 msgid "Updates"
 msgstr "Обновления"
 
@@ -6715,15 +6925,15 @@ msgstr "Неудачно"
 msgid "Subscriber was not found."
 msgstr "Подписчик не найден."
 
-#: views/layout.html:139
+#: views/layout.html:140
 msgid "To continue sending with MailPoet Sending Service please [link]upgrade your plan[/link], or wait until sending is automatically resumed on <b>[date]</b>."
 msgstr "Чтобы продолжить отправку с помощью службы отправки писем MailPoet, пожалуйста, [link]повысьте тарифный план[/link] или дождитесь автоматического возобновления отправки <b>[date]</b>."
 
-#: views/layout.html:137
+#: views/layout.html:138
 msgid "You have sent more emails this month than your MailPoet plan includes ([emailVolumeLimit]), and sending has been temporarily paused."
 msgstr "В этом месяце вы отправили больше писем, чем предусмотрено вашим планом MailPoet ([emailVolumeLimit]), и отправка была временно приостановлена."
 
-#: views/layout.html:135
+#: views/layout.html:136
 msgid "Congratulations, you sent more than [emailVolumeLimit] emails this month!"
 msgstr "Поздравляем, в этом месяце вы отправили писем больше, чем [emailVolumeLimit]!"
 
@@ -6752,20 +6962,20 @@ msgstr "Показывать форму каждый"
 msgid "You have sent more emails this month than your MailPoet plan includes, and sending has been temporarily paused. To continue sending with MailPoet Sending Service please [link]upgrade your plan[/link], or wait until sending is automatically resumed on %1$s."
 msgstr "В этом месяце вы отправили больше писем, чем включает ваш план MailPoet, и отправка временно приостановлена. Чтобы продолжить отправку с помощью службы отправки MailPoet, [link]обновите свой тарифный план[/link] или дождитесь автоматического возобновления отправки %1$s."
 
-#: views/segments/translations.html:199 views/subscribers/subscribers.html:98
+#: views/subscribers/subscribers.html:98 views/segments/translations.html:199
 msgid "Upgrade"
 msgstr "Улучшить"
 
-#: views/segments/translations.html:204 views/subscribers/subscribers.html:104
+#: views/subscribers/subscribers.html:104 views/segments/translations.html:204
 msgid "Upgrade your plan"
 msgstr "Обновите свой план"
 
-#: views/segments/translations.html:200 views/subscribers/subscribers.html:100
+#: views/subscribers/subscribers.html:100 views/segments/translations.html:200
 #: lib/Util/Notices/PremiumFeaturesAvailableNotice.php:59
 msgid "Your current MailPoet plan includes advanced features, but they require the MailPoet Premium plugin to be installed and activated."
 msgstr "Ваш текущий план MailPoet включает в себя расширенные функции, но для них требуется, чтобы плагин MailPoet Premium был установлен и активирован."
 
-#: views/layout.html:161
+#: views/layout.html:162
 msgid "Currently, your installation can not reach the sending service. If you want to use our service please consult our [link]knowledge base article[/link] for troubleshooting tips."
 msgstr "В настоящее время ваша установка не может связаться со службой отправки. Если вы хотите воспользоваться нашей службой, обратитесь к нашей [link]статье базы знаний[/link] за советами по устранению неполадок."
 
@@ -6777,28 +6987,27 @@ msgstr "Ваша установка может связаться со служ�
 msgid "Connection to the MailPoet Sending Service"
 msgstr "Соединение со службой рассылки MailPoet"
 
-#: views/emails/statsNotification.html:352
 #: views/emails/statsNotificationAutomatedEmails.html:257
+#: views/emails/statsNotification.html:352
 msgid "bounced"
 msgstr "отклонено"
 
-#: views/emails/statsNotification.html:320
 #: views/emails/statsNotificationAutomatedEmails.html:238
+#: views/emails/statsNotification.html:320
 msgid "unsubscribed"
 msgstr "отписалось"
 
-#: views/emails/statsNotification.html:268
 #: views/emails/statsNotificationAutomatedEmails.html:198
 msgid "machine-opened"
 msgstr "открыто машиной"
 
-#: views/emails/statsNotification.html:236
 #: views/emails/statsNotificationAutomatedEmails.html:179
+#: views/emails/statsNotification.html:236
 msgid "opened"
 msgstr "прочитано"
 
-#: views/emails/statsNotification.html:184
 #: views/emails/statsNotificationAutomatedEmails.html:138
+#: views/emails/statsNotification.html:184
 msgid "clicked"
 msgstr "нажато"
 
@@ -6993,7 +7202,7 @@ msgstr ""
 msgid "Confirm interest before deactivation"
 msgstr "Подтверждение заинтересованности перед деактивацией"
 
-#: views/form/editor.html:227
+#: views/form/editor.html:229
 msgid "Please save the form first!"
 msgstr "Пожалуйста, сперва сохраните форму!"
 
@@ -7054,7 +7263,7 @@ msgctxt "CTA button label"
 msgid "How can I clean my list?"
 msgstr "Как очистить список?"
 
-#: views/segments/translations.html:202 views/subscribers/subscribers.html:102
+#: views/subscribers/subscribers.html:102 views/segments/translations.html:202
 #: lib/Util/Notices/PremiumFeaturesAvailableNotice.php:70
 msgid "Activate MailPoet Premium plugin"
 msgstr "Активировать плагин MailPoet Премиум"
@@ -7125,7 +7334,7 @@ msgstr[0] "Список нельзя удалить, поскольку он и�
 msgstr[1] "Список нельзя удалить, поскольку он используется для %1$s форм"
 msgstr[2] "Список нельзя удалить, поскольку он используется для %1$s форм"
 
-#: views/layout.html:149
+#: views/layout.html:150
 msgid "Your [link]API key[/link] to send with MailPoet is invalid."
 msgstr "Ваш [link]ключ API[/link] для отправки с MailPoet недействителен."
 
@@ -7134,8 +7343,8 @@ msgctxt "Link from WooCommerce plugin to MailPoet"
 msgid "Disable MailPoet customizer"
 msgstr "Отключить настройщик MailPoet"
 
-#: views/woocommerce/settings_button.html:14
 #: views/woocommerce/settings_overlay.html:38
+#: views/woocommerce/settings_button.html:14
 msgctxt "Button in WooCommerce settings page"
 msgid "Customize with MailPoet"
 msgstr "Настроить с MailPoet"
@@ -7405,47 +7614,47 @@ msgctxt "call to action to select an image as a background image of a layout blo
 msgid "Select background image"
 msgstr "Установить фоновое изображение"
 
-#: views/newsletter/templates/blocks/automatedLatestContentLayout/settings.hbs:150
 #: views/newsletter/templates/blocks/posts/settingsDisplayOptions.hbs:103
+#: views/newsletter/templates/blocks/automatedLatestContentLayout/settings.hbs:150
 msgctxt "Display the post title above the post excerpt"
 msgid "Above the excerpt text"
 msgstr "Над текстом цитаты"
 
-#: views/newsletter/templates/blocks/automatedLatestContentLayout/settings.hbs:144
 #: views/newsletter/templates/blocks/posts/settingsDisplayOptions.hbs:97
+#: views/newsletter/templates/blocks/automatedLatestContentLayout/settings.hbs:144
 msgctxt "Display the post title above the post block"
 msgid "Above the post"
 msgstr "Над записью"
 
-#: views/newsletter/templates/blocks/automatedLatestContentLayout/settings.hbs:140
 #: views/newsletter/templates/blocks/posts/settingsDisplayOptions.hbs:93
+#: views/newsletter/templates/blocks/automatedLatestContentLayout/settings.hbs:140
 msgctxt "Setting in the email designer to position the blog post title"
 msgid "Title position"
 msgstr "Позиция заголовка"
 
-#: views/newsletter/templates/blocks/abandonedCartContent/settingsDisplayOptions.hbs:97
 #: views/newsletter/templates/blocks/dynamicProducts/settings.hbs:183
+#: views/newsletter/templates/blocks/abandonedCartContent/settingsDisplayOptions.hbs:97
 #: views/newsletter/templates/blocks/products/settingsDisplayOptions.hbs:97
 msgctxt "Display the product title above the product description"
 msgid "Above the product description"
 msgstr "Над описанием товара"
 
-#: views/newsletter/templates/blocks/abandonedCartContent/settingsDisplayOptions.hbs:91
 #: views/newsletter/templates/blocks/dynamicProducts/settings.hbs:177
+#: views/newsletter/templates/blocks/abandonedCartContent/settingsDisplayOptions.hbs:91
 #: views/newsletter/templates/blocks/products/settingsDisplayOptions.hbs:91
 msgctxt "Display the product title above the product block"
 msgid "Above the product"
 msgstr "Над товаром"
 
-#: views/newsletter/templates/blocks/abandonedCartContent/settingsDisplayOptions.hbs:87
 #: views/newsletter/templates/blocks/dynamicProducts/settings.hbs:173
+#: views/newsletter/templates/blocks/abandonedCartContent/settingsDisplayOptions.hbs:87
 #: views/newsletter/templates/blocks/products/settingsDisplayOptions.hbs:87
 msgctxt "Setting in the email designer to position an ecommerce product title"
 msgid "Product title position"
 msgstr "Расположение заголовка товара"
 
-#: views/newsletter/templates/blocks/abandonedCartContent/settingsDisplayOptions.hbs:69
 #: views/newsletter/templates/blocks/dynamicProducts/settings.hbs:155
+#: views/newsletter/templates/blocks/abandonedCartContent/settingsDisplayOptions.hbs:69
 #: views/newsletter/templates/blocks/products/settingsDisplayOptions.hbs:69
 msgctxt "Display the product title into a link"
 msgid "Make the product title into a link"
@@ -7568,137 +7777,137 @@ msgctxt "Desktop browser preview mode"
 msgid "Desktop"
 msgstr "Стационарный"
 
-#: views/form/editor.html:221
+#: views/form/editor.html:223
 msgctxt "heading above the settings"
 msgid "Message Color"
 msgstr "Цвет сообщения"
 
-#: views/form/editor.html:219
+#: views/form/editor.html:221
 msgctxt "Settings in the divider block"
 msgid "Divider Width"
 msgstr "Ширина разделителя"
 
-#: views/form/editor.html:218
+#: views/form/editor.html:220
 msgctxt "Settings in the divider block"
 msgid "Divider Height"
 msgstr "Высота разделителя"
 
-#: views/form/editor.html:217
+#: views/form/editor.html:219
 msgctxt "Setting in the divider block"
 msgid "Dotted"
 msgstr "Точечный"
 
-#: views/form/editor.html:216
+#: views/form/editor.html:218
 msgctxt "Setting in the divider block"
 msgid "Dashed"
 msgstr "Пунктирный"
 
-#: views/form/editor.html:215
+#: views/form/editor.html:217
 msgctxt "Setting in the divider block"
 msgid "Solid"
 msgstr "Сплошной"
 
-#: views/form/editor.html:214
+#: views/form/editor.html:216
 msgctxt "Settings in the divider block (solid, dotted, …)"
 msgid "Divider Style"
 msgstr "Стиль разделителя"
 
-#: views/form/editor.html:213
+#: views/form/editor.html:215
 msgctxt "How a background image will be rendered: scale, fit or tile"
 msgid "Tile"
 msgstr "Замостить"
 
-#: views/form/editor.html:212
+#: views/form/editor.html:214
 msgctxt "How a background image will be rendered: scale, fit or tile"
 msgid "Fit"
 msgstr "Уместить"
 
-#: views/form/editor.html:211
+#: views/form/editor.html:213
 msgctxt "How a background image will be rendered: scale, fit or tile"
 msgid "Scale"
 msgstr "Растянуть"
 
-#: views/form/editor.html:210
+#: views/form/editor.html:212
 msgctxt "Settings in the spacer block"
 msgid "Enable Divider"
 msgstr "Включить разделитель"
 
-#: views/form/editor.html:209
+#: views/form/editor.html:211
 msgctxt "Settings in the spacer block"
 msgid "Height"
 msgstr "Высота"
 
-#: views/form/editor.html:208
+#: views/form/editor.html:210
 msgctxt "Heading in the font selection list for a list of custom fonts"
 msgid "Custom fonts"
 msgstr "Пользовательские шрифты"
 
-#: views/form/editor.html:207
+#: views/form/editor.html:209
 msgctxt "Heading in the font selection list: Arial, Times, ..."
 msgid "Standard fonts"
 msgstr "Стандартные шрифты"
 
-#: views/form/editor.html:200
+#: views/form/editor.html:202
 msgctxt "Label for form field for custom input type"
 msgid "Select a field type"
 msgstr "Выберите тип поля"
 
-#: views/form/editor.html:199
+#: views/form/editor.html:201
 msgctxt "Label for form field for custom input name"
 msgid "Field name"
 msgstr "Название поля"
 
-#: views/form/editor.html:198
+#: views/form/editor.html:200
 msgctxt "Label on form submit button."
 msgid "Create"
 msgstr "Создать"
 
-#: views/form/editor.html:193
+#: views/form/editor.html:195
 msgctxt "Textarea label"
 msgid "Custom text"
 msgstr "Пользовательский текст"
 
-#: views/form/editor.html:189
+#: views/form/editor.html:191
 msgctxt "The name of the block in the editor"
 msgid "Divider / Spacer"
 msgstr "Разделитель"
 
-#: views/form/editor.html:188
+#: views/form/editor.html:190
 msgctxt "Settings - if label should be displayed"
 msgid "Display label"
 msgstr "Отобразить метку"
 
-#: views/form/editor.html:186
+#: views/form/editor.html:188
 msgctxt "settings for a label of an input"
 msgid "Label"
 msgstr "Метка"
 
-#: views/form/editor.html:179
+#: views/form/editor.html:181
 msgctxt "a default value for a subscription form button"
 msgid "Subscribe!"
 msgstr "Подписаться!"
 
-#: views/form/editor.html:153
+#: views/form/editor.html:155
 msgctxt "Number of rows in textarea"
 msgid "5 lines"
 msgstr "5 строк"
 
-#: views/form/editor.html:152
+#: views/form/editor.html:154
 msgctxt "Number of rows in textarea"
 msgid "4 lines"
 msgstr "4 строки"
 
-#: views/form/editor.html:151
+#: views/form/editor.html:153
 msgctxt "Number of rows in textarea"
 msgid "3 lines"
 msgstr "3 строки"
 
-#: views/form/editor.html:150
+#: views/form/editor.html:152
 msgctxt "Number of rows in textarea"
 msgid "2 lines"
 msgstr "2 строки"
 
-#: views/form/editor.html:149
+#: views/form/editor.html:151
 msgctxt "Number of rows in textarea"
 msgid "1 line"
 msgstr "1 строка"
@@ -8830,7 +9039,7 @@ msgstr "Выберите один или несколько списков"
 msgid "Paste the data into a text box"
 msgstr "Вставить данные в текстовое поле"
 
-#: views/segments/translations.html:26
+#: views/subscribers/importExport/import.html:109
 msgid "View subscribers"
 msgstr "Посмотреть подписчиков"
 
@@ -9268,7 +9477,7 @@ msgstr "Подписать всех моих старых клиентов на 
 msgid "Subscribe old WooCommerce customers"
 msgstr "Подписать старых клиентов WooCommerce"
 
-#: views/segments/translations.html:201 views/subscribers/subscribers.html:101
+#: views/subscribers/subscribers.html:101 views/segments/translations.html:201
 #: lib/Util/Notices/PremiumFeaturesAvailableNotice.php:89
 msgid "Download MailPoet Premium plugin"
 msgstr "Загрузить плагин MailPoet Premium"
@@ -9447,7 +9656,7 @@ msgid "Enable sign-up confirmation"
 msgstr "Включить подтверждение регистрации"
 
 #: views/settings_translations.html:74
-#: lib/EmailEditor/Integrations/MailPoet/EmailEditorPreviewEmail.php:59
+#: lib/EmailEditor/Integrations/MailPoet/EmailEditorPreviewEmail.php:83
 msgid "Invalid email address"
 msgstr "Неверный Email"
 
@@ -9601,30 +9810,30 @@ msgstr "Основные"
 msgid "Recalculate now"
 msgstr "Пересчитать сейчас"
 
-#: views/homepage.html:86 views/segments/translations.html:194
-#: views/subscribers/subscribers.html:123
+#: views/subscribers/subscribers.html:123 views/segments/translations.html:194
+#: views/homepage.html:86
 msgid "Average percent of emails subscribers read in the last year"
 msgstr "Средний процент писем, прочитанных подписчиками за последний год"
 
-#: views/homepage.html:85 views/segments/translations.html:193
+#: views/segments/translations.html:193 views/homepage.html:85
 msgid "20% or fewer"
 msgstr "20% и менее"
 
-#: views/homepage.html:83 views/segments/translations.html:191
-#: views/subscribers/subscribers.html:120
+#: views/subscribers/subscribers.html:120 views/segments/translations.html:191
+#: views/homepage.html:83
 msgid "Low"
 msgstr "Низкий"
 
-#: views/homepage.html:82 views/segments/translations.html:190
+#: views/segments/translations.html:190 views/homepage.html:82
 msgid "between 20 and 50%"
 msgstr "между 20 и 50%"
 
-#: views/homepage.html:79 views/segments/translations.html:187
+#: views/segments/translations.html:187 views/homepage.html:79
 msgid "50% or more"
 msgstr "50% и более"
 
-#: views/homepage.html:72 views/segments/translations.html:180
-#: views/subscribers/subscribers.html:109
+#: views/subscribers/subscribers.html:109 views/segments/translations.html:180
+#: views/homepage.html:72
 msgid "Not enough data."
 msgstr "Недостаточно данных."
 
@@ -9732,7 +9941,7 @@ msgstr "Это общее число подписчиков за вычетом 
 msgid "This is the total of all subscribers including %1$d WordPress users. To exclude WordPress users, please purchase one of our premium plans."
 msgstr "Это общее количество подписчиков, включая %1$d пользователей WordPress. Чтобы исключить пользователей WordPress, пожалуйста, приобретите один из премиум-планов."
 
-#: views/homepage.html:70 views/segments/translations.html:33
+#: views/segments/translations.html:33 views/homepage.html:70
 msgid "List score"
 msgstr "Оценка списка"
 
@@ -9776,7 +9985,6 @@ msgstr "Список успешно добавлен!"
 msgid "List successfully updated!"
 msgstr "Список успешно обновлен!"
 
-#: views/segments/translations.html:3
 #: views/subscribers/importExport/import/step_data_manipulation.html:20
 msgid "Description"
 msgstr "Описание"
@@ -9789,11 +9997,11 @@ msgstr "Совет:"
 msgid "From"
 msgstr "С"
 
-#: views/layout.html:119
+#: views/layout.html:120
 msgid "[link]Update MailPoet[/link] to see the latest changes"
 msgstr "[link]Обновите MailPoet[/link], чтобы увидеть свежие изменения"
 
-#: views/layout.html:118
+#: views/layout.html:119
 msgid "What’s new"
 msgstr "Что нового"
 
@@ -9803,7 +10011,7 @@ msgstr "Что нового"
 msgid "immediately"
 msgstr "немедленно"
 
-#: views/segments/translations.html:203 views/subscribers/subscribers.html:97
+#: views/subscribers/subscribers.html:97 views/subscribers/subscribers.html:103
 msgid "Congratulations, you now have [subscribersCount] subscribers! Your plan is limited to [subscribersLimit] subscribers. You need to upgrade now to be able to continue using MailPoet."
 msgstr "Поздравляем! Теперь у вас есть [subscribersCount] подписчиков! Ваш план ограничен [subscribersLimit] подписчиками. Вам необходимо обновиться для дальнейшего использования MailPoet."
 
@@ -9823,8 +10031,8 @@ msgstr "Пусть MailPoet позаботится об уведомлении �
 msgid "Send a newsletter with images, buttons, dividers, and social bookmarks. Or, just send a basic text email."
 msgstr "Отправляйте рассылку с изображениями, кнопками, разделителями и социальными кнопками. Или просто рассылайте обычные письма с текстом."
 
-#: views/newsletter/templates/blocks/automatedLatestContent/settings.hbs:300
 #: views/newsletter/templates/blocks/automatedLatestContentLayout/settings.hbs:332
+#: views/newsletter/templates/blocks/automatedLatestContent/settings.hbs:300
 #: views/premium_key_validation_strings.html:2
 #: lib/Automation/Integrations/MailPoet/Templates/ClassicTemplateEmails.php:129
 #: lib/Util/Notices/SenderDomainAuthenticationNotices.php:165
@@ -9836,21 +10044,19 @@ msgstr "Подробнее"
 msgid "See video guide"
 msgstr "Просмотреть видео урок"
 
-#: views/homepage.html:84 views/segments/translations.html:192
+#: views/subscribers/subscribers.html:121 views/segments/translations.html:192
 msgid "Something to improve."
 msgstr "Есть место для улучшения."
 
-#: views/homepage.html:81 views/segments/translations.html:189
+#: views/subscribers/subscribers.html:118 views/segments/translations.html:189
 msgid "Good stuff."
 msgstr "Хороший материал."
 
-#: views/homepage.html:80 views/segments/translations.html:188
-#: views/subscribers/subscribers.html:117 lib/Twig/Functions.php:352
+#: views/subscribers/subscribers.html:117 views/segments/translations.html:188
 msgid "Good"
 msgstr "Хорошо"
 
-#: views/homepage.html:77 views/segments/translations.html:185
-#: views/subscribers/subscribers.html:114 lib/Twig/Functions.php:350
+#: views/subscribers/subscribers.html:114 views/segments/translations.html:185
 msgid "Excellent"
 msgstr "Превосходно"
 
@@ -9858,7 +10064,7 @@ msgstr "Превосходно"
 msgid "Paused"
 msgstr "Приостановлено"
 
-#: views/segments/translations.html:12 views/subscribers/subscribers.html:57
+#: views/subscribers/subscribers.html:57 views/segments/translations.html:12
 msgid "Created on"
 msgstr "Создано"
 
@@ -9872,9 +10078,9 @@ msgstr "Статистика"
 msgid "Subject"
 msgstr "Тема"
 
+#: views/subscribers/subscribers.html:25
 #: views/subscribers/importExport/import.html:56
 #: views/subscribers/importExport/import.html:127
-#: views/subscribers/subscribers.html:25
 msgid "Show more details"
 msgstr "Показать подробности"
 
@@ -9929,13 +10135,13 @@ msgstr "Экспортировать как шаблон"
 msgid "Save as new template"
 msgstr "Сохранить как новый шаблон"
 
-#: views/newsletter/templates/components/save.hbs:46
+#: views/subscribers/importExport/import.html:103
 msgid "Next"
 msgstr "Далее"
 
+#: views/settings_translations.html:35
 #: views/newsletter/templates/components/save.hbs:21
 #: views/newsletter/templates/components/save.hbs:26
-#: views/newsletter/templates/components/save.hbs:45
 msgid "Preview"
 msgstr "Предпросмотр"
 
@@ -10126,23 +10332,23 @@ msgstr "Мы завершили обработку вашего заказа."
 
 #: views/newsletter/templates/blocks/woocommerceContent/completed_order.hbs:6
 #: views/newsletter/templates/blocks/woocommerceContent/customer_note.hbs:6
-#: views/newsletter/templates/blocks/woocommerceContent/new_account.hbs:6
 #: views/newsletter/templates/blocks/woocommerceContent/processing_order.hbs:6
+#: views/newsletter/templates/blocks/woocommerceContent/new_account.hbs:6
 #: views/newsletter/templates/blocks/woocommerceContentImproved/completed_order.hbs:10
 #: views/newsletter/templates/blocks/woocommerceContentImproved/customer_note.hbs:10
-#: views/newsletter/templates/blocks/woocommerceContentImproved/new_account.hbs:9
 #: views/newsletter/templates/blocks/woocommerceContentImproved/processing_order.hbs:10
+#: views/newsletter/templates/blocks/woocommerceContentImproved/new_account.hbs:9
 msgid "Hi %s,"
 msgstr "Привет, %s!"
 
 #: views/newsletter/templates/blocks/woocommerceContent/completed_order.hbs:3
 #: views/newsletter/templates/blocks/woocommerceContent/customer_note.hbs:3
-#: views/newsletter/templates/blocks/woocommerceContent/new_account.hbs:3
 #: views/newsletter/templates/blocks/woocommerceContent/processing_order.hbs:3
+#: views/newsletter/templates/blocks/woocommerceContent/new_account.hbs:3
 #: views/newsletter/templates/blocks/woocommerceContentImproved/completed_order.hbs:3
 #: views/newsletter/templates/blocks/woocommerceContentImproved/customer_note.hbs:3
-#: views/newsletter/templates/blocks/woocommerceContentImproved/new_account.hbs:3
 #: views/newsletter/templates/blocks/woocommerceContentImproved/processing_order.hbs:3
+#: views/newsletter/templates/blocks/woocommerceContentImproved/new_account.hbs:3
 #: views/newsletter/templates/blocks/woocommerceHeading/block.hbs:3
 msgid "Autogenerated content by WooCommerce"
 msgstr "Содержимое автоматическо сгенерировано WooCommerce"
@@ -10155,8 +10361,8 @@ msgstr "Тип блока \"%s\" не поддерживается и не бу�
 msgid "Unsupported block type"
 msgstr "Неподдерживаемый тип блока"
 
-#: views/newsletter/templates/blocks/spacer/settings.hbs:1
 #: views/newsletter/templates/blocks/spacer/widget.hbs:4
+#: views/newsletter/templates/blocks/spacer/settings.hbs:1
 msgid "Spacer"
 msgstr "Отступ"
 
@@ -10201,6 +10407,7 @@ msgstr "Нет доступных записей"
 msgid "Loading posts..."
 msgstr "Загружаем публикации..."
 
+#: views/settings_translations.html:126
 #: views/newsletter/templates/blocks/posts/settingsSelection.hbs:14
 msgid "Private"
 msgstr "Закрытый"
@@ -10243,31 +10450,31 @@ msgstr "Замещающий текст"
 msgid "Optional"
 msgstr "Опционально"
 
-#: views/newsletter/templates/blocks/image/settings.hbs:1
-#: views/newsletter/templates/blocks/image/widget.hbs:4
 #: views/newsletter/templates/blocks/social/settingsIcon.hbs:27
+#: views/newsletter/templates/blocks/image/widget.hbs:4
+#: views/newsletter/templates/blocks/image/settings.hbs:1
 msgid "Image"
 msgstr "Картинка"
 
-#: views/newsletter/templates/blocks/header/settings.hbs:1
 #: views/newsletter/templates/blocks/header/widget.hbs:4
+#: views/newsletter/templates/blocks/header/settings.hbs:1
 msgid "Header"
 msgstr "Шапка"
 
-#: views/newsletter/templates/blocks/footer/settings.hbs:70
 #: views/newsletter/templates/blocks/header/settings.hbs:70
+#: views/newsletter/templates/blocks/footer/settings.hbs:70
 #: views/newsletter/templates/components/sidebar/styles.hbs:202
 msgid "If an email client [link]does not support a custom web font[/link], a similar standard font will be used instead."
 msgstr "Если почтовый клиент [link]не поддерживает пользовательский шрифт[/link], будет использован похожий стандартный шрифт."
 
-#: views/newsletter/templates/blocks/footer/settings.hbs:32
 #: views/newsletter/templates/blocks/header/settings.hbs:33
+#: views/newsletter/templates/blocks/footer/settings.hbs:32
 #: views/newsletter/templates/components/sidebar/styles.hbs:164
 msgid "Underline"
 msgstr "Подчеркивание"
 
-#: views/newsletter/templates/blocks/footer/settings.hbs:1
 #: views/newsletter/templates/blocks/footer/widget.hbs:4
+#: views/newsletter/templates/blocks/footer/settings.hbs:1
 msgid "Footer"
 msgstr "Подвал"
 
@@ -10353,58 +10560,58 @@ msgstr "Добавить блок со столбцом здесь."
 msgid "Apply styles to all buttons"
 msgstr "Применить стили ко всем кнопкам"
 
-#: views/newsletter/templates/blocks/button/settings.hbs:110
 #: views/newsletter/templates/blocks/coupon/settings.hbs:94
+#: views/newsletter/templates/blocks/button/settings.hbs:110
 msgid "Height"
 msgstr "Высота"
 
-#: views/newsletter/templates/blocks/button/settings.hbs:101
 #: views/newsletter/templates/blocks/coupon/settings.hbs:85
+#: views/newsletter/templates/blocks/button/settings.hbs:101
 #: views/newsletter/templates/blocks/image/settings.hbs:32
 msgid "Width"
 msgstr "Ширина"
 
-#: views/newsletter/templates/blocks/button/settings.hbs:92
 #: views/newsletter/templates/blocks/coupon/settings.hbs:76
+#: views/newsletter/templates/blocks/button/settings.hbs:92
 msgid "Rounded corners"
 msgstr "Скругленные углы"
 
-#: views/newsletter/templates/blocks/button/settings.hbs:84
 #: views/newsletter/templates/blocks/coupon/settings.hbs:68
+#: views/newsletter/templates/blocks/button/settings.hbs:84
 msgid "Border"
 msgstr "Рамка"
 
 #: views/form/editor.html:55
-#: views/newsletter/templates/blocks/button/settings.hbs:78
-#: views/newsletter/templates/blocks/coupon/settings.hbs:62
-#: views/newsletter/templates/blocks/divider/settings.hbs:28
-#: views/newsletter/templates/blocks/footer/settings.hbs:41
-#: views/newsletter/templates/blocks/header/settings.hbs:42
 #: views/newsletter/templates/blocks/spacer/settings.hbs:6
+#: views/newsletter/templates/blocks/coupon/settings.hbs:62
+#: views/newsletter/templates/blocks/button/settings.hbs:78
+#: views/newsletter/templates/blocks/divider/settings.hbs:28
+#: views/newsletter/templates/blocks/header/settings.hbs:42
+#: views/newsletter/templates/blocks/footer/settings.hbs:41
 msgid "Background"
 msgstr "Фон"
 
-#: views/newsletter/templates/blocks/button/settings.hbs:70
 #: views/newsletter/templates/blocks/coupon/settings.hbs:54
+#: views/newsletter/templates/blocks/button/settings.hbs:70
 msgid "Bold"
 msgstr "Жирный"
 
-#: views/newsletter/templates/blocks/button/settings.hbs:44
-#: views/newsletter/templates/blocks/coupon/settings.hbs:28
-#: views/newsletter/templates/blocks/footer/settings.hbs:3
-#: views/newsletter/templates/blocks/header/settings.hbs:3
-#: views/newsletter/templates/blocks/social/settingsIcon.hbs:59
+#: views/newsletter/templates/blocks/text/widget.hbs:4
 #: views/newsletter/templates/blocks/text/settings.hbs:1
 #: views/newsletter/templates/blocks/text/settings.hbs:2
-#: views/newsletter/templates/blocks/text/widget.hbs:4
+#: views/newsletter/templates/blocks/coupon/settings.hbs:28
+#: views/newsletter/templates/blocks/button/settings.hbs:44
+#: views/newsletter/templates/blocks/header/settings.hbs:3
+#: views/newsletter/templates/blocks/social/settingsIcon.hbs:59
+#: views/newsletter/templates/blocks/footer/settings.hbs:3
 #: views/newsletter/templates/components/sidebar/styles.hbs:19
 msgid "Text"
 msgstr "Текст"
 
-#: views/newsletter/templates/blocks/button/settings.hbs:53
 #: views/newsletter/templates/blocks/coupon/settings.hbs:37
-#: views/newsletter/templates/blocks/footer/settings.hbs:12
+#: views/newsletter/templates/blocks/button/settings.hbs:53
 #: views/newsletter/templates/blocks/header/settings.hbs:13
+#: views/newsletter/templates/blocks/footer/settings.hbs:12
 #: views/newsletter/templates/components/sidebar/styles.hbs:32
 #: views/newsletter/templates/components/sidebar/styles.hbs:61
 #: views/newsletter/templates/components/sidebar/styles.hbs:85
@@ -10413,10 +10620,10 @@ msgstr "Текст"
 msgid "Custom fonts"
 msgstr "Пользовательские шрифты"
 
-#: views/newsletter/templates/blocks/button/settings.hbs:48
 #: views/newsletter/templates/blocks/coupon/settings.hbs:32
-#: views/newsletter/templates/blocks/footer/settings.hbs:7
+#: views/newsletter/templates/blocks/button/settings.hbs:48
 #: views/newsletter/templates/blocks/header/settings.hbs:8
+#: views/newsletter/templates/blocks/footer/settings.hbs:7
 #: views/newsletter/templates/components/sidebar/styles.hbs:26
 #: views/newsletter/templates/components/sidebar/styles.hbs:55
 #: views/newsletter/templates/components/sidebar/styles.hbs:79
@@ -10425,10 +10632,10 @@ msgstr "Пользовательские шрифты"
 msgid "Standard fonts"
 msgstr "Стандартные шрифты"
 
-#: views/newsletter/templates/blocks/button/settings.hbs:23
 #: views/newsletter/templates/blocks/coupon/settings.hbs:7
-#: views/newsletter/templates/blocks/image/settings.hbs:65
+#: views/newsletter/templates/blocks/button/settings.hbs:23
 #: views/newsletter/templates/blocks/social/settings.hbs:3
+#: views/newsletter/templates/blocks/image/settings.hbs:65
 msgid "Alignment"
 msgstr "Выравнивание"
 
@@ -10444,8 +10651,8 @@ msgstr "Потяните для перемещения"
 msgid "Confirm deletion"
 msgstr "Подтвердить удаление"
 
-#: views/newsletter/templates/blocks/base/toolsGeneric.hbs:18
 #: views/subscribers/importExport/import/step_data_manipulation.html:32
+#: views/newsletter/templates/blocks/base/toolsGeneric.hbs:18
 msgid "Cancel"
 msgstr "Отмена"
 
@@ -10470,64 +10677,64 @@ msgstr "Переключить слой редактирования"
 msgid "This is only a preview! Your subscribers will see your latest blog posts."
 msgstr "Это всего лишь предварительный просмотр! Ваши клиенты увидят свежие записи блога."
 
-#: views/newsletter/templates/blocks/automatedLatestContent/widget.hbs:4
 #: views/newsletter/templates/blocks/automatedLatestContentLayout/widget.hbs:4
+#: views/newsletter/templates/blocks/automatedLatestContent/widget.hbs:4
 msgid "Automatic Latest Content"
 msgstr "Автоматическое последнее содержание"
 
-#: views/newsletter/templates/blocks/automatedLatestContent/settings.hbs:277
-#: views/newsletter/templates/blocks/automatedLatestContentLayout/settings.hbs:309
 #: views/newsletter/templates/blocks/posts/settingsDisplayOptions.hbs:247
+#: views/newsletter/templates/blocks/automatedLatestContentLayout/settings.hbs:309
+#: views/newsletter/templates/blocks/automatedLatestContent/settings.hbs:277
 msgid "Show divider between posts"
 msgstr "Показывать разделители между статьями"
 
-#: views/newsletter/templates/blocks/automatedLatestContent/settings.hbs:270
 #: views/newsletter/templates/blocks/automatedLatestContentLayout/settings.hbs:302
+#: views/newsletter/templates/blocks/automatedLatestContent/settings.hbs:270
 msgid "Oldest"
 msgstr "Старые сначала"
 
-#: views/newsletter/templates/blocks/automatedLatestContent/settings.hbs:264
 #: views/newsletter/templates/blocks/automatedLatestContentLayout/settings.hbs:296
+#: views/newsletter/templates/blocks/automatedLatestContent/settings.hbs:264
 msgid "Newest"
 msgstr "Новейшее"
 
-#: views/newsletter/templates/blocks/automatedLatestContent/settings.hbs:260
 #: views/newsletter/templates/blocks/automatedLatestContentLayout/settings.hbs:292
+#: views/newsletter/templates/blocks/automatedLatestContent/settings.hbs:260
 msgid "Sort by"
 msgstr "Сортировать по"
 
-#: views/newsletter/templates/blocks/automatedLatestContent/settings.hbs:252
-#: views/newsletter/templates/blocks/automatedLatestContentLayout/settings.hbs:284
 #: views/newsletter/templates/blocks/dynamicProducts/settings.hbs:287
 #: views/newsletter/templates/blocks/posts/settingsDisplayOptions.hbs:238
 #: views/newsletter/templates/blocks/products/settingsDisplayOptions.hbs:201
+#: views/newsletter/templates/blocks/automatedLatestContentLayout/settings.hbs:284
+#: views/newsletter/templates/blocks/automatedLatestContent/settings.hbs:252
 msgid "Design a button"
 msgstr "Создать кнопку"
 
-#: views/newsletter/templates/blocks/automatedLatestContent/settings.hbs:233
-#: views/newsletter/templates/blocks/automatedLatestContentLayout/settings.hbs:265
 #: views/newsletter/templates/blocks/posts/settingsDisplayOptions.hbs:219
+#: views/newsletter/templates/blocks/automatedLatestContentLayout/settings.hbs:265
+#: views/newsletter/templates/blocks/automatedLatestContent/settings.hbs:233
 msgid "\"Read more\" text"
 msgstr "Текст \"Подробнее\""
 
-#: views/newsletter/templates/blocks/automatedLatestContent/settings.hbs:205
-#: views/newsletter/templates/blocks/automatedLatestContentLayout/settings.hbs:237
 #: views/newsletter/templates/blocks/posts/settingsDisplayOptions.hbs:191
+#: views/newsletter/templates/blocks/automatedLatestContentLayout/settings.hbs:237
+#: views/newsletter/templates/blocks/automatedLatestContent/settings.hbs:205
 msgid "Show categories"
 msgstr "Отображать категории"
 
-#: views/newsletter/templates/blocks/automatedLatestContent/settings.hbs:198
-#: views/newsletter/templates/blocks/automatedLatestContent/settings.hbs:224
-#: views/newsletter/templates/blocks/automatedLatestContentLayout/settings.hbs:230
-#: views/newsletter/templates/blocks/automatedLatestContentLayout/settings.hbs:256
 #: views/newsletter/templates/blocks/posts/settingsDisplayOptions.hbs:184
 #: views/newsletter/templates/blocks/posts/settingsDisplayOptions.hbs:210
+#: views/newsletter/templates/blocks/automatedLatestContentLayout/settings.hbs:230
+#: views/newsletter/templates/blocks/automatedLatestContentLayout/settings.hbs:256
+#: views/newsletter/templates/blocks/automatedLatestContent/settings.hbs:198
+#: views/newsletter/templates/blocks/automatedLatestContent/settings.hbs:224
 msgid "Preceded by:"
 msgstr "Предшественник:"
 
-#: views/newsletter/templates/blocks/automatedLatestContent/settings.hbs:179
-#: views/newsletter/templates/blocks/automatedLatestContentLayout/settings.hbs:211
 #: views/newsletter/templates/blocks/posts/settingsDisplayOptions.hbs:165
+#: views/newsletter/templates/blocks/automatedLatestContentLayout/settings.hbs:211
+#: views/newsletter/templates/blocks/automatedLatestContent/settings.hbs:179
 msgid "Show author"
 msgstr "Показать автора"
 
@@ -10539,81 +10746,81 @@ msgstr "Над заголовком"
 msgid "Below title"
 msgstr "Под заголовком"
 
-#: views/newsletter/templates/blocks/automatedLatestContent/settings.hbs:138
-#: views/newsletter/templates/blocks/automatedLatestContentLayout/settings.hbs:158
 #: views/newsletter/templates/blocks/posts/settingsDisplayOptions.hbs:113
+#: views/newsletter/templates/blocks/automatedLatestContentLayout/settings.hbs:158
+#: views/newsletter/templates/blocks/automatedLatestContent/settings.hbs:138
 msgid "Featured image position"
 msgstr "Расположение главного изображения"
 
-#: views/newsletter/templates/blocks/automatedLatestContent/settings.hbs:120
 #: views/newsletter/templates/blocks/automatedLatestContentLayout/settings.hbs:122
+#: views/newsletter/templates/blocks/automatedLatestContent/settings.hbs:120
 msgid "Title as links"
 msgstr "Заголовки как ссылки"
 
-#: views/newsletter/templates/blocks/automatedLatestContent/settings.hbs:92
-#: views/newsletter/templates/blocks/automatedLatestContentLayout/settings.hbs:94
 #: views/newsletter/templates/blocks/posts/settingsDisplayOptions.hbs:47
+#: views/newsletter/templates/blocks/automatedLatestContentLayout/settings.hbs:94
+#: views/newsletter/templates/blocks/automatedLatestContent/settings.hbs:92
 msgid "Show as list"
 msgstr "Показать как список"
 
-#: views/newsletter/templates/blocks/automatedLatestContent/settings.hbs:58
-#: views/newsletter/templates/blocks/automatedLatestContentLayout/settings.hbs:60
 #: views/newsletter/templates/blocks/posts/settingsDisplayOptions.hbs:11
+#: views/newsletter/templates/blocks/automatedLatestContentLayout/settings.hbs:60
+#: views/newsletter/templates/blocks/automatedLatestContent/settings.hbs:58
 msgid "Full post"
 msgstr "Полная запись"
 
-#: views/newsletter/templates/blocks/automatedLatestContent/settings.hbs:52
-#: views/newsletter/templates/blocks/automatedLatestContentLayout/settings.hbs:54
 #: views/newsletter/templates/blocks/posts/settingsDisplayOptions.hbs:5
+#: views/newsletter/templates/blocks/automatedLatestContentLayout/settings.hbs:54
+#: views/newsletter/templates/blocks/automatedLatestContent/settings.hbs:52
 msgid "Excerpt"
 msgstr "Отрывок"
 
-#: views/newsletter/templates/blocks/automatedLatestContent/settings.hbs:45
-#: views/newsletter/templates/blocks/automatedLatestContentLayout/settings.hbs:45
 #: views/newsletter/templates/blocks/dynamicProducts/settings.hbs:82
+#: views/newsletter/templates/blocks/automatedLatestContentLayout/settings.hbs:45
+#: views/newsletter/templates/blocks/automatedLatestContent/settings.hbs:45
 msgid "Hide display options"
 msgstr "Скрыть параметры отображения"
 
-#: views/newsletter/templates/blocks/automatedLatestContent/settings.hbs:32
-#: views/newsletter/templates/blocks/automatedLatestContentLayout/settings.hbs:32
 #: views/newsletter/templates/blocks/dynamicProducts/settings.hbs:59
+#: views/newsletter/templates/blocks/automatedLatestContentLayout/settings.hbs:32
+#: views/newsletter/templates/blocks/automatedLatestContent/settings.hbs:32
 msgid "Exclude"
 msgstr "Исключить"
 
-#: views/newsletter/templates/blocks/automatedLatestContent/settings.hbs:26
-#: views/newsletter/templates/blocks/automatedLatestContentLayout/settings.hbs:26
 #: views/newsletter/templates/blocks/dynamicProducts/settings.hbs:53
+#: views/newsletter/templates/blocks/automatedLatestContentLayout/settings.hbs:26
+#: views/newsletter/templates/blocks/automatedLatestContent/settings.hbs:26
 msgid "Include"
 msgstr "Включить"
 
-#: views/newsletter/templates/blocks/automatedLatestContent/settings.hbs:10
-#: views/newsletter/templates/blocks/automatedLatestContentLayout/settings.hbs:10
 #: views/newsletter/templates/blocks/posts/settingsSelection.hbs:8
+#: views/newsletter/templates/blocks/automatedLatestContentLayout/settings.hbs:10
+#: views/newsletter/templates/blocks/automatedLatestContent/settings.hbs:10
 msgid "MailPoet pages"
 msgstr "Страницы MailPoet"
 
-#: views/newsletter/templates/blocks/automatedLatestContent/settings.hbs:9
-#: views/newsletter/templates/blocks/automatedLatestContentLayout/settings.hbs:9
 #: views/newsletter/templates/blocks/posts/settingsSelection.hbs:7
+#: views/newsletter/templates/blocks/automatedLatestContentLayout/settings.hbs:9
+#: views/newsletter/templates/blocks/automatedLatestContent/settings.hbs:9
 msgid "Pages"
 msgstr "Страницы"
 
-#: views/newsletter/templates/blocks/automatedLatestContent/settings.hbs:8
-#: views/newsletter/templates/blocks/automatedLatestContentLayout/settings.hbs:8
-#: views/newsletter/templates/blocks/posts/settingsSelection.hbs:6
 #: views/newsletter/templates/blocks/posts/widget.hbs:4
+#: views/newsletter/templates/blocks/posts/settingsSelection.hbs:6
+#: views/newsletter/templates/blocks/automatedLatestContentLayout/settings.hbs:8
+#: views/newsletter/templates/blocks/automatedLatestContent/settings.hbs:8
 msgid "Posts"
 msgstr "Статьи"
 
-#: views/newsletter/templates/blocks/automatedLatestContent/settings.hbs:4
-#: views/newsletter/templates/blocks/automatedLatestContentLayout/settings.hbs:4
 #: views/newsletter/templates/blocks/dynamicProducts/settings.hbs:4
+#: views/newsletter/templates/blocks/automatedLatestContentLayout/settings.hbs:4
+#: views/newsletter/templates/blocks/automatedLatestContent/settings.hbs:4
 msgid "Show max:"
 msgstr "Показать макс:"
 
-#: views/newsletter/templates/blocks/automatedLatestContent/settings.hbs:1
-#: views/newsletter/templates/blocks/automatedLatestContentLayout/settings.hbs:1
 #: views/newsletter/templates/blocks/posts/settings.hbs:1
+#: views/newsletter/templates/blocks/automatedLatestContentLayout/settings.hbs:1
+#: views/newsletter/templates/blocks/automatedLatestContent/settings.hbs:1
 msgid "Post selection"
 msgstr "Выбор записи"
 
@@ -10621,47 +10828,47 @@ msgstr "Выбор записи"
 msgid "Abandoned Cart Content"
 msgstr "Содержимое брошенной корзины"
 
-#: views/newsletter/templates/blocks/abandonedCartContent/settingsDisplayOptions.hbs:196
-#: views/newsletter/templates/blocks/automatedLatestContent/settings.hbs:291
-#: views/newsletter/templates/blocks/automatedLatestContentLayout/settings.hbs:323
 #: views/newsletter/templates/blocks/dynamicProducts/settings.hbs:308
+#: views/newsletter/templates/blocks/abandonedCartContent/settingsDisplayOptions.hbs:196
 #: views/newsletter/templates/blocks/posts/settingsDisplayOptions.hbs:261
 #: views/newsletter/templates/blocks/products/settingsDisplayOptions.hbs:222
+#: views/newsletter/templates/blocks/automatedLatestContentLayout/settings.hbs:323
+#: views/newsletter/templates/blocks/automatedLatestContent/settings.hbs:291
 msgid "Select divider"
 msgstr "Выберите разделитель"
 
-#: views/newsletter/templates/blocks/abandonedCartContent/settingsDisplayOptions.hbs:182
 #: views/newsletter/templates/blocks/dynamicProducts/settings.hbs:294
+#: views/newsletter/templates/blocks/abandonedCartContent/settingsDisplayOptions.hbs:182
 #: views/newsletter/templates/blocks/products/settingsDisplayOptions.hbs:208
 msgid "Show divider between products"
 msgstr "Показывать разделители между товарами"
 
-#: views/newsletter/templates/blocks/abandonedCartContent/settingsDisplayOptions.hbs:168
-#: views/newsletter/templates/blocks/automatedLatestContent/settings.hbs:189
-#: views/newsletter/templates/blocks/automatedLatestContent/settings.hbs:215
-#: views/newsletter/templates/blocks/automatedLatestContentLayout/settings.hbs:221
-#: views/newsletter/templates/blocks/automatedLatestContentLayout/settings.hbs:247
 #: views/newsletter/templates/blocks/dynamicProducts/settings.hbs:254
+#: views/newsletter/templates/blocks/abandonedCartContent/settingsDisplayOptions.hbs:168
 #: views/newsletter/templates/blocks/posts/settingsDisplayOptions.hbs:175
 #: views/newsletter/templates/blocks/posts/settingsDisplayOptions.hbs:201
 #: views/newsletter/templates/blocks/products/settingsDisplayOptions.hbs:168
+#: views/newsletter/templates/blocks/automatedLatestContentLayout/settings.hbs:221
+#: views/newsletter/templates/blocks/automatedLatestContentLayout/settings.hbs:247
+#: views/newsletter/templates/blocks/automatedLatestContent/settings.hbs:189
+#: views/newsletter/templates/blocks/automatedLatestContent/settings.hbs:215
 msgid "Above text"
 msgstr "Над текстом"
 
-#: views/newsletter/templates/blocks/abandonedCartContent/settingsDisplayOptions.hbs:162
-#: views/newsletter/templates/blocks/automatedLatestContent/settings.hbs:195
-#: views/newsletter/templates/blocks/automatedLatestContent/settings.hbs:221
-#: views/newsletter/templates/blocks/automatedLatestContentLayout/settings.hbs:227
-#: views/newsletter/templates/blocks/automatedLatestContentLayout/settings.hbs:253
 #: views/newsletter/templates/blocks/dynamicProducts/settings.hbs:248
+#: views/newsletter/templates/blocks/abandonedCartContent/settingsDisplayOptions.hbs:162
 #: views/newsletter/templates/blocks/posts/settingsDisplayOptions.hbs:181
 #: views/newsletter/templates/blocks/posts/settingsDisplayOptions.hbs:207
 #: views/newsletter/templates/blocks/products/settingsDisplayOptions.hbs:162
+#: views/newsletter/templates/blocks/automatedLatestContentLayout/settings.hbs:227
+#: views/newsletter/templates/blocks/automatedLatestContentLayout/settings.hbs:253
+#: views/newsletter/templates/blocks/automatedLatestContent/settings.hbs:195
+#: views/newsletter/templates/blocks/automatedLatestContent/settings.hbs:221
 msgid "Below text"
 msgstr "Под текстом"
 
-#: views/newsletter/templates/blocks/abandonedCartContent/settingsDisplayOptions.hbs:158
 #: views/newsletter/templates/blocks/dynamicProducts/settings.hbs:244
+#: views/newsletter/templates/blocks/abandonedCartContent/settingsDisplayOptions.hbs:158
 #: views/newsletter/templates/blocks/products/settingsDisplayOptions.hbs:158
 #: views/newsletter/templates/blocks/woocommerceContent/completed_order.hbs:19
 #: views/newsletter/templates/blocks/woocommerceContent/customer_note.hbs:21
@@ -10669,193 +10876,193 @@ msgstr "Под текстом"
 msgid "Price"
 msgstr "Цена"
 
-#: views/newsletter/templates/blocks/abandonedCartContent/settingsDisplayOptions.hbs:150
-#: views/newsletter/templates/blocks/automatedLatestContent/settings.hbs:171
-#: views/newsletter/templates/blocks/automatedLatestContentLayout/settings.hbs:203
 #: views/newsletter/templates/blocks/dynamicProducts/settings.hbs:236
+#: views/newsletter/templates/blocks/abandonedCartContent/settingsDisplayOptions.hbs:150
 #: views/newsletter/templates/blocks/posts/settingsDisplayOptions.hbs:157
 #: views/newsletter/templates/blocks/products/settingsDisplayOptions.hbs:150
+#: views/newsletter/templates/blocks/automatedLatestContentLayout/settings.hbs:203
+#: views/newsletter/templates/blocks/automatedLatestContent/settings.hbs:171
 msgid "Padded"
 msgstr "С отступом"
 
-#: views/newsletter/templates/blocks/abandonedCartContent/settingsDisplayOptions.hbs:144
-#: views/newsletter/templates/blocks/automatedLatestContent/settings.hbs:165
-#: views/newsletter/templates/blocks/automatedLatestContentLayout/settings.hbs:197
 #: views/newsletter/templates/blocks/dynamicProducts/settings.hbs:230
+#: views/newsletter/templates/blocks/abandonedCartContent/settingsDisplayOptions.hbs:144
 #: views/newsletter/templates/blocks/posts/settingsDisplayOptions.hbs:151
 #: views/newsletter/templates/blocks/products/settingsDisplayOptions.hbs:144
+#: views/newsletter/templates/blocks/automatedLatestContentLayout/settings.hbs:197
+#: views/newsletter/templates/blocks/automatedLatestContent/settings.hbs:165
 msgid "Full width"
 msgstr "На всю ширину"
 
-#: views/newsletter/templates/blocks/abandonedCartContent/settingsDisplayOptions.hbs:140
-#: views/newsletter/templates/blocks/automatedLatestContent/settings.hbs:161
-#: views/newsletter/templates/blocks/automatedLatestContentLayout/settings.hbs:193
 #: views/newsletter/templates/blocks/dynamicProducts/settings.hbs:226
+#: views/newsletter/templates/blocks/abandonedCartContent/settingsDisplayOptions.hbs:140
 #: views/newsletter/templates/blocks/posts/settingsDisplayOptions.hbs:147
 #: views/newsletter/templates/blocks/products/settingsDisplayOptions.hbs:140
+#: views/newsletter/templates/blocks/automatedLatestContentLayout/settings.hbs:193
+#: views/newsletter/templates/blocks/automatedLatestContent/settings.hbs:161
 msgid "Image width"
 msgstr "Ширина изображения"
 
-#: views/newsletter/templates/blocks/abandonedCartContent/settingsDisplayOptions.hbs:134
-#: views/newsletter/templates/blocks/automatedLatestContent/settings.hbs:154
-#: views/newsletter/templates/blocks/automatedLatestContentLayout/settings.hbs:186
 #: views/newsletter/templates/blocks/dynamicProducts/settings.hbs:220
+#: views/newsletter/templates/blocks/abandonedCartContent/settingsDisplayOptions.hbs:134
 #: views/newsletter/templates/blocks/posts/settingsDisplayOptions.hbs:141
 #: views/newsletter/templates/blocks/products/settingsDisplayOptions.hbs:134
+#: views/newsletter/templates/blocks/automatedLatestContentLayout/settings.hbs:186
+#: views/newsletter/templates/blocks/automatedLatestContent/settings.hbs:154
 msgid "None"
 msgstr "Ничего"
 
-#: views/newsletter/templates/blocks/abandonedCartContent/settingsDisplayOptions.hbs:128
-#: views/newsletter/templates/blocks/automatedLatestContentLayout/settings.hbs:180
 #: views/newsletter/templates/blocks/dynamicProducts/settings.hbs:214
+#: views/newsletter/templates/blocks/abandonedCartContent/settingsDisplayOptions.hbs:128
 #: views/newsletter/templates/blocks/posts/settingsDisplayOptions.hbs:135
 #: views/newsletter/templates/blocks/products/settingsDisplayOptions.hbs:128
+#: views/newsletter/templates/blocks/automatedLatestContentLayout/settings.hbs:180
 msgid "Alternate"
 msgstr "Заместить"
 
-#: views/newsletter/templates/blocks/abandonedCartContent/settingsDisplayOptions.hbs:110
-#: views/newsletter/templates/blocks/automatedLatestContentLayout/settings.hbs:162
 #: views/newsletter/templates/blocks/dynamicProducts/settings.hbs:196
+#: views/newsletter/templates/blocks/abandonedCartContent/settingsDisplayOptions.hbs:110
 #: views/newsletter/templates/blocks/posts/settingsDisplayOptions.hbs:117
 #: views/newsletter/templates/blocks/products/settingsDisplayOptions.hbs:110
+#: views/newsletter/templates/blocks/automatedLatestContentLayout/settings.hbs:162
 msgid "Centered"
 msgstr "По центру"
 
-#: views/newsletter/templates/blocks/abandonedCartContent/settingsDisplayOptions.hbs:106
 #: views/newsletter/templates/blocks/dynamicProducts/settings.hbs:192
+#: views/newsletter/templates/blocks/abandonedCartContent/settingsDisplayOptions.hbs:106
 #: views/newsletter/templates/blocks/products/settingsDisplayOptions.hbs:106
 msgid "Product image position"
 msgstr "Расположение изображения товара"
 
-#: views/newsletter/templates/blocks/abandonedCartContent/settingsDisplayOptions.hbs:63
-#: views/newsletter/templates/blocks/abandonedCartContent/settingsDisplayOptions.hbs:122
-#: views/newsletter/templates/blocks/automatedLatestContent/settings.hbs:114
-#: views/newsletter/templates/blocks/automatedLatestContentLayout/settings.hbs:116
-#: views/newsletter/templates/blocks/automatedLatestContentLayout/settings.hbs:174
-#: views/newsletter/templates/blocks/button/settings.hbs:39
-#: views/newsletter/templates/blocks/coupon/settings.hbs:23
 #: views/newsletter/templates/blocks/dynamicProducts/settings.hbs:149
 #: views/newsletter/templates/blocks/dynamicProducts/settings.hbs:208
-#: views/newsletter/templates/blocks/footer/settings.hbs:60
-#: views/newsletter/templates/blocks/header/settings.hbs:61
-#: views/newsletter/templates/blocks/image/settings.hbs:81
+#: views/newsletter/templates/blocks/abandonedCartContent/settingsDisplayOptions.hbs:63
+#: views/newsletter/templates/blocks/abandonedCartContent/settingsDisplayOptions.hbs:122
+#: views/newsletter/templates/blocks/coupon/settings.hbs:23
 #: views/newsletter/templates/blocks/posts/settingsDisplayOptions.hbs:69
 #: views/newsletter/templates/blocks/posts/settingsDisplayOptions.hbs:129
 #: views/newsletter/templates/blocks/products/settingsDisplayOptions.hbs:63
 #: views/newsletter/templates/blocks/products/settingsDisplayOptions.hbs:122
+#: views/newsletter/templates/blocks/automatedLatestContentLayout/settings.hbs:116
+#: views/newsletter/templates/blocks/automatedLatestContentLayout/settings.hbs:174
+#: views/newsletter/templates/blocks/automatedLatestContent/settings.hbs:114
+#: views/newsletter/templates/blocks/button/settings.hbs:39
+#: views/newsletter/templates/blocks/header/settings.hbs:61
+#: views/newsletter/templates/blocks/image/settings.hbs:81
+#: views/newsletter/templates/blocks/footer/settings.hbs:60
 msgid "Right"
 msgstr "Справа"
 
-#: views/newsletter/templates/blocks/abandonedCartContent/settingsDisplayOptions.hbs:57
-#: views/newsletter/templates/blocks/automatedLatestContent/settings.hbs:108
-#: views/newsletter/templates/blocks/automatedLatestContentLayout/settings.hbs:110
-#: views/newsletter/templates/blocks/button/settings.hbs:33
-#: views/newsletter/templates/blocks/coupon/settings.hbs:17
 #: views/newsletter/templates/blocks/dynamicProducts/settings.hbs:143
-#: views/newsletter/templates/blocks/footer/settings.hbs:54
-#: views/newsletter/templates/blocks/header/settings.hbs:55
-#: views/newsletter/templates/blocks/image/settings.hbs:75
+#: views/newsletter/templates/blocks/abandonedCartContent/settingsDisplayOptions.hbs:57
+#: views/newsletter/templates/blocks/coupon/settings.hbs:17
 #: views/newsletter/templates/blocks/posts/settingsDisplayOptions.hbs:63
 #: views/newsletter/templates/blocks/products/settingsDisplayOptions.hbs:57
+#: views/newsletter/templates/blocks/automatedLatestContentLayout/settings.hbs:110
+#: views/newsletter/templates/blocks/automatedLatestContent/settings.hbs:108
+#: views/newsletter/templates/blocks/button/settings.hbs:33
+#: views/newsletter/templates/blocks/header/settings.hbs:55
+#: views/newsletter/templates/blocks/image/settings.hbs:75
+#: views/newsletter/templates/blocks/footer/settings.hbs:54
 msgid "Center"
 msgstr "По центру"
 
-#: views/newsletter/templates/blocks/abandonedCartContent/settingsDisplayOptions.hbs:51
-#: views/newsletter/templates/blocks/abandonedCartContent/settingsDisplayOptions.hbs:116
-#: views/newsletter/templates/blocks/automatedLatestContent/settings.hbs:102
-#: views/newsletter/templates/blocks/automatedLatestContentLayout/settings.hbs:104
-#: views/newsletter/templates/blocks/automatedLatestContentLayout/settings.hbs:168
-#: views/newsletter/templates/blocks/button/settings.hbs:27
-#: views/newsletter/templates/blocks/coupon/settings.hbs:11
 #: views/newsletter/templates/blocks/dynamicProducts/settings.hbs:137
 #: views/newsletter/templates/blocks/dynamicProducts/settings.hbs:202
-#: views/newsletter/templates/blocks/footer/settings.hbs:48
-#: views/newsletter/templates/blocks/header/settings.hbs:49
-#: views/newsletter/templates/blocks/image/settings.hbs:69
+#: views/newsletter/templates/blocks/abandonedCartContent/settingsDisplayOptions.hbs:51
+#: views/newsletter/templates/blocks/abandonedCartContent/settingsDisplayOptions.hbs:116
+#: views/newsletter/templates/blocks/coupon/settings.hbs:11
 #: views/newsletter/templates/blocks/posts/settingsDisplayOptions.hbs:57
 #: views/newsletter/templates/blocks/posts/settingsDisplayOptions.hbs:123
 #: views/newsletter/templates/blocks/products/settingsDisplayOptions.hbs:51
 #: views/newsletter/templates/blocks/products/settingsDisplayOptions.hbs:116
+#: views/newsletter/templates/blocks/automatedLatestContentLayout/settings.hbs:104
+#: views/newsletter/templates/blocks/automatedLatestContentLayout/settings.hbs:168
+#: views/newsletter/templates/blocks/automatedLatestContent/settings.hbs:102
+#: views/newsletter/templates/blocks/button/settings.hbs:27
+#: views/newsletter/templates/blocks/header/settings.hbs:49
+#: views/newsletter/templates/blocks/image/settings.hbs:69
+#: views/newsletter/templates/blocks/footer/settings.hbs:48
 msgid "Left"
 msgstr "Слева"
 
-#: views/newsletter/templates/blocks/abandonedCartContent/settingsDisplayOptions.hbs:47
-#: views/newsletter/templates/blocks/automatedLatestContent/settings.hbs:98
-#: views/newsletter/templates/blocks/automatedLatestContentLayout/settings.hbs:100
 #: views/newsletter/templates/blocks/dynamicProducts/settings.hbs:133
+#: views/newsletter/templates/blocks/abandonedCartContent/settingsDisplayOptions.hbs:47
 #: views/newsletter/templates/blocks/posts/settingsDisplayOptions.hbs:53
 #: views/newsletter/templates/blocks/products/settingsDisplayOptions.hbs:47
+#: views/newsletter/templates/blocks/automatedLatestContentLayout/settings.hbs:100
+#: views/newsletter/templates/blocks/automatedLatestContent/settings.hbs:98
 msgid "Title Alignment"
 msgstr "Выравнивание заголовка"
 
-#: views/newsletter/templates/blocks/abandonedCartContent/settingsDisplayOptions.hbs:41
-#: views/newsletter/templates/blocks/automatedLatestContent/settings.hbs:86
-#: views/newsletter/templates/blocks/automatedLatestContentLayout/settings.hbs:88
 #: views/newsletter/templates/blocks/dynamicProducts/settings.hbs:127
+#: views/newsletter/templates/blocks/abandonedCartContent/settingsDisplayOptions.hbs:41
 #: views/newsletter/templates/blocks/posts/settingsDisplayOptions.hbs:41
 #: views/newsletter/templates/blocks/products/settingsDisplayOptions.hbs:41
+#: views/newsletter/templates/blocks/automatedLatestContentLayout/settings.hbs:88
+#: views/newsletter/templates/blocks/automatedLatestContent/settings.hbs:86
 #: views/newsletter/templates/components/sidebar/styles.hbs:130
 msgid "Heading 3"
 msgstr "Заголовок 3"
 
-#: views/newsletter/templates/blocks/abandonedCartContent/settingsDisplayOptions.hbs:35
-#: views/newsletter/templates/blocks/automatedLatestContent/settings.hbs:80
-#: views/newsletter/templates/blocks/automatedLatestContentLayout/settings.hbs:82
 #: views/newsletter/templates/blocks/dynamicProducts/settings.hbs:121
+#: views/newsletter/templates/blocks/abandonedCartContent/settingsDisplayOptions.hbs:35
 #: views/newsletter/templates/blocks/posts/settingsDisplayOptions.hbs:35
 #: views/newsletter/templates/blocks/products/settingsDisplayOptions.hbs:35
+#: views/newsletter/templates/blocks/automatedLatestContentLayout/settings.hbs:82
+#: views/newsletter/templates/blocks/automatedLatestContent/settings.hbs:80
 #: views/newsletter/templates/components/sidebar/styles.hbs:101
 msgid "Heading 2"
 msgstr "Заголовок 2"
 
-#: views/newsletter/templates/blocks/abandonedCartContent/settingsDisplayOptions.hbs:29
-#: views/newsletter/templates/blocks/automatedLatestContent/settings.hbs:74
-#: views/newsletter/templates/blocks/automatedLatestContentLayout/settings.hbs:76
 #: views/newsletter/templates/blocks/dynamicProducts/settings.hbs:115
+#: views/newsletter/templates/blocks/abandonedCartContent/settingsDisplayOptions.hbs:29
 #: views/newsletter/templates/blocks/posts/settingsDisplayOptions.hbs:29
 #: views/newsletter/templates/blocks/products/settingsDisplayOptions.hbs:29
+#: views/newsletter/templates/blocks/automatedLatestContentLayout/settings.hbs:76
+#: views/newsletter/templates/blocks/automatedLatestContent/settings.hbs:74
 #: views/newsletter/templates/components/sidebar/styles.hbs:72
 msgid "Heading 1"
 msgstr "Заголовок 1"
 
-#: views/newsletter/templates/blocks/abandonedCartContent/settingsDisplayOptions.hbs:25
-#: views/newsletter/templates/blocks/automatedLatestContent/settings.hbs:70
-#: views/newsletter/templates/blocks/automatedLatestContentLayout/settings.hbs:72
 #: views/newsletter/templates/blocks/dynamicProducts/settings.hbs:111
+#: views/newsletter/templates/blocks/abandonedCartContent/settingsDisplayOptions.hbs:25
 #: views/newsletter/templates/blocks/posts/settingsDisplayOptions.hbs:25
 #: views/newsletter/templates/blocks/products/settingsDisplayOptions.hbs:25
+#: views/newsletter/templates/blocks/automatedLatestContentLayout/settings.hbs:72
+#: views/newsletter/templates/blocks/automatedLatestContent/settings.hbs:70
 msgid "Title Format"
 msgstr "Формат заголовка"
 
-#: views/newsletter/templates/blocks/abandonedCartContent/settingsDisplayOptions.hbs:17
 #: views/newsletter/templates/blocks/dynamicProducts/settings.hbs:103
+#: views/newsletter/templates/blocks/abandonedCartContent/settingsDisplayOptions.hbs:17
 #: views/newsletter/templates/blocks/products/settingsDisplayOptions.hbs:17
 msgid "Title and description"
 msgstr "Заголовок и описание"
 
-#: views/newsletter/templates/blocks/abandonedCartContent/settingsDisplayOptions.hbs:11
 #: views/newsletter/templates/blocks/dynamicProducts/settings.hbs:97
+#: views/newsletter/templates/blocks/abandonedCartContent/settingsDisplayOptions.hbs:11
 #: views/newsletter/templates/blocks/products/settingsDisplayOptions.hbs:11
 msgid "Title and a short description"
 msgstr "Заголовок и краткое описание"
 
-#: views/newsletter/templates/blocks/abandonedCartContent/settingsDisplayOptions.hbs:5
-#: views/newsletter/templates/blocks/automatedLatestContent/settings.hbs:64
-#: views/newsletter/templates/blocks/automatedLatestContentLayout/settings.hbs:66
 #: views/newsletter/templates/blocks/dynamicProducts/settings.hbs:91
+#: views/newsletter/templates/blocks/abandonedCartContent/settingsDisplayOptions.hbs:5
 #: views/newsletter/templates/blocks/posts/settingsDisplayOptions.hbs:17
 #: views/newsletter/templates/blocks/products/settingsDisplayOptions.hbs:5
+#: views/newsletter/templates/blocks/automatedLatestContentLayout/settings.hbs:66
+#: views/newsletter/templates/blocks/automatedLatestContent/settings.hbs:64
 msgid "Title only"
 msgstr "Только заголовок"
 
-#: views/newsletter/templates/blocks/abandonedCartContent/settings.hbs:1
-#: views/newsletter/templates/blocks/automatedLatestContent/settings.hbs:41
-#: views/newsletter/templates/blocks/automatedLatestContentLayout/settings.hbs:43
-#: views/newsletter/templates/blocks/container/settings.hbs:23
-#: views/newsletter/templates/blocks/coupon/settings.hbs:110
 #: views/newsletter/templates/blocks/dynamicProducts/settings.hbs:80
+#: views/newsletter/templates/blocks/abandonedCartContent/settings.hbs:1
+#: views/newsletter/templates/blocks/coupon/settings.hbs:110
 #: views/newsletter/templates/blocks/posts/settings.hbs:7
 #: views/newsletter/templates/blocks/products/settings.hbs:7
+#: views/newsletter/templates/blocks/automatedLatestContentLayout/settings.hbs:43
+#: views/newsletter/templates/blocks/automatedLatestContent/settings.hbs:41
+#: views/newsletter/templates/blocks/container/settings.hbs:23
 msgid "Display options"
 msgstr "Настройки отображения"
 
@@ -10875,14 +11082,14 @@ msgstr "Twitter"
 msgid "An image of..."
 msgstr "Изображение..."
 
-#: views/newsletter/editor.html:1553
-#: views/newsletter/templates/blocks/automatedLatestContent/settings.hbs:243
-#: views/newsletter/templates/blocks/automatedLatestContentLayout/settings.hbs:275
-#: views/newsletter/templates/blocks/button/settings.hbs:1
-#: views/newsletter/templates/blocks/button/widget.hbs:4
 #: views/newsletter/templates/blocks/dynamicProducts/settings.hbs:278
 #: views/newsletter/templates/blocks/posts/settingsDisplayOptions.hbs:229
 #: views/newsletter/templates/blocks/products/settingsDisplayOptions.hbs:192
+#: views/newsletter/templates/blocks/automatedLatestContentLayout/settings.hbs:275
+#: views/newsletter/templates/blocks/automatedLatestContent/settings.hbs:243
+#: views/newsletter/templates/blocks/button/widget.hbs:4
+#: views/newsletter/templates/blocks/button/settings.hbs:1
+#: views/newsletter/editor.html:1553
 msgid "Button"
 msgstr "Кнопка"
 
@@ -10894,18 +11101,18 @@ msgstr "Произвольно"
 msgid "Website"
 msgstr "Сайт"
 
-#: views/newsletter/templates/blocks/automatedLatestContent/settings.hbs:237
-#: views/newsletter/templates/blocks/automatedLatestContentLayout/settings.hbs:269
-#: views/newsletter/templates/blocks/button/settings.hbs:14
 #: views/newsletter/templates/blocks/dynamicProducts/settings.hbs:272
-#: views/newsletter/templates/blocks/image/settings.hbs:4
 #: views/newsletter/templates/blocks/posts/settingsDisplayOptions.hbs:223
 #: views/newsletter/templates/blocks/products/settingsDisplayOptions.hbs:186
+#: views/newsletter/templates/blocks/automatedLatestContentLayout/settings.hbs:269
+#: views/newsletter/templates/blocks/automatedLatestContent/settings.hbs:237
+#: views/newsletter/templates/blocks/button/settings.hbs:14
 #: views/newsletter/templates/blocks/social/settingsIcon.hbs:42
-#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:303
-#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:312
-#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:321
-#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:330
+#: views/newsletter/templates/blocks/image/settings.hbs:4
+#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:318
+#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:327
+#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:336
+#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:345
 msgid "Link"
 msgstr "Ссылка"
 
@@ -10997,23 +11204,23 @@ msgstr "Значение должно быть верным адресом эл�
 msgid "This value seems to be invalid."
 msgstr "Неверное значение."
 
-#: views/form/front_end_form.html:77 views/homepage.html:62
+#: views/form/front_end_form.html:77 views/layout.html:164
 msgid "Close"
 msgstr "Закрыть"
 
-#: views/layout.html:132 views/subscribers/subscribers.html:99
+#: views/subscribers/subscribers.html:99 views/layout.html:133
 msgid "Upgrade Now"
 msgstr "Обновить сейчас"
 
-#: views/layout.html:128
+#: views/layout.html:129
 msgid "Your plan is limited to [subscribersLimit] subscribers."
 msgstr "Ваш план ограничен [subscribersLimit] подписчиками."
 
-#: views/layout.html:127
+#: views/layout.html:128
 msgid "Our free version is limited to [subscribersLimit] subscribers."
 msgstr "Наша бесплатная версия ограничена [subscribersLimit] подписчиками."
 
-#: views/layout.html:120
+#: views/layout.html:121
 msgid "Dismiss this notice."
 msgstr "Закрыть это уведомление."
 
@@ -11102,15 +11309,15 @@ msgstr "Больше статей в нашей Базе знаний"
 msgid "Click on one of these categories below to find more information:"
 msgstr "Нажмите на одной из категорий ниже, чтобы узнать больше:"
 
-#: views/layout.html:157
+#: views/layout.html:158
 msgid "Please consult our [link]knowledge base article[/link] for troubleshooting tips."
 msgstr "Пожалуйста, проконсультируйтесь со [link]статьей базы знаний[/link] для помощи в решении вопросов."
 
-#: views/layout.html:156
+#: views/layout.html:157
 msgid "Connection unsuccessful."
 msgstr "Соединение безуспешное."
 
-#: views/layout.html:155
+#: views/layout.html:156
 msgid "Connection successful."
 msgstr "Соединение успешное."
 
@@ -11122,7 +11329,7 @@ msgstr "Планировщик заданий"
 msgid "For the plugin to work, it must be able to establish connection with the task scheduler and the key activation/MailPoet Sending Service."
 msgstr "Для корректной работы плагина необходима возможность установки соединения с планировщиком заданий, сервисом активации ключей и сервисом рассылки MailPoet."
 
-#: views/layout.html:158
+#: views/layout.html:159
 msgid "For the plugin to work, it must be able to establish connection with the task scheduler."
 msgstr "Для корректной работы плагина необходима возможность установки соединения с планировщиком заданий."
 
@@ -11142,37 +11349,37 @@ msgstr "Системная информация"
 msgid "Knowledge Base"
 msgstr "База знаний"
 
-#: views/segments/translations.html:30 views/subscribers/subscribers.html:24
+#: views/subscribers/subscribers.html:24 views/segments/translations.html:30
 msgid "Move to trash"
 msgstr "Отправить в корзину"
 
+#: views/segments/translations.html:19
 #: views/newsletter/templates/blocks/base/toolsGeneric.hbs:26
 msgid "Duplicate"
 msgstr "Дублировать"
 
-#: views/segments/translations.html:28 views/subscribers/subscribers.html:22
+#: views/subscribers/subscribers.html:22 views/segments/translations.html:28
 msgid "Edit"
 msgstr "Изменить"
 
-#: views/segments/translations.html:2
 #: views/subscribers/importExport/import/step_data_manipulation.html:7
 msgid "Name"
 msgstr "Имя"
 
-#: views/newsletter/templates/blocks/abandonedCartContent/settings.hbs:5
-#: views/newsletter/templates/blocks/automatedLatestContent/settings.hbs:299
-#: views/newsletter/templates/blocks/automatedLatestContentLayout/settings.hbs:331
-#: views/newsletter/templates/blocks/button/settings.hbs:124
-#: views/newsletter/templates/blocks/container/settings.hbs:47
-#: views/newsletter/templates/blocks/coupon/settings.hbs:114
-#: views/newsletter/templates/blocks/divider/settings.hbs:37
-#: views/newsletter/templates/blocks/dynamicProducts/settings.hbs:315
-#: views/newsletter/templates/blocks/footer/settings.hbs:66
-#: views/newsletter/templates/blocks/header/settings.hbs:67
-#: views/newsletter/templates/blocks/image/settings.hbs:87
-#: views/newsletter/templates/blocks/social/settings.hbs:34
-#: views/newsletter/templates/blocks/spacer/settings.hbs:10
 #: views/subscribers/importExport/import/step_data_manipulation.html:33
+#: views/newsletter/templates/blocks/dynamicProducts/settings.hbs:315
+#: views/newsletter/templates/blocks/abandonedCartContent/settings.hbs:5
+#: views/newsletter/templates/blocks/spacer/settings.hbs:10
+#: views/newsletter/templates/blocks/coupon/settings.hbs:114
+#: views/newsletter/templates/blocks/automatedLatestContentLayout/settings.hbs:331
+#: views/newsletter/templates/blocks/automatedLatestContent/settings.hbs:299
+#: views/newsletter/templates/blocks/container/settings.hbs:47
+#: views/newsletter/templates/blocks/button/settings.hbs:124
+#: views/newsletter/templates/blocks/divider/settings.hbs:37
+#: views/newsletter/templates/blocks/header/settings.hbs:67
+#: views/newsletter/templates/blocks/social/settings.hbs:34
+#: views/newsletter/templates/blocks/image/settings.hbs:87
+#: views/newsletter/templates/blocks/footer/settings.hbs:66
 msgid "Done"
 msgstr "Готово"
 
@@ -11180,21 +11387,20 @@ msgstr "Готово"
 msgid "<strong>Tip:</strong> check out [link]this list[/link] of form plugins that integrate with MailPoet."
 msgstr "<strong>Подсказка:</strong> просмотрите [link]этот список[/link] плагинов для форм совместимых с MailPoet."
 
-#: views/deactivationPoll/link-poll.html:52
-#: views/newsletter/templates/blocks/abandonedCartContent/settingsDisplayOptions.hbs:73
-#: views/newsletter/templates/blocks/abandonedCartContent/settingsDisplayOptions.hbs:186
-#: views/newsletter/templates/blocks/automatedLatestContent/settings.hbs:124
-#: views/newsletter/templates/blocks/automatedLatestContent/settings.hbs:281
-#: views/newsletter/templates/blocks/automatedLatestContentLayout/settings.hbs:126
-#: views/newsletter/templates/blocks/automatedLatestContentLayout/settings.hbs:313
+#: views/deactivationPoll/link-poll.html:52 views/settings_translations.html:61
+#: views/subscribers/importExport/import.html:116
 #: views/newsletter/templates/blocks/dynamicProducts/settings.hbs:159
 #: views/newsletter/templates/blocks/dynamicProducts/settings.hbs:298
+#: views/newsletter/templates/blocks/abandonedCartContent/settingsDisplayOptions.hbs:73
+#: views/newsletter/templates/blocks/abandonedCartContent/settingsDisplayOptions.hbs:186
 #: views/newsletter/templates/blocks/posts/settingsDisplayOptions.hbs:79
 #: views/newsletter/templates/blocks/posts/settingsDisplayOptions.hbs:251
 #: views/newsletter/templates/blocks/products/settingsDisplayOptions.hbs:73
 #: views/newsletter/templates/blocks/products/settingsDisplayOptions.hbs:212
-#: views/settings_translations.html:61
-#: views/subscribers/importExport/import.html:116
+#: views/newsletter/templates/blocks/automatedLatestContentLayout/settings.hbs:126
+#: views/newsletter/templates/blocks/automatedLatestContentLayout/settings.hbs:313
+#: views/newsletter/templates/blocks/automatedLatestContent/settings.hbs:124
+#: views/newsletter/templates/blocks/automatedLatestContent/settings.hbs:281
 msgid "Yes"
 msgstr "Да"
 
@@ -11202,144 +11408,144 @@ msgstr "Да"
 msgid "An error occurred, make sure you have filled all the required fields."
 msgstr "Возникла ошибка, пожалуйста, удостоверьтесь, что вы заполнили все обязательные поля."
 
-#: views/form/editor.html:226
+#: views/form/editor.html:228
 msgid "A video tour of the form editor"
 msgstr "Видео тур для редактора форм"
 
-#: views/form/editor.html:225
+#: views/form/editor.html:227
 msgid "Close Button Style"
 msgstr "Стиль кнопки закрытия"
 
-#: views/form/editor.html:224
+#: views/form/editor.html:226
 msgid "Psssst. We try our best to show you what the widget might look like, but better check the final result on your website."
 msgstr "Эй, мы стараемся изо всех сил показать вам, как может выглядеть виджет, но лучше проверить окончательный результат на вашем сайте."
 
-#: views/form/editor.html:206
+#: views/form/editor.html:208
 msgid "Theme’s default fonts"
 msgstr "Шрифты темы по умолчанию"
 
-#: views/form/editor.html:205
+#: views/form/editor.html:207
 msgid "Font Family"
 msgstr "Семейство шрифтов"
 
-#: views/form/editor.html:204
+#: views/form/editor.html:206
 msgid "Form Preview"
 msgstr "Предварительный просмотр формы"
 
-#: views/form/editor.html:203
+#: views/form/editor.html:205
 msgid "This is what the error message looks like."
 msgstr "Так выглядит сообщение с ошибкой."
 
-#: views/form/editor.html:202
+#: views/form/editor.html:204
 msgid "This is what the success message looks like."
 msgstr "Так выглядит успешное сообщение."
 
-#: views/form/editor.html:201
+#: views/form/editor.html:203
 msgid "The custom field [name] already exists. Please choose another name."
 msgstr "Пользовательское поле [name] уже существует. Пожалуйста, выберите другое название."
 
-#: views/form/editor.html:197
+#: views/form/editor.html:199
 msgid "New Custom Field."
 msgstr "Новое пользовательское поле."
 
-#: views/form/editor.html:196
+#: views/form/editor.html:198
 msgid "Create a new custom field for your subscribers."
 msgstr "Создать новое пользовательское поле для ваших подписчиков."
 
-#: views/form/editor.html:195
+#: views/form/editor.html:197
 msgid "Create Custom Field"
 msgstr "Создать пользовательское поле"
 
-#: views/form/editor.html:194
+#: views/form/editor.html:196
 msgid "Automatically add paragraphs"
 msgstr "Автоматическое добавление пунктов"
 
-#: views/form/editor.html:192
+#: views/form/editor.html:194
 msgid "Subscribe to our newsletter and join [mailpoet_subscribers_count] other subscribers."
 msgstr "Подпишитесь на нашу рассылку и присоединяйтесь к [mailpoet_subscribers_count] остальным подписчикам."
 
-#: views/form/editor.html:191
+#: views/form/editor.html:193
 msgid "Display custom text or HTML code in your form."
 msgstr "Отображать пользовательский текст или код HTML в форме."
 
-#: views/form/editor.html:190
+#: views/form/editor.html:192
 msgid "Custom HTML"
 msgstr "Пользовательский HTML"
 
-#: views/form/editor.html:187
+#: views/form/editor.html:189
 msgid "Display label within input"
 msgstr "Показать метку при вводе"
 
-#: views/form/editor.html:183
+#: views/form/editor.html:185
 msgid "Email input or submit is missing. Try reloading the form editor."
 msgstr "Поле почты или кнопка отправки отсутствуют. Попробуйте перезагрузить редактор формы."
 
-#: views/form/editor.html:178
+#: views/form/editor.html:180
 msgid "Button used to submit the form."
 msgstr "Кнопка используется для отправки формы."
 
-#: views/form/editor.html:177
+#: views/form/editor.html:179
 msgid "Submit button"
 msgstr "Кнопка Отправить"
 
-#: views/form/editor.html:176
+#: views/form/editor.html:178
 msgid "Input field used to catch subscribers’ email addresses."
 msgstr "Поле ввода используется для захвата электронной почты подписчиков."
 
-#: views/form/editor.html:174
+#: views/form/editor.html:176
 msgid "Select the list that you want to add"
 msgstr "Выберите список для добавления"
 
-#: views/form/editor.html:173 views/subscribers/importExport/import.html:57
+#: views/form/editor.html:175 views/subscribers/importExport/import.html:57
 msgid "Please select at least one list"
 msgstr "Пожалуйста, выберите хотя бы один список"
 
-#: views/form/editor.html:172
+#: views/form/editor.html:174
 msgid "Select list(s):"
 msgstr "Выберите список(-ки):"
 
-#: views/form/editor.html:171
+#: views/form/editor.html:173
 msgid "Allow your subscribers to select which list(s) they want to subscribe to."
 msgstr "Позволяет подписчикам выбрать список(и) рассылки для подписки."
 
-#: views/form/editor.html:170
+#: views/form/editor.html:172
 msgid "List selection"
 msgstr "Выбор списка"
 
-#: views/form/editor.html:164
+#: views/form/editor.html:166
 msgid "Input field used to catch subscribers’ last names."
 msgstr "Поле ввода используется для захвата фамилий подписчиков."
 
-#: views/form/editor.html:162
+#: views/form/editor.html:164
 msgid "Input field used to catch subscribers’ first names."
 msgstr "Поле ввода используется для захвата имен подписчиков."
 
-#: views/form/editor.html:159
+#: views/form/editor.html:161
 msgid "Add item"
 msgstr "Добавить пункт"
 
-#: views/form/editor.html:158
+#: views/form/editor.html:160
 msgid "Phone number, (+,-,#,(,) and spaces allowed)"
 msgstr "Номер телефона, (+, -, #, (,) и пробелы допускаются)"
 
-#: views/form/editor.html:157
+#: views/form/editor.html:159
 msgid "Alphanumerical"
 msgstr "Буквенно-цифровые"
 
-#: views/form/editor.html:155
+#: views/form/editor.html:157
 msgid "Nothing"
 msgstr "Ничего"
 
-#: views/form/editor.html:145
+#: views/form/editor.html:147
 msgid "Preselect today’s date"
 msgstr "Предварительный выбор текущей даты"
 
-#: views/form/editor.html:144
-#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:489
+#: views/form/editor.html:146
+#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:503
 msgid "Order"
 msgstr "Заказ"
 
-#: views/form/editor.html:143
+#: views/form/editor.html:145
 msgid "Type of date"
 msgstr "Тип даты"
 
@@ -11474,8 +11680,8 @@ msgstr "Стили"
 msgid "Form"
 msgstr "Форма"
 
-#: views/form/editor.html:50 views/segments/translations.html:40
-#: views/subscribers/subscribers.html:93
+#: views/form/editor.html:50 views/subscribers/subscribers.html:93
+#: views/segments/translations.html:40
 msgid "Back"
 msgstr "Назад"
 
@@ -11555,20 +11761,17 @@ msgstr "Это электронное сообщение было отправл
 msgid "MailPoet is now sending your emails"
 msgstr "MailPoet прямо сейчас рассылает ваши письма"
 
-#: views/emails/congratulatoryMssEmail.html:50 views/homepage.html:78
-#: views/segments/translations.html:186 views/subscribers/subscribers.html:115
+#: views/subscribers/subscribers.html:115
+#: views/emails/congratulatoryMssEmail.html:50
+#: views/segments/translations.html:186 views/homepage.html:78
 msgid "Congrats!"
 msgstr "Поздравляем!"
 
-#: mailpoet.php:98
+#: mailpoet.php:92
 msgid "MailPoet cannot start because it is missing core files. Please reinstall the plugin."
 msgstr "MailPoet не может функционировать, потому что не хватает ключевых файлов. Пожалуйста, переустановите плагин."
 
-#: mailpoet.php:92
-msgid "MailPoet plugin cannot run under Microsoft's Internet Information Services (IIS) web server. We recommend that you use a web server powered by Apache or NGINX."
-msgstr "Плагин MailPoet не может работать под управлением веб-сервера Microsoft Internet Information Services (IIS). Мы рекомендуем использовать веб-сервер Apache или NGINX."
-
-#: mailpoet.php:113
+#: mailpoet.php:107
 msgid "Please read our [link]instructions[/link] on how to upgrade your site."
 msgstr "Пожалуйста, прочтите нашу [link]инструкцию[/link] по обновлению сайта."
 
@@ -11723,11 +11926,11 @@ msgstr "[link]Измените вашу учетную запись[/link], чт
 msgid "Need to change your email address? Unsubscribe using the form below, then simply sign up again."
 msgstr "Хотите сменить адрес электронной почты? Отпишитесь здесь, потом подпишитесь заново."
 
+#: views/subscribers/subscribers.html:92
 #: views/newsletter/templates/components/save.hbs:4
 #: views/newsletter/templates/components/save.hbs:22
 #: views/newsletter/templates/components/save.hbs:27
 #: views/newsletter/templates/components/save.hbs:48
-#: views/subscribers/subscribers.html:92
 #: lib/Subscription/ManageSubscriptionFormRenderer.php:89
 msgid "Save"
 msgstr "Сохранить"
@@ -11785,7 +11988,7 @@ msgstr "Вам необходимо дождаться %s перед повто�
 msgid "Please leave the first field empty."
 msgstr "Пожалуйста, оставьте первое поле пустым."
 
-#: views/segments/translations.html:11 views/subscribers/subscribers.html:37
+#: views/subscribers/subscribers.html:37 views/segments/translations.html:11
 #: lib/Automation/Integrations/MailPoet/Fields/SubscriberFieldsFactory.php:128
 #: lib/Newsletter/Statistics/Export/StatisticsExporter.php:150
 #: lib/Subscribers/SubscriberListingRepository.php:1530
@@ -11794,9 +11997,9 @@ msgstr "Пожалуйста, оставьте первое поле пусты�
 msgid "Bounced"
 msgstr "Отклонено"
 
-#: views/segments/translations.html:10
-#: views/subscribers/importExport/import.html:138
 #: views/subscribers/subscribers.html:36
+#: views/subscribers/importExport/import.html:138
+#: views/segments/translations.html:10
 #: lib/Automation/Integrations/MailPoet/Fields/SubscriberFieldsFactory.php:124
 #: lib/Subscribers/SubscriberListingRepository.php:1525
 #: lib/Subscribers/SubscriberListingRepository.php:1571
@@ -11804,10 +12007,10 @@ msgstr "Отклонено"
 msgid "Inactive"
 msgstr "Неактивно"
 
-#: views/segments/translations.html:9
-#: views/subscribers/importExport/import.html:137
-#: views/subscribers/subscribers.html:35
 #: views/subscription/admin_user_status_field.html:23
+#: views/subscribers/subscribers.html:35
+#: views/subscribers/importExport/import.html:137
+#: views/segments/translations.html:9
 #: lib/Automation/Integrations/MailPoet/Fields/SubscriberFieldsFactory.php:120
 #: lib/Newsletter/Statistics/Export/StatisticsExporter.php:151
 #: lib/Subscribers/SubscriberListingRepository.php:1520
@@ -11816,17 +12019,17 @@ msgstr "Неактивно"
 msgid "Unsubscribed"
 msgstr "Подписка отменена"
 
-#: views/segments/translations.html:8 views/subscribers/subscribers.html:33
+#: views/subscribers/subscribers.html:33 views/segments/translations.html:8
 #: lib/Automation/Integrations/MailPoet/Fields/SubscriberFieldsFactory.php:116
 #: lib/Subscribers/SubscriberListingRepository.php:1515
 #: lib/Subscribers/SubscriberListingRepository.php:1569
 msgid "Unconfirmed"
 msgstr "Неподтверждено"
 
-#: views/segments/translations.html:7
-#: views/subscribers/importExport/import.html:136
-#: views/subscribers/subscribers.html:34
 #: views/subscription/admin_user_status_field.html:12
+#: views/subscribers/subscribers.html:34
+#: views/subscribers/importExport/import.html:136
+#: views/segments/translations.html:7
 #: lib/Automation/Integrations/MailPoet/Fields/SubscriberFieldsFactory.php:112
 #: lib/Subscribers/SubscriberListingRepository.php:1510
 #: lib/Subscribers/SubscriberListingRepository.php:1568
@@ -11839,8 +12042,8 @@ msgstr "Подписано"
 msgid "New subscriber to %s"
 msgstr "Новый подписчик на %s"
 
-#: views/homepage.html:71 views/segments/translations.html:179
-#: views/subscribers/subscribers.html:108
+#: views/subscribers/subscribers.html:108 views/segments/translations.html:179
+#: views/homepage.html:71
 #: lib/Automation/Integrations/MailPoet/Fields/SubscriberFieldsFactory.php:152
 #: lib/Subscribers/ImportExport/PersonalDataExporters/NewsletterClicksExporter.php:28
 #: lib/Subscribers/ImportExport/PersonalDataExporters/NewsletterOpensExporter.php:24
@@ -11921,21 +12124,14 @@ msgstr "Отправленные письма MailPoet"
 msgid "Email preview"
 msgstr "Предварительный просмотр письма"
 
-#: views/deactivationPoll/link-poll.html:58
-#: views/newsletter/templates/blocks/abandonedCartContent/settingsDisplayOptions.hbs:79
-#: views/newsletter/templates/blocks/abandonedCartContent/settingsDisplayOptions.hbs:174
-#: views/newsletter/templates/blocks/abandonedCartContent/settingsDisplayOptions.hbs:192
-#: views/newsletter/templates/blocks/automatedLatestContent/settings.hbs:130
-#: views/newsletter/templates/blocks/automatedLatestContent/settings.hbs:183
-#: views/newsletter/templates/blocks/automatedLatestContent/settings.hbs:209
-#: views/newsletter/templates/blocks/automatedLatestContent/settings.hbs:287
-#: views/newsletter/templates/blocks/automatedLatestContentLayout/settings.hbs:132
-#: views/newsletter/templates/blocks/automatedLatestContentLayout/settings.hbs:215
-#: views/newsletter/templates/blocks/automatedLatestContentLayout/settings.hbs:241
-#: views/newsletter/templates/blocks/automatedLatestContentLayout/settings.hbs:319
+#: views/deactivationPoll/link-poll.html:58 views/settings_translations.html:62
+#: views/subscribers/importExport/import.html:117
 #: views/newsletter/templates/blocks/dynamicProducts/settings.hbs:165
 #: views/newsletter/templates/blocks/dynamicProducts/settings.hbs:260
 #: views/newsletter/templates/blocks/dynamicProducts/settings.hbs:304
+#: views/newsletter/templates/blocks/abandonedCartContent/settingsDisplayOptions.hbs:79
+#: views/newsletter/templates/blocks/abandonedCartContent/settingsDisplayOptions.hbs:174
+#: views/newsletter/templates/blocks/abandonedCartContent/settingsDisplayOptions.hbs:192
 #: views/newsletter/templates/blocks/posts/settingsDisplayOptions.hbs:85
 #: views/newsletter/templates/blocks/posts/settingsDisplayOptions.hbs:169
 #: views/newsletter/templates/blocks/posts/settingsDisplayOptions.hbs:195
@@ -11943,8 +12139,14 @@ msgstr "Предварительный просмотр письма"
 #: views/newsletter/templates/blocks/products/settingsDisplayOptions.hbs:79
 #: views/newsletter/templates/blocks/products/settingsDisplayOptions.hbs:174
 #: views/newsletter/templates/blocks/products/settingsDisplayOptions.hbs:218
-#: views/settings_translations.html:62
-#: views/subscribers/importExport/import.html:117
+#: views/newsletter/templates/blocks/automatedLatestContentLayout/settings.hbs:132
+#: views/newsletter/templates/blocks/automatedLatestContentLayout/settings.hbs:215
+#: views/newsletter/templates/blocks/automatedLatestContentLayout/settings.hbs:241
+#: views/newsletter/templates/blocks/automatedLatestContentLayout/settings.hbs:319
+#: views/newsletter/templates/blocks/automatedLatestContent/settings.hbs:130
+#: views/newsletter/templates/blocks/automatedLatestContent/settings.hbs:183
+#: views/newsletter/templates/blocks/automatedLatestContent/settings.hbs:209
+#: views/newsletter/templates/blocks/automatedLatestContent/settings.hbs:287
 #: lib/Form/Block/Segment.php:132
 #: lib/Subscribers/ImportExport/PersonalDataExporters/NewslettersExporter.php:92
 msgid "No"
@@ -12129,45 +12331,45 @@ msgstr "Управлять подпиской"
 msgid "Edit subscription page link"
 msgstr "Редактировать ссылку на страницу подписки"
 
-#: views/newsletter/templates/blocks/footer/settings.hbs:29
 #: views/newsletter/templates/blocks/header/settings.hbs:30
+#: views/newsletter/templates/blocks/footer/settings.hbs:29
 #: views/newsletter/templates/components/sidebar/styles.hbs:160
 #: lib/Newsletter/Shortcodes/ShortcodesHelper.php:88
 msgid "Links"
 msgstr "Ссылки"
 
-#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:248
+#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:263
 #: lib/Newsletter/Shortcodes/ShortcodesHelper.php:80
 msgid "Full name of current month"
 msgstr "Полное название текущего месяца"
 
-#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:238
+#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:253
 #: lib/Newsletter/Shortcodes/ShortcodesHelper.php:76
 msgid "Current month number"
 msgstr "Текущее число месяца"
 
-#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:228
+#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:243
 #: lib/Newsletter/Shortcodes/ShortcodesHelper.php:72
 msgid "Full name of current day"
 msgstr "Полное название текущего дня"
 
-#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:218
+#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:233
 #: lib/Newsletter/Shortcodes/ShortcodesHelper.php:68
 msgid "Current day of the month in ordinal form, i.e. 2nd, 3rd, 4th, etc."
 msgstr "Текущий день месяца в порядковом, то есть: 2-й, 3-й, 4-й и т. д."
 
-#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:208
+#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:223
 #: lib/Newsletter/Shortcodes/ShortcodesHelper.php:64
 msgid "Current day of the month number"
 msgstr "Текущий день и число месяца"
 
-#: views/form/editor.html:142
-#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:210
-#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:220
-#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:230
-#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:240
-#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:250
-#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:260
+#: views/form/editor.html:144
+#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:225
+#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:235
+#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:245
+#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:255
+#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:265
+#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:275
 #: lib/Newsletter/Shortcodes/ShortcodesHelper.php:62
 msgid "Date"
 msgstr "Дата"
@@ -12184,42 +12386,42 @@ msgstr "Заголовок последней статьи"
 msgid "Total Number of Posts or Pages"
 msgstr "Общее число публикаций или страниц"
 
-#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:196
+#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:211
 #: lib/Newsletter/Shortcodes/ShortcodesHelper.php:44
 msgid "Newsletter Subject"
 msgstr "Тема рассылки"
 
-#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:183
+#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:198
 #: lib/Newsletter/Shortcodes/ShortcodesHelper.php:38
 msgid "Total Number of Subscribers"
 msgstr "Общее число подписчиков"
 
-#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:173
+#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:188
 #: lib/Newsletter/Shortcodes/ShortcodesHelper.php:34
 msgid "WordPress User Display Name"
 msgstr "Отображаемое имя пользователя WordPress "
 
-#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:144
+#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:159
 #: lib/Newsletter/Shortcodes/ShortcodesHelper.php:26
 #: lib/Subscribers/ImportExport/PersonalDataExporters/SubscriberExporter.php:80
 msgid "Last Name"
 msgstr "Фамилия"
 
-#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:134
+#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:149
 #: lib/Newsletter/Shortcodes/ShortcodesHelper.php:22
 #: lib/Subscribers/ImportExport/PersonalDataExporters/SubscriberExporter.php:76
 msgid "First Name"
 msgstr "Имя"
 
-#: views/help.html:78 views/segments/translations.html:56
-#: views/subscribers/subscribers.html:52
-#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:136
-#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:146
-#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:156
-#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:166
-#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:175
-#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:185
-#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:360
+#: views/help.html:78 views/subscribers/subscribers.html:52
+#: views/segments/translations.html:56
+#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:151
+#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:161
+#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:171
+#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:181
+#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:190
+#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:200
+#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:375
 #: lib/Newsletter/Shortcodes/ShortcodesHelper.php:20
 #: lib/Newsletter/Shortcodes/ShortcodesHelper.php:143
 msgid "Subscriber"
@@ -12233,7 +12435,7 @@ msgstr "Неактивные"
 msgid "Active"
 msgstr "Активно"
 
-#: views/layout.html:144
+#: views/layout.html:145
 #: lib/Newsletter/Listing/NewsletterListingRepository.php:246
 #: lib/Newsletter/Sending/ScheduledTaskSubscribersListingRepository.php:50
 msgid "Sent"
@@ -12406,7 +12608,7 @@ msgstr "Пожалуйста, оставьте это поле пустым."
 msgid "Sample page to preview your form"
 msgstr "Простая страница для предварительного просмотра формы"
 
-#: views/segments/translations.html:29 views/subscribers/subscribers.html:23
+#: views/subscribers/subscribers.html:23 views/segments/translations.html:29
 #: lib/CustomFields/CustomFieldsRepository.php:359
 #: lib/Form/Listing/FormListingRepository.php:47
 #: lib/Newsletter/Listing/NewsletterListingRepository.php:293
@@ -12425,11 +12627,13 @@ msgid "All"
 msgstr "Все"
 
 #. translators: %s is the original automation name.
+#. translators: %s is the name of the preset that was copied.
 #. translators: %s is name of the form which has been duplicated.
 #. translators: %s is the subject of the mail which has been copied.
 #. translators: %s is the campaign name of the mail which has been copied.
 #. translators: %s is the name of the segment
 #: lib/Automation/Engine/Builder/DuplicateAutomationController.php:79
+#: lib/EmailEditor/Integrations/MailPoet/EmailPresets/EmailPresetsController.php:109
 #: lib/Form/FormSaveController.php:22
 #: lib/Newsletter/NewsletterSaveController.php:220
 #: lib/Newsletter/NewsletterSaveController.php:249
@@ -12509,8 +12713,8 @@ msgstr "Год, месяц"
 msgid "Year, month, day"
 msgstr "Год, месяц, день"
 
-#: views/form/editor.html:148 views/subscribers/subscribers.html:89
-#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:258
+#: views/form/editor.html:150 views/subscribers/subscribers.html:89
+#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:273
 #: lib/Form/Block/Date.php:89 lib/Form/Block/Date.php:105
 #: lib/Form/Block/Date.php:182
 #: lib/Newsletter/Shortcodes/ShortcodesHelper.php:84
@@ -12521,7 +12725,7 @@ msgstr "Год"
 msgid "Please select a year"
 msgstr "Пожалуйста, выберите год"
 
-#: views/form/editor.html:147 views/subscribers/subscribers.html:90
+#: views/form/editor.html:149 views/subscribers/subscribers.html:90
 #: lib/Form/Block/Date.php:80 lib/Form/Block/Date.php:147
 msgid "Month"
 msgstr "Месяц"
@@ -12530,7 +12734,7 @@ msgstr "Месяц"
 msgid "Please select a month"
 msgstr "Пожалуйста, выберите месяц"
 
-#: views/form/editor.html:146 views/subscribers/subscribers.html:91
+#: views/form/editor.html:148 views/subscribers/subscribers.html:91
 #: lib/Form/Block/Date.php:71 lib/Form/Block/Date.php:213
 msgid "Day"
 msgstr "День"
@@ -12623,11 +12827,11 @@ msgstr "Ссылка Отписаться"
 msgid "Your monthly stats are in!"
 msgstr "Ваша месячная статистика готова!"
 
-#: lib/Cron/Workers/SendingQueue/Tasks/Newsletter.php:772
+#: lib/Cron/Workers/SendingQueue/Tasks/Newsletter.php:770
 msgid "There was an error processing your newsletter during sending. If possible, please contact us and report this issue."
 msgstr "Во время отправки вашей рассылки произошла ошибка обработки. По возможности свяжитесь с нами и сообщите о проблеме."
 
-#: lib/Cron/Workers/SendingQueue/Tasks/Newsletter.php:415
+#: lib/Cron/Workers/SendingQueue/Tasks/Newsletter.php:413
 msgid "No subject"
 msgstr "Без темы"
 
@@ -12664,7 +12868,7 @@ msgstr "Истекает действие вашего лицензионног�
 msgid "[link1]Register[/link1] your copy of the MailPoet Premium plugin to receive access to automatic upgrades and support. Need a license key? [link2]Purchase one now.[/link2]"
 msgstr "[link1]Зарегистрируйте[/link1] вашу копию плагина MailPoet Premium для автоматического обновления и техподдержки. Нужен лицензионный ключ? [link2]Приобрети сейчас же.[/link2]"
 
-#: views/layout.html:151 lib/Config/ServicesChecker.php:51
+#: views/layout.html:152 lib/Config/ServicesChecker.php:51
 msgid "Purchase a key"
 msgstr "Купить ключ"
 
@@ -12672,7 +12876,7 @@ msgstr "Купить ключ"
 msgid "Your key to send with MailPoet is invalid."
 msgstr "Ваш ключ для рассылки с MailPoet некорректен."
 
-#: views/layout.html:148 lib/Config/ServicesChecker.php:45
+#: views/layout.html:149 lib/Config/ServicesChecker.php:45
 msgid "All sending is currently paused!"
 msgstr "Все рассылки приостановлены на текущий момент!"
 
@@ -14032,14 +14236,14 @@ msgstr "Редактор рассылок"
 #. translators: Name of a content pattern used as starting content of an email
 #: lib/Config/Menu.php:248
 #: lib/EmailEditor/Integrations/MailPoet/Patterns/Library/NewsletterPattern.php:69
-#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:198
+#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:213
 #: lib/EmailEditor/Integrations/MailPoet/Templates/Library/Newsletter.php:21
 #: lib/EmailEditor/Integrations/MailPoet/Templates/Library/Newsletter.php:25
 msgid "Newsletter"
 msgstr "Рассылка"
 
 #: lib/Config/Menu.php:235 lib/Config/Menu.php:236
-#: lib/EmailEditor/Integrations/MailPoet/EmailEditor.php:80
+#: lib/EmailEditor/Integrations/MailPoet/EmailEditor.php:117
 msgid "Emails"
 msgstr "Письма"
 
@@ -14050,10 +14254,10 @@ msgstr "Рассылка в MailPoet"
 #. Plugin Name of the plugin
 #. Author of the plugin
 #: views/woo_system_info.html:5 mailpoet.php:4 mailpoet.php:8
-#: lib/Abilities/AbilitiesRegistrar.php:49 lib/Config/Capabilities.php:114
+#: lib/Abilities/AbilitiesRegistrar.php:69 lib/Config/Capabilities.php:114
 #: lib/Config/Menu.php:205 lib/Config/Menu.php:206 lib/Config/Menu.php:632
 #: lib/Config/PrivacyPolicy.php:12
-#: lib/EmailEditor/Integrations/MailPoet/Blocks/BlockTypes/LatestPosts.php:189
+#: lib/EmailEditor/Integrations/MailPoet/Blocks/BlockTypes/LatestPosts.php:195
 #: lib/WooCommerce/MultichannelMarketing/MPMarketingChannel.php:49
 #: lib/WooCommerce/WooSystemInfoController.php:41
 msgid "MailPoet"
@@ -14184,7 +14388,7 @@ msgid "Please contact our technical support for assistance."
 msgstr "Пожалуйста, свяжитесь с нашей службой технической поддержки для помощи."
 
 #: lib/AdminPages/Pages/Automation.php:96
-#: lib/AdminPages/Pages/Newsletters.php:122
+#: lib/AdminPages/Pages/Newsletters.php:120
 msgid "In any WordPress role"
 msgstr "В любой роли WordPress"
 
@@ -14216,8 +14420,8 @@ msgstr[2] "Списков с ID %s не существует."
 msgid "At least one segment ID is required."
 msgstr "Необходим, по крайней мере, один ID сегмента."
 
-#: views/form/editor.html:163 views/segments/translations.html:90
-#: views/subscribers/subscribers.html:31 lib/API/MP/v1/CustomFields.php:43
+#: views/form/editor.html:165 views/subscribers/subscribers.html:31
+#: views/segments/translations.html:90 lib/API/MP/v1/CustomFields.php:43
 #: lib/Automation/Integrations/MailPoet/Fields/SubscriberFieldsFactory.php:80
 #: lib/Newsletter/Statistics/Export/StatisticsExporter.php:142
 #: lib/Subscribers/ImportExport/ImportExportFactory.php:62
@@ -14225,8 +14429,8 @@ msgstr "Необходим, по крайней мере, один ID сегме
 msgid "Last name"
 msgstr "Фамилия"
 
-#: views/form/editor.html:161 views/segments/translations.html:89
-#: views/subscribers/subscribers.html:30 lib/API/MP/v1/CustomFields.php:35
+#: views/form/editor.html:163 views/subscribers/subscribers.html:30
+#: views/segments/translations.html:89 lib/API/MP/v1/CustomFields.php:35
 #: lib/Automation/Integrations/MailPoet/Fields/SubscriberFieldsFactory.php:72
 #: lib/Newsletter/Statistics/Export/StatisticsExporter.php:141
 #: lib/Subscribers/ImportExport/ImportExportFactory.php:61
@@ -14234,14 +14438,13 @@ msgstr "Фамилия"
 msgid "First name"
 msgstr "Имя"
 
-#: views/form/editor.html:175 views/help.html:77
-#: views/newsletter/editor.html:1307 views/newsletter/editor.html:1308
-#: views/segments/translations.html:57 views/segments/translations.html:91
-#: views/subscription/manage_subscription.html:45
-#: lib/API/MP/v1/CustomFields.php:27
+#: views/subscription/manage_subscription.html:45 views/help.html:77
+#: views/form/editor.html:177 views/segments/translations.html:57
+#: views/segments/translations.html:91 views/newsletter/editor.html:1307
+#: views/newsletter/editor.html:1308 lib/API/MP/v1/CustomFields.php:27
 #: lib/Automation/Integrations/WordPress/Subjects/UserSubject.php:63
-#: lib/EmailEditor/Integrations/MailPoet/EmailEditor.php:81
-#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:154
+#: lib/EmailEditor/Integrations/MailPoet/EmailEditor.php:118
+#: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:169
 #: lib/Form/Templates/Templates/InitialForm.php:22
 #: lib/Newsletter/Sharing/ShareMetadataBuilder.php:83
 #: lib/Newsletter/Sharing/ShareMetadataBuilder.php:113
@@ -14444,7 +14647,7 @@ msgstr "Достигнут лимит подписчиков."
 #: lib/API/JSON/v1/Newsletters.php:259 lib/API/JSON/v1/Newsletters.php:287
 #: lib/API/JSON/v1/Newsletters.php:344 lib/API/JSON/v1/Newsletters.php:430
 #: lib/API/JSON/v1/StatisticsExport.php:203
-#: lib/EmailEditor/Integrations/MailPoet/EmailEditorPreviewEmail.php:72
+#: lib/EmailEditor/Integrations/MailPoet/EmailEditorPreviewEmail.php:96
 #: lib/Newsletter/NewsletterSaveController.php:319
 #: lib/Newsletter/RestApi/Endpoints/NewsletterDuplicateEndpoint.php:58
 #: lib/Newsletter/RestApi/Endpoints/NewsletterStatusEndpoint.php:60
@@ -14459,6 +14662,7 @@ msgstr "Такого шаблона не существует."
 #. translators: %s is the error message.
 #. translators: %s contains the actual error message.
 #: lib/API/JSON/v1/Mailer.php:78
+#: lib/EmailEditor/Integrations/MailPoet/EmailPresets/EmailPresetsController.php:235
 #: lib/Newsletter/Preview/SendPreviewController.php:120
 msgid "The email could not be sent: %s"
 msgstr "Невозможно отправить электронное письмо: %s"

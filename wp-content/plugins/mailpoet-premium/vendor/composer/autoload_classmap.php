@@ -141,5 +141,7 @@ return array(
     'MailPoet\\Premium\\Segments\\DynamicSegments\\SegmentCombinations' => $baseDir . '/lib/Segments/DynamicSegments/SegmentCombinations.php',
     'MailPoet\\Premium\\Subscriber\\Stats\\SubscriberActivityEvent' => $baseDir . '/lib/Subscriber/Stats/SubscriberActivityEvent.php',
     'MailPoet\\Premium\\Subscriber\\Stats\\SubscriberNewsletterStatsRepository' => $baseDir . '/lib/Subscriber/Stats/SubscriberNewsletterStatsRepository.php',
+    'MailPoet\\Premium\\Updates\\PluginUpdater' => $baseDir . '/lib/Updates/PluginUpdater.php',
+    'MailPoet\\Premium\\Updates\\TranslationUpdater' => $baseDir . '/lib/Updates/TranslationUpdater.php',
     'MailPoet\\Premium\\Util\\License\\DetailedAnalyticsGuard' => $baseDir . '/lib/Util/License/DetailedAnalyticsGuard.php',
 );

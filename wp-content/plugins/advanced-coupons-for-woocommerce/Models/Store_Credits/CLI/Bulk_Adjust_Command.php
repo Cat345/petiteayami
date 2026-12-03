@@ -6,6 +6,7 @@ use ACFWP\Abstracts\Base_Model;
 use ACFWP\Helpers\Helper_Functions;
 use ACFWP\Helpers\Plugin_Constants;
 use ACFWP\Interfaces\Model_Interface;
+use ACFWP\Models\REST_API\API_Bulk_Adjust;
 use ACFWF\Models\Objects\Store_Credit_Entry;
 
 // Exit if accessed directly.
@@ -249,7 +250,7 @@ class Bulk_Adjust_Command extends Base_Model implements Model_Interface {
                 \WP_CLI::error( __( 'Invalid --amount-mode. Must be "fixed" or "percentage".', 'advanced-coupons-for-woocommerce' ) );
             }
 
-            if ( 'percentage' === $amount_mode && $amount > 1000 ) {
+            if ( 'percentage' === $amount_mode && $amount > API_Bulk_Adjust::PERCENTAGE_MAX ) {
                 \WP_CLI::error( __( 'Percentage amount is out of range.', 'advanced-coupons-for-woocommerce' ) );
             }
 

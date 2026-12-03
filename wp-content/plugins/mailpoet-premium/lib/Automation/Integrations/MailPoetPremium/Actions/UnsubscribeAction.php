@@ -16,7 +16,6 @@ use MailPoet\Entities\StatisticsUnsubscribeEntity;
 use MailPoet\Entities\SubscriberEntity;
 use MailPoet\InvalidStateException;
 use MailPoet\Premium\Automation\Engine\AutomationAuthorization;
-use MailPoet\Settings\TrackingConfig;
 use MailPoet\Statistics\Track\Unsubscribes;
 use MailPoet\Subscribers\SubscribersRepository;
 use MailPoet\Validator\Builder;
@@ -27,9 +26,6 @@ class UnsubscribeAction implements Action {
   /** @var SubscribersRepository */
   private $subscribersRepository;
 
-  /** @var TrackingConfig */
-  private $trackingConfig;
-
   /** @var Unsubscribes */
   private $unsubscribesTracker;
 
@@ -38,12 +34,10 @@ class UnsubscribeAction implements Action {
 
   public function __construct(
     SubscribersRepository $subscribersRepository,
-    TrackingConfig $trackingConfig,
     Unsubscribes $unsubscribesTracker,
     AutomationAuthorization $authorization
   ) {
     $this->subscribersRepository = $subscribersRepository;
-    $this->trackingConfig = $trackingConfig;
     $this->unsubscribesTracker = $unsubscribesTracker;
     $this->authorization = $authorization;
   }
@@ -79,19 +73,21 @@ class UnsubscribeAction implements Action {
       throw InvalidStateException::create()->withMessage(sprintf("subscriber with ID '%s' not found", $subscriberId));
     }
 
-    if ($this->trackingConfig->isEmailTrackingEnabled()) {
-      $meta = json_encode([
-        'automation' => $args->getAutomation()->getId(),
-        'automation_run' => $args->getAutomationRun()->getId(),
-        'step' => $args->getStep()->getId(),
-      ]);
-      $this->unsubscribesTracker->track(
-        (int)$subscriber->getId(),
-        StatisticsUnsubscribeEntity::SOURCE_AUTOMATION,
-        null,
-        $meta ?: null
-      );
+    if ($subscriber->getStatus() === SubscriberEntity::STATUS_UNSUBSCRIBED) {
+      return;
     }
+
+    $meta = json_encode([
+      'automation' => $args->getAutomation()->getId(),
+      'automation_run' => $args->getAutomationRun()->getId(),
+      'step' => $args->getStep()->getId(),
+    ]);
+    $this->unsubscribesTracker->track(
+      (int)$subscriber->getId(),
+      StatisticsUnsubscribeEntity::SOURCE_AUTOMATION,
+      null,
+      $meta ?: null
+    );
 
     $subscriber->setStatus(SubscriberEntity::STATUS_UNSUBSCRIBED);
     $this->subscribersRepository->persist($subscriber);

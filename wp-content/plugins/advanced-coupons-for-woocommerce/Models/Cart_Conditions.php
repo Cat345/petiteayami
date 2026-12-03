@@ -8,6 +8,7 @@ use ACFWP\Helpers\Plugin_Constants;
 use ACFWP\Interfaces\Initiable_Interface;
 use ACFWP\Interfaces\Model_Interface;
 use ACFWP\Models\Objects\Advanced_Coupon;
+use ACFWP\Models\Third_Party_Integrations\WC\WC_Product_Bundles;
 
 // Exit if accessed directly.
 if ( ! defined( 'ABSPATH' ) ) {
@@ -773,6 +774,19 @@ class Cart_Conditions extends Base_Model implements Model_Interface, Initiable_I
     /**
      * Get product quantity condition field value.
      *
+     * A product sold inside a bundle is not counted here: a condition that targets a plain product
+     * matches only copies the customer chose on their own. A bundled line is excluded only while its
+     * container is still in the cart, so an orphaned child keeps behaving like the ordinary cart
+     * line it now is. This applies whichever way the condition is phrased, so a condition worded as
+     * an exclusion ("fewer than one of this product") is also satisfied by a cart whose only copies
+     * arrived inside a bundle. Copies bought normally always count, in the same cart as a bundled
+     * copy or not.
+     *
+     * The bundle exclusion relies on cart item relationship data and so applies only while
+     * $obj_products is the live cart contents. Nothing passes order items today; if anything ever
+     * did, the exclusion would simply not apply to them. When Product Bundles is inactive the check
+     * is always false and the condition behaves exactly as it did before this integration existed.
+     *
      * @since 2.0
      * @access private
      *
@@ -798,7 +812,7 @@ class Cart_Conditions extends Base_Model implements Model_Interface, Initiable_I
             $id  = apply_filters( 'acfw_filter_cart_item_product_id', $id );
             $key = array_search( $id, $product_ids, true );
 
-            if ( false === $key || isset( $cart_item['acfw_add_product'] ) || isset( $cart_item['acfw_bogo_deals'] ) ) {
+            if ( false === $key || isset( $cart_item['acfw_add_product'] ) || isset( $cart_item['acfw_bogo_deals'] ) || WC_Product_Bundles::is_bundle_child( $cart_item, $obj_products ) ) {
                 continue;
             }
 

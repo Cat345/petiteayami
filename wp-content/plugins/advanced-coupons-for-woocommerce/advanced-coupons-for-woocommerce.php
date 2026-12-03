@@ -3,14 +3,15 @@
  * Plugin Name: Advanced Coupons for WooCommerce Premium
  * Plugin URI: https://advancedcouponsplugin.com
  * Description: Advanced Coupons for WooCommerce (Premium Add-on) adds even more advanced features to WooCommerce coupons so store owners can market their stores better.
- * Version: 4.1.0
+ * Version: 4.1.1
  * Author: Rymera Web Co
  * Author URI: https://rymera.com.au/
  * Update URI: advancedcouponsplugin.com
  * Requires at least: 5.9
- * Tested up to: 7.1
+ * Tested up to: 7.1.5
+ * Requires Plugins: woocommerce
  * WC requires at least: 4.0
- * WC tested up to: 11.1.0
+ * WC tested up to: 11.3.1
  *
  * Text Domain: advanced-coupons-for-woocommerce
  * Domain Path: /languages/
@@ -46,6 +47,7 @@ use ACFWP\Models\Cart_Conditions;
 use ACFWP\Models\Edit_Coupon;
 use ACFWP\Models\Editor_Blocks;
 use ACFWP\Models\Exclude_Coupons;
+use ACFWP\Models\Exclude_Out_Of_Stock_Items;
 use ACFWP\Models\Module_Settings;
 use ACFWP\Models\Notices;
 use ACFWP\Models\Payment_Methods_Restrict;
@@ -111,18 +113,45 @@ class ACFWP extends Abstract_Main_Plugin_Class { // phpcs:ignore
     /**
      * Minimum required ACFWF version.
      *
-     * The floor is '4.7.6' because of the auto-apply interchange fix (#1198). That fix needs the
-     * free plugin's "one BOGO coupon" restriction to read the live applied-coupons list, which
-     * ACFWF 4.7.6 adds (free-plugin companion fix ACFWF #1606, premium PR #1590). Against an older
-     * ACFWF, the BOGO interchange ends with no BOGO coupon applied. Do not lower this floor below
-     * '4.7.6'. Issue #1607 raised it.
+     * The floor is '4.7.7' because fixes merged for this release depend on code that ships in
+     * ACFWF 4.7.7:
+     *
+     * Three BOGO fixes depend on free-plugin hooks that ACFWF 4.7.7 adds (free companion PR ACFWF
+     * #1661 adds the first pair):
+     *   - #1635 (PR #1657): 'acfw_bogo_is_cart_item_match_entries', which 4.7.6 does not apply in
+     *     the 'specific-products' arm at all, and 'acfw_bogo_can_remove_unqualified_deal_item',
+     *     which 4.7.6 does not have.
+     *   - #1636 (PR #1658): 'acfw_bogo_cart_item_trigger_quantity'.
+     *   - #1655 (PR #1659): 'acfw_bogo_resolve_deal_entries'.
+     *
+     * Left at '4.7.6' those hooks never fire, so the fixes apply only in part. #1635's premium-side
+     * auto-add guard runs whatever the free version is, so a bundled copy would stop satisfying the
+     * deal while the matcher still counted it, and the customer would get no reward at all.
+     *
+     * The order pay page's store credits removal (#1672) caps the credit it gives back at the
+     * order's net store credits discount, and the helpers that work that figure out -
+     * Store_Credits_Checkout::get_store_credits_returned_on_removal() and
+     * Store_Credits_Calculate::get_net_store_credits_discount_for_order() - ship in ACFWF 4.7.7
+     * (free-plugin companion fix ACFWF #1682). Against an older ACFWF there is no way to tell how
+     * much of an order's discount a refund has already paid back, so the removal would return
+     * credit the customer has already been given.
+     *
+     * This floor turns those silent half-fixes into a visible failure: below '4.7.7' the
+     * constructor registers invalid_plugin_dependency_version_notice() and initialises no premium
+     * component at all. Do not lower this floor below '4.7.7'. Issues #1671 and #1672 raised it.
+     *
+     * The previous floor of '4.7.6' was there for the auto-apply interchange fix (#1198), which
+     * needs the free plugin's "one BOGO coupon" restriction to read the live applied-coupons list
+     * (ACFWF #1606, premium PR #1590). That requirement is still met by '4.7.7'.
      *
      * @since 3.5.5
      * @since 4.1.0 Raised the floor to '4.7.6' for the auto-apply interchange fix (#1198).
+     * @since 4.1.1 Raised the floor to '4.7.7' for the BOGO fixes #1635, #1636 and #1655, and for
+     *              the order pay store credits cap (#1672).
      * @access private
      * @var string
      */
-    private $_required_acfwf_version = '4.7.6';
+    private $_required_acfwf_version = '4.7.7';
 
     /*
     |--------------------------------------------------------------------------
@@ -395,6 +424,7 @@ class ACFWP extends Abstract_Main_Plugin_Class { // phpcs:ignore
         \ACFWP\Models\Force_Apply::get_instance( $this, $this->Plugin_Constants, $this->Helper_Functions );
         \ACFWP\Models\Third_Party_Integrations\WC\WC_Memberships::get_instance( $this, $this->Plugin_Constants, $this->Helper_Functions ); // 3rd party
         \ACFWP\Models\Third_Party_Integrations\WC\WC_Subscriptions::get_instance( $this, $this->Plugin_Constants, $this->Helper_Functions ); // 3rd party
+        \ACFWP\Models\Third_Party_Integrations\WC\WC_Product_Bundles::get_instance( $this, $this->Plugin_Constants, $this->Helper_Functions ); // 3rd party
         \ACFWP\Models\Third_Party_Integrations\Aelia\Currency_Switcher::get_instance( $this, $this->Plugin_Constants, $this->Helper_Functions ); // 3rd party
         \ACFWP\Models\Third_Party_Integrations\WPML_Support::get_instance( $this, $this->Plugin_Constants, $this->Helper_Functions ); // 3rd party
         \ACFWP\Models\Third_Party_Integrations\Woocs::get_instance( $this, $this->Plugin_Constants, $this->Helper_Functions ); // 3rd party
@@ -428,6 +458,7 @@ class ACFWP extends Abstract_Main_Plugin_Class { // phpcs:ignore
         Virtual_Coupon_Admin::get_instance( $this, $this->Plugin_Constants, $this->Helper_Functions );
         Virtual_Coupon_Frontend::get_instance( $this, $this->Plugin_Constants, $this->Helper_Functions );
         Payment_Methods_Restrict::get_instance( $this, $this->Plugin_Constants, $this->Helper_Functions );
+        Exclude_Out_Of_Stock_Items::get_instance( $this, $this->Plugin_Constants, $this->Helper_Functions );
         API_Virtual_Coupons::get_instance( $this, $this->Plugin_Constants, $this->Helper_Functions );
         API_Coupon_Generator_Storage::get_instance( $this, $this->Plugin_Constants, $this->Helper_Functions );
         \ACFWP\Models\REST_API\API_Bulk_Adjust::get_instance( $this, $this->Plugin_Constants, $this->Helper_Functions );

@@ -20,6 +20,16 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @since 4.0.8
  */
 class API_Bulk_Adjust extends Base_Model implements Model_Interface {
+    /**
+     * Highest percentage amount a bulk adjustment accepts.
+     *
+     * Single source for the REST guard, the WP-CLI guard and the admin UI (input ceiling and help text).
+     *
+     * @since 4.1.1
+     * @var int
+     */
+    const PERCENTAGE_MAX = 1000;
+
     /*
     |--------------------------------------------------------------------------
     | Class Methods
@@ -411,7 +421,7 @@ class API_Bulk_Adjust extends Base_Model implements Model_Interface {
 
         // Guard against nonsensical percentage values (>100% decrease is meaningless
         // and >1000% increase is almost certainly a UI bug).
-        if ( 'percentage' === $amount_mode && $amount > 1000 ) {
+        if ( 'percentage' === $amount_mode && $amount > self::PERCENTAGE_MAX ) {
             return new \WP_Error(
                 'acfwp_bulk_adjust_invalid_percentage',
                 __( 'Percentage amount is out of range.', 'advanced-coupons-for-woocommerce' ),

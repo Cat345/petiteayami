@@ -43,6 +43,7 @@ class ContainerConfigurator implements IContainerConfigurator {
     $container->autowire(\MailPoet\Abilities\NewsletterDraftReader::class)->setPublic(true);
     $container->autowire(\MailPoet\Abilities\NewsletterDrafts::class)->setPublic(true);
     $container->autowire(\MailPoet\Abilities\RecentNewslettersAbility::class)->setPublic(true);
+    $container->autowire(\MailPoet\Abilities\SendTestEmailAbility::class)->setPublic(true);
     $container->autowire(\MailPoet\Abilities\SendingStatusAbility::class)->setPublic(true);
     $container->autowire(\MailPoet\Abilities\UpdateNewsletterDraftAbility::class)->setPublic(true);
     $container->autowire(\MailPoet\Abilities\UnsubscribeTrendAbility::class)->setPublic(true);
@@ -69,6 +70,7 @@ class ContainerConfigurator implements IContainerConfigurator {
     $container->autowire(\MailPoet\AdminPages\Pages\SubscribersExport::class)->setPublic(true);
     $container->autowire(\MailPoet\AdminPages\Pages\SubscribersImport::class)->setPublic(true);
     $container->autowire(\MailPoet\AdminPages\Pages\Tags::class)->setPublic(true);
+    $container->autowire(\MailPoet\AdminPages\Pages\EmailTemplates::class)->setPublic(true);
     $container->autowire(\MailPoet\AdminPages\Pages\CustomFields::class)->setPublic(true);
     $container->autowire(\MailPoet\AdminPages\Pages\WelcomeWizard::class)->setPublic(true);
     $container->autowire(\MailPoet\AdminPages\Pages\WooCommerceSetup::class)->setPublic(true);
@@ -546,8 +548,8 @@ class ContainerConfigurator implements IContainerConfigurator {
     $container->autowire(\MailPoet\Mailer\MetaInfo::class);
     $container->autowire(\MailPoet\Mailer\Methods\ErrorMappers\MailPoetMapper::class)->setPublic(true);
     // Subscribers
-    $container->autowire(\MailPoet\Subscribers\ApiSourcePluginResolver::class);
-    $container->autowire(\MailPoet\Subscribers\SourceUrlResolver::class);
+    $container->autowire(\MailPoet\Subscribers\ApiSourcePluginResolver::class)->setPublic(true);
+    $container->autowire(\MailPoet\Subscribers\SourceUrlResolver::class)->setPublic(true);
     $container->autowire(\MailPoet\Subscribers\NewSubscriberNotificationMailer::class)->setPublic(true);
     $container->autowire(\MailPoet\Subscribers\SubscriberLimitNotificationEvaluator::class)->setPublic(true);
     $container->autowire(\MailPoet\Subscribers\SubscriberLimitNotificationMailer::class)->setPublic(true);

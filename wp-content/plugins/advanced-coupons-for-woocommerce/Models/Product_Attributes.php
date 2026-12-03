@@ -260,8 +260,13 @@ class Product_Attributes extends Base_Model implements Model_Interface, Initiabl
      */
     public function restrict_product_attributes_discount( $valid, $product, $coupon, $values ) {
 
-        // Create an Advanced_Coupon object from the provided coupon.
-        $coupon = new Advanced_Coupon( $coupon );
+        // Create an Advanced_Coupon object from the provided coupon. Skip when the coupon no longer exists in the
+        // database, e.g. the virtual coupon WC builds from order meta when recalculating a deleted coupon.
+        try {
+            $coupon = new Advanced_Coupon( $coupon );
+        } catch ( \Exception $e ) {
+            return $valid;
+        }
 
         // Get included and excluded product attributes from the coupon.
         $product_attribute_include = $coupon->get_advanced_prop( 'product_attributes', array() );

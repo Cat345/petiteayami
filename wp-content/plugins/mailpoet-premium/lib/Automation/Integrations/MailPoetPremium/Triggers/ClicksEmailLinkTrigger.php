@@ -21,6 +21,7 @@ use MailPoet\Entities\NewsletterLinkEntity;
 use MailPoet\Entities\StatisticsClickEntity;
 use MailPoet\Entities\SubscriberEntity;
 use MailPoet\InvalidStateException;
+use MailPoet\Newsletter\Links\Links;
 use MailPoet\Newsletter\NewslettersRepository;
 use MailPoet\Premium\Newsletter\StatisticsClicksRepository;
 use MailPoet\Validator\Builder;
@@ -230,6 +231,8 @@ class ClicksEmailLinkTrigger implements Trigger {
   }
 
   /**
+   * Links sent before they were stored with plain ampersands keep "&amp;", so URLs are compared decoded.
+   *
    * @param mixed[] $linkIds
    * @return string[]
    */
@@ -239,13 +242,13 @@ class ClicksEmailLinkTrigger implements Trigger {
       if ($this->isNumericLinkId($linkId)) {
         $link = $this->newsletterLinkRepository->findOneById((int)$linkId);
         if ($link instanceof NewsletterLinkEntity) {
-          $selectedUrls[] = $link->getUrl();
+          $selectedUrls[] = Links::decodeAmpersands($link->getUrl());
         }
         continue;
       }
 
       if (is_string($linkId) && trim($linkId) !== '') {
-        $selectedUrls[] = trim($linkId);
+        $selectedUrls[] = Links::decodeAmpersands(trim($linkId));
       }
     }
     return array_values(array_unique($selectedUrls));
@@ -257,7 +260,7 @@ class ClicksEmailLinkTrigger implements Trigger {
    */
   private function isSelectedLink(NewsletterLinkEntity $link, array $selectedLinkIds, array $selectedUrls): bool {
     $linkId = $link->getId();
-    return ($linkId && in_array($linkId, $selectedLinkIds, true)) || in_array($link->getUrl(), $selectedUrls, true);
+    return ($linkId && in_array($linkId, $selectedLinkIds, true)) || in_array(Links::decodeAmpersands($link->getUrl()), $selectedUrls, true);
   }
 
   /**

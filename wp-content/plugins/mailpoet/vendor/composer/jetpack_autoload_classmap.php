@@ -7599,6 +7599,10 @@ return array(
 'version' => 'dev-release',
 'path' => $baseDir . '/lib/Abilities/RecentNewslettersAbility.php'
 ),
+'MailPoet\\Abilities\\SendTestEmailAbility' => array(
+'version' => 'dev-release',
+'path' => $baseDir . '/lib/Abilities/SendTestEmailAbility.php'
+),
 'MailPoet\\Abilities\\SendingStatusAbility' => array(
 'version' => 'dev-release',
 'path' => $baseDir . '/lib/Abilities/SendingStatusAbility.php'
@@ -7654,6 +7658,10 @@ return array(
 'MailPoet\\AdminPages\\Pages\\DynamicSegments' => array(
 'version' => 'dev-release',
 'path' => $baseDir . '/lib/AdminPages/Pages/DynamicSegments.php'
+),
+'MailPoet\\AdminPages\\Pages\\EmailTemplates' => array(
+'version' => 'dev-release',
+'path' => $baseDir . '/lib/AdminPages/Pages/EmailTemplates.php'
 ),
 'MailPoet\\AdminPages\\Pages\\ExperimentalFeatures' => array(
 'version' => 'dev-release',
@@ -11731,6 +11739,10 @@ return array(
 'version' => 'dev-release',
 'path' => $baseDir . '/lib/Services/Bridge/BouncesReportException.php'
 ),
+'MailPoet\\Services\\Bridge\\ReviewStatus' => array(
+'version' => 'dev-release',
+'path' => $baseDir . '/lib/Services/Bridge/ReviewStatus.php'
+),
 'MailPoet\\Services\\CongratulatoryMssEmailController' => array(
 'version' => 'dev-release',
 'path' => $baseDir . '/lib/Services/CongratulatoryMssEmailController.php'
@@ -13334,6 +13346,10 @@ return array(
 '__TwigTemplate_e2b0804ea4690eeb975cc322cc1bf6bddd9f35d7b42b6e0119d98ce5d0403efa' => array(
 'version' => 'dev-release',
 'path' => $baseDir . '/generated/twig/41/41f593b5950f5566c2f812739ee4eec37e04c996b05f4f14e2594389b41da844.php'
+),
+'__TwigTemplate_e495a2acd24d2dfa0b19b82c588dd49f42827d8a9e332267edb22f1a7a055b6a' => array(
+'version' => 'dev-release',
+'path' => $baseDir . '/generated/twig/e5/e54b6d280fbb90711f97f61803c82e126d70a7a51d18af5c486eb86012bd80ea.php'
 ),
 '__TwigTemplate_e51cc61a310c52902148636bb53b3a497f227efc58f5186127360284e3d4aa06' => array(
 'version' => 'dev-release',

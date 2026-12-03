@@ -42,5 +42,5 @@ if (!defined('ABSPATH')) exit;
 		'wp-style-engine',
 		'wp-url'
 	),
-	'version' => '4a107f27686f902c6297'
+	'version' => 'b99603c7f6a51c7cc0c0'
 );

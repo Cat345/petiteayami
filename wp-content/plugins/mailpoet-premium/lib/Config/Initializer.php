@@ -229,7 +229,7 @@ class Initializer {
     $this->wp->wpEnqueueScript(
       'premium',
       Env::$assetsUrl . '/dist/js/' . $this->renderer->getJsAsset('premium.js'),
-      ['mailpoet_admin_vendor'],
+      ['mailpoet_admin_vendor', 'react', 'react-dom', 'react-jsx-runtime'],
       Env::$version,
       true
     );

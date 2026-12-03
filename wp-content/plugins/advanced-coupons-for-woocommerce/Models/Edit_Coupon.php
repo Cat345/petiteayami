@@ -337,6 +337,40 @@ class Edit_Coupon implements Model_Interface, Initiable_Interface {
 
     /*
     |--------------------------------------------------------------------------
+    | Exclude Out of Stock Items
+    |--------------------------------------------------------------------------
+     */
+
+    /**
+     * Display exclude out of stock items field inside "Usage restriction" tab.
+     *
+     * @since 4.2
+     * @access public
+     *
+     * @param int $coupon_id WC_Coupon ID.
+     */
+    public function display_exclude_out_of_stock_items_field( $coupon_id ) {
+
+        $coupon      = \ACFWF()->Edit_Coupon->get_shared_advanced_coupon( $coupon_id );
+        $description = __( 'Out of stock and backordered items in the cart will not receive a discount from this coupon.', 'advanced-coupons-for-woocommerce' );
+
+        // Below WooCommerce 8.8.0 the exclusion cannot reach cart-total coupons (see Exclude_Out_Of_Stock_Items).
+        if ( version_compare( WC()->version, '8.8.0', '<' ) ) {
+            $description .= ' ' . __( 'Fixed cart discounts need WooCommerce 8.8.0 or newer to exclude these items. On older WooCommerce, the coupon is refused when every cart item is excluded.', 'advanced-coupons-for-woocommerce' );
+        }
+
+        woocommerce_wp_checkbox(
+            array(
+                'id'          => $this->_constants->META_PREFIX . 'exclude_out_of_stock_items',
+                'label'       => __( 'Exclude out of stock items', 'advanced-coupons-for-woocommerce' ),
+                'description' => $description,
+                'value'       => $coupon->get_advanced_prop_edit( 'exclude_out_of_stock_items' ),
+            )
+        );
+    }
+
+    /*
+    |--------------------------------------------------------------------------
     | Product Attributes
     |--------------------------------------------------------------------------
      */
@@ -614,6 +648,94 @@ class Edit_Coupon implements Model_Interface, Initiable_Interface {
                 </div>
             <?php
             endif;
+
+        ?>
+
+        <?php if ( $coupon_id && 'auto-draft' !== get_post_status( $coupon_id ) ) : ?>
+
+        <div class="acfw-reset-usage-for-user-wrap">
+            <p class="form-field acfw_reset_usage_for_user_field">
+                <label for="acfw_reset_usage_for_user"><?php esc_html_e( 'Reset usage for:', 'advanced-coupons-for-woocommerce' ); ?></label>
+                <select id="acfw_reset_usage_for_user" class="wc-customer-search acfw-reset-usage-input" style="width: 50%;"
+                    data-placeholder="<?php esc_attr_e( 'Search customers&hellip;', 'advanced-coupons-for-woocommerce' ); ?>" data-allow_clear="true">
+                    <option value=""></option>
+                </select>
+                <button type="button" class="button-primary acfw-reset-usage-for-user" style="margin-left: 8px; vertical-align: middle;" data-coupon-id="<?php echo esc_attr( $coupon_id ); ?>" data-nonce="<?php echo esc_attr( wp_create_nonce( 'acfw_reset_coupon_usage_for_user' ) ); ?>">
+                    <?php esc_html_e( 'Reset usage', 'advanced-coupons-for-woocommerce' ); ?>
+                </button>
+                <span class="acfw-spinner" style="display:none; vertical-align: middle;">
+                    <img src="<?php echo esc_url( $this->_constants->IMAGES_ROOT_URL . 'spinner.gif' ); ?>" alt="">
+                </span>
+                <?php echo wc_help_tip( __( 'Search for a customer by name, username, or email address, then remove their usage of this coupon without affecting any other customer. Any pending usage held for that customer\'s in-progress orders is released as well.', 'advanced-coupons-for-woocommerce' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wc_help_tip() escapes its output. ?>
+            </p>
+            <p class="acfw-reset-usage-notice" role="status" aria-live="polite" style="display:none; color: #46B450;"></p>
+        </div>
+
+        <script type="text/javascript">
+        jQuery(document).ready(function($){
+
+            function acfw_do_reset_usage_for_user( $button ) {
+
+                var $wrap      = $button.closest('.acfw-reset-usage-for-user-wrap'),
+                    $select    = $wrap.find('.acfw-reset-usage-input'),
+                    $spinner   = $button.siblings('.acfw-spinner'),
+                    $notice    = $wrap.find('.acfw-reset-usage-notice'),
+                    identifier = $.trim( $select.val() || '' );
+
+                if ( ! identifier ) {
+                    alert( <?php echo wp_json_encode( __( 'Please search for and select a customer.', 'advanced-coupons-for-woocommerce' ), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT ); ?> );
+                    return;
+                }
+
+                if ( ! window.confirm( <?php echo wp_json_encode( __( 'Are you sure you want to reset the coupon usage for this user? This cannot be undone.', 'advanced-coupons-for-woocommerce' ), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT ); ?> ) ) {
+                    return;
+                }
+
+                $button.prop( 'disabled', true );
+                $spinner.show();
+                $notice.hide();
+
+                $.post( ajaxurl, {
+                    action     : 'acfw_reset_coupon_usage_for_user',
+                    nonce      : $button.data('nonce'),
+                    coupon_id  : $button.data('coupon-id'),
+                    identifier : identifier
+                }, function( response ) {
+
+                    if ( response.status == 'success' ) {
+
+                        $notice.text( response.message );
+                        $notice.css( 'color', 'noop' === response.notice_type ? '#996800' : '#46B450' );
+                        $notice.show();
+
+                        // Clear the selection so a second click cannot silently re-run against the same customer.
+                        $select.val(null).trigger('change');
+
+                        setTimeout(function() {
+                            $notice.fadeOut('fast');
+                        }, 5000);
+
+                    } else {
+                        alert( response.error_msg );
+                    }
+
+                }, 'json' ).fail(function() {
+                    alert( <?php echo wp_json_encode( __( 'Could not reset the usage. Please try again.', 'advanced-coupons-for-woocommerce' ), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT ); ?> );
+                }).always(function() {
+                    $button.prop( 'disabled', false );
+                    $spinner.hide();
+                });
+            }
+
+            $('button.acfw-reset-usage-for-user').on( 'click', function() {
+                acfw_do_reset_usage_for_user( $(this) );
+            });
+        });
+        </script>
+
+        <?php endif; ?>
+
+        <?php
     }
 
     /**
@@ -688,6 +810,10 @@ class Edit_Coupon implements Model_Interface, Initiable_Interface {
         $excluded_coupons = isset( $post_data['exclude_coupon_ids'] ) ? $post_data['exclude_coupon_ids'] : array();
         $excluded_coupons = is_array( $excluded_coupons ) && ! empty( $excluded_coupons ) ? array_map( 'sanitize_text_field', $excluded_coupons ) : array();
         $coupon->set_advanced_prop( 'excluded_coupons', $excluded_coupons );
+
+        // Exclude out of stock items.
+        $exclude_out_of_stock_items = isset( $post_data['exclude_out_of_stock_items'] ) && 'yes' === $post_data['exclude_out_of_stock_items'] ? 'yes' : 'no';
+        $coupon->set_advanced_prop( 'exclude_out_of_stock_items', $exclude_out_of_stock_items );
 
         // Product attributes.
         $product_attributes = isset( $post_data['product_attributes_ids'] ) ? $post_data['product_attributes_ids'] : array();
@@ -903,6 +1029,7 @@ class Edit_Coupon implements Model_Interface, Initiable_Interface {
     public function run() {
         add_action( 'acfw_before_save_coupon', array( $this, 'save_coupon_data' ), 10, 2 );
         add_action( 'woocommerce_coupon_options_usage_restriction', array( $this, 'display_exclude_coupons_field' ) );
+        add_action( 'woocommerce_coupon_options_usage_restriction', array( $this, 'display_exclude_out_of_stock_items_field' ) );
         add_action( 'woocommerce_coupon_options_usage_restriction', array( $this, 'usage_restrictions_add_help_link' ) );
         add_action( 'woocommerce_coupon_options_usage_restriction', array( $this, 'display_product_attributes_field' ) );
         add_action( 'woocommerce_coupon_options_usage_restriction', array( $this, 'display_exclude_product_attributes_field' ) );

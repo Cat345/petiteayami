@@ -66,7 +66,7 @@
     ]
   },
   "packages/acfwp-admin-app/index-legacy.tsx": {
-    "file": "packages/acfwp-admin-app/index-legacy.e7b2574a.js",
+    "file": "packages/acfwp-admin-app/index-legacy.730c914d.js",
     "imports": [
       "_reactLib-legacy.3d4a9ec9.js",
       "_index-legacy.d0a49e4e.js"
@@ -75,14 +75,14 @@
     "src": "packages/acfwp-admin-app/index-legacy.tsx"
   },
   "packages/acfwp-admin-app/index.css": {
-    "file": "assets/index-49a6c486.css",
+    "file": "assets/index-a7e50635.css",
     "src": "packages/acfwp-admin-app/index.css"
   },
   "packages/acfwp-admin-app/index.tsx": {
     "css": [
-      "assets/index-49a6c486.css"
+      "assets/index-a7e50635.css"
     ],
-    "file": "packages/acfwp-admin-app/index.0e826976.js",
+    "file": "packages/acfwp-admin-app/index.a8b9df30.js",
     "imports": [
       "_reactLib.1d4414bd.js",
       "_index.fdfe8362.js"
@@ -91,7 +91,7 @@
     "src": "packages/acfwp-admin-app/index.tsx"
   },
   "packages/acfwp-cart-block/index-legacy.tsx": {
-    "file": "packages/acfwp-cart-block/index-legacy.09cffd94.js",
+    "file": "packages/acfwp-cart-block/index-legacy.2f81a651.js",
     "imports": [
       "_NoticesPlugin-legacy.13c67cb9.js"
     ],
@@ -99,7 +99,7 @@
     "src": "packages/acfwp-cart-block/index-legacy.tsx"
   },
   "packages/acfwp-cart-block/index.tsx": {
-    "file": "packages/acfwp-cart-block/index.e98fb90d.js",
+    "file": "packages/acfwp-cart-block/index.40ab674c.js",
     "imports": [
       "_NoticesPlugin.9de2f681.js"
     ],

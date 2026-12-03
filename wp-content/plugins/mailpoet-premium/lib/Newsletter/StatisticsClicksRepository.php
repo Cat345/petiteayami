@@ -9,7 +9,7 @@ use MailPoet\Doctrine\Repository;
 use MailPoet\Entities\NewsletterEntity;
 use MailPoet\Entities\StatisticsClickEntity;
 use MailPoet\Entities\SubscriberEntity;
-use MailPoetVendor\Doctrine\DBAL\ArrayParameterType;
+use MailPoet\Newsletter\Links\Links;
 
 /**
  * @extends Repository<StatisticsClickEntity>
@@ -68,6 +68,10 @@ class StatisticsClicksRepository extends Repository {
   }
 
   /**
+   * Which of the URLs (with plain ampersands) the subscriber clicked in the newsletter. Links sent before
+   * they were stored with plain ampersands keep "&amp;", so the stored URLs are decoded before comparing;
+   * one subscriber's clicks in one newsletter are few.
+   *
    * @param string[] $urls
    * @return string[]
    */
@@ -76,20 +80,19 @@ class StatisticsClicksRepository extends Repository {
       return [];
     }
 
-    $result = $this->doctrineRepository
+    /** @var string[] $clickedUrls */
+    $clickedUrls = $this->doctrineRepository
       ->createQueryBuilder('clicks')
       ->select('DISTINCT links.url')
       ->join('clicks.link', 'links')
       ->where('clicks.subscriber = :subscriber')
       ->andWhere('clicks.newsletter = :newsletter')
-      ->andWhere('links.url IN (:urls)')
       ->setParameter('subscriber', $subscriber)
       ->setParameter('newsletter', $newsletter)
-      ->setParameter('urls', $urls, ArrayParameterType::STRING)
       ->getQuery()
       ->getSingleColumnResult();
 
-    /** @var string[] $result */
-    return $result;
+    $clickedUrls = array_map([Links::class, 'decodeAmpersands'], $clickedUrls);
+    return array_values(array_intersect($urls, $clickedUrls));
   }
 }

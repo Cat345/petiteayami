@@ -22,11 +22,11 @@ msgstr ""
 "X-Poedit-SearchPathExcluded-2: js/lib\n"
 "X-Poedit-SearchPathExcluded-3: js/app\n"
 
-#: Models/Add_Products.php:1021
+#: Models/Add_Products.php:1438
 msgid "\"Add Products\" data has been cleared successfully!"
 msgstr "Les données \"Ajouter des Produits\" ont été effacées avec succès!"
 
-#: Models/Add_Products.php:972
+#: Models/Add_Products.php:1389
 msgid "\"Add Products\" data has been saved successfully!"
 msgstr "Les données \"Ajouter des Produits\" ont été enregistrées avec succès!"
 
@@ -49,7 +49,7 @@ msgid "%1$sNotice:%2$s You'll need to update the coupon to properly enable/disab
 msgstr "%1$sNote:%2$s Vous aurez besoin de mettre à jour le code promo pour activer/désactiver cette fonctionnalité."
 
 #. Translators: %s: Continent name.
-#: Models/Cart_Conditions.php:2181
+#: Models/Cart_Conditions.php:2195
 #, php-format
 msgid "%s (continent)"
 msgstr "%s (continent)"
@@ -80,24 +80,24 @@ msgstr "%s codes promo virtuels ont été supprimés."
 msgid "%s virtual coupon codes have been used for this coupon."
 msgstr "%s codes promo virtuels ont été utilisés pour ce code promo"
 
-#: Models/ACFW_Reports.php:196
+#: Models/ACFW_Reports.php:213
 msgid "24 Hours"
 msgstr "24 heures"
 
 #. translators: %1$s: Plugin activation URL
-#: advanced-coupons-for-woocommerce.php:182
+#: advanced-coupons-for-woocommerce.php:211
 #, php-format
 msgid "<a class=\"action-button\" href=\"%1$s\" title=\"Activate this plugin\">Click here to activate &rarr;</a><span><em>Plugin Detected</em></span>"
 msgstr "<a class=\"action-button\" href=\"%1$s\" title=\"Activer cette extension\">Cliquez ici pour activer &rarr;</a><span><em>Extension détectée</em></span>"
 
 #. translators: %1$s: Install plugin URL
-#: advanced-coupons-for-woocommerce.php:188
+#: advanced-coupons-for-woocommerce.php:217
 #, php-format
 msgid "<a class=\"action-button\" href=\"%1$s\" title=\"Install this plugin\">Click here to install from WordPress.org repo &rarr;</a>"
 msgstr "<a class=\"action-button\" href=\"%1$s\" title=\"Installer cette extension\">Cliquez ici pour l’installer depuis le dépôt WordPress.org &rarr;</a>"
 
 #. translators: %1$s is the update plugin URL, %2$s is the plugin name.
-#: advanced-coupons-for-woocommerce.php:230
+#: advanced-coupons-for-woocommerce.php:259
 #, php-format
 msgid "<a href=\"%1$s\">Click here to update %2$s &rarr;</a>"
 msgstr "<a href=\"%1$s\">Cliquez ici pour mettre à jour %2$s &rarr;</a>"
@@ -116,7 +116,7 @@ msgstr "ACFW Licence"
 msgid "Action required"
 msgstr "Action requise"
 
-#: Models/Script_Loader.php:323
+#: Models/Script_Loader.php:324
 #: Models/SLMW/License.php:397
 #: views/notices/view-no-license-notice.php:92
 #: views/slmw/view-license-settings-page.php:53
@@ -127,7 +127,7 @@ msgstr "Activer la clé"
 msgid "Activating. Please wait..."
 msgstr "Activation en cours. Merci de patienter…"
 
-#: Models/Script_Loader.php:322
+#: Models/Script_Loader.php:323
 #: views/slmw/view-license-settings-page.php:49
 msgid "Activation Email:"
 msgstr "E-mail d’activation:"
@@ -140,7 +140,7 @@ msgstr "Ajouter une clé de licence"
 msgid "Add Product"
 msgstr "Ajouter un produit"
 
-#: Models/Edit_Coupon.php:408
+#: Models/Edit_Coupon.php:442
 #: Models/Module_Settings.php:112
 #: views/coupons/view-add-products-data-panel.php:19
 msgid "Add Products"
@@ -155,7 +155,7 @@ msgid "Add undiscounted products before coupon restrictions & cart conditions."
 msgstr "Ajouter les produits sans remise avant les restrictions code promo et conditions de panier."
 
 #: Models/Abilities.php:71
-#: Models/ACFW_Reports.php:158
+#: Models/ACFW_Reports.php:175
 msgid "Advanced Coupons"
 msgstr ""
 
@@ -183,11 +183,11 @@ msgstr "La version gratuite Advanced Coupons Free doit être au moins en version
 msgid "Advanced Usage Limits"
 msgstr "Limites d’utilisation avancées"
 
-#: Models/Cart_Conditions.php:492
+#: Models/Cart_Conditions.php:493
 msgid "Allow usage of this coupon within hours after customer has ordered"
 msgstr "Autoriser l’utilisation de ce code promo dans les X heures suivant la commande du client"
 
-#: Models/Cart_Conditions.php:485
+#: Models/Cart_Conditions.php:486
 msgid "Allow usage of this coupon within hours after customer was registered"
 msgstr "Autoriser l’utilisation de ce code promo dans les X heures suivant l’inscription du client"
 
@@ -253,17 +253,17 @@ msgstr "Êtes-vous sûr de vouloir faire ceci ?"
 msgid "Auto Apply"
 msgstr "Auto application"
 
-#: Models/Edit_Coupon.php:491
+#: Models/Edit_Coupon.php:525
 msgid "Auto Apply Coupon"
 msgstr "Auto application du code promo"
 
 #. Translators: %s: Count of validated auto apply coupons.
-#: Models/Auto_Apply.php:699
+#: Models/Auto_Apply.php:812
 #, php-format
 msgid "Auto apply coupons cache has been rebuilt successfully. %s coupon(s) have been validated."
 msgstr "Le cache d’auto application des codes promo a été reconstruit avec succès. %s code promo(s) validé(s)."
 
-#: Models/Auto_Apply.php:689
+#: Models/Auto_Apply.php:802
 msgid "Auto apply coupons cache have been cleared successfully."
 msgstr "Le cache d’auto application des codes promo a été effacé avec succès."
 
@@ -287,12 +287,12 @@ msgstr "La suppression groupée des codes promo virtuels a échoué. Veuillez r�
 msgid "Bulk generate 100's or 1000's of unique alternative coupon codes for a coupon to use in welcome sequences, abandoned cart sequences, and other scenarios."
 msgstr "Générez en masse des 100aines ou des 1000iers de codes promo uniques depuis un code promo utilisables dans vos séquences de bienvenue, de paniers abandonnés ou d’autres scenarii."
 
-#: Models/Script_Loader.php:512
+#: Models/Script_Loader.php:561
 #: Models/Virtual_Coupon/Admin.php:243
 msgid "Cancel"
 msgstr "Annuler"
 
-#: Models/Script_Loader.php:325
+#: Models/Script_Loader.php:326
 #: views/slmw/view-license-settings-page.php:61
 msgid "Can’t find your key?"
 msgstr "Vous ne trouvez pas votre clé?"
@@ -307,7 +307,7 @@ msgstr "cashback"
 msgid "Cashback (store credits)"
 msgstr "Cashback (crédit boutique)"
 
-#: Models/Script_Loader.php:169
+#: Models/Script_Loader.php:170
 msgid "Cashback amount"
 msgstr "Montant du cashback"
 
@@ -319,7 +319,7 @@ msgstr "Code promo cashback"
 msgid "Cashback coupon"
 msgstr "Code promo cashback"
 
-#: Models/Script_Loader.php:168
+#: Models/Script_Loader.php:169
 msgid "Cashback percentage"
 msgstr "Pourcentage de cashback"
 
@@ -343,8 +343,8 @@ msgstr "Effacer les données \"Ajout de produits\""
 msgid "Clear auto apply coupon cache"
 msgstr "Effacer le cache d’auto application des codes promo"
 
-#: Models/Script_Loader.php:358
-#: Models/Script_Loader.php:381
+#: Models/Script_Loader.php:359
+#: Models/Script_Loader.php:382
 msgid "Clear cache"
 msgstr "Vider le cache"
 
@@ -360,10 +360,10 @@ msgstr "Cliquez sur un bouton ci-dessous pour en savoir plus sur les changements
 msgid "Combination of Products – good when dealing with variable products or multiple products"
 msgstr "Combinaison de produits – à utiliser lorsque vous utilisez des produits avec variations ou des multiples produits"
 
-#: Models/Cart_Conditions.php:467
-#: Models/Cart_Conditions.php:519
-#: Models/Cart_Conditions.php:571
-#: Models/Cart_Conditions.php:606
+#: Models/Cart_Conditions.php:468
+#: Models/Cart_Conditions.php:520
+#: Models/Cart_Conditions.php:572
+#: Models/Cart_Conditions.php:607
 msgid "Condition"
 msgstr "Condition"
 
@@ -379,7 +379,7 @@ msgstr "Copie tous les codes promo virtuels"
 msgid "Copy Virtual Coupons"
 msgstr "Copier les codes virtuels"
 
-#: Models/Cart_Conditions.php:643
+#: Models/Cart_Conditions.php:644
 msgid "Count"
 msgstr "Nombre"
 
@@ -401,11 +401,11 @@ msgstr "Code promo : %s"
 msgid "Coupons"
 msgstr "Codes promo"
 
-#: Models/Objects/Virtual_Coupon.php:673
+#: Models/Objects/Virtual_Coupon.php:682
 msgid "Creating the new virtual coupon was unsuccessful."
 msgstr "Échec de la création du nouveau code promo virtuel."
 
-#: Models/Cart_Conditions.php:642
+#: Models/Cart_Conditions.php:643
 msgid "Currently logged in customer's total number of orders"
 msgstr "Le nombre total de commandes du client acutellement connecté"
 
@@ -414,25 +414,25 @@ msgstr "Le nombre total de commandes du client acutellement connecté"
 msgid "Custom"
 msgstr "Personnalisé"
 
-#: Models/Cart_Conditions.php:95
-#: Models/Cart_Conditions.php:628
+#: Models/Cart_Conditions.php:96
+#: Models/Cart_Conditions.php:629
 msgid "Custom Cart Item Meta"
 msgstr "Une metadonnée particulière du panier est"
 
-#: Models/Third_Party_Integrations/WC/WC_Subscriptions.php:520
+#: Models/Third_Party_Integrations/WC/WC_Subscriptions.php:540
 msgid "Custom discounts for subscription products are not supported for this feature."
 msgstr "Les réductions pour les produits à abonnement ne sont pas supportés par cette fonctionnalité."
 
-#: Models/Cart_Conditions.php:91
+#: Models/Cart_Conditions.php:92
 msgid "Custom Taxonomy Exist In The Cart"
 msgstr "Une taxonomie particulière existe dans le panier"
 
-#: Models/Cart_Conditions.php:548
+#: Models/Cart_Conditions.php:549
 msgid "Custom Taxonomy Exists In Cart"
 msgstr "La taxonomie particulière existe dans le panier"
 
-#: Models/Cart_Conditions.php:94
-#: Models/Cart_Conditions.php:615
+#: Models/Cart_Conditions.php:95
+#: Models/Cart_Conditions.php:616
 msgid "Custom User Meta"
 msgstr "Une metadonnée particulière de l’utilisateur est"
 
@@ -440,26 +440,26 @@ msgstr "Une metadonnée particulière de l’utilisateur est"
 msgid "Customer"
 msgstr "Client"
 
-#: Models/Cart_Conditions.php:529
+#: Models/Cart_Conditions.php:530
 msgid "Customer Has Ordered Products Before"
 msgstr "Le client a déjà commandé ces produits"
 
-#: Models/Cart_Conditions.php:557
+#: Models/Cart_Conditions.php:558
 msgid "Customer Has Ordered Product Categories Before"
 msgstr "Le client a déjà commandé des catégories de produits"
 
-#: Models/Cart_Conditions.php:564
-#: Models/Cart_Conditions.php:599
+#: Models/Cart_Conditions.php:565
+#: Models/Cart_Conditions.php:600
 msgid "Product Category has already been added to the table"
 msgstr "La catégorie de produit a déjà été ajoutée au tableau"
 
-#: Models/Cart_Conditions.php:567
-#: Models/Cart_Conditions.php:602
+#: Models/Cart_Conditions.php:568
+#: Models/Cart_Conditions.php:603
 msgid "Add Category"
 msgstr "ajouter une catégorie"
 
-#: Models/Cart_Conditions.php:570
-#: Models/Cart_Conditions.php:605
+#: Models/Cart_Conditions.php:571
+#: Models/Cart_Conditions.php:606
 msgid "Category"
 msgstr "Catégorie"
 
@@ -483,28 +483,28 @@ msgstr "Planification jour/heure"
 msgid "Days and time range"
 msgstr "Période en jours et heure"
 
-#: Models/Cart_Conditions.php:501
+#: Models/Cart_Conditions.php:502
 msgid "Days offset"
 msgstr "Jours de décalage"
 
-#: Models/Cart_Conditions.php:97
-#: Models/Cart_Conditions.php:506
+#: Models/Cart_Conditions.php:98
+#: Models/Cart_Conditions.php:507
 msgid "Product Stock Availability Exists In Cart"
 msgstr "La disponibilité du produit existe dans le panier"
 
-#: Models/Cart_Conditions.php:508
+#: Models/Cart_Conditions.php:509
 msgid "Product has already been added to the table"
 msgstr "Le produit a déjà été ajouté au tableau"
 
-#: Models/Cart_Conditions.php:511
+#: Models/Cart_Conditions.php:512
 msgid "In Stock"
 msgstr "En stock"
 
-#: Models/Cart_Conditions.php:512
+#: Models/Cart_Conditions.php:513
 msgid "Out of Stock"
 msgstr "Rupture de stock"
 
-#: Models/Cart_Conditions.php:513
+#: Models/Cart_Conditions.php:514
 msgid "On Backorder"
 msgstr "En rupture de stock"
 
@@ -526,7 +526,7 @@ msgstr "Réduction"
 msgid "Discounts Total"
 msgstr "Total des réductions"
 
-#: Models/Script_Loader.php:162
+#: Models/Script_Loader.php:163
 msgid "DOESN'T EXIST"
 msgstr "N’EXISTE PAS"
 
@@ -538,7 +538,7 @@ msgstr "Enregistrer en CSV"
 msgid "Edit"
 msgstr "Modifier"
 
-#: Models/Edit_Coupon.php:471
+#: Models/Edit_Coupon.php:505
 msgid "Enable auto apply for this coupon."
 msgstr "Activer l’auto application pour ce code promo."
 
@@ -562,19 +562,19 @@ msgstr "entrées"
 msgid "Error"
 msgstr "Erreur"
 
-#: Models/Edit_Coupon.php:583
+#: Models/Edit_Coupon.php:617
 msgid "Every day"
 msgstr "Chaque jour"
 
-#: Models/Edit_Coupon.php:581
+#: Models/Edit_Coupon.php:615
 msgid "Every month"
 msgstr "Chaque mois"
 
-#: Models/Edit_Coupon.php:582
+#: Models/Edit_Coupon.php:616
 msgid "Every week"
 msgstr "Chaque semaine"
 
-#: Models/Edit_Coupon.php:580
+#: Models/Edit_Coupon.php:614
 msgid "Every year"
 msgstr "Chaque année"
 
@@ -582,16 +582,15 @@ msgstr "Chaque année"
 msgid "Exclude coupons"
 msgstr "Exclure des codes promo"
 
-#: Models/Script_Loader.php:161
+#: Models/Script_Loader.php:162
 msgid "EXISTS"
 msgstr "EXISTE"
 
-#: Models/Script_Loader.php:642
 #: views/reports/orders-with-coupons-report.php:36
 msgid "Export CSV"
 msgstr "Exporter en CSV"
 
-#: Models/Add_Products.php:1026
+#: Models/Add_Products.php:1443
 #: Models/Shipping_Overrides.php:993
 msgid "Failed on clearing or there were no changes to save."
 msgstr "Échec de la suppression ou il n’y avait aucun changement à enregistrer."
@@ -629,11 +628,11 @@ msgstr "Générer des codes promo virtuels"
 msgid "Go"
 msgstr "Aller"
 
-#: Models/Cart_Conditions.php:98
+#: Models/Cart_Conditions.php:99
 msgid "Has Ordered Before"
 msgstr "Le client a déjà commandé ces produits"
 
-#: Models/Cart_Conditions.php:99
+#: Models/Cart_Conditions.php:100
 msgid "Has Ordered Product Categories Before"
 msgstr "A déjà commandé des catégories de produits"
 
@@ -641,12 +640,12 @@ msgstr "A déjà commandé des catégories de produits"
 msgid "Have your coupon automatically apply once it's able to be applied."
 msgstr "Votre code promo s’auto applique dès qu’il est en mesure de l’être."
 
-#: Models/Edit_Coupon.php:649
+#: Models/Edit_Coupon.php:771
 msgid "High (10)"
 msgstr "Haut (10)"
 
-#: Models/Cart_Conditions.php:486
-#: Models/Cart_Conditions.php:493
+#: Models/Cart_Conditions.php:487
+#: Models/Cart_Conditions.php:494
 msgid "Hours"
 msgstr "Heures"
 
@@ -678,18 +677,19 @@ msgstr "Améliore la fonction de limite d’utilisation des codes promo, vous pe
 msgid "Info"
 msgstr "Info"
 
-#: Models/ACFW_Reports.php:411
-#: Models/ACFW_Reports.php:463
-#: Models/Add_Products.php:942
-#: Models/Add_Products.php:995
+#: Models/ACFW_Reports.php:494
+#: Models/ACFW_Reports.php:547
+#: Models/Add_Products.php:1359
+#: Models/Add_Products.php:1412
 #: Models/Apply_Notification.php:251
-#: Models/Auto_Apply.php:674
+#: Models/Auto_Apply.php:787
 #: Models/BOGO/Admin.php:377
-#: Models/Product_Discount_Rules.php:859
+#: Models/Product_Discount_Rules.php:1227
 #: Models/Shipping_Overrides.php:921
 #: Models/Shipping_Overrides.php:968
-#: Models/Tiered_Cart_Discount.php:1526
-#: Models/Usage_Limits.php:303
+#: Models/Tiered_Cart_Discount.php:1532
+#: Models/Usage_Limits.php:487
+#: Models/Usage_Limits.php:530
 msgid "Invalid AJAX call"
 msgstr "Appel AJAX invalide"
 
@@ -706,11 +706,11 @@ msgstr "Message en cas de jour ou heure invalide"
 msgid "Invalid days and time error message (global)"
 msgstr "Message en cas de jour ou heure invalide (global)"
 
-#: Models/ACFW_Reports.php:195
+#: Models/ACFW_Reports.php:212
 msgid "Last 7 Days"
 msgstr "7 derniers jours"
 
-#: Models/ACFW_Reports.php:193
+#: Models/ACFW_Reports.php:210
 msgid "Last Month"
 msgstr "Mois dernier"
 
@@ -734,23 +734,23 @@ msgstr "Vous permet d’afficher une notification WooCommerce au client si un co
 msgid "License"
 msgstr "Licence"
 
-#: Models/Script_Loader.php:300
+#: Models/Script_Loader.php:301
 #: Models/SLMW/License.php:401
 #: views/slmw/view-license-settings-page.php:21
 msgid "License is Active"
 msgstr "Licence activée"
 
-#: Models/Script_Loader.php:321
+#: Models/Script_Loader.php:322
 #: views/notices/view-no-license-notice.php:83
 #: views/slmw/view-license-settings-page.php:45
 msgid "License Key:"
 msgstr "Clé de licence:"
 
-#: Models/ACFW_Reports.php:164
+#: Models/ACFW_Reports.php:181
 msgid "List of orders that had used coupon in them"
 msgstr "Liste des commandes qui ont utilisé un code promo"
 
-#: Models/Script_Loader.php:327
+#: Models/Script_Loader.php:328
 #: views/notices/view-no-license-notice.php:103
 msgid "Login to your account"
 msgstr "Connectez-vous à votre compte"
@@ -759,7 +759,7 @@ msgstr "Connectez-vous à votre compte"
 msgid "Login to your account."
 msgstr "Connectez-vous à votre compte."
 
-#: Models/Edit_Coupon.php:651
+#: Models/Edit_Coupon.php:773
 msgid "Low (50)"
 msgstr "Bas (50)"
 
@@ -772,12 +772,12 @@ msgid "Manage virtual coupons"
 msgstr "Gérer les codes promo virtuels"
 
 #: Models/Module_Settings.php:475
-#: Models/Script_Loader.php:371
+#: Models/Script_Loader.php:372
 msgid "Manually rebuild and validate all apply notification coupons within the cache or clear the cache entirely."
 msgstr "Reconstruit manuellement et valide toutes les notifications d’application des codes promo en cache ou efface le cache entièrement."
 
 #: Models/Module_Settings.php:468
-#: Models/Script_Loader.php:348
+#: Models/Script_Loader.php:349
 msgid "Manually rebuild and validate all auto apply coupons within the cache or clear the cache entirely."
 msgstr "Reconstruit manuellement et valide toutes les applications automatiques des codes promo en cache ou efface le cache entièrement."
 
@@ -786,27 +786,27 @@ msgid "Manually reset usage limit"
 msgstr "Réinitialiser manuellement la limite d’utilisation"
 
 #: Models/Module_Settings.php:482
-#: Models/Script_Loader.php:394
+#: Models/Script_Loader.php:395
 msgid "Manually run cron for resetting usage limit for all applicable coupons."
 msgstr "Exécute manuellement cron pour réinitialiser la limite d’utilisation de tous les codes promo concernés."
 
-#: Models/Cart_Conditions.php:616
-#: Models/Cart_Conditions.php:629
+#: Models/Cart_Conditions.php:617
+#: Models/Cart_Conditions.php:630
 msgid "Meta Key"
 msgstr "Clé Meta"
 
-#: Models/Cart_Conditions.php:617
-#: Models/Cart_Conditions.php:630
+#: Models/Cart_Conditions.php:618
+#: Models/Cart_Conditions.php:631
 msgid "Meta Value"
 msgstr "Valeur Meta"
 
-#: Models/Add_Products.php:955
-#: Models/Add_Products.php:1005
+#: Models/Add_Products.php:1372
+#: Models/Add_Products.php:1422
 #: Models/BOGO/Admin.php:390
-#: Models/Product_Discount_Rules.php:876
+#: Models/Product_Discount_Rules.php:1244
 #: Models/Shipping_Overrides.php:934
 #: Models/Shipping_Overrides.php:978
-#: Models/Tiered_Cart_Discount.php:1543
+#: Models/Tiered_Cart_Discount.php:1549
 msgid "Missing required post data"
 msgstr "Donnée post requise manquante"
 
@@ -820,21 +820,21 @@ msgstr "Modifie le libellé affiché pour ce code promo dans la table des totaux
 msgid "Monday"
 msgstr "Lundi"
 
-#: Models/Edit_Coupon.php:579
+#: Models/Edit_Coupon.php:613
 msgid "Never reset"
 msgstr "Ne jamais réinitialiser"
 
 #. Translators: %1$s: Next reset date. %2$s: Timezone.
-#: Models/Edit_Coupon.php:607
+#: Models/Edit_Coupon.php:641
 #, php-format
 msgid "Next reset for coupon usage count is on %1$s %2$s"
 msgstr "La prochaine remise à zéro du compteur d’usage du code promo est le %1$s %2$s"
 
-#: Models/Script_Loader.php:138
+#: Models/Script_Loader.php:139
 msgid "Next »"
 msgstr "Suivant »"
 
-#: Models/Script_Loader.php:136
+#: Models/Script_Loader.php:137
 msgid "No orders found"
 msgstr "Aucune commande trouvée"
 
@@ -842,10 +842,10 @@ msgstr "Aucune commande trouvée"
 msgid "No shipping overrides added"
 msgstr "Pas de redéfinition de frais de port ajouté"
 
-#: Models/Cart_Conditions.php:533
-#: Models/Cart_Conditions.php:561
-#: Models/Cart_Conditions.php:594
-#: Models/Cart_Conditions.php:644
+#: Models/Cart_Conditions.php:534
+#: Models/Cart_Conditions.php:562
+#: Models/Cart_Conditions.php:595
+#: Models/Cart_Conditions.php:645
 msgid "No. of previous days"
 msgstr "Nb. de jours précédents"
 
@@ -853,11 +853,11 @@ msgstr "Nb. de jours précédents"
 msgid "Non-shipping zone methods"
 msgstr "Méthodes de zone sans expédition"
 
-#: Models/Edit_Coupon.php:650
+#: Models/Edit_Coupon.php:772
 msgid "Normal (30)"
 msgstr "Normal (30)"
 
-#: Models/Script_Loader.php:301
+#: Models/Script_Loader.php:302
 #: Models/SLMW/License.php:402
 #: views/slmw/view-license-settings-page.php:23
 msgid "Not Activated Yet"
@@ -875,8 +875,8 @@ msgstr "Message de notification"
 msgid "Notification type"
 msgstr "Type de notification"
 
-#: Models/Cart_Conditions.php:621
-#: Models/Cart_Conditions.php:634
+#: Models/Cart_Conditions.php:622
+#: Models/Cart_Conditions.php:635
 msgid "Number"
 msgstr "Nombre"
 
@@ -884,7 +884,7 @@ msgstr "Nombre"
 msgid "Number of codes:"
 msgstr "Nombre de codes promo :"
 
-#: Models/Cart_Conditions.php:641
+#: Models/Cart_Conditions.php:642
 msgid "Number of Customer Orders"
 msgstr "Nombre de commandes du client"
 
@@ -892,9 +892,9 @@ msgstr "Nombre de commandes du client"
 msgid "Number of days to delay giving the store credits cashback after the order is completed."
 msgstr "Nombre de jours avant versement du cashback en crédit boutique après que la commande soit terminée."
 
-#: Models/Cart_Conditions.php:532
-#: Models/Cart_Conditions.php:560
-#: Models/Cart_Conditions.php:589
+#: Models/Cart_Conditions.php:533
+#: Models/Cart_Conditions.php:561
+#: Models/Cart_Conditions.php:590
 msgid "Number of orders"
 msgstr "Nombre de commandes"
 
@@ -928,7 +928,7 @@ msgstr "Commande"
 msgid "Order Total"
 msgstr "Total commande"
 
-#: Models/ACFW_Reports.php:163
+#: Models/ACFW_Reports.php:180
 msgid "Orders with coupons"
 msgstr "Commandes avec des codes promo"
 
@@ -963,19 +963,19 @@ msgstr "Cashback en pourcentage (crédit boutique)"
 msgid "Percentage Discount Cap"
 msgstr "Plafond de la réduction en pourcentage"
 
-#: Models/Script_Loader.php:311
+#: Models/Script_Loader.php:312
 #: views/slmw/view-license-settings-page.php:33
 msgid "Plan"
 msgstr "Plan"
 
 #. translators: %1$s is Plugin URL, %2$s is Plugin name
-#: advanced-coupons-for-woocommerce.php:195
+#: advanced-coupons-for-woocommerce.php:224
 #, php-format
 msgid "Please ensure you have the <a href=\"%1$s\" target=\"_blank\">%2$s</a> plugin installed and activated.<br/>"
 msgstr "SVP assurez-vous que l’extension <a href=\"%1$s\" target=\"_blank\">%2$s</a> est installée et activée.<br/>"
 
 #. translators: %1$s is the update plugin URL, %2$s is the plugin name.
-#: advanced-coupons-for-woocommerce.php:237
+#: advanced-coupons-for-woocommerce.php:266
 #, php-format
 msgid "Please ensure you have the latest version of <a href=\"%1$s\" target=\"_blank\">%2$s</a> plugin installed and activated.<br/>"
 msgstr "SVP assurez-vous que la dernière version de l’extension <a href=\"%1$s\" target=\"_blank\">%2$s</a> est installée et activée.<br/>"
@@ -984,7 +984,7 @@ msgstr "SVP assurez-vous que la dernière version de l’extension <a href=\"%1$
 msgid "Please fill in activation email and license key"
 msgstr "Veuillez remplir l’e-mail d’activation et la clé de licence"
 
-#: Models/Script_Loader.php:158
+#: Models/Script_Loader.php:159
 msgid "Please set a valid custom sort value."
 msgstr "Veuillez définir une valeur de tri personnalisée valide."
 
@@ -1000,15 +1000,15 @@ msgstr "Les données de mise à jour de l’extension ont été récupérées av
 msgid "Plugin updates transient is not yet present. Please visit Dashboard > Updates page and try again."
 msgstr "Le transient de mise à jour de l’extension n’est pas présent. Veuillez consulter la page Tableau de bord > Mises à jour puis réessayer."
 
-#: Models/Script_Loader.php:305
-#: Models/Script_Loader.php:312
+#: Models/Script_Loader.php:306
+#: Models/Script_Loader.php:313
 #: views/slmw/view-license-settings-page.php:28
 #: views/slmw/view-license-settings-page.php:37
 msgid "Premium Version"
 msgstr "Version Premium"
 
-#: Models/Cart_Conditions.php:622
-#: Models/Cart_Conditions.php:635
+#: Models/Cart_Conditions.php:623
+#: Models/Cart_Conditions.php:636
 msgid "Price"
 msgstr "Prix"
 
@@ -1016,8 +1016,8 @@ msgstr "Prix"
 msgid "Price/Discount"
 msgstr "Prix/Remise"
 
-#: Models/Cart_Conditions.php:466
-#: Models/Cart_Conditions.php:518
+#: Models/Cart_Conditions.php:467
+#: Models/Cart_Conditions.php:519
 #: views/coupons/view-add-products-data-panel.php:42
 msgid "Product"
 msgstr "Produit"
@@ -1031,23 +1031,23 @@ msgstr "Catégories de produits"
 msgid "Product Categories – good when you want to trigger or apply a range of products from a particular category or set of categories"
 msgstr "Catégories de produits – à utiliser lorsque vous souhaitez déclencher ou appliquer toute une gamme de produits d’une catégorie particulière ou d’un ensemble de catégories"
 
-#: Models/Cart_Conditions.php:465
+#: Models/Cart_Conditions.php:466
 msgid "Product Quantities Exists In Cart"
 msgstr "Quantité de produits existe dans le panier"
 
-#: Models/Cart_Conditions.php:89
+#: Models/Cart_Conditions.php:90
 msgid "Product Quantity In The Cart"
 msgstr "La quantité de produits donnés dans le panier est"
 
-#: Models/Cart_Conditions.php:458
-#: Models/Cart_Conditions.php:550
+#: Models/Cart_Conditions.php:459
+#: Models/Cart_Conditions.php:551
 msgid "Product Type"
 msgstr "Type de produit"
 
-#: Models/Cart_Conditions.php:468
-#: Models/Cart_Conditions.php:520
-#: Models/Cart_Conditions.php:572
-#: Models/Cart_Conditions.php:652
+#: Models/Cart_Conditions.php:469
+#: Models/Cart_Conditions.php:521
+#: Models/Cart_Conditions.php:573
+#: Models/Cart_Conditions.php:653
 #: views/coupons/view-add-products-data-panel.php:43
 msgid "Quantity"
 msgstr "Quantité"
@@ -1056,18 +1056,18 @@ msgstr "Quantité"
 msgid "Rebuild auto apply coupon cache"
 msgstr "Reconstruire le cache d’auto application des codes promo"
 
-#: Models/Script_Loader.php:353
-#: Models/Script_Loader.php:376
+#: Models/Script_Loader.php:354
+#: Models/Script_Loader.php:377
 msgid "Rebuild cache"
 msgstr "Reconstruire le cache"
 
 #: Models/Module_Settings.php:473
-#: Models/Script_Loader.php:370
+#: Models/Script_Loader.php:371
 msgid "Rebuild/Clear Apply Notification Coupons Cache"
 msgstr "Reconstruire/Effacer le cache de notification d’application des codes promo"
 
 #: Models/Module_Settings.php:466
-#: Models/Script_Loader.php:347
+#: Models/Script_Loader.php:348
 msgid "Rebuild/Clear Auto Apply Coupons Cache"
 msgstr "Reconstruire/Effacer le cache d’auto application des codes"
 
@@ -1079,15 +1079,15 @@ msgstr "récent"
 msgid "Recently generated"
 msgstr "Généré récemment"
 
-#: Models/Script_Loader.php:410
+#: Models/Script_Loader.php:411
 msgid "Refetch Plugin Update Data"
 msgstr "Récupérer les données de mise à jour de l’extension"
 
-#: Models/Script_Loader.php:416
+#: Models/Script_Loader.php:417
 msgid "Refetch Update Data"
 msgstr "Récupérer les données de mise à jour"
 
-#: Models/Script_Loader.php:159
+#: Models/Script_Loader.php:160
 msgid "Repeat deals are not yet supported using this combination of Trigger and Apply types. "
 msgstr "La répétition des offres n’est pas encore supportée pour cette combinaison de Déclencheurs et de Types d’application. "
 
@@ -1099,11 +1099,11 @@ msgid "Required parameters are missing."
 msgstr "Des paramètres requis sont manquants."
 
 #: Models/Module_Settings.php:480
-#: Models/Script_Loader.php:393
+#: Models/Script_Loader.php:394
 msgid "Reset coupons usage limit"
 msgstr "Réinitialisation de la limite d’utilisation de codes promo"
 
-#: Models/Edit_Coupon.php:577
+#: Models/Edit_Coupon.php:611
 msgid "Reset usage count every:"
 msgstr "Réinitialiser le compteur d’utilisations"
 
@@ -1177,6 +1177,7 @@ msgstr "Rechercher des codes ou des catégories de codes…"
 msgid "Search customer"
 msgstr "Rechercher un client"
 
+#: Models/Edit_Coupon.php:660
 #: views/coupons/view-allowed-customers-field.php:10
 #: views/coupons/view-disallowed-customers-field.php:10
 msgid "Search customers&hellip;"
@@ -1203,19 +1204,19 @@ msgstr "Sélectionner une date"
 msgid "Select membership plans"
 msgstr "Sélectionnez les plans d’adhésion"
 
-#: Models/Cart_Conditions.php:540
+#: Models/Cart_Conditions.php:541
 msgid "Select shipping zone"
 msgstr "Sélectionner une zone d’expédition"
 
-#: Models/Cart_Conditions.php:549
+#: Models/Cart_Conditions.php:550
 msgid "Select taxonomy"
 msgstr "Choisir la taxonomie"
 
-#: Models/Cart_Conditions.php:551
+#: Models/Cart_Conditions.php:552
 msgid "Select terms"
 msgstr "Sélectionner des termes"
 
-#: Models/Cart_Conditions.php:542
+#: Models/Cart_Conditions.php:543
 msgid "Select zone region(s)"
 msgstr "Sélectionnez la(les) région(s) de la zone"
 
@@ -1227,7 +1228,7 @@ msgstr "Sélectionnez…"
 msgid "Set priority for each coupon and automatically sort the applied coupons on cart/checkout. This will also sort coupons under auto apply and apply notifications."
 msgstr "Définit une priorité pour chaque code promo et trie automatiquement les codes promo appliqués sur les pages panier/paiement. Cela triera également les codes promo dans les notifications d’application et d’application automatique."
 
-#: Models/Edit_Coupon.php:585
+#: Models/Edit_Coupon.php:619
 msgid "Set the time period to reset the usage limit count. <strong>Yearly:</strong> resets at start of the year. <strong>Monthly:</strong> resets at start of the month. <strong>Weekly:</strong> resets at the start of every week (day depends on the <em>\"Week Starts On\"</em> setting). <strong>Daily:</strong> resets everyday. Time is always set at 12:00am of the local timezone settings."
 msgstr "Définir la période de réinitialisation du compteur de limite d’usage. <strong>Annuel:</strong> réinitialise en début d’année. <strong>Mensuel:</strong> réinitialise au début du mois. <strong>Hedomadaire:</strong> réinitialise au débtu de chaque semaine (le jour dépend du paramètre<em>\"La semaine débute le\"</em>). <strong>Quotidien:</strong> réinitialise chaque jour. L’heure est toujours 00:00 du fuseau horaire local."
 
@@ -1243,7 +1244,7 @@ msgstr "Méthode d’expédition"
 msgid "Shipping overides has been cleared successfully!"
 msgstr "La redéfinition des frais de port a été effacée avec succès!"
 
-#: Models/Edit_Coupon.php:512
+#: Models/Edit_Coupon.php:546
 #: Models/Module_Settings.php:104
 #: views/coupons/view-shipping-overrides-data-panel.php:11
 msgid "Shipping Overrides"
@@ -1253,13 +1254,13 @@ msgstr "Redéfinir les frais de port"
 msgid "Shipping overrides have been saved successfully!"
 msgstr "La redéfinition des frais de port a été enregistrée avec succès!"
 
-#: Models/Cart_Conditions.php:539
+#: Models/Cart_Conditions.php:540
 #: views/coupons/view-shipping-overrides-data-panel.php:38
 msgid "Shipping Zone"
 msgstr "Zone de livraison"
 
-#: Models/Cart_Conditions.php:101
-#: Models/Cart_Conditions.php:538
+#: Models/Cart_Conditions.php:102
+#: Models/Cart_Conditions.php:539
 msgid "Shipping Zone And Region"
 msgstr "La zone et la région de livraison est"
 
@@ -1294,7 +1295,7 @@ msgstr "Ordre de priorité dans le panier"
 msgid "Sort priority value that will be used to determine the order of the coupon. Coupons are sorted (ascendingly) in the cart/checkout during calculation of the cart totals. Set to a lower value to prioritize the coupon or a higher value if you want it to be applied last. Default value is \"Normal (30)\"."
 msgstr "Valeur d’ordre de priorité qui sera utilisée pour déterminer l’ordre du code promo. Les codes promo sont triés (par ordre croissant) dans les pages panier/paiement lors du calcul des totaux du panier. Définissez une valeur faible pour prioriser le code promo ou une valeur plus grande si vous voulez qu’il soit appliqué en dernier. La valeur par défaut est \"Normal (30)\"."
 
-#: Models/Script_Loader.php:615
+#: Models/Script_Loader.php:705
 #: Models/Virtual_Coupon/Admin.php:252
 #: views/reports/orders-with-coupons-report.php:88
 msgid "Status"
@@ -1320,8 +1321,8 @@ msgstr "Code promo virtuel mis à jour avec succès."
 msgid "Sunday"
 msgstr "Dimanche"
 
-#: Models/Cart_Conditions.php:620
-#: Models/Cart_Conditions.php:633
+#: Models/Cart_Conditions.php:621
+#: Models/Cart_Conditions.php:634
 msgid "Text"
 msgstr "Texte"
 
@@ -1375,7 +1376,7 @@ msgid "The provided coupon doesn't exist."
 msgstr "Le code promo fourni n’existe pas."
 
 #. Translators: %s: Product name.
-#: Models/Add_Products.php:571
+#: Models/Add_Products.php:790
 #, php-format
 msgid "The quantity of the %s can't be modified."
 msgstr "La quantité de %s ne peut être modifiée."
@@ -1392,11 +1393,11 @@ msgstr "Le type d’implémentation de cette restriction. Sélectionnez \"Autori
 msgid "The type of notification to display."
 msgstr "Le type de notification à afficher."
 
-#: Models/Objects/Virtual_Coupon.php:794
+#: Models/Objects/Virtual_Coupon.php:803
 msgid "There was an error deleting the virtual code."
 msgstr "Une erreur est survenue lors de la suppression du code promo virtuel."
 
-#: Models/Objects/Virtual_Coupon.php:729
+#: Models/Objects/Virtual_Coupon.php:738
 msgid "There was an error updating the virtual coupon."
 msgstr "Une erreur est survenue lors de la mise à jour du code promo virtuel."
 
@@ -1419,11 +1420,11 @@ msgstr "Le coupon {coupon_code} ne peut pas être appliqué à ce jour ou à cet
 msgid "This is the advanced version of the \"Individual use only\" field. Coupons listed here or coupons under the categories listed cannot be used in conjunction with this coupon."
 msgstr "Ceci est la version avancée du champ \"Utilisation individuelle uniquement\". Les codes promo ou les catégories de codes listés ici ne pourront pas être utilisés en conjonction avec ce code promo. "
 
-#: Models/ACFW_Reports.php:194
+#: Models/ACFW_Reports.php:211
 msgid "This Month"
 msgstr "Ce mois"
 
-#: Models/Script_Loader.php:411
+#: Models/Script_Loader.php:412
 msgid "This will refetch the plugin update data. Useful for debugging failed plugin update operations."
 msgstr "Ceci récupèrera les données de mise à jour de l’extension. Utile pour débugger des opérations échouées de mises à jour de l’extension."
 
@@ -1435,21 +1436,21 @@ msgstr "Jeudi"
 msgid "to"
 msgstr "à"
 
-#: Models/Cart_Conditions.php:499
+#: Models/Cart_Conditions.php:500
 msgid "Total amount customer spent for the last x number of days. Setting offset to 0 will get overall customer total spend."
 msgstr "Montant total que le client à dépensé sur les X derniers jours. Définir le décalage à 0 pour considérer le total global des dépenses du client."
 
-#: Models/Cart_Conditions.php:96
-#: Models/Cart_Conditions.php:498
+#: Models/Cart_Conditions.php:97
+#: Models/Cart_Conditions.php:499
 msgid "Total Customer Spend"
 msgstr "Le total des dépenses du client est"
 
-#: Models/Cart_Conditions.php:500
-#: Models/Cart_Conditions.php:595
+#: Models/Cart_Conditions.php:501
+#: Models/Cart_Conditions.php:596
 msgid "Total Spend"
 msgstr "Total des dépenses"
 
-#: Models/Script_Loader.php:399
+#: Models/Script_Loader.php:400
 msgid "Trigger reset cron"
 msgstr "Déclencher le cron de réinitialisation"
 
@@ -1457,9 +1458,9 @@ msgstr "Déclencher le cron de réinitialisation"
 msgid "Tuesday"
 msgstr "Mardi"
 
-#: Models/Cart_Conditions.php:530
-#: Models/Cart_Conditions.php:558
-#: Models/Cart_Conditions.php:581
+#: Models/Cart_Conditions.php:531
+#: Models/Cart_Conditions.php:559
+#: Models/Cart_Conditions.php:582
 #: Models/Edit_Coupon.php:267
 msgid "Type"
 msgstr "Type"
@@ -1487,7 +1488,7 @@ msgid "URL managed on individual Virtual Coupons."
 msgstr "URL géréee sur les codes promos individuels."
 
 #. Translators: %s: Count of reset coupons with usage limit data.
-#: Models/Usage_Limits.php:317
+#: Models/Usage_Limits.php:501
 #, php-format
 msgid "Usage limits for %s coupon(s) have been reset successfully."
 msgstr "Les limites d’utilisation pour le(s) code(s) promo %s ont été remises à zéro avec succès."
@@ -1501,25 +1502,25 @@ msgid "Used"
 msgstr "Utilisé"
 
 #: Models/Module_Settings.php:460
-#: Models/Script_Loader.php:442
+#: Models/Script_Loader.php:443
 msgid "Utilities"
 msgstr "Utilitaires"
 
-#: Models/Cart_Conditions.php:618
-#: Models/Cart_Conditions.php:631
+#: Models/Cart_Conditions.php:619
+#: Models/Cart_Conditions.php:632
 msgid "Value type"
 msgstr "Type de la valeur"
 
-#: Models/Script_Loader.php:315
+#: Models/Script_Loader.php:316
 #: views/slmw/view-license-settings-page.php:34
 msgid "Version"
 msgstr "Version"
 
-#: Models/Edit_Coupon.php:648
+#: Models/Edit_Coupon.php:770
 msgid "Very high (1)"
 msgstr "Très haut (1)"
 
-#: Models/Edit_Coupon.php:652
+#: Models/Edit_Coupon.php:774
 msgid "Very Low (90)"
 msgstr "Très bas (90)"
 
@@ -1550,7 +1551,7 @@ msgstr "Les codes promo virtuels ont été copiés!"
 msgid "Virtual Coupon doesn't exist."
 msgstr "Le code promo virtuel n’existe pas.!"
 
-#: Models/Objects/Virtual_Coupon.php:773
+#: Models/Objects/Virtual_Coupon.php:782
 msgid "Virtual coupon requires a valid ID to proceed."
 msgstr "Le code promo virtuel requiert un ID valide pour procéder."
 
@@ -1618,20 +1619,20 @@ msgstr[1] "Seront versés sur votre crédit boutique %s jours après que la comm
 msgid "Will be earned as store credits after the order has been completed."
 msgstr "Sera versé sur votre crédit boutique une fois la commande terminée."
 
-#: Models/Cart_Conditions.php:531
-#: Models/Cart_Conditions.php:559
-#: Models/Cart_Conditions.php:585
-#: Models/Cart_Conditions.php:592
+#: Models/Cart_Conditions.php:532
+#: Models/Cart_Conditions.php:560
+#: Models/Cart_Conditions.php:586
+#: Models/Cart_Conditions.php:593
 msgid "Within a period"
 msgstr "Dans une période donnée"
 
-#: Models/Cart_Conditions.php:93
-#: Models/Cart_Conditions.php:491
+#: Models/Cart_Conditions.php:94
+#: Models/Cart_Conditions.php:492
 msgid "Within Hours After Customer Last Order"
 msgstr "Moins de X heures après la dernière commande du client"
 
-#: Models/Cart_Conditions.php:92
-#: Models/Cart_Conditions.php:484
+#: Models/Cart_Conditions.php:93
+#: Models/Cart_Conditions.php:485
 msgid "Within Hours After Customer Registered"
 msgstr "Moins de X heures après l’inscription du client"
 
@@ -1639,38 +1640,39 @@ msgstr "Moins de X heures après l’inscription du client"
 msgid "Would you like to read the Advanced Coupons Premium getting started guide?"
 msgstr "Voudriez-vous lire le guide de mise en route d’Advanced Coupons Premium?"
 
-#: Models/ACFW_Reports.php:192
+#: Models/ACFW_Reports.php:209
 msgid "Year"
 msgstr "Année"
 
-#: Models/Script_Loader.php:573
+#: Models/Script_Loader.php:663
 #: Models/Virtual_Coupon/Admin.php:244
 msgid "Yes"
 msgstr "Oui"
 
-#: Models/Script_Loader.php:306
+#: Models/Script_Loader.php:307
 #: views/slmw/view-license-settings-page.php:29
 msgid "You are currently using Advanced Coupons for WooCommerce Premium version. The premium version gives you a massive range of extra extra features for your WooCommerce coupons so you can promote your store better. As the Premium version functions like an add-on, you must have Advanced Coupons for WooCommerce Free installed and activated along with WooCommerce (which is required for both)."
 msgstr "Vous utilisez actuellement la version Premium de Advanced Coupons for WooCommerce. La version premium vous offre un large éventail de fonctionnalités complémentaires pour vos codes promo WooCommerce afin que vous puissiez mieux promouvoir votre magasin. Comme la version Premium fonctionne comme un module, vous devez avoir installé et activé Advanced Coupons for WooCommerce Free ainsi que WooCommerce (qui est nécessaire pour les deux)."
 
 #: Helpers/Helper_Functions.php:581
-#: Models/Add_Products.php:950
-#: Models/Add_Products.php:1000
+#: Models/Add_Products.php:1367
+#: Models/Add_Products.php:1417
 #: Models/Apply_Notification.php:256
-#: Models/Auto_Apply.php:679
+#: Models/Auto_Apply.php:792
 #: Models/BOGO/Admin.php:385
 #: Models/Emails/Emails.php:149
-#: Models/Product_Discount_Rules.php:869
+#: Models/Product_Discount_Rules.php:1237
 #: Models/Shipping_Overrides.php:929
 #: Models/Shipping_Overrides.php:973
-#: Models/Tiered_Cart_Discount.php:1536
-#: Models/Usage_Limits.php:308
+#: Models/Tiered_Cart_Discount.php:1542
+#: Models/Usage_Limits.php:492
+#: Models/Usage_Limits.php:535
 msgid "You are not allowed to do this"
 msgstr "Vous n’êtes pas autorisé à faire cela"
 
-#: Models/ACFW_Reports.php:416
-#: Models/ACFW_Reports.php:468
-#: Models/Order_Pay.php:193
+#: Models/ACFW_Reports.php:499
+#: Models/ACFW_Reports.php:552
+#: Models/Order_Pay.php:195
 msgid "You are not allowed to do this."
 msgstr "Vous n’êtes pas autorisé à faire cela."
 
@@ -1692,11 +1694,11 @@ msgstr "Votre panier est éligible à un code promo."
 msgid "Your current license for Advanced Coupons:"
 msgstr "Votre licence actuelle de Advanced Coupons:"
 
-#: Models/Cart_Conditions.php:541
+#: Models/Cart_Conditions.php:542
 msgid "Zone Region(s)"
 msgstr "Région(s) de la zone"
 
-#: Models/Script_Loader.php:137
+#: Models/Script_Loader.php:138
 msgid "« Previous"
 msgstr "« Précédent"
 
@@ -1936,26 +1938,26 @@ msgstr ""
 msgid "Enabling this option will ensure that only a single coupon belonging to the selected category can be applied to the cart, preventing multiple coupons of the same category from being added to the order."
 msgstr ""
 
-#: Models/Cart_Conditions.php:90
-#: Models/Cart_Conditions.php:473
+#: Models/Cart_Conditions.php:91
+#: Models/Cart_Conditions.php:474
 msgid "Cart Weight"
 msgstr ""
 
-#: Models/Cart_Conditions.php:100
+#: Models/Cart_Conditions.php:101
 msgid "Total Customer Spend on a certain product category"
 msgstr ""
 
-#: Models/Cart_Conditions.php:474
+#: Models/Cart_Conditions.php:475
 msgid "Total weight of cart items"
 msgstr ""
 
 #. translators: %s: Weight unit
-#: Models/Cart_Conditions.php:477
+#: Models/Cart_Conditions.php:478
 #, php-format
 msgid "Cart Weight (%s)"
 msgstr ""
 
-#: Models/Cart_Conditions.php:607
+#: Models/Cart_Conditions.php:608
 msgid "Spend"
 msgstr ""
 
@@ -2005,7 +2007,7 @@ msgid "Manifest file not found. Did you run the build script from package.json f
 msgstr ""
 
 #. Translators: %s: coupon code.
-#: Models/REST_API/Store_API_Extend_Endpoint.php:87
+#: Models/REST_API/Store_API_Extend_Endpoint.php:88
 #, php-format
 msgid "Coupon code \"%s\" has been applied to your cart."
 msgstr ""
@@ -2022,39 +2024,39 @@ msgstr ""
 msgid "Select the coupons that can be used with this coupon when the individual use option is enabled."
 msgstr ""
 
-#: Models/Cart_Conditions.php:649
+#: Models/Cart_Conditions.php:650
 msgid "Coupons Applied In Cart"
 msgstr ""
 
-#: Models/Cart_Conditions.php:650
+#: Models/Cart_Conditions.php:651
 msgid "Check if certain coupon(s) has been applied in the cart"
 msgstr ""
 
-#: Models/Cart_Conditions.php:651
+#: Models/Cart_Conditions.php:652
 msgid "Coupon(s)"
 msgstr ""
 
-#: Models/Cart_Conditions.php:653
+#: Models/Cart_Conditions.php:654
 msgid "Select coupon(s)..."
 msgstr ""
 
-#: Models/Cart_Conditions.php:655
+#: Models/Cart_Conditions.php:656
 msgid "AT LEAST"
 msgstr ""
 
-#: Models/Cart_Conditions.php:656
+#: Models/Cart_Conditions.php:657
 msgid "ALL"
 msgstr ""
 
-#: Models/Script_Loader.php:424
+#: Models/Script_Loader.php:425
 msgid "Check license status"
 msgstr ""
 
-#: Models/Script_Loader.php:425
+#: Models/Script_Loader.php:426
 msgid "Check the current status of your Advanced Coupons premium license."
 msgstr ""
 
-#: Models/Script_Loader.php:430
+#: Models/Script_Loader.php:431
 msgid "Check License Status"
 msgstr ""
 
@@ -2301,7 +2303,7 @@ msgstr ""
 msgid "Click here"
 msgstr ""
 
-#: Models/Cart_Conditions.php:580
+#: Models/Cart_Conditions.php:581
 msgid "Total Customer Spend on a Certain Product Category"
 msgstr ""
 
@@ -2315,24 +2317,24 @@ msgstr ""
 msgid "Login"
 msgstr ""
 
-#: Models/Edit_Coupon.php:360
+#: Models/Edit_Coupon.php:394
 msgid "Product attributes"
 msgstr ""
 
-#: Models/Edit_Coupon.php:361
-#: Models/Edit_Coupon.php:384
+#: Models/Edit_Coupon.php:395
+#: Models/Edit_Coupon.php:418
 msgid "Search product attributes&hellip;"
 msgstr ""
 
-#: Models/Edit_Coupon.php:362
+#: Models/Edit_Coupon.php:396
 msgid "Search and select product attributes that are eligible to only use this coupon."
 msgstr ""
 
-#: Models/Edit_Coupon.php:383
+#: Models/Edit_Coupon.php:417
 msgid "Exclude product attributes"
 msgstr ""
 
-#: Models/Edit_Coupon.php:385
+#: Models/Edit_Coupon.php:419
 msgid "Search and select product attributes that will be excluded from using this coupon."
 msgstr ""
 
@@ -2393,7 +2395,7 @@ msgid "Processing"
 msgstr ""
 
 #: Models/Module_Settings.php:357
-#: Models/Script_Loader.php:636
+#: Models/Script_Loader.php:726
 msgid "Completed"
 msgstr ""
 
@@ -2417,13 +2419,13 @@ msgstr ""
 msgid "Revoked cashback"
 msgstr ""
 
-#: Models/Cart_Conditions.php:593
+#: Models/Cart_Conditions.php:594
 msgid "No. of orders"
 msgstr ""
 
-#: Models/Cart_Conditions.php:597
-#: Models/Cart_Conditions.php:691
-#: Models/Script_Loader.php:179
+#: Models/Cart_Conditions.php:598
+#: Models/Cart_Conditions.php:692
+#: Models/Script_Loader.php:180
 msgid "Categories"
 msgstr ""
 
@@ -2440,23 +2442,23 @@ msgstr ""
 msgid "The maximum store credits redeemable amount is already applied."
 msgstr ""
 
-#: Models/Cart_Conditions.php:102
-#: Models/Cart_Conditions.php:671
+#: Models/Cart_Conditions.php:103
+#: Models/Cart_Conditions.php:672
 msgid "Cart Total"
 msgstr ""
 
-#: Models/Cart_Conditions.php:672
+#: Models/Cart_Conditions.php:673
 msgid "After any price modifications"
 msgstr ""
 
 #. Translators: %s: Currency symbol.
-#: Models/Cart_Conditions.php:674
+#: Models/Cart_Conditions.php:675
 #, php-format
 msgid "Cart total (%s)"
 msgstr ""
 
-#: Models/Cart_Conditions.php:675
-#: Models/Cart_Conditions.php:684
+#: Models/Cart_Conditions.php:676
+#: Models/Cart_Conditions.php:685
 msgid "Include Tax?"
 msgstr ""
 
@@ -2472,8 +2474,8 @@ msgstr ""
 msgid "You are not allowed to use this coupon with your email address."
 msgstr ""
 
-#: Models/Cart_Conditions.php:663
-#: Models/Script_Loader.php:165
+#: Models/Cart_Conditions.php:664
+#: Models/Script_Loader.php:166
 msgid "CONTAINS"
 msgstr ""
 
@@ -2529,7 +2531,7 @@ msgstr ""
 msgid "Read The Getting Started Guide →"
 msgstr ""
 
-#: Models/Script_Loader.php:173
+#: Models/Script_Loader.php:174
 msgid "\"Same Products\" GET type is not compatible with \"Specific Products\" BUY type. Please select a different combination."
 msgstr ""
 
@@ -2579,35 +2581,35 @@ msgstr ""
 msgid "Pay with store credits?"
 msgstr ""
 
-#: Models/Order_Pay.php:184
+#: Models/Order_Pay.php:186
 msgid "You must be logged in to apply store credits."
 msgstr ""
 
-#: Models/Order_Pay.php:204
-#: Models/Order_Pay.php:213
+#: Models/Order_Pay.php:206
+#: Models/Order_Pay.php:215
 msgid "Invalid order."
 msgstr ""
 
-#: Models/Order_Pay.php:222
+#: Models/Order_Pay.php:224
 msgid "This order does not need payment."
 msgstr ""
 
-#: Models/Order_Pay.php:231
-#: Models/Order_Pay.php:235
+#: Models/Order_Pay.php:233
+#: Models/Order_Pay.php:237
 msgid "Store credit has been removed."
 msgstr ""
 
-#: Models/Order_Pay.php:248
+#: Models/Order_Pay.php:250
 msgid "The provided amount is invalid or the store credits balance is insufficient."
 msgstr ""
 
-#: Models/Order_Pay.php:277
+#: Models/Order_Pay.php:293
 msgid "The store credits amount is invalid."
 msgstr ""
 
-#: Models/Order_Pay.php:317
-#: Models/Order_Pay.php:323
-#: Models/Order_Pay.php:328
+#: Models/Order_Pay.php:333
+#: Models/Order_Pay.php:339
+#: Models/Order_Pay.php:344
 msgid "Store credit was applied successfully."
 msgstr ""
 
@@ -2652,11 +2654,11 @@ msgstr ""
 msgid "Template deleted successfully."
 msgstr ""
 
-#: Models/Script_Loader.php:258
+#: Models/Script_Loader.php:259
 msgid "Please enter a valid price"
 msgstr ""
 
-#: Models/Script_Loader.php:259
+#: Models/Script_Loader.php:260
 msgid "An error occurred. Please refresh the page and try again."
 msgstr ""
 
@@ -2700,437 +2702,433 @@ msgstr ""
 msgid "When checked, shipping costs will be overridden based on the settings below when this coupon is applied."
 msgstr ""
 
-#: Models/REST_API/API_Bulk_Adjust.php:125
+#: Models/REST_API/API_Bulk_Adjust.php:135
 msgid "Sorry, you are not allowed to access this resource."
 msgstr ""
 
-#: Models/REST_API/API_Bulk_Adjust.php:195
+#: Models/REST_API/API_Bulk_Adjust.php:205
 msgid "The filters matched too many users to process in a single bulk operation. Please narrow your filters and try again."
 msgstr ""
 
-#: Models/REST_API/API_Bulk_Adjust.php:203
-#: Models/Store_Credits/CLI/Bulk_Adjust_Command.php:366
+#: Models/REST_API/API_Bulk_Adjust.php:213
+#: Models/Store_Credits/CLI/Bulk_Adjust_Command.php:367
 msgid "No users matched the provided filters."
 msgstr ""
 
-#: Models/REST_API/API_Bulk_Adjust.php:216
+#: Models/REST_API/API_Bulk_Adjust.php:226
 msgid "Bulk store credit adjustment has been scheduled."
 msgstr ""
 
-#: Models/REST_API/API_Bulk_Adjust.php:261
+#: Models/REST_API/API_Bulk_Adjust.php:271
 msgid "The filters matched too many users to preview at once. Please narrow your filters and try again."
 msgstr ""
 
-#: Models/REST_API/API_Bulk_Adjust.php:310
+#: Models/REST_API/API_Bulk_Adjust.php:320
 msgid "Bulk adjustment preview generated."
 msgstr ""
 
-#: Models/REST_API/API_Bulk_Adjust.php:342
+#: Models/REST_API/API_Bulk_Adjust.php:352
 msgid "Adjustment configuration is required."
 msgstr ""
 
-#: Models/REST_API/API_Bulk_Adjust.php:360
+#: Models/REST_API/API_Bulk_Adjust.php:370
 msgid "Operation type must be one of \"adjust\", \"reset\", or \"delete\"."
 msgstr ""
 
-#: Models/REST_API/API_Bulk_Adjust.php:389
+#: Models/REST_API/API_Bulk_Adjust.php:399
 msgid "Adjustment type must be \"increase\" or \"decrease\"."
 msgstr ""
 
-#: Models/REST_API/API_Bulk_Adjust.php:398
-#: Models/Store_Credits/CLI/Bulk_Adjust_Command.php:244
+#: Models/REST_API/API_Bulk_Adjust.php:408
+#: Models/Store_Credits/CLI/Bulk_Adjust_Command.php:245
 msgid "Adjustment amount must be greater than zero."
 msgstr ""
 
-#: Models/REST_API/API_Bulk_Adjust.php:407
+#: Models/REST_API/API_Bulk_Adjust.php:417
 msgid "Adjustment amount mode must be \"fixed\" or \"percentage\"."
 msgstr ""
 
-#: Models/REST_API/API_Bulk_Adjust.php:417
-#: Models/Store_Credits/CLI/Bulk_Adjust_Command.php:253
+#: Models/REST_API/API_Bulk_Adjust.php:427
+#: Models/Store_Credits/CLI/Bulk_Adjust_Command.php:254
 msgid "Percentage amount is out of range."
 msgstr ""
 
-#: Models/REST_API/API_Bulk_Adjust.php:452
+#: Models/REST_API/API_Bulk_Adjust.php:462
 msgid "Filters must be provided as an object."
 msgstr ""
 
-#: Models/REST_API/API_Bulk_Adjust.php:504
+#: Models/REST_API/API_Bulk_Adjust.php:514
 msgid "At least one filter or user must be specified."
 msgstr ""
 
-#: Models/REST_API/API_Bulk_Adjust.php:609
+#: Models/REST_API/API_Bulk_Adjust.php:619
 msgid "Bulk adjustment status retrieved."
 msgstr ""
 
-#: Models/REST_API/API_Bulk_Adjust.php:633
+#: Models/REST_API/API_Bulk_Adjust.php:643
 msgid "Cannot dismiss an in-progress operation."
 msgstr ""
 
-#: Models/REST_API/API_Bulk_Adjust.php:642
+#: Models/REST_API/API_Bulk_Adjust.php:652
 msgid "Bulk adjustment record dismissed."
 msgstr ""
 
-#: Models/REST_API/API_Bulk_Adjust.php:679
+#: Models/REST_API/API_Bulk_Adjust.php:689
 msgid "The filters matched too many users to export at once. Please narrow your filters and try again."
 msgstr ""
 
-#: Models/REST_API/API_Bulk_Adjust.php:685
-#: Models/Script_Loader.php:647
+#: Models/REST_API/API_Bulk_Adjust.php:695
+#: Models/Script_Loader.php:739
 msgid "User ID"
 msgstr ""
 
-#: Models/REST_API/API_Bulk_Adjust.php:686
-#: Models/Script_Loader.php:521
-#: Models/Script_Loader.php:648
+#: Models/REST_API/API_Bulk_Adjust.php:696
+#: Models/Script_Loader.php:570
+#: Models/Script_Loader.php:740
 msgid "Email"
 msgstr ""
 
-#: Models/REST_API/API_Bulk_Adjust.php:687
-#: Models/Script_Loader.php:649
+#: Models/REST_API/API_Bulk_Adjust.php:697
+#: Models/Script_Loader.php:741
 msgid "Display Name"
 msgstr ""
 
-#: Models/REST_API/API_Bulk_Adjust.php:688
-#: Models/Script_Loader.php:522
-#: Models/Script_Loader.php:650
+#: Models/REST_API/API_Bulk_Adjust.php:698
+#: Models/Script_Loader.php:571
+#: Models/Script_Loader.php:742
 msgid "Current Balance"
 msgstr ""
 
-#: Models/REST_API/API_Bulk_Adjust.php:689
-#: Models/Script_Loader.php:651
+#: Models/REST_API/API_Bulk_Adjust.php:699
+#: Models/Script_Loader.php:743
 msgid "Registered At"
 msgstr ""
 
-#: Models/REST_API/API_Bulk_Adjust.php:722
+#: Models/REST_API/API_Bulk_Adjust.php:732
 msgid "Bulk adjustment export generated."
 msgstr ""
 
-#: Models/Script_Loader.php:456
+#: Models/Script_Loader.php:458
 msgid "From"
 msgstr ""
 
-#: Models/Script_Loader.php:457
+#: Models/Script_Loader.php:459
 msgid "To"
 msgstr ""
 
-#: Models/Script_Loader.php:492
+#: Models/Script_Loader.php:537
 msgid "Filter Users"
 msgstr ""
 
-#: Models/Script_Loader.php:493
+#: Models/Script_Loader.php:538
 msgid "Set the criteria to find users whose store credit balances you want to adjust."
 msgstr ""
 
-#: Models/Script_Loader.php:494
+#: Models/Script_Loader.php:539
 msgid "User Roles"
 msgstr ""
 
-#: Models/Script_Loader.php:495
+#: Models/Script_Loader.php:540
 msgid "Select roles..."
 msgstr ""
 
-#: Models/Script_Loader.php:496
+#: Models/Script_Loader.php:541
 msgid "Balance"
 msgstr ""
 
-#: Models/Script_Loader.php:497
+#: Models/Script_Loader.php:542
 msgid "Min"
 msgstr ""
 
-#: Models/Script_Loader.php:498
+#: Models/Script_Loader.php:543
 msgid "Max"
 msgstr ""
 
-#: Models/Script_Loader.php:499
+#: Models/Script_Loader.php:544
 msgid "Registered"
 msgstr ""
 
-#: Models/Script_Loader.php:500
+#: Models/Script_Loader.php:545
 msgid "Last Order"
 msgstr ""
 
-#: Models/Script_Loader.php:503
+#: Models/Script_Loader.php:548
 msgid "Include Users"
 msgstr ""
 
-#: Models/Script_Loader.php:504
+#: Models/Script_Loader.php:549
 msgid "Exclude Users"
 msgstr ""
 
-#: Models/Script_Loader.php:505
+#: Models/Script_Loader.php:550
 msgid "Search by name or email..."
 msgstr ""
 
-#: Models/Script_Loader.php:507
+#: Models/Script_Loader.php:556
 msgid "Preview Users"
 msgstr ""
 
-#: Models/Script_Loader.php:509
+#: Models/Script_Loader.php:558
 msgid "Reset Filters"
 msgstr ""
 
 #. translators: %s: number of users matched.
-#: Models/Script_Loader.php:516
+#: Models/Script_Loader.php:565
 #, php-format
 msgid "%s users matched"
 msgstr ""
 
-#: Models/Script_Loader.php:517
+#: Models/Script_Loader.php:566
 msgid "No users matched the selected filters."
 msgstr ""
 
-#: Models/Script_Loader.php:519
+#: Models/Script_Loader.php:568
 msgid "Set your filters and click \"Preview Users\" to see the matched customers."
 msgstr ""
 
-#: Models/Script_Loader.php:520
+#: Models/Script_Loader.php:569
 msgid "Name"
 msgstr ""
 
-#: Models/Script_Loader.php:523
+#: Models/Script_Loader.php:572
 msgid "Role"
 msgstr ""
 
-#: Models/Script_Loader.php:524
+#: Models/Script_Loader.php:573
 msgid "Adjustment Amount"
 msgstr ""
 
-#: Models/Script_Loader.php:525
+#: Models/Script_Loader.php:574
 msgid "New Balance"
 msgstr ""
 
-#: Models/Script_Loader.php:528
+#: Models/Script_Loader.php:577
 msgid "Configure Adjustment"
 msgstr ""
 
-#: Models/Script_Loader.php:529
+#: Models/Script_Loader.php:585
 msgid "Adjustment Type"
 msgstr ""
 
-#: Models/Script_Loader.php:530
+#: Models/Script_Loader.php:586
 msgid "Increase"
 msgstr ""
 
-#: Models/Script_Loader.php:531
+#: Models/Script_Loader.php:587
 msgid "Decrease"
 msgstr ""
 
-#: Models/Script_Loader.php:532
+#: Models/Script_Loader.php:588
 msgid "Amount Mode"
 msgstr ""
 
-#: Models/Script_Loader.php:533
+#: Models/Script_Loader.php:589
 msgid "Fixed"
 msgstr ""
 
-#: Models/Script_Loader.php:534
+#: Models/Script_Loader.php:590
 msgid "Percentage"
 msgstr ""
 
-#: Models/Script_Loader.php:535
+#: Models/Script_Loader.php:591
 msgid "Amount"
 msgstr ""
 
-#: Models/Script_Loader.php:545
+#: Models/Script_Loader.php:608
 msgid "Note"
 msgstr ""
 
-#: Models/Script_Loader.php:546
+#: Models/Script_Loader.php:609
 msgid "e.g. Q2 loyalty bonus"
 msgstr ""
 
-#: Models/Script_Loader.php:547
+#: Models/Script_Loader.php:618
 msgid "Send email to users"
 msgstr ""
 
-#: Models/Script_Loader.php:550
-#: Models/Script_Loader.php:568
+#: Models/Script_Loader.php:637
+#: Models/Script_Loader.php:655
 msgid "Operation"
 msgstr ""
 
-#: Models/Script_Loader.php:554
+#: Models/Script_Loader.php:641
 msgid "Adjust"
 msgstr ""
 
-#: Models/Script_Loader.php:555
+#: Models/Script_Loader.php:642
 msgid "Reset to Zero"
 msgstr ""
 
-#: Models/Script_Loader.php:556
+#: Models/Script_Loader.php:643
 msgid "Delete All Entries"
 msgstr ""
 
-#: Models/Script_Loader.php:559
+#: Models/Script_Loader.php:646
 msgid "Increase or decrease balances by a fixed or percentage amount."
 msgstr ""
 
-#: Models/Script_Loader.php:560
+#: Models/Script_Loader.php:647
 msgid "Set balance to zero, keep history."
 msgstr ""
 
-#: Models/Script_Loader.php:561
+#: Models/Script_Loader.php:648
 msgid "Remove all entries for matched users — history will be lost."
 msgstr ""
 
-#: Models/Script_Loader.php:565
+#: Models/Script_Loader.php:652
 msgid "Confirm Bulk Adjustment"
 msgstr ""
 
-#: Models/Script_Loader.php:566
+#: Models/Script_Loader.php:653
 msgid "Users affected"
 msgstr ""
 
-#: Models/Script_Loader.php:567
+#: Models/Script_Loader.php:654
 msgid "Adjustment"
 msgstr ""
 
 #. translators: 1: increase/decrease, 2: formatted amount, 3: fixed/percentage
-#: Models/Script_Loader.php:570
+#: Models/Script_Loader.php:657
 #, php-format
 msgid "%1$s %2$s (%3$s)"
 msgstr ""
 
-#: Models/Script_Loader.php:571
-msgid "Total credits"
-msgstr ""
-
-#: Models/Script_Loader.php:572
+#: Models/Script_Loader.php:662
 msgid "Email notify"
 msgstr ""
 
-#: Models/Script_Loader.php:574
+#: Models/Script_Loader.php:664
 msgid "No"
 msgstr ""
 
-#: Models/Script_Loader.php:575
+#: Models/Script_Loader.php:665
 msgid "Confirm"
 msgstr ""
 
-#: Models/Script_Loader.php:586
+#: Models/Script_Loader.php:676
 msgid "This will set every matched user's store credit balance to zero. The ledger history is preserved, but the operation cannot be reversed."
 msgstr ""
 
-#: Models/Script_Loader.php:587
+#: Models/Script_Loader.php:677
 msgid "This will permanently delete every store credit entry for the matched users. Both the balance and the full ledger history will be wiped, and the operation cannot be reversed."
 msgstr ""
 
-#: Models/Script_Loader.php:606
+#: Models/Script_Loader.php:696
 msgid "Bulk Adjustment Queued"
 msgstr ""
 
-#: Models/Script_Loader.php:607
+#: Models/Script_Loader.php:697
 msgid "Bulk Adjustment In Progress"
 msgstr ""
 
-#: Models/Script_Loader.php:608
+#: Models/Script_Loader.php:698
 msgid "Bulk Adjustment Completed"
 msgstr ""
 
-#: Models/Script_Loader.php:609
+#: Models/Script_Loader.php:699
 msgid "Bulk Adjustment Failed"
 msgstr ""
 
-#: Models/Script_Loader.php:610
+#: Models/Script_Loader.php:700
 msgid "Progress"
 msgstr ""
 
 #. translators: 1: processed count, 2: total count.
-#: Models/Script_Loader.php:612
+#: Models/Script_Loader.php:702
 #, php-format
 msgid "%1$s / %2$s"
 msgstr ""
 
 #. translators: 1: processed count, 2: total count.
-#: Models/Script_Loader.php:614
+#: Models/Script_Loader.php:704
 #, php-format
 msgid "%1$s of %2$s users processed"
 msgstr ""
 
-#: Models/Script_Loader.php:616
+#: Models/Script_Loader.php:706
 msgid "Started"
 msgstr ""
 
-#: Models/Script_Loader.php:617
-#: Models/Script_Loader.php:637
+#: Models/Script_Loader.php:707
+#: Models/Script_Loader.php:727
 msgid "Failed"
 msgstr ""
 
-#: Models/Script_Loader.php:618
+#: Models/Script_Loader.php:708
 msgid "The bulk adjustment did not finish successfully. Some users may not have been processed."
 msgstr ""
 
-#: Models/Script_Loader.php:619
+#: Models/Script_Loader.php:709
 msgid "You can navigate away and return later."
 msgstr ""
 
-#: Models/Script_Loader.php:620
+#: Models/Script_Loader.php:710
 msgid "Start New Adjustment"
 msgstr ""
 
-#: Models/Script_Loader.php:623
+#: Models/Script_Loader.php:713
 msgid "Status refresh failed:"
 msgstr ""
 
-#: Models/Script_Loader.php:624
+#: Models/Script_Loader.php:714
 msgid "Could not verify whether a bulk operation is already running."
 msgstr ""
 
-#: Models/Script_Loader.php:625
+#: Models/Script_Loader.php:715
 msgid "Retry"
 msgstr ""
 
-#: Models/Script_Loader.php:626
+#: Models/Script_Loader.php:716
 msgid "Could not dismiss the completed operation. Please try again."
 msgstr ""
 
-#: Models/Script_Loader.php:634
+#: Models/Script_Loader.php:724
 msgid "Queued"
 msgstr ""
 
-#: Models/Script_Loader.php:635
+#: Models/Script_Loader.php:725
 msgid "In Progress"
 msgstr ""
 
-#: Models/Script_Loader.php:638
+#: Models/Script_Loader.php:728
 msgid "Idle"
 msgstr ""
 
-#: Models/Script_Loader.php:643
+#: Models/Script_Loader.php:735
 msgid "Failed to export users. Please try again."
 msgstr ""
 
-#: Models/Script_Loader.php:644
+#: Models/Script_Loader.php:736
 msgid "Too many users matched to export at once. Please narrow your filters and try again."
 msgstr ""
 
-#: Models/Script_Loader.php:645
+#: Models/Script_Loader.php:737
 msgid "store-credits-users"
 msgstr ""
 
-#: Models/Script_Loader.php:655
+#: Models/Script_Loader.php:747
 msgid "Failed to load preview. Please try again."
 msgstr ""
 
-#: Models/Script_Loader.php:656
+#: Models/Script_Loader.php:748
 msgid "Min balance cannot be greater than Max balance."
 msgstr ""
 
 #. translators: 1: From-date label, 2: To-date label.
-#: Models/Script_Loader.php:659
+#: Models/Script_Loader.php:751
 #, php-format
 msgid "%1$s date cannot be after %2$s date."
 msgstr ""
 
-#: Models/Script_Loader.php:663
+#: Models/Script_Loader.php:755
 msgid "Failed to schedule the bulk adjustment. Please try again."
 msgstr ""
 
-#: Models/Script_Loader.php:664
+#: Models/Script_Loader.php:756
 msgid "Please enter a valid amount greater than zero."
 msgstr ""
 
-#: Models/Script_Loader.php:667
+#: Models/Script_Loader.php:759
 msgid "Bulk adjustment scheduled successfully."
 msgstr ""
 
@@ -3161,86 +3159,86 @@ msgstr ""
 msgid "Bulk Reset"
 msgstr ""
 
-#: Models/Store_Credits/CLI/Bulk_Adjust_Command.php:221
+#: Models/Store_Credits/CLI/Bulk_Adjust_Command.php:222
 msgid "Invalid --type. Must be one of: increase, decrease, reset, delete."
 msgstr ""
 
-#: Models/Store_Credits/CLI/Bulk_Adjust_Command.php:249
+#: Models/Store_Credits/CLI/Bulk_Adjust_Command.php:250
 msgid "Invalid --amount-mode. Must be \"fixed\" or \"percentage\"."
 msgstr ""
 
 #. translators: 1: flag name (e.g. registered-after), 2: invalid value supplied.
-#: Models/Store_Credits/CLI/Bulk_Adjust_Command.php:296
+#: Models/Store_Credits/CLI/Bulk_Adjust_Command.php:297
 #, php-format
 msgid "Invalid --%1$s value: %2$s. Expected YYYY-MM-DD."
 msgstr ""
 
-#: Models/Store_Credits/CLI/Bulk_Adjust_Command.php:324
+#: Models/Store_Credits/CLI/Bulk_Adjust_Command.php:325
 msgid "At least one filter (role/balance/date/include) must be specified."
 msgstr ""
 
-#: Models/Store_Credits/CLI/Bulk_Adjust_Command.php:344
+#: Models/Store_Credits/CLI/Bulk_Adjust_Command.php:345
 msgid "No administrator user found to attribute the operation to."
 msgstr ""
 
-#: Models/Store_Credits/CLI/Bulk_Adjust_Command.php:362
+#: Models/Store_Credits/CLI/Bulk_Adjust_Command.php:363
 msgid "The matched user count exceeds the bulk-adjust safety cap. A third-party filter may be clamping the cap below the CLI limit."
 msgstr ""
 
-#: Models/Store_Credits/CLI/Bulk_Adjust_Command.php:376
+#: Models/Store_Credits/CLI/Bulk_Adjust_Command.php:377
 msgid "WARNING: Delete is irreversible — every store credit entry for the matched users will be permanently removed."
 msgstr ""
 
 #. translators: 1: operation type (increase/decrease/reset/delete), 2: number of matched users.
-#: Models/Store_Credits/CLI/Bulk_Adjust_Command.php:381
+#: Models/Store_Credits/CLI/Bulk_Adjust_Command.php:382
 #, php-format
 msgid "Apply %1$s to %2$d users?"
 msgstr ""
 
 #. translators: 1: number of users processed, 2: total amount zeroed (formatted currency), 3: elapsed seconds.
-#: Models/Store_Credits/CLI/Bulk_Adjust_Command.php:492
+#: Models/Store_Credits/CLI/Bulk_Adjust_Command.php:493
 #, php-format
 msgid "Done! %1$d users processed. Total: %2$s zeroed in %3$.2f seconds."
 msgstr ""
 
 #. translators: 1: number of users processed, 2: elapsed seconds.
-#: Models/Store_Credits/CLI/Bulk_Adjust_Command.php:503
+#: Models/Store_Credits/CLI/Bulk_Adjust_Command.php:504
 #, php-format
 msgid "Done! %1$d users processed in %2$.2f seconds. Total entries deleted."
 msgstr ""
 
 #. translators: 1: number of users processed, 2: total amount decreased (formatted currency), 3: elapsed seconds.
-#: Models/Store_Credits/CLI/Bulk_Adjust_Command.php:512
+#: Models/Store_Credits/CLI/Bulk_Adjust_Command.php:513
 #, php-format
 msgid "Done! %1$d users processed. Total: %2$s decreased in %3$.2f seconds."
 msgstr ""
 
 #. translators: 1: number of users processed, 2: total amount increased (formatted currency), 3: elapsed seconds.
-#: Models/Store_Credits/CLI/Bulk_Adjust_Command.php:514
+#: Models/Store_Credits/CLI/Bulk_Adjust_Command.php:515
 #, php-format
 msgid "Done! %1$d users processed. Total: %2$s increased in %3$.2f seconds."
 msgstr ""
 
 #. translators: %d: number of users for which the adjustment failed.
-#: Models/Store_Credits/CLI/Bulk_Adjust_Command.php:531
+#: Models/Store_Credits/CLI/Bulk_Adjust_Command.php:532
 #, php-format
 msgid "%d users failed."
 msgstr ""
 
 #. translators: 1: number of rows shown, 2: total number of matched users.
-#: Models/Store_Credits/CLI/Bulk_Adjust_Command.php:617
+#: Models/Store_Credits/CLI/Bulk_Adjust_Command.php:618
 #, php-format
 msgid "%1$d rows shown; %2$d total matched."
 msgstr ""
 
 #. translators: %d: number of users matched by the delete dry-run.
-#: Models/Store_Credits/CLI/Bulk_Adjust_Command.php:628
+#: Models/Store_Credits/CLI/Bulk_Adjust_Command.php:629
 #, php-format
 msgid "%d users matched. All store credit entries would be deleted."
 msgstr ""
 
 #. translators: 1: number of users matched, 2: total adjustment amount (formatted currency).
-#: Models/Store_Credits/CLI/Bulk_Adjust_Command.php:636
+#: Models/Store_Credits/CLI/Bulk_Adjust_Command.php:637
 #, php-format
 msgid "%1$d users matched. Total adjustment: %2$s"
 msgstr ""
@@ -3381,34 +3379,34 @@ msgstr ""
 msgid "Product Brands"
 msgstr ""
 
-#: Models/Cart_Conditions.php:103
-#: Models/Cart_Conditions.php:680
+#: Models/Cart_Conditions.php:104
+#: Models/Cart_Conditions.php:681
 msgid "Category Subtotal"
 msgstr ""
 
-#: Models/Cart_Conditions.php:681
+#: Models/Cart_Conditions.php:682
 msgid "Subtotal of cart items in the selected categories only (before discounts)"
 msgstr ""
 
 #. Translators: %s: Currency symbol.
-#: Models/Cart_Conditions.php:683
+#: Models/Cart_Conditions.php:684
 #, php-format
 msgid "Subtotal (%s)"
 msgstr ""
 
-#: Models/Cart_Conditions.php:685
+#: Models/Cart_Conditions.php:686
 msgid "Mode"
 msgstr ""
 
-#: Models/Cart_Conditions.php:687
+#: Models/Cart_Conditions.php:688
 msgid "Include"
 msgstr ""
 
-#: Models/Cart_Conditions.php:688
+#: Models/Cart_Conditions.php:689
 msgid "Exclude"
 msgstr ""
 
-#: Models/Cart_Conditions.php:692
+#: Models/Cart_Conditions.php:693
 msgid "Select product categories"
 msgstr ""
 
@@ -3456,49 +3454,49 @@ msgstr ""
 msgid "Coupon amount — keep the shipping cost unchanged and apply the discount to the coupon total."
 msgstr ""
 
-#: Models/Script_Loader.php:506
+#: Models/Script_Loader.php:551
 msgid "Users must match all of the filters you set."
 msgstr ""
 
-#: Models/Script_Loader.php:508
+#: Models/Script_Loader.php:557
 msgid "Set at least one filter or user to preview."
 msgstr ""
 
-#: Models/Script_Loader.php:510
+#: Models/Script_Loader.php:559
 msgid "Clear all filters?"
 msgstr ""
 
-#: Models/Script_Loader.php:511
+#: Models/Script_Loader.php:560
 msgid "Reset"
 msgstr ""
 
-#: Models/Script_Loader.php:518
+#: Models/Script_Loader.php:567
 msgid "Try loosening or removing some filters."
 msgstr ""
 
-#: Models/Script_Loader.php:538
+#: Models/Script_Loader.php:601
 msgid "Projected impact"
 msgstr ""
 
-#: Models/Script_Loader.php:539
+#: Models/Script_Loader.php:602
 msgid "Users matched"
 msgstr ""
 
-#: Models/Script_Loader.php:540
+#: Models/Script_Loader.php:603
 msgid "Projected total"
 msgstr ""
 
-#: Models/Script_Loader.php:541
+#: Models/Script_Loader.php:604
 msgid "Sample new balance"
 msgstr ""
 
 #. translators: 1: current balance, 2: projected new balance.
-#: Models/Script_Loader.php:543
+#: Models/Script_Loader.php:606
 #, php-format
 msgid "%1$s → %2$s"
 msgstr ""
 
-#: Models/Script_Loader.php:544
+#: Models/Script_Loader.php:607
 msgid "Updating preview…"
 msgstr ""
 
@@ -3514,43 +3512,43 @@ msgstr ""
 msgid "Products added with %1$sNo discount%2$s are not attached to the coupon, so they won't be automatically removed, quantity-locked, or recalculated when the coupon's conditions change. To have an added product behave as a coupon-attached free gift, use %3$sPercentage discount%4$s set to 0%% instead."
 msgstr ""
 
-#: Models/Cart_Conditions.php:658
+#: Models/Cart_Conditions.php:659
 msgid "Match type"
 msgstr ""
 
-#: Models/Cart_Conditions.php:660
+#: Models/Cart_Conditions.php:661
 msgid "EXACT"
 msgstr ""
 
-#: Models/Cart_Conditions.php:661
+#: Models/Cart_Conditions.php:662
 msgid "STARTS WITH"
 msgstr ""
 
-#: Models/Cart_Conditions.php:662
+#: Models/Cart_Conditions.php:663
 msgid "ENDS WITH"
 msgstr ""
 
-#: Models/Cart_Conditions.php:665
+#: Models/Cart_Conditions.php:666
 msgid "Pattern(s)"
 msgstr ""
 
-#: Models/Cart_Conditions.php:666
+#: Models/Cart_Conditions.php:667
 msgid "Enter comma-separated text, e.g. black-friday, summer"
 msgstr ""
 
 #. Translators: %1$s: Formatting tag start. %2$s: Formatting tag end.
-#: Models/Edit_Coupon.php:478
+#: Models/Edit_Coupon.php:512
 #, php-format
 msgid "%1$sNote:%2$s this coupon won't be auto applied when \"Virtual coupons\" is enabled, or when \"Usage limit per user\" is set and the shopper is not logged in. A coupon restricted by \"Allowed emails\" is auto applied once the customer's email is known — a logged-in customer, or a guest who has entered their email on the block-based checkout."
 msgstr ""
 
-#: Models/Product_Discount_Rules.php:109
-#: Models/Product_Discount_Rules.php:147
+#: Models/Product_Discount_Rules.php:121
+#: Models/Product_Discount_Rules.php:159
 msgid "Product Discount Rules"
 msgstr ""
 
 #. translators: %d: number of discarded discount rules.
-#: Models/Product_Discount_Rules.php:810
+#: Models/Product_Discount_Rules.php:1178
 #, php-format
 msgid "%d incomplete rule was discarded."
 msgid_plural "%d incomplete rules were discarded."
@@ -3558,187 +3556,187 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of discount rules whose percentage was capped at 100.
-#: Models/Product_Discount_Rules.php:823
+#: Models/Product_Discount_Rules.php:1191
 #, php-format
 msgid "The percentage of %d rule was capped at 100."
 msgid_plural "The percentage of %d rules was capped at 100."
 msgstr[0] ""
 msgstr[1] ""
 
-#: Models/Product_Discount_Rules.php:902
+#: Models/Product_Discount_Rules.php:1270
 msgid "Discount rules have been saved successfully!"
 msgstr ""
 
-#: Models/Product_Discount_Rules.php:909
-#: Models/Script_Loader.php:193
+#: Models/Product_Discount_Rules.php:1277
+#: Models/Script_Loader.php:194
 msgid "Failed on saving the discount rules."
 msgstr ""
 
-#: Models/Product_Discount_Rules.php:933
+#: Models/Product_Discount_Rules.php:1301
 msgid "Discount rules have been cleared successfully!"
 msgstr ""
 
-#: Models/Product_Discount_Rules.php:938
+#: Models/Product_Discount_Rules.php:1306
 msgid "Failed on clearing the discount rules."
 msgstr ""
 
-#: Models/Script_Loader.php:177
+#: Models/Script_Loader.php:178
 #: views/coupons/view-coupon-discount-rules-data-panel.php:52
 msgid "No rules added"
 msgstr ""
 
-#: Models/Script_Loader.php:178
+#: Models/Script_Loader.php:179
 msgid "Products"
 msgstr ""
 
-#: Models/Script_Loader.php:180
+#: Models/Script_Loader.php:181
 msgid "Search for a product…"
 msgstr ""
 
-#: Models/Script_Loader.php:181
+#: Models/Script_Loader.php:182
 msgid "Search for a product category…"
 msgstr ""
 
-#: Models/Script_Loader.php:182
-#: Models/Script_Loader.php:199
+#: Models/Script_Loader.php:183
+#: Models/Script_Loader.php:200
 #: views/coupons/view-coupon-tier-discounts-data-panel.php:46
 msgid "Percent (%)"
 msgstr ""
 
 #. translators: %s: store currency symbol.
-#: Models/Script_Loader.php:184
-#: Models/Script_Loader.php:201
+#: Models/Script_Loader.php:185
+#: Models/Script_Loader.php:202
 #: views/coupons/view-coupon-tier-discounts-data-panel.php:40
 #, php-format
 msgid "Fixed (%s)"
 msgstr ""
 
-#: Models/Script_Loader.php:185
+#: Models/Script_Loader.php:186
 msgid "Remove rule"
 msgstr ""
 
-#: Models/Script_Loader.php:186
+#: Models/Script_Loader.php:187
 msgid "Drag to reorder the rule"
 msgstr ""
 
-#: Models/Script_Loader.php:187
+#: Models/Script_Loader.php:188
 msgid "Move rule up"
 msgstr ""
 
-#: Models/Script_Loader.php:188
+#: Models/Script_Loader.php:189
 msgid "Move rule down"
 msgstr ""
 
-#: Models/Script_Loader.php:190
+#: Models/Script_Loader.php:191
 msgid "Rule target type"
 msgstr ""
 
-#: Models/Script_Loader.php:191
+#: Models/Script_Loader.php:192
 msgid "Rule discount type"
 msgstr ""
 
-#: Models/Script_Loader.php:192
+#: Models/Script_Loader.php:193
 msgid "Rule discount value"
 msgstr ""
 
-#: Models/Script_Loader.php:198
+#: Models/Script_Loader.php:199
 #: views/coupons/view-coupon-tier-discounts-data-panel.php:70
 msgid "No tiers added"
 msgstr ""
 
-#: Models/Script_Loader.php:202
+#: Models/Script_Loader.php:203
 msgid "Remove tier"
 msgstr ""
 
-#: Models/Script_Loader.php:204
+#: Models/Script_Loader.php:205
 msgid "Tier spend threshold"
 msgstr ""
 
-#: Models/Script_Loader.php:205
+#: Models/Script_Loader.php:206
 msgid "Tier discount value"
 msgstr ""
 
-#: Models/Script_Loader.php:206
+#: Models/Script_Loader.php:207
 msgid "Two tiers cannot share the same spend threshold."
 msgstr ""
 
-#: Models/Script_Loader.php:207
+#: Models/Script_Loader.php:208
 msgid "Every tier needs a discount value greater than zero."
 msgstr ""
 
-#: Models/Script_Loader.php:208
+#: Models/Script_Loader.php:209
 msgid "Every tier needs a spend threshold of zero or more."
 msgstr ""
 
-#: Models/Script_Loader.php:209
-#: Models/Tiered_Cart_Discount.php:1578
+#: Models/Script_Loader.php:210
+#: Models/Tiered_Cart_Discount.php:1584
 msgid "Failed on saving the tier discounts."
 msgstr ""
 
-#: Models/Script_Loader.php:552
+#: Models/Script_Loader.php:639
 msgid "Destructive actions"
 msgstr ""
 
-#: Models/Script_Loader.php:578
+#: Models/Script_Loader.php:668
 msgid "Reset Balances"
 msgstr ""
 
-#: Models/Script_Loader.php:579
+#: Models/Script_Loader.php:669
 msgid "Delete Entries"
 msgstr ""
 
-#: Models/Script_Loader.php:582
+#: Models/Script_Loader.php:672
 msgctxt "bulk store credit delete confirmation phrase the user must type"
 msgid "DELETE"
 msgstr ""
 
 #. translators: %s: the word the user must type (e.g. DELETE).
-#: Models/Script_Loader.php:584
+#: Models/Script_Loader.php:674
 #, php-format
 msgid "Type %s to confirm"
 msgstr ""
 
-#: Models/Script_Loader.php:593
+#: Models/Script_Loader.php:683
 msgid "Find users"
 msgstr ""
 
-#: Models/Script_Loader.php:594
+#: Models/Script_Loader.php:684
 msgid "Filter & preview"
 msgstr ""
 
-#: Models/Script_Loader.php:595
+#: Models/Script_Loader.php:685
 msgid "Configure"
 msgstr ""
 
-#: Models/Script_Loader.php:596
+#: Models/Script_Loader.php:686
 msgid "Set the adjustment"
 msgstr ""
 
-#: Models/Script_Loader.php:597
+#: Models/Script_Loader.php:687
 msgid "Review & run"
 msgstr ""
 
-#: Models/Script_Loader.php:598
+#: Models/Script_Loader.php:688
 msgid "Confirm & apply"
 msgstr ""
 
-#: Models/Script_Loader.php:599
+#: Models/Script_Loader.php:689
 msgid "Next"
 msgstr ""
 
-#: Models/Script_Loader.php:600
+#: Models/Script_Loader.php:690
 msgid "Back"
 msgstr ""
 
-#: Models/Script_Loader.php:601
+#: Models/Script_Loader.php:691
 msgid "Preview at least one matching user to continue."
 msgstr ""
 
-#: Models/Script_Loader.php:602
+#: Models/Script_Loader.php:692
 msgid "How it works"
 msgstr ""
 
-#: Models/Script_Loader.php:603
+#: Models/Script_Loader.php:693
 msgid "Adjust store credit for many customers in three steps: (1) find users with filters, (2) configure the adjustment, (3) review and run. Nothing changes until you run it on the final step."
 msgstr ""
 
@@ -3771,7 +3769,7 @@ msgid "Spend %s or more"
 msgstr ""
 
 #. translators: %d: number of tiers dropped for repeating a spend threshold.
-#: Models/Tiered_Cart_Discount.php:1396
+#: Models/Tiered_Cart_Discount.php:1402
 #, php-format
 msgid "%d tier repeated a spend threshold and was discarded."
 msgid_plural "%d tiers repeated a spend threshold and were discarded."
@@ -3779,7 +3777,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of discarded tiers.
-#: Models/Tiered_Cart_Discount.php:1409
+#: Models/Tiered_Cart_Discount.php:1415
 #, php-format
 msgid "%d incomplete tier was discarded."
 msgid_plural "%d incomplete tiers were discarded."
@@ -3787,22 +3785,22 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of tiers whose percentage was capped at 100.
-#: Models/Tiered_Cart_Discount.php:1422
+#: Models/Tiered_Cart_Discount.php:1428
 #, php-format
 msgid "The percentage of %d tier was capped at 100."
 msgid_plural "The percentage of %d tiers was capped at 100."
 msgstr[0] ""
 msgstr[1] ""
 
-#: Models/Tiered_Cart_Discount.php:1570
+#: Models/Tiered_Cart_Discount.php:1576
 msgid "Tier discounts have been saved successfully!"
 msgstr ""
 
-#: Models/Tiered_Cart_Discount.php:1604
+#: Models/Tiered_Cart_Discount.php:1610
 msgid "Tier discounts have been cleared successfully!"
 msgstr ""
 
-#: Models/Tiered_Cart_Discount.php:1609
+#: Models/Tiered_Cart_Discount.php:1615
 msgid "Failed on clearing the tier discounts."
 msgstr ""
 
@@ -3875,3 +3873,181 @@ msgstr ""
 #: views/coupons/view-coupon-tier-discounts-data-panel.php:94
 msgid "Are you sure you want to remove all spend tiers from this coupon?"
 msgstr ""
+
+#: Models/Edit_Coupon.php:355
+msgid "Out of stock and backordered items in the cart will not receive a discount from this coupon."
+msgstr ""
+
+#: Models/Edit_Coupon.php:359
+msgid "Fixed cart discounts need WooCommerce 8.8.0 or newer to exclude these items. On older WooCommerce, the coupon is refused when every cart item is excluded."
+msgstr ""
+
+#: Models/Edit_Coupon.php:365
+msgid "Exclude out of stock items"
+msgstr ""
+
+#: Models/Edit_Coupon.php:658
+msgid "Reset usage for:"
+msgstr ""
+
+#: Models/Edit_Coupon.php:664
+msgid "Reset usage"
+msgstr ""
+
+#: Models/Edit_Coupon.php:669
+msgid "Search for a customer by name, username, or email address, then remove their usage of this coupon without affecting any other customer. Any pending usage held for that customer's in-progress orders is released as well."
+msgstr ""
+
+#: Models/Edit_Coupon.php:686
+msgid "Please search for and select a customer."
+msgstr ""
+
+#: Models/Edit_Coupon.php:690
+msgid "Are you sure you want to reset the coupon usage for this user? This cannot be undone."
+msgstr ""
+
+#: Models/Edit_Coupon.php:723
+msgid "Could not reset the usage. Please try again."
+msgstr ""
+
+#. Translators: 1: credit returned, 2: amount recorded on the order.
+#: Models/Order_Pay.php:466
+#, php-format
+msgid "Store credits: returned %1$s of the %2$s recorded on this order. The remainder had already been refunded."
+msgstr ""
+
+#. Translators: %s: amount recorded on the order.
+#: Models/Order_Pay.php:472
+#, php-format
+msgid "Store credits: returned nothing. The %s recorded on this order had already been refunded in full."
+msgstr ""
+
+#. translators: %s: maximum number of users a single preview or export can handle.
+#: Models/Script_Loader.php:555
+#, php-format
+msgid "Filters that match more than %s users cannot be previewed or exported. Narrow them first."
+msgstr ""
+
+#: Models/Script_Loader.php:582
+msgid "Configure Reset to Zero"
+msgstr ""
+
+#: Models/Script_Loader.php:583
+msgid "Configure Delete All Entries"
+msgstr ""
+
+#: Models/Script_Loader.php:595
+msgid "The same amount applies to every matched user."
+msgstr ""
+
+#. translators: %s: maximum percentage the amount field accepts.
+#: Models/Script_Loader.php:597
+#, php-format
+msgid "A percentage of each user's own balance, so the amount differs per user. The maximum is %s%%."
+msgstr ""
+
+#: Models/Script_Loader.php:598
+msgid "A decrease never goes below zero. Users with a smaller balance drop to zero instead."
+msgstr ""
+
+#: Models/Script_Loader.php:614
+msgid "The note is saved on each store credit entry. Customers see it only in the balance update email, and only if you send one below."
+msgstr ""
+
+#: Models/Script_Loader.php:615
+msgid "The note is saved on the zero-balance entry this writes. Customers do not see it."
+msgstr ""
+
+#: Models/Script_Loader.php:616
+msgid "The note is kept in the operation log only. Customers do not see it."
+msgstr ""
+
+#. translators: 1: name of the WooCommerce email, 2: number of matched users.
+#: Models/Script_Loader.php:624
+#, php-format
+msgid "Sends the \"%1$s\" email, at most one message to each of the %2$s matched users."
+msgstr ""
+
+#. translators: %s: number of matched users.
+#: Models/Script_Loader.php:626
+#, php-format
+msgid "Sends the store credit email, at most one message to each of the %s matched users."
+msgstr ""
+
+#: Models/Script_Loader.php:627
+msgid "That email is turned off in WooCommerce, so no message goes out until you turn it on."
+msgstr ""
+
+#: Models/Script_Loader.php:628
+msgid "Edit the email template"
+msgstr ""
+
+#: Models/Script_Loader.php:660
+msgid "Total to be added"
+msgstr ""
+
+#: Models/Script_Loader.php:661
+msgid "Total to be removed"
+msgstr ""
+
+#: Models/Script_Loader.php:732
+msgid "Export all matched users (CSV)"
+msgstr ""
+
+#. translators: %s: maximum number of users a single export can handle.
+#: Models/Script_Loader.php:734
+#, php-format
+msgid "The export covers every matched user, not only this page. Above %s matched users it fails, so narrow the filters first."
+msgstr ""
+
+#. translators: %s: Bundle product display name.
+#: Models/Third_Party_Integrations/WC/WC_Product_Bundles.php:610
+#, php-format
+msgid "%s (Bundle)"
+msgstr ""
+
+#: Models/Usage_Limits.php:304
+#: Models/Usage_Limits.php:310
+#: Models/Usage_Limits.php:318
+msgid "Please enter a valid user ID, username, or email address."
+msgstr ""
+
+#: Models/Usage_Limits.php:331
+msgid "No user was found with that ID."
+msgstr ""
+
+#: Models/Usage_Limits.php:342
+msgid "Please enter a valid email address."
+msgstr ""
+
+#: Models/Usage_Limits.php:358
+msgid "No user was found with that username."
+msgstr ""
+
+#: Models/Usage_Limits.php:386
+msgid "Invalid coupon."
+msgstr ""
+
+#: Models/Usage_Limits.php:398
+msgid "Could not reset the usage for that user. Please try again."
+msgstr ""
+
+#: Models/Usage_Limits.php:540
+msgid "The usage limits module is disabled."
+msgstr ""
+
+#: Models/Usage_Limits.php:555
+msgid "No usage records were found for that user — nothing was reset."
+msgstr ""
+
+#: Models/Usage_Limits.php:561
+msgid "No usage records were found for that user, but a pending hold on their in-progress order was released."
+msgstr ""
+
+#. Translators: %s: Count of removed usage records.
+#: Models/Usage_Limits.php:568
+#, php-format
+msgid "Removed %s usage record for that user."
+msgid_plural "Removed %s usage records for that user."
+msgstr[0] ""
+msgstr[1] ""

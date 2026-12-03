@@ -5,12 +5,15 @@ namespace MailPoet\WooCommerce;
 if (!defined('ABSPATH')) exit;
 
 
+use MailPoet\Entities\SegmentEntity;
 use MailPoet\Entities\SubscriberEntity;
 use MailPoet\Segments\SegmentsRepository;
 use MailPoet\Segments\WooCommerce as WooCommerceSegment;
 use MailPoet\Settings\SettingsController;
 use MailPoet\Subscribers\ConfirmationEmailMailer;
+use MailPoet\Subscribers\ConfirmationEmailResolver;
 use MailPoet\Subscribers\Source;
+use MailPoet\Subscribers\SubscriberActions;
 use MailPoet\Subscribers\SubscriberSegmentRepository;
 use MailPoet\Subscribers\SubscribersRepository;
 use MailPoet\Subscribers\TrackingConsentCapture;
@@ -78,6 +81,12 @@ class Subscription {
   /** @var WooCommerceSegment */
   private $woocommerceSegment;
 
+  /** @var SubscriberActions */
+  private $subscriberActions;
+
+  /** @var ConfirmationEmailResolver */
+  private $confirmationEmailResolver;
+
   public function __construct(
     SettingsController $settings,
     ConfirmationEmailMailer $confirmationEmailMailer,
@@ -87,7 +96,9 @@ class Subscription {
     SegmentsRepository $segmentsRepository,
     SubscriberSegmentRepository $subscriberSegmentRepository,
     TrackingConsentCapture $trackingConsentCapture,
-    WooCommerceSegment $woocommerceSegment
+    WooCommerceSegment $woocommerceSegment,
+    SubscriberActions $subscriberActions,
+    ConfirmationEmailResolver $confirmationEmailResolver
   ) {
     $this->settings = $settings;
     $this->wp = $wp;
@@ -98,6 +109,8 @@ class Subscription {
     $this->subscriberSegmentRepository = $subscriberSegmentRepository;
     $this->trackingConsentCapture = $trackingConsentCapture;
     $this->woocommerceSegment = $woocommerceSegment;
+    $this->subscriberActions = $subscriberActions;
+    $this->confirmationEmailResolver = $confirmationEmailResolver;
   }
 
   public function extendWooCommerceCheckoutForm() {
@@ -277,6 +290,23 @@ class Subscription {
 
     if ($shouldSubscribe) {
       $subscriber->setSource(Source::WOOCOMMERCE_CHECKOUT);
+      $segments = array_merge([$wcSegment], $moreSegmentsToSubscribe);
+      $segmentIdsToConfirm = [];
+
+      if (
+        $subscriber->getStatus() === SubscriberEntity::STATUS_SUBSCRIBED
+        && (bool)$signupConfirmation['enabled']
+      ) {
+        // Opt-in lists the subscriber isn't in yet are added only after confirmation.
+        // The WooCommerce Customers list waits only if the subscriber left it, the customer sync adds other customers.
+        $segmentsToHold = $this->hasLeftSegment($subscriber, $wcSegment) ? $segments : $moreSegmentsToSubscribe;
+        $segmentIdsToConfirm = $this->subscriberActions->holdSegmentsForConfirmation(
+          $subscriber,
+          array_map(function (SegmentEntity $segment): int {
+            return (int)$segment->getId();
+          }, $segmentsToHold)
+        );
+      }
 
       if (
         ($subscriber->getStatus() === SubscriberEntity::STATUS_SUBSCRIBED)
@@ -287,7 +317,21 @@ class Subscription {
         $this->requireSubscriptionConfirmation($subscriber);
       }
 
-      $this->subscriberSegmentRepository->subscribeToSegments($subscriber, array_merge([$wcSegment], $moreSegmentsToSubscribe));
+      $segmentsToConfirm = array_filter($segments, function (SegmentEntity $segment) use ($segmentIdsToConfirm): bool {
+        return in_array((int)$segment->getId(), $segmentIdsToConfirm, true);
+      });
+      $this->subscriberSegmentRepository->subscribeToSegments(
+        $subscriber,
+        array_filter($segments, function (SegmentEntity $segment) use ($segmentIdsToConfirm): bool {
+          return !in_array((int)$segment->getId(), $segmentIdsToConfirm, true);
+        })
+      );
+
+      if ($segmentsToConfirm) {
+        // Use the confirmation email and page of the lists waiting for confirmation
+        [$confirmationEmailId, $confirmationPageId] = $this->confirmationEmailResolver->resolveFromSegments($segmentsToConfirm);
+        $this->sendConfirmationEmail($subscriber, $confirmationEmailId, $confirmationPageId);
+      }
 
       return true;
     } else {
@@ -352,6 +396,11 @@ class Subscription {
     return (bool)$this->settings->get(self::OPTIN_ENABLED_SETTING_NAME, false);
   }
 
+  private function hasLeftSegment(SubscriberEntity $subscriber, SegmentEntity $segment): bool {
+    $subscriberSegment = $this->subscriberSegmentRepository->findOneBy(['subscriber' => $subscriber, 'segment' => $segment]);
+    return $subscriberSegment && $subscriberSegment->getStatus() !== SubscriberEntity::STATUS_SUBSCRIBED;
+  }
+
   private function subscribe(SubscriberEntity $subscriber) {
     $subscriber->setStatus(SubscriberEntity::STATUS_SUBSCRIBED);
     if (empty($subscriber->getConfirmedIp()) && empty($subscriber->getConfirmedAt())) {
@@ -367,12 +416,12 @@ class Subscription {
     $subscriber->setStatus(SubscriberEntity::STATUS_UNCONFIRMED);
     $this->subscribersRepository->persist($subscriber);
     $this->subscribersRepository->flush();
+    $this->sendConfirmationEmail($subscriber);
+  }
 
+  private function sendConfirmationEmail(SubscriberEntity $subscriber, ?int $confirmationEmailId = null, ?int $confirmationPageId = null): void {
     try {
-      // Per-list confirmation settings are not resolved here because this path
-      // subscribes to the WooCommerce Customers segment (TYPE_WC_USERS),
-      // which does not support custom confirmation overrides.
-      $this->confirmationEmailMailer->sendConfirmationEmailOnce($subscriber, null, null, true);
+      $this->confirmationEmailMailer->sendConfirmationEmailOnce($subscriber, $confirmationEmailId, $confirmationPageId, true);
     } catch (\Exception $e) {
       // ignore errors
     }

@@ -441,6 +441,7 @@ class Virtual_Coupon {
      * Get response data for API
      *
      * @since 3.0
+     * @since 4.1.1 Answer the 'edit' context with the stored status instead of the computed one.
      * @access public
      *
      * @param string $context     Data context.
@@ -463,7 +464,15 @@ class Virtual_Coupon {
             'code'          => $this->get_code(),
             'main_code'     => $this->get_main_code(),
             'coupon_code'   => $this->get_coupon_code(),
-            'status'        => $this->get_status( $context ),
+
+            /*
+             * 'edit' is the value a client reads in order to write it back, so it has to be the
+             * stored status: get_status() reports a computed 'disabled' for every non-'used' code
+             * while the parent coupon has virtual coupons switched off, and a client that echoed
+             * that back used to store it, leaving the code rejected once the feature was switched
+             * on again. 'view' keeps the computed status, which is what display consumers want.
+             */
+            'status'        => 'edit' === $context ? $this->get_prop( 'status', $context ) : $this->get_status( $context ),
             'coupon_id'     => $this->get_prop( 'coupon_id', $context ),
             'user_id'       => $user_id,
             'user_fullname' => $user_id ? \ACFWP()->Helper_Functions->get_customer_name( $this->get_customer() ) : '',
@@ -856,6 +865,7 @@ class Virtual_Coupon {
      * Validate virtual coupon.
      *
      * @since 3.0
+     * @since 4.1.1 Reject virtual codes with the 'disabled' status, not just 'used'.
      * @access private
      *
      * @return bool True if valid, false otherwise.
@@ -872,7 +882,7 @@ class Virtual_Coupon {
         }
 
         // Validate virtual coupon usage status.
-        if ( $this->get_prop( 'status' ) === 'used' ) {
+        if ( in_array( $this->get_prop( 'status' ), array( 'used', 'disabled' ), true ) ) {
             $this->_error_code = \WC_Coupon::E_WC_COUPON_INVALID_FILTERED;
             return false;
         }

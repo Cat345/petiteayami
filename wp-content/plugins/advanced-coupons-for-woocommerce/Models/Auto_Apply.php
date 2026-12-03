@@ -176,6 +176,7 @@ class Auto_Apply extends Base_Model implements Model_Interface, Initiable_Interf
      *              `calculate_totals()` recalc to avoid zeroing dynamically priced products (#1450).
      * @since 4.0.10 Re-validate auto-applied coupons and remove invalidated ones before applying
      *               new auto-apply coupons, so they can interchange in a single request (#1198).
+     * @since 4.1.1 Skip when the cart has an item with no valid product, to avoid a fatal (#1639).
      * @access public
      */
     public function implement_auto_apply_coupons() {
@@ -220,8 +221,9 @@ class Auto_Apply extends Base_Model implements Model_Interface, Initiable_Interf
              */
             do_action( 'acfwp_before_auto_apply_coupons', $auto_coupons );
 
-            // only run when there are coupons to be auto applied and when cart has no individual use coupons already applied.
-            if ( is_array( $auto_coupons ) && ! empty( $auto_coupons ) ) {
+            // Only run when there are coupons to be auto applied and every cart item has a valid product,
+            // as `WC_Discounts` fatals on an item with no product (issue #1639).
+            if ( is_array( $auto_coupons ) && ! empty( $auto_coupons ) && ! $this->_cart_has_invalid_items() ) {
 
                 $discounts = new \WC_Discounts( \WC()->cart );
 
@@ -347,14 +349,74 @@ class Auto_Apply extends Base_Model implements Model_Interface, Initiable_Interf
     }
 
     /**
-     * Seed the cart subtotal so auto-apply cart-condition validation reads a real value.
+     * Check if the cart has an item whose product data is no longer a valid product.
+     *
+     * `WC_Discounts::set_items_from_cart()` calls `get_price()` on every cart item's `data` with no
+     * null check. A deleted or unavailable product leaves `data` invalid, so building the
+     * discounts object from such a cart fatals (issue #1639).
+     *
+     * @since 4.1.1
+     * @access private
+     *
+     * @return bool True if the cart has at least one invalid item, false otherwise.
+     */
+    private function _cart_has_invalid_items() {
+        $cart = \WC()->cart;
+
+        if ( ! $cart instanceof \WC_Cart ) {
+            return false;
+        }
+
+        foreach ( $cart->get_cart() as $cart_item ) {
+            if ( ! isset( $cart_item['data'] ) || ! $cart_item['data'] instanceof \WC_Product ) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /**
+     * Seed the cart subtotal and subtotal tax so auto-apply cart-condition validation reads real values.
      *
      * Core resets the cart totals before `woocommerce_before_calculate_totals` (the hook auto-apply
-     * runs on), so `get_subtotal()` is 0 and "cart subtotal" conditions never match. Reuse the line
-     * prices WooCommerce already computed in `$discounts` instead of recalculating; the following
-     * `WC_Cart_Totals` pass overwrites the seeded value (issue #1450).
+     * runs on), so `get_subtotal()` and `get_subtotal_tax()` are both 0 and "cart subtotal"
+     * conditions never match. Seed both from the line prices WooCommerce already computed in
+     * `$discounts`; the following `WC_Cart_Totals` pass overwrites the seeded values (issue #1450).
+     *
+     * A "Cart Subtotal" condition with "Include Tax" checked reads `get_subtotal_tax()`. Seeding
+     * only the excl.-tax subtotal made auto apply validate that condition against a tax-EXCLUSIVE
+     * figure, while cart/checkout revalidation later used the correct tax-INCLUSIVE one. The two
+     * disagreed, so the coupon was applied and force-removed on every request (issue #1614).
+     *
+     * The excl.-tax line price comes from `wc_get_price_excluding_tax()`, the public helper
+     * WooCommerce uses to price the cart for display. It honours the tax class, the customer's
+     * rates, VAT exemption and prices-entered-with-tax, including on a prices-inclusive store
+     * whose customer sits outside the base tax zone.
+     *
+     * The line tax is calculated forward from that figure with `WC_Tax::calc_tax()`, NOT as the
+     * difference between the incl.- and excl.-tax helpers. That difference is rounded to the price
+     * decimals once per line, which `WC_Cart_Totals` does not do when the store rounds at the
+     * subtotal, and it goes negative for a VAT-exempt customer on a prices-inclusive store. The
+     * seeded figure is the one the cart-condition check compares against, so a stale cent there
+     * re-opens the very apply/remove loop this method exists to close. The tax therefore follows
+     * core's own `woocommerce_tax_round_at_subtotal` rule: round each line tax when core rounds
+     * each line tax, and keep full precision when core rounds at the subtotal instead.
+     *
+     * Measured against the `WC_Cart_Totals` figures on a three line cart across every combination
+     * of prices-inclusive, round-at-subtotal and VAT-exempt: the seeded `subtotal_tax` is exact in
+     * all eight. The seeded `subtotal` is exact in five and trails by 0.0002 in the three
+     * prices-inclusive ones, because core rounds the extracted base tax where the helper does not.
+     * That is well under the one cent a cart-condition threshold can resolve.
+     *
+     * On a store that enters prices INCLUSIVE of tax the seeded `subtotal` also changes. It is now
+     * the excl.-tax figure `WC_Cart_Totals` stores, where before it was the raw inclusive price.
+     * That closes the same apply/remove loop in the opposite direction, for a "Cart Subtotal"
+     * condition with "Include Tax" unchecked.
      *
      * @since 4.0.9
+     * @since 4.0.10 Seed `subtotal_tax` as well, guard each total on its own, and calculate the
+     *               line tax forward so it follows core's tax rounding mode (issue #1614).
      * @access private
      *
      * @param \WC_Discounts $discounts Discounts object already populated from the current cart.
@@ -362,13 +424,64 @@ class Auto_Apply extends Base_Model implements Model_Interface, Initiable_Interf
     private function _seed_cart_subtotal_for_validation( $discounts ) {
         $cart = \WC()->cart;
 
-        // Skip when there is no cart, it's empty, or core already populated the totals.
-        if ( is_null( $cart ) || $cart->is_empty() || $cart->get_subtotal() > 0 ) {
+        // Skip when there is no cart or it's empty.
+        if ( is_null( $cart ) || $cart->is_empty() ) {
             return;
         }
 
-        $subtotal_cents = array_sum( wp_list_pluck( $discounts->get_items(), 'price' ) );
-        $cart->set_subtotal( wc_remove_number_precision( $subtotal_cents ) );
+        // Skip when core already populated both totals. Each one is guarded on its own so a
+        // subtotal seeded elsewhere cannot suppress the tax seeding (issue #1614).
+        $seed_subtotal     = $cart->get_subtotal() <= 0;
+        $seed_subtotal_tax = $cart->get_subtotal_tax() <= 0;
+
+        if ( ! $seed_subtotal && ! $seed_subtotal_tax ) {
+            return;
+        }
+
+        $customer          = $cart->get_customer();
+        $is_vat_exempt     = $customer instanceof \WC_Customer && $customer->get_is_vat_exempt();
+        $calculate_tax     = wc_tax_enabled() && ! $is_vat_exempt;
+        $round_at_subtotal = 'yes' === get_option( 'woocommerce_tax_round_at_subtotal' );
+
+        $subtotal     = 0.0;
+        $subtotal_tax = 0.0;
+
+        foreach ( $discounts->get_items() as $item ) {
+
+            if ( ! $item->product instanceof \WC_Product ) {
+                continue;
+            }
+
+            // `$item->price` is already the line price (unit price x quantity) in cents, so the
+            // quantity is 1 here.
+            $args = array(
+                'qty'   => 1,
+                'price' => wc_remove_number_precision( $item->price ),
+            );
+
+            $line_excluding_tax = (float) wc_get_price_excluding_tax( $item->product, $args );
+
+            $subtotal += $line_excluding_tax;
+
+            if ( ! $calculate_tax || ! $item->product->is_taxable() ) {
+                continue;
+            }
+
+            $line_taxes = \WC_Tax::calc_tax( $line_excluding_tax, \WC_Tax::get_rates( $item->product->get_tax_class(), $customer ), false );
+
+            // Core rounds each line tax only when it does not round at the subtotal.
+            $subtotal_tax += $round_at_subtotal
+                ? (float) array_sum( $line_taxes )
+                : (float) array_sum( array_map( 'wc_round_tax_total', $line_taxes ) );
+        }
+
+        if ( $seed_subtotal ) {
+            $cart->set_subtotal( $subtotal );
+        }
+
+        if ( $seed_subtotal_tax ) {
+            $cart->set_subtotal_tax( $subtotal_tax );
+        }
     }
 
     /**

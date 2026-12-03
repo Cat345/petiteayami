@@ -5,6 +5,8 @@ if (!defined('ABSPATH')) exit;
 
 use MailPoet\Config\Menu;
 use MailPoet\Config\ServicesChecker;
+use MailPoet\Premium\Updates\PluginUpdater;
+use MailPoet\Premium\Updates\TranslationUpdater;
 use MailPoet\Util\Helpers;
 use MailPoet\WP\Notice as WPNotice;
 
@@ -18,6 +20,10 @@ $requiredVersion = end($matches);
 define('MAILPOET_PREMIUM_VERSION', $mailpoetPremium['version']);
 define('MAILPOET_VERSION_REQUIRED', $requiredVersion);
 define('MAILPOET_PREMIUM_LICENSE', true);
+
+// Before the free version check, so a paused Premium can still update to a matching version.
+(new PluginUpdater($mailpoetPremium['filename'], $mailpoetPremium['version']))->init();
+(new TranslationUpdater($mailpoetPremium['filename'], $mailpoetPremium['version']))->init();
 
 if (is_plugin_active(plugin_basename($mailpoetPremium['filename']))) {
   // This is to ensure MailPoet is loaded before we proceed
@@ -56,11 +62,11 @@ function mailpoet_premium_check_mailpoet_version() {
     preg_match('/^\d\.\d+/', MAILPOET_VERSION, $match);
     $freeMinorVersion = !empty($match[0]) ? $match[0] : MAILPOET_VERSION;
   }
-  if (
-    !$freeMinorVersion
-    || version_compare($freeMinorVersion, MAILPOET_VERSION_REQUIRED) < 0
-  ) {
+  if (!$freeMinorVersion) {
     add_action('admin_notices', 'mailpoet_premium_free_version_required_notice');
+    return false;
+  } elseif (version_compare($freeMinorVersion, MAILPOET_VERSION_REQUIRED) < 0) {
+    add_action('admin_notices', 'mailpoet_premium_free_update_required_notice');
     return false;
   } elseif (version_compare($freeMinorVersion, MAILPOET_VERSION_REQUIRED) > 0) {
     if (Menu::isOnMailPoetAdminPage()) {
@@ -81,6 +87,21 @@ function mailpoet_premium_free_version_required_notice() {
   );
   printf(
     '<div class="notice notice-error"><p>%1$s</p></div>',
+    esc_html($notice)
+  );
+}
+
+// Display a notice when the free plugin is active but older than Premium.
+// Some hosts update both plugins themselves, and WordPress.org can hold a new
+// free release for up to 24 hours, so the user may have nothing to update yet.
+function mailpoet_premium_free_update_required_notice() {
+  $notice = sprintf(
+    // translators: %s is the MailPoet version.
+    __('MailPoet Premium features are off until MailPoet is updated to version %s. A new MailPoet version can take up to 24 hours to become available. Once MailPoet is updated, Premium features turn back on automatically.', 'mailpoet-premium'),
+    MAILPOET_VERSION_REQUIRED
+  );
+  printf(
+    '<div class="notice notice-warning"><p>%1$s</p></div>',
     esc_html($notice)
   );
 }

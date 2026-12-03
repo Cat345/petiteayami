@@ -15,6 +15,7 @@ use MailPoet\Entities\SubscriberEntity;
 use MailPoet\Form\AssetsController;
 use MailPoet\Newsletter\Scheduler\WelcomeScheduler;
 use MailPoet\Newsletter\Sending\SendingQueuesRepository;
+use MailPoet\Segments\SegmentsRepository;
 use MailPoet\Settings\Pages as SettingsPages;
 use MailPoet\Settings\SettingsController;
 use MailPoet\Settings\TrackingConfig;
@@ -24,6 +25,7 @@ use MailPoet\Statistics\Track\Unsubscribes;
 use MailPoet\Statistics\UnsubscribeReasonTracker;
 use MailPoet\Subscribers\LinkTokens;
 use MailPoet\Subscribers\NewSubscriberNotificationMailer;
+use MailPoet\Subscribers\SubscriberActions;
 use MailPoet\Subscribers\SubscriberSaveController;
 use MailPoet\Subscribers\SubscriberSegmentRepository;
 use MailPoet\Subscribers\SubscribersRepository;
@@ -118,6 +120,9 @@ class Pages {
   /** @var WPUserSubscriberLink */
   private $wpUserSubscriberLink;
 
+  /** @var SegmentsRepository */
+  private $segmentsRepository;
+
   public function __construct(
     NewSubscriberNotificationMailer $newSubscriberNotificationSender,
     WPFunctions $wp,
@@ -141,7 +146,8 @@ class Pages {
     UnsubscribeReasonTracker $unsubscribeReasonTracker,
     Request $request,
     TrackingConsentController $trackingConsentController,
-    WPUserSubscriberLink $wpUserSubscriberLink
+    WPUserSubscriberLink $wpUserSubscriberLink,
+    SegmentsRepository $segmentsRepository
   ) {
     $this->wp = $wp;
     $this->newSubscriberNotificationSender = $newSubscriberNotificationSender;
@@ -166,6 +172,7 @@ class Pages {
     $this->request = $request;
     $this->trackingConsentController = $trackingConsentController;
     $this->wpUserSubscriberLink = $wpUserSubscriberLink;
+    $this->segmentsRepository = $segmentsRepository;
   }
 
   public function init($action = false, $data = [], $initShortcodes = false, $initPageFilters = false) {
@@ -237,8 +244,19 @@ class Pages {
     }
 
     $subscriberData = json_decode((string)$this->subscriber->getUnconfirmedData(), true);
+    $segmentIdsToConfirm = [];
+    if (is_array($subscriberData) && array_key_exists(SubscriberActions::SEGMENTS_TO_CONFIRM, $subscriberData)) {
+      $segmentIdsToConfirm = SubscriberActions::readSegmentIdsToConfirm($subscriberData);
+      unset($subscriberData[SubscriberActions::SEGMENTS_TO_CONFIRM]);
+      $subscriberData = $subscriberData ?: null;
+    }
     $originalStatus = $this->subscriber->getStatus();
     $confirmationCompleted = $originalStatus !== SubscriberEntity::STATUS_SUBSCRIBED || $subscriberData !== null;
+
+    // Lists are added before the unconfirmed data is cleared, so the link still works if this fails
+    if ($segmentIdsToConfirm) {
+      $this->subscribeToSegmentsToConfirm($segmentIdsToConfirm);
+    }
 
     $this->subscriber->setStatus(SubscriberEntity::STATUS_SUBSCRIBED);
     $this->subscriber->setConfirmedIp(Helpers::getIP());
@@ -291,6 +309,22 @@ class Pages {
     if ($confirmationCompleted) {
       $this->wp->doAction('mailpoet_subscription_confirmed', $this->subscriber);
     }
+  }
+
+  /**
+   * Adds the subscriber to lists they asked to join and confirmed.
+   * @param int[] $segmentIds
+   */
+  private function subscribeToSegmentsToConfirm(array $segmentIds): void {
+    if ($this->subscriber === null) {
+      return;
+    }
+    $segments = $this->segmentsRepository->findActiveNotSubscribedByIds($this->subscriber, $segmentIds);
+    if ($segments) {
+      $this->subscriberSegmentRepository->subscribeToSegments($this->subscriber, $segments);
+    }
+    $this->subscriber->setConfirmationsCount(0);
+    $this->entityManager->flush();
   }
 
   public function unsubscribe(string $method): void {

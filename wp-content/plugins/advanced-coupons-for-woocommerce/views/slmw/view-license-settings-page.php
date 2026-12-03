@@ -43,7 +43,7 @@ exit;}  ?>
             <div class="flex">
                 <div class="form-field">
                     <label for="<?php echo esc_attr( $constants->OPTION_LICENSE_KEY ); ?>"><?php esc_html_e( 'License Key:', 'advanced-coupons-for-woocommerce' ); ?></label>
-                    <input class="regular-text ltr" type="password" id="<?php echo esc_attr( $constants->OPTION_LICENSE_KEY ); ?>" name="<?php echo esc_attr( $constants->OPTION_LICENSE_KEY ); ?>" value="<?php echo esc_attr( $license_key ); ?>" />
+                    <input class="regular-text ltr" type="password" autocomplete="new-password" id="<?php echo esc_attr( $constants->OPTION_LICENSE_KEY ); ?>" name="<?php echo esc_attr( $constants->OPTION_LICENSE_KEY ); ?>" value="<?php echo esc_attr( $license_key ); ?>" />
                 </div>
                 <div class="form-field">
                     <label for="<?php echo esc_attr( $constants->OPTION_ACTIVATION_EMAIL ); ?>"><?php esc_html_e( 'Activation Email:', 'advanced-coupons-for-woocommerce' ); ?></label>

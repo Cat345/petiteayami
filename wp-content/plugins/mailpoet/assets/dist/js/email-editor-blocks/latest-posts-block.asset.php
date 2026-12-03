@@ -16,5 +16,5 @@ if (!defined('ABSPATH')) exit;
 		'wp-polyfill',
 		'wp-primitives'
 	),
-	'version' => '814e7f1910db76530bb9'
+	'version' => '1bf3ebef42a89ebd73d1'
 );

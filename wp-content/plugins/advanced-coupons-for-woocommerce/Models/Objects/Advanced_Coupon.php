@@ -66,6 +66,7 @@ class Advanced_Coupon extends \ACFWF\Models\Objects\Advanced_Coupon {
             'discount_rules'                           => array(),
             'tier_discounts'                           => array(),
             'tier_discount_type'                       => 'fixed',
+            'exclude_out_of_stock_items'               => '',
         );
     }
 
@@ -107,6 +108,7 @@ class Advanced_Coupon extends \ACFWF\Models\Objects\Advanced_Coupon {
             case 'enable_day_time_schedules':
             case 'day_time_schedule_error_msg':
             case 'tier_discount_type':
+            case 'exclude_out_of_stock_items':
                 $data = 'string' === gettype( $raw_data ) ? $raw_data : $default_data;
                 break;
 

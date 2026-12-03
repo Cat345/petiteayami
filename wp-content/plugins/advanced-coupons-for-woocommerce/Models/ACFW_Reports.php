@@ -7,6 +7,8 @@ use ACFWP\Interfaces\Model_Interface;
 use ACFWP\Interfaces\Initiable_Interface;
 use ACFWP\Helpers\Plugin_Constants;
 use ACFWP\Helpers\Helper_Functions;
+use Automattic\WooCommerce\Internal\DataStores\Orders\OrdersTableDataStore;
+use Automattic\WooCommerce\Utilities\OrderUtil;
 
 // Exit if accessed directly.
 if ( ! defined( 'ABSPATH' ) ) {
@@ -20,7 +22,22 @@ if ( ! defined( 'ABSPATH' ) ) {
  *
  * @since 2.0
  */
-class ACFW_Reports extends Base_Model implements Model_Interface , Initiable_Interface {
+class ACFW_Reports extends Base_Model implements Model_Interface, Initiable_Interface {
+    /*
+    |--------------------------------------------------------------------------
+    | Class Properties
+    |--------------------------------------------------------------------------
+    */
+
+    /**
+     * Timezone set on the browser of the report request.
+     *
+     * @since 4.1.1
+     * @access private
+     * @var string
+     */
+    private $_browser_zone_str = '';
+
     /*
     |--------------------------------------------------------------------------
     | Class Methods
@@ -207,10 +224,10 @@ class ACFW_Reports extends Base_Model implements Model_Interface , Initiable_Int
      * @access private
      *
      * @param array  $range    Report range data.
-     * @param array  $paged    Current report page to display.
+     * @param int    $paged    Current report page to display.
      * @param string $search   Text to search.
      * @param array  $statuses Order statuses.
-     * @param int    $limit    Number of rows to query.
+     * @param int    $limit    Number of rows to query. Use -1 to query all rows.
      * @param int    $total    Total number of rows without the limit.
      * @return array Query total and click data.
      */
@@ -225,27 +242,17 @@ class ACFW_Reports extends Base_Model implements Model_Interface , Initiable_Int
         $end_date   = $range['end_date']->format( 'Y-m-d H:i:s' );
         $offset     = ( $paged - 1 ) * $limit;
 
-        // Default Args.
-        $args = array(
-            'date_created' => strtotime( $start_date ) . '...' . strtotime( $end_date ),
-            'limit'        => $limit,
-            'offset'       => $offset,
-            'return'       => 'ids',
-            'paginate'     => true,
-        );
-
-        // Filter by Statuses.
-        if ( $statuses ) {
-            $args['status'] = $statuses;
-        }
-
-        $orders_query = wc_get_orders( $args );
-        $total        = $orders_query->total;
+        $orders_query = $this->_query_coupon_order_ids( $start_date, $end_date, $statuses, $limit, $offset );
+        $total        = $orders_query['total'];
         $results      = array();
 
         if ( $total ) {
-            foreach ( $orders_query->orders as $order_id ) {
+            foreach ( $orders_query['ids'] as $order_id ) {
                 $order = wc_get_order( $order_id );
+
+                if ( ! $order ) {
+                    continue;
+                }
 
                 /**
                  * Deprecated filter - Search by post_title, and post_name.
@@ -272,7 +279,6 @@ class ACFW_Reports extends Base_Model implements Model_Interface , Initiable_Int
 
                 // Conditions.
                 $valid = true;
-                $valid = in_array( 'coupon', $item_types, true ) ? $valid : false; // Only show orders with coupons.
 
                 // Search.
                 if ( $search ) {
@@ -329,6 +335,83 @@ class ACFW_Reports extends Base_Model implements Model_Interface , Initiable_Int
     }
 
     /**
+     * Query the IDs of the orders that have at least one coupon order item.
+     *
+     * Filter by the coupon item in SQL, so the total, the table pages and the export only count orders with coupons.
+     *
+     * @since 4.1.1
+     * @access private
+     *
+     * @param string $start_date Start date in UTC (Y-m-d H:i:s).
+     * @param string $end_date   End date in UTC (Y-m-d H:i:s).
+     * @param array  $statuses   Order statuses. Empty value uses all the registered order statuses.
+     * @param int    $limit      Number of IDs to query. Use -1 to query all IDs.
+     * @param int    $offset     Number of IDs to skip.
+     * @return array Total number of orders and the list of order IDs.
+     */
+    private function _query_coupon_order_ids( $start_date, $end_date, $statuses, $limit, $offset ) {
+        global $wpdb;
+
+        $statuses = $statuses ? array_values( $statuses ) : array_keys( wc_get_order_statuses() );
+        $types    = wc_get_order_types( 'view-orders' );
+
+        if ( empty( $statuses ) || empty( $types ) ) {
+            return array(
+                'total' => 0,
+                'ids'   => array(),
+            );
+        }
+
+        if ( OrderUtil::custom_orders_table_usage_is_enabled() ) {
+            $table      = OrdersTableDataStore::get_orders_table_name();
+            $id_col     = 'id';
+            $date_col   = 'date_created_gmt';
+            $status_col = 'status';
+            $type_col   = 'type';
+        } else {
+            $table      = $wpdb->posts;
+            $id_col     = 'ID';
+            $date_col   = 'post_date_gmt';
+            $status_col = 'post_status';
+            $type_col   = 'post_type';
+        }
+
+        $status_placeholders = implode( ', ', array_fill( 0, count( $statuses ), '%s' ) );
+        $type_placeholders   = implode( ', ', array_fill( 0, count( $types ), '%s' ) );
+
+        // Table and column names are fixed values, so only the values are prepared.
+        // phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders
+        $from_where = $wpdb->prepare(
+            "FROM {$table} AS o
+            WHERE o.{$date_col} BETWEEN %s AND %s
+            AND o.{$status_col} IN ({$status_placeholders})
+            AND o.{$type_col} IN ({$type_placeholders})
+            AND EXISTS (
+                SELECT 1 FROM {$wpdb->prefix}woocommerce_order_items AS oi
+                WHERE oi.order_id = o.{$id_col} AND oi.order_item_type = 'coupon'
+            )",
+            array_merge( array( $start_date, $end_date ), $statuses, $types )
+        );
+        // phpcs:enable WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders
+
+        $total = (int) $wpdb->get_var( "SELECT COUNT(*) {$from_where}" ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery
+        if ( ! $total ) {
+            return array(
+                'total' => 0,
+                'ids'   => array(),
+            );
+        }
+
+        $limit_sql = $limit > 0 ? $wpdb->prepare( 'LIMIT %d OFFSET %d', $limit, max( 0, $offset ) ) : '';
+        $ids       = $wpdb->get_col( "SELECT o.{$id_col} {$from_where} ORDER BY o.{$date_col} DESC, o.{$id_col} DESC {$limit_sql}" ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery
+
+        return array(
+            'total' => $total,
+            'ids'   => array_map( 'absint', $ids ),
+        );
+    }
+
+    /**
      * Format raw query data.
      *
      * @since 2.0
@@ -341,17 +424,17 @@ class ACFW_Reports extends Base_Model implements Model_Interface , Initiable_Int
 
         $formatted          = array();
         $tax_exclude        = 'excl' === get_option( 'woocommerce_tax_display_cart' );
-        $meta_format_cb     = function( $id, $type, $name ) {
+        $meta_format_cb     = function ( $id, $type, $name ) {
             return array(
                 'item_id'   => absint( $id ),
                 'item_type' => $type,
                 'item_name' => $name,
             );
         };
-        $get_coupons_cb     = function( $item ) {
+        $get_coupons_cb     = function ( $item ) {
             return 'coupon' === $item['item_type'];
         };
-        $format_coupon_data = function( $id, $code ) {
+        $format_coupon_data = function ( $id, $code ) {
             return array(
                 'coupon_id'   => $id,
                 'coupon_code' => $code,
@@ -452,6 +535,7 @@ class ACFW_Reports extends Base_Model implements Model_Interface , Initiable_Int
      * AJAX orders with coupons export CSV.
      *
      * @since 2.0
+     * @since 4.1.1 Export all the orders in the range instead of none.
      * @access public
      */
     public function ajax_orders_with_coupons_export_csv() {
@@ -480,24 +564,32 @@ class ACFW_Reports extends Base_Model implements Model_Interface , Initiable_Int
             $start_date    = isset( $_POST['start_date'] ) ? sanitize_text_field( wp_unslash( $_POST['start_date'] ) ) : '';
             $end_date      = isset( $_POST['end_date'] ) ? sanitize_text_field( wp_unslash( $_POST['end_date'] ) ) : '';
             $range         = $this->_get_report_range_details( $current_range, $start_date, $end_date );
-            $raw_data      = $this->_get_orders_with_coupons( $range, -1, $search, $statuses, 0, 0 );
+            $chunk_size    = 500;
+            $paged         = 1;
             $data          = array( 'order_id', 'order_date', 'coupons', 'order_status', 'order_total', 'discount_total' );
             $data          = array( $data );
 
-            // Transform data.
-            foreach ( $raw_data['orders'] as $row ) {
+            // Query the orders in chunks, so one request does not load all the orders at once.
+            do {
+                $raw_data = $this->_get_orders_with_coupons( $range, $paged, $search, $statuses, $chunk_size );
 
-                $temp_coupons   = array_map(
-                    function( $coupon ) {
-                        return $coupon['coupon_code'];
-                    },
-                    $row['coupons']
-                );
-                $row['coupons'] = is_array( $temp_coupons ) ? implode( ',', $temp_coupons ) : '';
-                unset( $row['itemdata'] );
+                // Transform data.
+                foreach ( $raw_data['orders'] as $row ) {
 
-                $data[] = array_values( $row );
-            }
+                    $temp_coupons   = array_map(
+                        function ( $coupon ) {
+                            return $coupon['coupon_code'];
+                        },
+                        $row['coupons']
+                    );
+                    $row['coupons'] = is_array( $temp_coupons ) ? implode( ',', $temp_coupons ) : '';
+                    unset( $row['itemdata'] );
+
+                    $data[] = array_values( $row );
+                }
+
+                ++$paged;
+            } while ( ( $paged - 1 ) * $chunk_size < $raw_data['total'] );
 
             // Prepare response.
             $response = array(
@@ -540,5 +632,4 @@ class ACFW_Reports extends Base_Model implements Model_Interface , Initiable_Int
     public function run() {
         add_filter( 'woocommerce_admin_reports', array( $this, 'register_reports' ) );
     }
-
 }

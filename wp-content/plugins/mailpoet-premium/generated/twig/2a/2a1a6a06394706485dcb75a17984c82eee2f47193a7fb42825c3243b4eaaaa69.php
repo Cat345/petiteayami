@@ -74,6 +74,6 @@ class __TwigTemplate_433ace6ed49496dfe58add646f3f8b4967f2f8b598646d755944101d4e4
 
     public function getSourceContext()
     {
-        return new Source("", "subscribers/stats.html", "/home/circleci/mailpoet/mailpoet-premium/views/subscribers/stats.html");
+        return new Source("", "subscribers/stats.html", "/home/runner/work/mailpoet-premium/mailpoet-premium/mailpoet-premium/views/subscribers/stats.html");
     }
 }

@@ -7,6 +7,7 @@ use ACFWP\Helpers\Helper_Functions;
 use ACFWP\Helpers\Plugin_Constants;
 use ACFWP\Interfaces\Initiable_Interface;
 use ACFWP\Interfaces\Model_Interface;
+use ACFWP\Models\Third_Party_Integrations\WC\WC_Product_Bundles;
 
 // Exit if accessed directly.
 if ( ! defined( 'ABSPATH' ) ) {
@@ -67,6 +68,17 @@ class Product_Discount_Rules extends Base_Model implements Model_Interface, Init
      * @var array
      */
     private $_product_cats_cache = array();
+
+    /**
+     * Request scoped cache of the matchable product IDs, keyed by product ID.
+     * The matcher runs several times per cart item per totals pass, so the filtered IDs of a
+     * product are only resolved once per request.
+     *
+     * @since 4.1.1
+     * @access private
+     * @var array
+     */
+    private $_matchable_ids_cache = array();
 
     /*
     |--------------------------------------------------------------------------
@@ -259,7 +271,14 @@ class Product_Discount_Rules extends Base_Model implements Model_Interface, Init
             return false;
         }
 
-        return null !== $this->_find_matching_rule( $product, $coupon );
+        if ( null !== $this->_find_matching_rule( $product, $coupon ) ) {
+            return true;
+        }
+
+        // Container-inheritance fallback (#1626): a value-bearing bundled child is eligible
+        // when its container matches a rule, even though the child product itself doesn't.
+        // Direct matches above always keep priority.
+        return null !== $this->_find_matching_rule_for_container( $values, $coupon );
     }
 
     /**
@@ -288,10 +307,57 @@ class Product_Discount_Rules extends Base_Model implements Model_Interface, Init
 
         $rule = $this->_find_matching_rule( $product, $coupon );
 
+        if ( null !== $rule ) {
+            // #1626 follow-up: on a hybrid bundle the container matches the rule directly while
+            // its priced-individually children inherit the same match below. A fixed rule is one
+            // amount spread over every value-bearing line, so the container takes its own share
+            // here -- taking the full amount put the inherited child shares on top of it and
+            // discounted the bundle by more than the rule is worth.
+            $container_share = $this->_calculate_fixed_rule_container_share( $rule, $cart_item, $single );
+
+            if ( null !== $container_share ) {
+                return $container_share;
+            }
+
+            return $this->_calculate_rule_discount( $rule, $discounting_amount, $cart_item, $single );
+        }
+
+        // Container-inheritance fallback (#1626): a value-bearing bundled child inherits its
+        // container's rule match. Direct matches above always keep priority.
+        $rule = $this->_find_matching_rule_for_container( $cart_item, $coupon );
+
         if ( is_null( $rule ) ) {
             return 0;
         }
 
+        if ( 'percent' === $rule['discount_type'] ) {
+            // a percent rule applies naturally per line -- no distribution needed, each
+            // value-bearing child is discounted by the same percentage of its own amount.
+            return $this->_calculate_rule_discount( $rule, $discounting_amount, $cart_item, $single );
+        }
+
+        // A fixed rule inherited from the container must distribute across the container's
+        // value-bearing lines rather than repeat in full on every child (contract A3/A4).
+        return $this->_calculate_fixed_rule_child_share( $rule, $cart_item, $single );
+    }
+
+    /**
+     * Calculate the per unit discount amount of a rule that directly matches the cart item's
+     * own product. Extracted unchanged from get_rule_discount_amount() so the container
+     * -inheritance fallback (#1626) can reuse the exact same math without altering it.
+     *
+     * @since 4.1
+     * @since 4.1.1 Extracted from get_rule_discount_amount() to be shared with the container
+     *              -inheritance fallback.
+     * @access private
+     *
+     * @param array      $rule               Matched discount rule.
+     * @param float      $discounting_amount Amount that needs to be discounted.
+     * @param array|null $cart_item          Cart item data.
+     * @param bool       $single             True if discounting a single qty item, false if it's the line.
+     * @return float Discount amount.
+     */
+    private function _calculate_rule_discount( $rule, $discounting_amount, $cart_item, $single ) {
         if ( 'percent' === $rule['discount_type'] ) {
             $precise_discount = \wc_add_number_precision( $discounting_amount ) * ( $rule['discount_value'] / 100 );
 
@@ -312,6 +378,190 @@ class Product_Discount_Rules extends Base_Model implements Model_Interface, Init
 
         // never discount an item below zero.
         return min( $amount, (float) $discounting_amount );
+    }
+
+    /**
+     * Find the first rule of the coupon that matches a bundled child's container product.
+     *
+     * Consumed as a fallback, tried only when the child's own product matches no rule
+     * directly (#1626) -- a bundled child inherits its container's rule match so a rule
+     * targeting the bundle itself still discounts the bundle's value-bearing child lines.
+     * Only reached for a value-bearing child (see WC_Product_Bundles::is_priced_individually()):
+     * a zero-priced child of a bundle-priced container never becomes eligible this way.
+     *
+     * The container's own product ID is handed to _find_matching_rule() unfiltered, the same as
+     * the direct-match read a few lines up: _get_matchable_product_ids() already runs both the
+     * container's ID and its parent's through `acfw_filter_cart_item_product_id` (WPML support)
+     * and matches the rule targets against the raw and mapped IDs alike (#1643). Mapping here as
+     * well would narrow that to the original language product only, so a rule whose target holds
+     * the translated container ID would stop matching through this fallback.
+     *
+     * @since 4.1.1
+     * @access private
+     *
+     * @param array      $cart_item Cart item data, expected to be a bundled child.
+     * @param \WC_Coupon $coupon    Coupon object.
+     * @return array|null The matching rule, or null when the cart item is not a value-bearing
+     *                     bundled child, or its container matches no rule.
+     */
+    private function _find_matching_rule_for_container( $cart_item, $coupon ) {
+        if ( ! is_array( $cart_item ) || ! WC_Product_Bundles::is_priced_individually( $cart_item ) ) {
+            return null;
+        }
+
+        $container = WC_Product_Bundles::get_bundle_parent( $cart_item );
+
+        if ( ! is_array( $container ) || ! isset( $container['product_id'] ) ) {
+            return null;
+        }
+
+        return $this->_find_matching_rule( wc_get_product( $container['product_id'] ), $coupon );
+    }
+
+    /**
+     * Distribute a fixed-amount rule across a bundle's value-bearing lines, proportionally by
+     * each line's own subtotal share of the bundle's total value-bearing basis. The last line
+     * (in WC_Product_Bundles::get_value_bearing_lines() order) absorbs the rounding remainder
+     * so the shares always sum to the rule's amount to the cent (contract A3/A4) instead of
+     * being repeated in full on every line.
+     *
+     * @since 4.1.1
+     * @access private
+     *
+     * @param array $rule      Matched discount rule (fixed type).
+     * @param array $cart_item A value-bearing bundled child of the bundle being discounted.
+     * @return array Discount line amount keyed by cart item key.
+     */
+    private function _distribute_fixed_rule_amount( $rule, $cart_item ) {
+        $value_bearing_lines = WC_Product_Bundles::get_value_bearing_lines( $cart_item );
+
+        if ( empty( $value_bearing_lines ) ) {
+            return array();
+        }
+
+        $basis       = array();
+        $total_basis = 0.0;
+
+        foreach ( $value_bearing_lines as $key => $line ) {
+            $quantity      = $this->_get_cart_item_quantity( $line );
+            $line_subtotal = isset( $line['line_subtotal'] ) ? (float) $line['line_subtotal'] : (float) $line['data']->get_price() * $quantity;
+
+            $basis[ $key ] = $line_subtotal;
+            $total_basis  += $line_subtotal;
+        }
+
+        if ( 0.0 >= $total_basis ) {
+            return array();
+        }
+
+        // A fixed rule is a per unit amount (see _calculate_rule_discount()): WooCommerce's
+        // custom coupon pass multiplies the single-unit discount by the line quantity itself,
+        // so the amount being distributed here has to be scaled by the bundle's own quantity
+        // first -- otherwise two bundles in the cart would only get one bundle's worth of
+        // discount.
+        // $cart_item may be the container itself (a hybrid container taking its own share) or
+        // one of its children, so resolve the container either way -- reading the quantity off a
+        // false parent would scale a multi-bundle cart down to one bundle's worth of discount.
+        $container       = WC_Product_Bundles::is_bundle_child( $cart_item )
+            ? WC_Product_Bundles::get_bundle_parent( $cart_item )
+            : $cart_item;
+        $bundle_quantity = is_array( $container ) ? max( 1, $this->_get_cart_item_quantity( $container ) ) : 1;
+        $amount          = min( (float) $rule['discount_value'] * $bundle_quantity, $total_basis );
+        $decimals        = wc_get_price_decimals();
+        $keys            = array_keys( $value_bearing_lines );
+        $last_key        = end( $keys );
+        $shares          = array();
+        $running         = 0.0;
+
+        foreach ( $keys as $key ) {
+            if ( $key === $last_key ) {
+                $shares[ $key ] = round( $amount - $running, $decimals );
+                continue;
+            }
+
+            $shares[ $key ] = round( $amount * ( $basis[ $key ] / $total_basis ), $decimals );
+            $running       += $shares[ $key ];
+        }
+
+        return $shares;
+    }
+
+    /**
+     * Calculate a bundle container's own share of a fixed rule it matches directly, when the
+     * bundle has other value-bearing lines that will inherit the same rule.
+     *
+     * Returns null -- meaning "not this case, use the ordinary direct-match math" -- for a
+     * percent rule (each line simply takes the same percentage, nothing to distribute), for any
+     * line that is not a value-bearing bundle container, and for a bundle-priced container that
+     * is the bundle's only value-bearing line, which must keep taking the rule's full amount.
+     *
+     * @since 4.1.1
+     * @access private
+     *
+     * @param array $rule      Matched discount rule.
+     * @param array $cart_item The cart item that matched the rule directly.
+     * @param bool  $single    True if discounting a single qty item, false if it's the line.
+     * @return float|null The container's share, or null when this is not a distributed case.
+     */
+    private function _calculate_fixed_rule_container_share( $rule, $cart_item, $single ) {
+        if ( 'percent' === $rule['discount_type'] || ! is_array( $cart_item ) || ! isset( $cart_item['key'] ) ) {
+            return null;
+        }
+
+        $value_bearing_lines = WC_Product_Bundles::get_value_bearing_lines( $cart_item );
+
+        // only a container that is itself value-bearing AND shares the bundle with at least one
+        // other value-bearing line has anything to split with.
+        if ( 2 > count( $value_bearing_lines ) || ! isset( $value_bearing_lines[ $cart_item['key'] ] ) ) {
+            return null;
+        }
+
+        $shares = $this->_distribute_fixed_rule_amount( $rule, $cart_item );
+
+        if ( ! isset( $shares[ $cart_item['key'] ] ) ) {
+            return null;
+        }
+
+        $line_total = $shares[ $cart_item['key'] ];
+
+        // mirrors _calculate_fixed_rule_child_share(): the caller wants a PER UNIT amount when
+        // $single is true, and the distributed share is the line's full amount.
+        if ( $single ) {
+            return $line_total / max( 1, $this->_get_cart_item_quantity( $cart_item ) );
+        }
+
+        return $line_total;
+    }
+
+    /**
+     * Calculate this cart item's share of a fixed rule inherited from its container.
+     *
+     * @since 4.1.1
+     * @access private
+     *
+     * @param array $rule      Matched discount rule (fixed type).
+     * @param array $cart_item A value-bearing bundled child of the bundle being discounted.
+     * @param bool  $single    True if discounting a single qty item, false if it's the line.
+     * @return float Discount amount.
+     */
+    private function _calculate_fixed_rule_child_share( $rule, $cart_item, $single ) {
+        $child_key = isset( $cart_item['key'] ) ? $cart_item['key'] : '';
+        $shares    = $this->_distribute_fixed_rule_amount( $rule, $cart_item );
+
+        if ( '' === $child_key || ! isset( $shares[ $child_key ] ) ) {
+            return 0;
+        }
+
+        $line_total = $shares[ $child_key ];
+
+        // get_rule_discount_amount() is asked for a PER UNIT amount when $single is true (the
+        // custom coupon pass multiplies it by quantity itself); the distributed share above is
+        // the line's full amount, so divide it back down to a per unit figure to match.
+        if ( $single ) {
+            return $line_total / max( 1, $this->_get_cart_item_quantity( $cart_item ) );
+        }
+
+        return $line_total;
     }
 
     /**
@@ -348,7 +598,15 @@ class Product_Discount_Rules extends Base_Model implements Model_Interface, Init
                 continue;
             }
 
-            $rule = $this->_find_matching_rule( $product, $coupon );
+            $rule          = $this->_find_matching_rule( $product, $coupon );
+            $via_container = false;
+
+            if ( is_null( $rule ) ) {
+                // Container-inheritance fallback (#1626): a value-bearing bundled child
+                // inherits its container's rule match. Direct matches above keep priority.
+                $rule          = $this->_find_matching_rule_for_container( $cart_item, $coupon );
+                $via_container = true;
+            }
 
             if ( is_null( $rule ) ) {
                 continue;
@@ -360,9 +618,21 @@ class Product_Discount_Rules extends Base_Model implements Model_Interface, Init
             if ( 'percent' === $rule['discount_type'] ) {
                 // mirror get_rule_discount_amount()'s precision handling so the row matches the applied line.
                 $discount_total = \wc_remove_number_precision( \wc_add_number_precision( $line_subtotal ) * ( $rule['discount_value'] / 100 ) );
+            } elseif ( $via_container ) {
+                // an inherited fixed rule distributes across the container's value-bearing
+                // lines (contract A3/A4) -- mirror get_rule_discount_amount()'s distribution so
+                // the rows sum to the coupon total.
+                $shares         = $this->_distribute_fixed_rule_amount( $rule, $cart_item );
+                $discount_total = isset( $cart_item['key'], $shares[ $cart_item['key'] ] ) ? $shares[ $cart_item['key'] ] : 0;
             } else {
-                // a fixed rule is a per unit amount, capped so the line is never discounted below zero.
-                $discount_total = min( (float) $rule['discount_value'] * $quantity, $line_subtotal );
+                // a hybrid container matches directly but still only takes its share of the rule
+                // (see get_rule_discount_amount()), so the row reports the share rather than the
+                // full amount. Null means the ordinary direct-match case: a fixed rule is a per
+                // unit amount, capped so the line is never discounted below zero.
+                $container_share = $this->_calculate_fixed_rule_container_share( $rule, $cart_item, false );
+                $discount_total  = null !== $container_share
+                    ? $container_share
+                    : min( (float) $rule['discount_value'] * $quantity, $line_subtotal );
             }
 
             // skip items that end up with no discount so the summary never shows a zero row.
@@ -540,9 +810,16 @@ class Product_Discount_Rules extends Base_Model implements Model_Interface, Init
     }
 
     /**
-     * Get the sanitized discount rules of a coupon.
+     * Get the sanitized discount rules of a coupon, ready for matching.
+     *
+     * The category targets are expanded to their translations here rather than in
+     * _sanitize_rules(), which is shared with the coupon editor and the AJAX save endpoint --
+     * those two must keep reporting and persisting the original language IDs the admin picked.
+     * Expanding once per coupon also keeps the category translation lookups out of the matcher,
+     * which WooCommerce runs several times per cart item per totals pass.
      *
      * @since 4.1
+     * @since 4.1.1 Category targets are expanded to their translated terms.
      * @access private
      *
      * @param \WC_Coupon $coupon Coupon object.
@@ -552,16 +829,52 @@ class Product_Discount_Rules extends Base_Model implements Model_Interface, Init
         $coupon_id = $coupon->get_id();
 
         if ( ! isset( $this->_rules_cache[ $coupon_id ] ) ) {
-            $this->_rules_cache[ $coupon_id ] = $this->_sanitize_rules( $coupon->get_meta( $this->_constants->META_PREFIX . 'discount_rules', true ) );
+            $rules = $this->_sanitize_rules( $coupon->get_meta( $this->_constants->META_PREFIX . 'discount_rules', true ) );
+
+            $this->_rules_cache[ $coupon_id ] = $this->_expand_category_targets( $rules );
         }
 
         return $this->_rules_cache[ $coupon_id ];
     }
 
     /**
+     * Append the translated terms of every category rule's targets to that rule's target list.
+     *
+     * A coupon stores the category IDs the admin picked, which are always original language ones,
+     * while a cart item reports the categories of the translated product it actually holds. The
+     * two only intersect once the configured targets carry their translations as well, so the
+     * expansion is done on the rule side -- _get_product_cat_ids() deliberately leaves the cart
+     * side alone. The configured IDs are kept whatever the filter returns, so a consumer that
+     * replaces the list instead of appending to it cannot stop the rule matching, and a store
+     * without WPML gets the list back untouched.
+     *
+     * @since 4.1.1
+     * @access private
+     *
+     * @param array $rules Sanitized discount rules.
+     * @return array Discount rules with the category targets expanded.
+     */
+    private function _expand_category_targets( $rules ) {
+        foreach ( $rules as $index => $rule ) {
+
+            if ( 'categories' !== $rule['target_type'] ) {
+                continue;
+            }
+
+            $target_ids = apply_filters( 'acfw_filter_product_tax_terms', $rule['target_ids'], 'product_cat' );
+            $target_ids = array_merge( $rule['target_ids'], array_map( 'absint', (array) $target_ids ) );
+
+            $rules[ $index ]['target_ids'] = array_values( array_unique( array_filter( $target_ids ) ) );
+        }
+
+        return $rules;
+    }
+
+    /**
      * Find the first rule of the coupon that matches the given product.
      *
      * @since 4.1
+     * @since 4.1.1 Product targets are also matched against the original language product IDs.
      * @access private
      *
      * @param \WC_Product $product Product object.
@@ -580,7 +893,7 @@ class Product_Discount_Rules extends Base_Model implements Model_Interface, Init
         }
 
         // a rule targeting a variable product matches its variations, and vice versa.
-        $product_ids  = array( $product->get_id(), $product->get_parent_id() );
+        $product_ids  = $this->_get_matchable_product_ids( $product );
         $product_cats = null;
 
         foreach ( $rules as $rule ) {
@@ -604,6 +917,61 @@ class Product_Discount_Rules extends Base_Model implements Model_Interface, Init
         }
 
         return null;
+    }
+
+    /**
+     * Get the product IDs a rule's targets are matched against.
+     *
+     * Both the product's own ID and its parent's go through `acfw_filter_cart_item_product_id`,
+     * the same filter Cart Conditions and BOGO already use, so a translated cart item also
+     * resolves to the original language product the coupon's rules are usually configured
+     * against. The filter is a pass-through on a store without WPML.
+     *
+     * The mapped ID is added to the raw one rather than replacing it, so nothing that matches
+     * a rule today can stop matching: a target that happens to hold a translated ID -- a coupon
+     * saved before WPML was activated, or written over REST rather than through the editor's
+     * picker, which does strip translations -- keeps working alongside the original language
+     * one. Adding can never invent a match either, since the two IDs are the same product.
+     *
+     * A parent ID of 0 -- every simple product -- is skipped rather than filtered: it can never
+     * match a target, since _sanitize_rules() strips zeroes out of the target list. A filtered
+     * value that does not resolve to a positive integer is simply dropped.
+     *
+     * Memoized for the request alongside the category lookup below: the matcher runs several
+     * times per cart item per totals pass, and each miss costs the filter's consumer a lookup.
+     *
+     * @since 4.1.1
+     * @access private
+     *
+     * @param \WC_Product $product Product object.
+     * @return array List of product IDs to match the rule targets against.
+     */
+    private function _get_matchable_product_ids( $product ) {
+        $cache_key = $product->get_id();
+
+        if ( ! isset( $this->_matchable_ids_cache[ $cache_key ] ) ) {
+
+            $product_ids = array();
+
+            foreach ( array( $product->get_id(), $product->get_parent_id() ) as $product_id ) {
+
+                if ( ! $product_id ) {
+                    continue;
+                }
+
+                $product_ids[] = absint( $product_id );
+
+                $filtered_id = absint( apply_filters( 'acfw_filter_cart_item_product_id', $product_id ) );
+
+                if ( $filtered_id ) {
+                    $product_ids[] = $filtered_id;
+                }
+            }
+
+            $this->_matchable_ids_cache[ $cache_key ] = array_values( array_unique( $product_ids ) );
+        }
+
+        return $this->_matchable_ids_cache[ $cache_key ];
     }
 
     /**

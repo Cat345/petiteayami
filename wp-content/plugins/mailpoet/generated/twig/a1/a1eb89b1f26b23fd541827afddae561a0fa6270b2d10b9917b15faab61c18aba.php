@@ -73,9 +73,26 @@ class __TwigTemplate_09c5e4020e8979b31e252e5ac1bc9836a0273b471026683178b9a266d7a
   </div>
 {{else if isAutomationEmail}}
 
-{{else if isConfirmationEmailTemplate}}
+{{else if isTemplate}}
   <h3>";
         // line 16
+        yield $this->extensions['MailPoet\Twig\I18n']->translate("Edit template");
+        yield "</h3>
+  <div class=\"mailpoet_form_field mailpoet_heading_form_field\">
+    <input
+      type=\"text\"
+      class=\"mailpoet_input mailpoet_input_title\"
+      data-automation-id=\"template_name\"
+      value=\"{{ model.subject }}\"
+      placeholder=\"";
+        // line 23
+        yield $this->extensions['MailPoet\Twig\I18n']->translate("Template name");
+        yield "\"
+    />
+  </div>
+{{else if isConfirmationEmailTemplate}}
+  <h3>";
+        // line 27
         yield $this->extensions['MailPoet\Twig\I18n']->translateWithContext("Edit template for Confirmation emails", "Name of user interface used to customize email template used for confirmation emails");
         yield "</h3>
   <div class=\"mailpoet_form_field mailpoet_heading_form_field\">
@@ -85,7 +102,7 @@ class __TwigTemplate_09c5e4020e8979b31e252e5ac1bc9836a0273b471026683178b9a266d7a
       data-automation-id=\"newsletter_title\"
       value=\"{{ model.subject }}\"
       placeholder=\"";
-        // line 23
+        // line 34
         yield $this->extensions['MailPoet\Twig\I18n']->translate("Click here to change the subject!");
         yield "\"
     />
@@ -99,7 +116,7 @@ class __TwigTemplate_09c5e4020e8979b31e252e5ac1bc9836a0273b471026683178b9a266d7a
     data-automation-id=\"newsletter_title\"
     value=\"{{ model.subject }}\"
     placeholder=\"";
-        // line 34
+        // line 45
         yield $this->extensions['MailPoet\Twig\I18n']->translate("Click here to change the subject!");
         yield "\"
   />
@@ -110,7 +127,7 @@ class __TwigTemplate_09c5e4020e8979b31e252e5ac1bc9836a0273b471026683178b9a266d7a
     class=\"mailpoet_input mailpoet_input_preheader\"
     value=\"{{ model.preheader }}\"
     placeholder=\"";
-        // line 42
+        // line 53
         yield $this->extensions['MailPoet\Twig\I18n']->translate("Preview text (usually displayed underneath the subject line in the inbox)");
         yield "\"
     maxlength=\"250\"
@@ -143,7 +160,7 @@ class __TwigTemplate_09c5e4020e8979b31e252e5ac1bc9836a0273b471026683178b9a266d7a
      */
     public function getDebugInfo()
     {
-        return array (  111 => 42,  100 => 34,  86 => 23,  76 => 16,  67 => 10,  63 => 9,  59 => 8,  55 => 7,  50 => 5,  45 => 3,  41 => 2,  38 => 1,);
+        return array (  128 => 53,  117 => 45,  103 => 34,  93 => 27,  86 => 23,  76 => 16,  67 => 10,  63 => 9,  59 => 8,  55 => 7,  50 => 5,  45 => 3,  41 => 2,  38 => 1,);
     }
 
     public function getSourceContext()

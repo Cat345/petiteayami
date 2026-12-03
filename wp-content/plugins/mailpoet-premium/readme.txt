@@ -4,7 +4,7 @@ Tags: newsletter, email, welcome email, post notification, autoresponder, mailch
 Requires at least: 7.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 5.45.0
+Stable tag: 5.47.0
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -60,6 +60,15 @@ Our [support site](https://kb.mailpoet.com/) has plenty of articles. You can wri
 5. Importing subscribers with a CSV or from MailChimp.
 
 == Changelog ==
+
+= 5.47.0 - 2026-11-30 =
+* Added: Delivery time zone column and filter in subscriber engagement stats, and time zone columns in the recipient export, for emails sent in each subscriber’s time zone;
+* Improved: Clearer notice when MailPoet Premium is waiting for a MailPoet update;
+* Changed: MailPoet Premium now checks for its own updates, including while its features are paused until MailPoet is updated.
+
+= 5.46.0 - 2026-11-24 =
+* Fixed: Unsubscribe automation step counting an unsubscribe for subscribers who are already unsubscribed;
+* Fixed: Unsubscribe automation step not counting unsubscribes when open and click tracking is turned off.
 
 = 5.45.0 - 2026-11-02 =
 * Changed: Custom action in automations can only be used by administrators;

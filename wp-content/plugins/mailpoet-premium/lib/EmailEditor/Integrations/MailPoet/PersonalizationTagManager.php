@@ -14,21 +14,29 @@ use MailPoet\Premium\Automation\Integrations\WooCommerceSubscriptions\Payloads\W
 use MailPoet\Premium\EmailEditor\Integrations\MailPoet\PersonalizationTags\WooCommerceBooking;
 use MailPoet\Premium\EmailEditor\Integrations\MailPoet\PersonalizationTags\WooCommerceSubscription;
 use MailPoet\WooCommerce\NonPersistablePreviewData;
+use MailPoet\WooCommerce\WooCommerceBookings\Helper as WooCommerceBookingsHelper;
+use MailPoet\WooCommerce\WooCommerceSubscriptions\Helper as WooCommerceSubscriptionsHelper;
 use MailPoet\WP\Functions as WPFunctions;
 
 class PersonalizationTagManager {
   private WooCommerceSubscription $wooCommerceSubscription;
   private WooCommerceBooking $wooCommerceBooking;
   private WPFunctions $wp;
+  private WooCommerceSubscriptionsHelper $wooCommerceSubscriptionsHelper;
+  private WooCommerceBookingsHelper $wooCommerceBookingsHelper;
 
   public function __construct(
     WooCommerceSubscription $wooCommerceSubscription,
     WooCommerceBooking $wooCommerceBooking,
-    WPFunctions $wp
+    WPFunctions $wp,
+    WooCommerceSubscriptionsHelper $wooCommerceSubscriptionsHelper,
+    WooCommerceBookingsHelper $wooCommerceBookingsHelper
   ) {
     $this->wooCommerceSubscription = $wooCommerceSubscription;
     $this->wooCommerceBooking = $wooCommerceBooking;
     $this->wp = $wp;
+    $this->wooCommerceSubscriptionsHelper = $wooCommerceSubscriptionsHelper;
+    $this->wooCommerceBookingsHelper = $wooCommerceBookingsHelper;
   }
 
   public function initialize() {
@@ -191,11 +199,18 @@ class PersonalizationTagManager {
    * @return Personalization_Tags_Registry
    */
   public function registerPersonalizationTagsForAutomation(Personalization_Tags_Registry $registry, array $availableSubjects): Personalization_Tags_Registry {
-    if (in_array('woocommerce-subscriptions:subscription', $availableSubjects, true)) {
+    // Only the editor checks the plugins. Emails queued before a plugin was deactivated still send with empty tags.
+    if (
+      in_array('woocommerce-subscriptions:subscription', $availableSubjects, true)
+      && $this->wooCommerceSubscriptionsHelper->isWooCommerceSubscriptionsActive()
+    ) {
       $this->registerSubscriptionTags($registry);
     }
 
-    if (in_array('woocommerce-bookings:booking', $availableSubjects, true)) {
+    if (
+      in_array('woocommerce-bookings:booking', $availableSubjects, true)
+      && $this->wooCommerceBookingsHelper->isWooCommerceBookingsActive()
+    ) {
       $this->registerBookingTags($registry);
     }
 
@@ -220,7 +235,7 @@ class PersonalizationTagManager {
       [$this->wooCommerceSubscription, 'getId'],
       [],
       null,
-      [EmailEditor::MAILPOET_EMAIL_POST_TYPE],
+      EmailEditor::EDITOR_POST_TYPES,
       Personalization_Tag::VALUE_TYPE_TEXT
     ));
     $registry->register(new Personalization_Tag(
@@ -230,7 +245,7 @@ class PersonalizationTagManager {
       [$this->wooCommerceSubscription, 'getCreated'],
       [],
       null,
-      [EmailEditor::MAILPOET_EMAIL_POST_TYPE],
+      EmailEditor::EDITOR_POST_TYPES,
       Personalization_Tag::VALUE_TYPE_TEXT
     ));
     $registry->register(new Personalization_Tag(
@@ -240,7 +255,7 @@ class PersonalizationTagManager {
       [$this->wooCommerceSubscription, 'getModified'],
       [],
       null,
-      [EmailEditor::MAILPOET_EMAIL_POST_TYPE],
+      EmailEditor::EDITOR_POST_TYPES,
       Personalization_Tag::VALUE_TYPE_TEXT
     ));
     $registry->register(new Personalization_Tag(
@@ -250,7 +265,7 @@ class PersonalizationTagManager {
       [$this->wooCommerceSubscription, 'getTitle'],
       [],
       null,
-      [EmailEditor::MAILPOET_EMAIL_POST_TYPE],
+      EmailEditor::EDITOR_POST_TYPES,
       Personalization_Tag::VALUE_TYPE_TEXT
     ));
     $registry->register(new Personalization_Tag(
@@ -260,7 +275,7 @@ class PersonalizationTagManager {
       [$this->wooCommerceSubscription, 'getStatus'],
       [],
       null,
-      [EmailEditor::MAILPOET_EMAIL_POST_TYPE],
+      EmailEditor::EDITOR_POST_TYPES,
       Personalization_Tag::VALUE_TYPE_TEXT
     ));
     $registry->register(new Personalization_Tag(
@@ -270,7 +285,7 @@ class PersonalizationTagManager {
       [$this->wooCommerceSubscription, 'getFailedPaymentCount'],
       [],
       null,
-      [EmailEditor::MAILPOET_EMAIL_POST_TYPE],
+      EmailEditor::EDITOR_POST_TYPES,
       Personalization_Tag::VALUE_TYPE_TEXT
     ));
     $registry->register(new Personalization_Tag(
@@ -280,7 +295,7 @@ class PersonalizationTagManager {
       [$this->wooCommerceSubscription, 'getPaymentCount'],
       [],
       null,
-      [EmailEditor::MAILPOET_EMAIL_POST_TYPE],
+      EmailEditor::EDITOR_POST_TYPES,
       Personalization_Tag::VALUE_TYPE_TEXT
     ));
     $registry->register(new Personalization_Tag(
@@ -290,7 +305,7 @@ class PersonalizationTagManager {
       [$this->wooCommerceSubscription, 'getTotalInitialPayment'],
       [],
       null,
-      [EmailEditor::MAILPOET_EMAIL_POST_TYPE],
+      EmailEditor::EDITOR_POST_TYPES,
       Personalization_Tag::VALUE_TYPE_TEXT
     ));
     $registry->register(new Personalization_Tag(
@@ -300,7 +315,7 @@ class PersonalizationTagManager {
       [$this->wooCommerceSubscription, 'getBillingPeriod'],
       [],
       null,
-      [EmailEditor::MAILPOET_EMAIL_POST_TYPE],
+      EmailEditor::EDITOR_POST_TYPES,
       Personalization_Tag::VALUE_TYPE_TEXT
     ));
     $registry->register(new Personalization_Tag(
@@ -310,7 +325,7 @@ class PersonalizationTagManager {
       [$this->wooCommerceSubscription, 'getBillingInterval'],
       [],
       null,
-      [EmailEditor::MAILPOET_EMAIL_POST_TYPE],
+      EmailEditor::EDITOR_POST_TYPES,
       Personalization_Tag::VALUE_TYPE_TEXT
     ));
     $registry->register(new Personalization_Tag(
@@ -320,7 +335,7 @@ class PersonalizationTagManager {
       [$this->wooCommerceSubscription, 'getIsManual'],
       [],
       null,
-      [EmailEditor::MAILPOET_EMAIL_POST_TYPE],
+      EmailEditor::EDITOR_POST_TYPES,
       Personalization_Tag::VALUE_TYPE_TEXT
     ));
     $registry->register(new Personalization_Tag(
@@ -330,7 +345,7 @@ class PersonalizationTagManager {
       [$this->wooCommerceSubscription, 'getCancelEmailSent'],
       [],
       null,
-      [EmailEditor::MAILPOET_EMAIL_POST_TYPE],
+      EmailEditor::EDITOR_POST_TYPES,
       Personalization_Tag::VALUE_TYPE_TEXT
     ));
     $registry->register(new Personalization_Tag(
@@ -340,7 +355,7 @@ class PersonalizationTagManager {
       [$this->wooCommerceSubscription, 'getIsTrial'],
       [],
       null,
-      [EmailEditor::MAILPOET_EMAIL_POST_TYPE],
+      EmailEditor::EDITOR_POST_TYPES,
       Personalization_Tag::VALUE_TYPE_TEXT
     ));
   }
@@ -362,7 +377,7 @@ class PersonalizationTagManager {
       [$this->wooCommerceBooking, 'getId'],
       [],
       null,
-      [EmailEditor::MAILPOET_EMAIL_POST_TYPE],
+      EmailEditor::EDITOR_POST_TYPES,
       Personalization_Tag::VALUE_TYPE_TEXT
     ));
     $registry->register(new Personalization_Tag(
@@ -372,7 +387,7 @@ class PersonalizationTagManager {
       [$this->wooCommerceBooking, 'getCreated'],
       [],
       null,
-      [EmailEditor::MAILPOET_EMAIL_POST_TYPE],
+      EmailEditor::EDITOR_POST_TYPES,
       Personalization_Tag::VALUE_TYPE_TEXT
     ));
     $registry->register(new Personalization_Tag(
@@ -382,7 +397,7 @@ class PersonalizationTagManager {
       [$this->wooCommerceBooking, 'getModified'],
       [],
       null,
-      [EmailEditor::MAILPOET_EMAIL_POST_TYPE],
+      EmailEditor::EDITOR_POST_TYPES,
       Personalization_Tag::VALUE_TYPE_TEXT
     ));
     $registry->register(new Personalization_Tag(
@@ -392,7 +407,7 @@ class PersonalizationTagManager {
       [$this->wooCommerceBooking, 'getStatus'],
       [],
       null,
-      [EmailEditor::MAILPOET_EMAIL_POST_TYPE],
+      EmailEditor::EDITOR_POST_TYPES,
       Personalization_Tag::VALUE_TYPE_TEXT
     ));
     $registry->register(new Personalization_Tag(
@@ -402,7 +417,7 @@ class PersonalizationTagManager {
       [$this->wooCommerceBooking, 'getPersonsCount'],
       [],
       null,
-      [EmailEditor::MAILPOET_EMAIL_POST_TYPE],
+      EmailEditor::EDITOR_POST_TYPES,
       Personalization_Tag::VALUE_TYPE_TEXT
     ));
     $registry->register(new Personalization_Tag(
@@ -412,7 +427,7 @@ class PersonalizationTagManager {
       [$this->wooCommerceBooking, 'getStartDate'],
       [],
       null,
-      [EmailEditor::MAILPOET_EMAIL_POST_TYPE],
+      EmailEditor::EDITOR_POST_TYPES,
       Personalization_Tag::VALUE_TYPE_TEXT
     ));
     $registry->register(new Personalization_Tag(
@@ -422,7 +437,7 @@ class PersonalizationTagManager {
       [$this->wooCommerceBooking, 'getEndDate'],
       [],
       null,
-      [EmailEditor::MAILPOET_EMAIL_POST_TYPE],
+      EmailEditor::EDITOR_POST_TYPES,
       Personalization_Tag::VALUE_TYPE_TEXT
     ));
     $registry->register(new Personalization_Tag(
@@ -432,7 +447,7 @@ class PersonalizationTagManager {
       [$this->wooCommerceBooking, 'getProductName'],
       [],
       null,
-      [EmailEditor::MAILPOET_EMAIL_POST_TYPE],
+      EmailEditor::EDITOR_POST_TYPES,
       Personalization_Tag::VALUE_TYPE_TEXT
     ));
     $registry->register(new Personalization_Tag(
@@ -442,7 +457,7 @@ class PersonalizationTagManager {
       [$this->wooCommerceBooking, 'getAllDay'],
       [],
       null,
-      [EmailEditor::MAILPOET_EMAIL_POST_TYPE],
+      EmailEditor::EDITOR_POST_TYPES,
       Personalization_Tag::VALUE_TYPE_TEXT
     ));
   }

@@ -7,6 +7,7 @@ use ACFWP\Helpers\Helper_Functions;
 use ACFWP\Helpers\Plugin_Constants;
 use ACFWP\Interfaces\Model_Interface;
 use ACFWP\Models\Objects\Vite_App;
+use ACFWP\Models\REST_API\API_Bulk_Adjust;
 
 // Exit if accessed directly.
 if ( ! defined( 'ABSPATH' ) ) {
@@ -452,6 +453,7 @@ class Script_Loader extends Base_Model implements Model_Interface {
          * START: Bulk Adjust tab (Store Credits page).
          *
          * @since 4.0.8
+         * @since 4.1.1 Added the copy that names what each value and toggle means (#1533).
          */
         $date_from_label = __( 'From', 'advanced-coupons-for-woocommerce' );
         $date_to_label   = __( 'To', 'advanced-coupons-for-woocommerce' );
@@ -487,6 +489,49 @@ class Script_Loader extends Base_Model implements Model_Interface {
             }
         }
 
+        // Safety cap shared by the preview, schedule and export endpoints. Published to the UI so the
+        // copy that warns about the limit can never drift from the limit the REST guards enforce.
+        /** This filter is documented in Models/Store_Credits/Bulk_Adjust.php. */
+        $bulk_adjust_max_users = max( 1, (int) apply_filters( 'acfwp_bulk_adjust_max_users', 50000 ) );
+
+        // Group the cap with the WooCommerce thousand separator, not the WordPress one: it is read beside
+        // the matched count, which the front end groups with the same separator (see formatters.ts).
+        $bulk_adjust_max_users_label = number_format( $bulk_adjust_max_users, 0, '.', wc_get_price_thousand_separator() );
+
+        // Ceiling of the percentage amount input. Read from the same constant the REST and WP-CLI guards
+        // enforce, so the control and its help text can never drift from the limit.
+        $bulk_adjust_percentage_max       = API_Bulk_Adjust::PERCENTAGE_MAX;
+        $bulk_adjust_percentage_max_label = number_format( $bulk_adjust_percentage_max, 0, '.', wc_get_price_thousand_separator() );
+
+        // The customer email the "Send email to users" toggle opts into. Named in the toggle's help text so
+        // the admin knows which message goes out, with a link to its WooCommerce settings section.
+        //
+        // Title and enabled state are read from the registered WC_Email rather than re-typed here: the email
+        // is declared by the free plugin (ACFWF\Models\Objects\Emails\Store_Credit_Adjustment) in its own
+        // text domain, and it only fires when the merchant has it enabled. WooCommerce keys its settings
+        // section off the array key the email is registered under, which is this id.
+        //
+        // The lookup is limited to the Store Credits screen: WC()->mailer() instantiates every registered
+        // email, and this method also runs on the other admin-app screens, which never read these keys.
+        $bulk_adjust_email_id         = 'acfw_store_credit_adjustment_email';
+        $bulk_adjust_email_url        = esc_url_raw( admin_url( 'admin.php?page=wc-settings&tab=email&section=' . $bulk_adjust_email_id ) );
+        $bulk_adjust_email_registered = false;
+        $bulk_adjust_email_name       = '';
+        $bulk_adjust_email_enabled    = false;
+
+        $current_admin_page = isset( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only screen check, no state change.
+
+        if ( 'acfw-store-credits' === $current_admin_page && function_exists( 'WC' ) ) {
+            $bulk_adjust_mailer = WC()->mailer();
+            $bulk_adjust_emails = $bulk_adjust_mailer ? $bulk_adjust_mailer->get_emails() : array();
+
+            if ( isset( $bulk_adjust_emails[ $bulk_adjust_email_id ] ) ) {
+                $bulk_adjust_email_registered = true;
+                $bulk_adjust_email_name       = $bulk_adjust_emails[ $bulk_adjust_email_id ]->get_title();
+                $bulk_adjust_email_enabled    = $bulk_adjust_emails[ $bulk_adjust_email_id ]->is_enabled();
+            }
+        }
+
         $data['store_credits_page']['bulk_adjust'] = array(
             'filter_form'        => array(
                 'title'              => __( 'Filter Users', 'advanced-coupons-for-woocommerce' ),
@@ -504,6 +549,10 @@ class Script_Loader extends Base_Model implements Model_Interface {
                 'exclude_users'      => __( 'Exclude Users', 'advanced-coupons-for-woocommerce' ),
                 'user_search_holder' => __( 'Search by name or email...', 'advanced-coupons-for-woocommerce' ),
                 'combine_hint'       => __( 'Users must match all of the filters you set.', 'advanced-coupons-for-woocommerce' ),
+                // The safety cap rejects the whole preview rather than truncating it, so the owner needs the
+                // limit before clicking Preview, not as an error toast afterwards.
+                /* translators: %s: maximum number of users a single preview or export can handle. */
+                'cap_hint'           => sprintf( __( 'Filters that match more than %s users cannot be previewed or exported. Narrow them first.', 'advanced-coupons-for-woocommerce' ), $bulk_adjust_max_users_label ),
                 'preview_button'     => __( 'Preview Users', 'advanced-coupons-for-woocommerce' ),
                 'preview_disabled'   => __( 'Set at least one filter or user to preview.', 'advanced-coupons-for-woocommerce' ),
                 'reset_button'       => __( 'Reset Filters', 'advanced-coupons-for-woocommerce' ),
@@ -526,6 +575,13 @@ class Script_Loader extends Base_Model implements Model_Interface {
             ),
             'adjustment_form'    => array(
                 'title'                => __( 'Configure Adjustment', 'advanced-coupons-for-woocommerce' ),
+                // Card title per operation type. "Configure Adjustment" alone reads wrong once the owner
+                // picks Reset to Zero or Delete All Entries, so the heading follows the chosen operation.
+                // `adjust` is intentionally absent — it falls back to `title` above.
+                'titles'               => array(
+                    'reset'  => __( 'Configure Reset to Zero', 'advanced-coupons-for-woocommerce' ),
+                    'delete' => __( 'Configure Delete All Entries', 'advanced-coupons-for-woocommerce' ),
+                ),
                 'adjustment_type'      => __( 'Adjustment Type', 'advanced-coupons-for-woocommerce' ),
                 'increase'             => __( 'Increase', 'advanced-coupons-for-woocommerce' ),
                 'decrease'             => __( 'Decrease', 'advanced-coupons-for-woocommerce' ),
@@ -533,6 +589,13 @@ class Script_Loader extends Base_Model implements Model_Interface {
                 'fixed'                => __( 'Fixed', 'advanced-coupons-for-woocommerce' ),
                 'percentage'           => __( 'Percentage', 'advanced-coupons-for-woocommerce' ),
                 'amount'               => __( 'Amount', 'advanced-coupons-for-woocommerce' ),
+                'percentage_max'       => $bulk_adjust_percentage_max,
+                // Help text under the Amount field. The mode decides which line renders; the decrease line is
+                // appended on top of it so the zero floor is stated wherever it applies.
+                'amount_help_fixed'    => __( 'The same amount applies to every matched user.', 'advanced-coupons-for-woocommerce' ),
+                /* translators: %s: maximum percentage the amount field accepts. */
+                'amount_help_percent'  => sprintf( __( 'A percentage of each user\'s own balance, so the amount differs per user. The maximum is %s%%.', 'advanced-coupons-for-woocommerce' ), $bulk_adjust_percentage_max_label ),
+                'amount_help_decrease' => __( 'A decrease never goes below zero. Users with a smaller balance drop to zero instead.', 'advanced-coupons-for-woocommerce' ),
                 // Live projected-impact summary shown directly beneath the Amount input so the
                 // effect of the entered amount is visible without scrolling up to the preview table.
                 'impact_title'         => __( 'Projected impact', 'advanced-coupons-for-woocommerce' ),
@@ -544,7 +607,31 @@ class Script_Loader extends Base_Model implements Model_Interface {
                 'impact_updating'      => __( 'Updating preview…', 'advanced-coupons-for-woocommerce' ),
                 'note'                 => __( 'Note', 'advanced-coupons-for-woocommerce' ),
                 'note_placeholder'     => __( 'e.g. Q2 loyalty bonus', 'advanced-coupons-for-woocommerce' ),
+                // Where the note ends up differs per operation: adjust and reset both write an entry that carries
+                // it, delete writes no entry and keeps it in the operation log only. Only the adjust path can
+                // put it in front of a customer, and only through the email toggle below.
+                'note_help'            => array(
+                    'adjust' => __( 'The note is saved on each store credit entry. Customers see it only in the balance update email, and only if you send one below.', 'advanced-coupons-for-woocommerce' ),
+                    'reset'  => __( 'The note is saved on the zero-balance entry this writes. Customers do not see it.', 'advanced-coupons-for-woocommerce' ),
+                    'delete' => __( 'The note is kept in the operation log only. Customers do not see it.', 'advanced-coupons-for-woocommerce' ),
+                ),
                 'send_email'           => __( 'Send email to users', 'advanced-coupons-for-woocommerce' ),
+                // Help text for the email toggle: which email fires, how many messages go out, and where to
+                // edit the template. Without it the toggle gives no clue that it can send thousands of emails.
+                // "at most", not "one each": a user whose balance does not change writes no entry, and an
+                // entry with no email address is skipped, so the match count is the ceiling on the send count.
+                /* translators: 1: name of the WooCommerce email, 2: number of matched users. */
+                'send_email_help'      => __( 'Sends the "%1$s" email, at most one message to each of the %2$s matched users.', 'advanced-coupons-for-woocommerce' ),
+                /* translators: %s: number of matched users. */
+                'send_email_help_alt'  => __( 'Sends the store credit email, at most one message to each of the %s matched users.', 'advanced-coupons-for-woocommerce' ),
+                'send_email_disabled'  => __( 'That email is turned off in WooCommerce, so no message goes out until you turn it on.', 'advanced-coupons-for-woocommerce' ),
+                'send_email_link'      => __( 'Edit the email template', 'advanced-coupons-for-woocommerce' ),
+                'send_email_name'      => $bulk_adjust_email_name,
+                // Separate from `send_email_enabled` so the front end can tell "registered and switched off"
+                // from "not registered at all" — only the first warrants the warning and the settings link.
+                'send_email_known'     => $bulk_adjust_email_registered,
+                'send_email_enabled'   => $bulk_adjust_email_enabled,
+                'send_email_url'       => $bulk_adjust_email_url,
             ),
             'operation_type'     => array(
                 'label'          => __( 'Operation', 'advanced-coupons-for-woocommerce' ),
@@ -568,7 +655,10 @@ class Script_Loader extends Base_Model implements Model_Interface {
                 'operation_label'   => __( 'Operation', 'advanced-coupons-for-woocommerce' ),
                 /* translators: 1: increase/decrease, 2: formatted amount, 3: fixed/percentage */
                 'adjustment_format' => __( '%1$s %2$s (%3$s)', 'advanced-coupons-for-woocommerce' ),
-                'total_credits'     => __( 'Total credits', 'advanced-coupons-for-woocommerce' ),
+                // Sign-aware label for the aggregate delta. "Total credits" read as a new total, a sum of all
+                // balances, or the change — it is the change, so the label now says which way it moves.
+                'total_increase'    => __( 'Total to be added', 'advanced-coupons-for-woocommerce' ),
+                'total_decrease'    => __( 'Total to be removed', 'advanced-coupons-for-woocommerce' ),
                 'email_notify'      => __( 'Email notify', 'advanced-coupons-for-woocommerce' ),
                 'yes'               => __( 'Yes', 'advanced-coupons-for-woocommerce' ),
                 'no'                => __( 'No', 'advanced-coupons-for-woocommerce' ),
@@ -639,7 +729,9 @@ class Script_Loader extends Base_Model implements Model_Interface {
                 ),
             ),
             'export_csv'         => array(
-                'button_label'   => __( 'Export CSV', 'advanced-coupons-for-woocommerce' ),
+                'button_label'   => __( 'Export all matched users (CSV)', 'advanced-coupons-for-woocommerce' ),
+                /* translators: %s: maximum number of users a single export can handle. */
+                'scope_hint'     => sprintf( __( 'The export covers every matched user, not only this page. Above %s matched users it fails, so narrow the filters first.', 'advanced-coupons-for-woocommerce' ), $bulk_adjust_max_users_label ),
                 'error_failed'   => __( 'Failed to export users. Please try again.', 'advanced-coupons-for-woocommerce' ),
                 'error_over_cap' => __( 'Too many users matched to export at once. Please narrow your filters and try again.', 'advanced-coupons-for-woocommerce' ),
                 'filename'       => __( 'store-credits-users', 'advanced-coupons-for-woocommerce' ),

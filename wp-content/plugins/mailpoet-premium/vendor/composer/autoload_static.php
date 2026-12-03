@@ -161,6 +161,8 @@ class ComposerStaticInit650878c90ee20c620a98aaaf94881467
         'MailPoet\\Premium\\Segments\\DynamicSegments\\SegmentCombinations' => __DIR__ . '/../..' . '/lib/Segments/DynamicSegments/SegmentCombinations.php',
         'MailPoet\\Premium\\Subscriber\\Stats\\SubscriberActivityEvent' => __DIR__ . '/../..' . '/lib/Subscriber/Stats/SubscriberActivityEvent.php',
         'MailPoet\\Premium\\Subscriber\\Stats\\SubscriberNewsletterStatsRepository' => __DIR__ . '/../..' . '/lib/Subscriber/Stats/SubscriberNewsletterStatsRepository.php',
+        'MailPoet\\Premium\\Updates\\PluginUpdater' => __DIR__ . '/../..' . '/lib/Updates/PluginUpdater.php',
+        'MailPoet\\Premium\\Updates\\TranslationUpdater' => __DIR__ . '/../..' . '/lib/Updates/TranslationUpdater.php',
         'MailPoet\\Premium\\Util\\License\\DetailedAnalyticsGuard' => __DIR__ . '/../..' . '/lib/Util/License/DetailedAnalyticsGuard.php',
     );
 

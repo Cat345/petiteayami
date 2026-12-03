@@ -89,9 +89,11 @@ class Frontend extends Base_Model implements Model_Interface {
 
         $coupon_code = isset( $wp_query->query['name'] ) ? sanitize_title( $wp_query->query['name'] ) : '';
         $separator   = $this->_constants->get_virtual_coupon_code_separator();
-        $temp_array  = explode( $separator, $coupon_code );
-        $coupon_slug = isset( $temp_array[0] ) ? $temp_array[0] : '';
-        $vcode       = isset( $temp_array[1] ) ? $temp_array[1] : '';
+
+        // split on the last separator so main coupon codes that contain the separator are supported.
+        $position    = strrpos( $coupon_code, $separator );
+        $coupon_slug = false !== $position ? substr( $coupon_code, 0, $position ) : '';
+        $vcode       = false !== $position ? substr( $coupon_code, $position + strlen( $separator ) ) : '';
 
         // maybe get the post object based on the path/slug but only when coupon slug and the assumed virtual coupon code is available.
         $post = $coupon_slug && $vcode ? get_page_by_path( $coupon_slug, OBJECT, 'shop_coupon' ) : null;
@@ -619,6 +621,7 @@ class Frontend extends Base_Model implements Model_Interface {
      * Reset virtual coupon status back to pending for failed and/or cancelled orders.
      *
      * @since 3.5.2
+     * @since 4.1.1 Leave disabled codes alone so a deliberately disabled code is not re-enabled.
      * @access public
      *
      * @param int       $order_id    Order ID.
@@ -653,6 +656,11 @@ class Frontend extends Base_Model implements Model_Interface {
 
             // skip if virtual coupon is not valid.
             if ( ! $virtual_coupon->get_id() ) {
+                continue;
+            }
+
+            // skip disabled codes, resetting one would silently re-enable a code that was deliberately switched off.
+            if ( 'disabled' === $virtual_coupon->get_prop( 'status' ) ) {
                 continue;
             }
 

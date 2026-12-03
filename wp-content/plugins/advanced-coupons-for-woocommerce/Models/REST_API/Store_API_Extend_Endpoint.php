@@ -1,6 +1,7 @@
 <?php
 namespace ACFWP\Models\REST_API;
 
+use ACFWP\Models\Third_Party_Integrations\WC\WC_Product_Bundles;
 use Automattic\WooCommerce\StoreApi\StoreApi;
 use Automattic\WooCommerce\StoreApi\Schemas\ExtendSchema;
 use Automattic\WooCommerce\StoreApi\Schemas\V1\CartSchema;
@@ -166,13 +167,31 @@ class Store_API_Extend_Endpoint {
      * @return array Keys of cart items with add product data.
      */
     public static function get_cart_items_with_add_product_data() {
-        $items = array_filter(
-            \WC()->cart->get_cart_contents(),
-            function ( $item ) {
-                return isset( $item['acfw_add_product'] );
-            }
-        );
+        $cart_contents = \WC()->cart->get_cart_contents();
+        $keys          = array();
 
-        return array_column( $items, 'key' );
+        foreach ( $cart_contents as $cart_item_key => $cart_item ) {
+
+            // The applied-coupons check matches the classic cart's own remove-link filter. Without
+            // it a line still carrying tracking meta for a coupon that is no longer applied would
+            // lose its remove button here while keeping one in the classic cart, leaving a customer
+            // with a line they cannot get rid of.
+            if (
+                ! isset( $cart_item['acfw_add_product'] )
+                || ! in_array( $cart_item['acfw_add_product'], \WC()->cart->applied_coupons, true )
+            ) {
+                continue;
+            }
+
+            $keys[] = $cart_item_key;
+
+            // A bundle contributes a child line per bundled item and only the container carries the
+            // tracking meta, so its children are collected by following the bundle relationship.
+            // Without this the block cart would keep offering a remove button on the children of a
+            // bundle the coupon added, while the bundle itself is locked.
+            $keys = array_merge( $keys, array_keys( WC_Product_Bundles::get_bundled_children( $cart_item, $cart_contents ) ) );
+        }
+
+        return $keys;
     }
 }
