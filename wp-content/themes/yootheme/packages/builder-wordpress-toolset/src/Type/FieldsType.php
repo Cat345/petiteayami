@@ -69,7 +69,7 @@ class FieldsType
                 ],
             );
         } else {
-            $fields[$field['name']] = static::loadRfgField(
+            $fields[$config['name']] = static::loadRfgField(
                 $source,
                 $field,
                 $config + [

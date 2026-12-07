@@ -173,18 +173,12 @@ class Hooks {
 			'postal_code_is_zip_countries'                => array_keys( StripeTaxPluginHelper::get_postal_code_is_zip_countries() ),
 			'postal_code_no_city_countries'               => array_keys( StripeTaxPluginHelper::get_no_city_countries() ),
 			'postal_code_no_postal_code_countries'        => array_keys( StripeTaxPluginHelper::get_no_postal_code_countries() ),
-			'tax_registrations_lease_and_amusement_tax_use_states' => StripeTaxPluginHelper::get_tax_registration_lease_and_amusement_tax_us_states(),
-			'tax_registrations_local_communications_tax_us_states' => StripeTaxPluginHelper::get_tax_registration_local_communications_tax_us_states(),
 			'tax_registrations_no_sales_tax_us_states'    => StripeTaxPluginHelper::get_tax_registration_no_sales_tax_us_states(),
 			'tax_registrations_eu_countries'              => StripeTaxPluginHelper::get_tax_registration_eu_countries(),
 			/* translators: %s: country code, eg. 'US' */
 			'tax_registrations_localize_domestic'         => __( 'Domestic (registered in %s)', 'stripe-tax-for-woocommerce' ),
 			/* translators: %s: country code, eg. 'US' */
 			'tax_registrations_localize_domestic_description' => __( 'Common for businesses selling goods and services to customers in %s.', 'stripe-tax-for-woocommerce' ),
-			/* translators: %s: country code, eg. 'US' */
-			'tax_registrations_localize_local_communications' => __( '%s State and Local Communications Tax', 'stripe-tax-for-woocommerce' ),
-			/* translators: %s: country code, eg. 'US' */
-			'tax_registrations_localize_local_communications_description' => __( 'Common for businesses selling video or audio streaming to customers in %s. This includes the Communications Services Tax, Communications Services Gross Receipts Tax and Local Communications Services Tax.', 'stripe-tax-for-woocommerce' ),
 			/* translators: %s: country code, eg. 'US' */
 			'tax_registrations_localize_no_sales_description' => __( 'You don’t need to add a registration in %s because there’s no sales tax in this state.', 'stripe-tax-for-woocommerce' ),
 			'tax_ids_html'                                => CalculateTax::get_tax_ids_admin_html(),
@@ -612,6 +606,7 @@ class Hooks {
 		);
 
 		add_action( 'wp_enqueue_scripts', array( static::class, 'action_enqueue_zero_rated_checkout_script' ), 10, 0 );
+		add_action( 'wp_enqueue_scripts', array( static::class, 'action_enqueue_checkout_styles' ), 10, 0 );
 		add_action( 'wp_ajax_stripe_tax_zero_rated_line_status', array( static::class, 'action_ajax_zero_rated_line_status' ), 10, 0 );
 		add_action( 'wp_ajax_nopriv_stripe_tax_zero_rated_line_status', array( static::class, 'action_ajax_zero_rated_line_status' ), 10, 0 );
 	}
@@ -851,12 +846,14 @@ class Hooks {
 			$result = array();
 			foreach ( $cached_totals as $code => $data ) {
 				$item                   = new \stdClass();
-				$item->tax_rate_id      = $data['tax_rate_id'] ?? 0;
+				$item->tax_rate_id      = (int) ( $data['tax_rate_id'] ?? 0 );
 				$item->label            = $data['label'] ?? WC()->countries->tax_or_vat();
 				$item->amount           = $data['amount'] ?? 0;
 				$item->formatted_amount = $data['formatted_amount'] ?? wc_price( $item->amount );
 				$item->is_compound      = $data['is_compound'] ?? false;
 				$result[ $code ]        = $item;
+
+				StripeTaxTaxRateMemRepo::restore( $item->tax_rate_id, $data['tax_rate'] ?? null );
 			}
 			return $result;
 		}
@@ -942,6 +939,22 @@ class Hooks {
 			array(
 				'show' => $show,
 			)
+		);
+	}
+
+	/**
+	 * Enqueue frontend styles for block cart and checkout.
+	 */
+	public static function action_enqueue_checkout_styles(): void {
+		if ( is_admin() || ( ! is_checkout() && ! is_cart() ) ) {
+			return;
+		}
+
+		wp_enqueue_style(
+			'stripe-tax-checkout',
+			STRIPE_TAX_FOR_WOOCOMMERCE_ASSETS_CSS_URL . 'stripe-tax-checkout.css',
+			array(),
+			filemtime( STRIPE_TAX_FOR_WOOCOMMERCE_ASSETS_CSS_DIR . 'stripe-tax-checkout.css' )
 		);
 	}
 
@@ -1190,6 +1203,7 @@ class Hooks {
 		}
 
 		static::maybe_render_sandbox_notice();
+		static::maybe_render_gateway_mode_mismatch_notice();
 	}
 
 	/**
@@ -1217,6 +1231,45 @@ class Hooks {
 		}
 
 		include STRIPE_TAX_FOR_WOOCOMMERCE_TEMPLATES_DIR . 'sandbox-mode-notice.php';
+	}
+
+	/**
+	 * Renders a warning when Stripe Tax and Stripe Payment Gateway modes do not match.
+	 *
+	 * The notice is displayed when either Stripe Tax or Stripe Payment Gateway is in
+	 * live mode while the other is in test mode.
+	 *
+	 * @return void
+	 */
+	public static function maybe_render_gateway_mode_mismatch_notice() {
+		if ( ! current_user_can( 'manage_woocommerce' ) ) { // phpcs:ignore WordPress.WP.Capabilities.Unknown -- manage_woocommerce is a capability registered by WooCommerce.
+			return;
+		}
+
+		$stripe_gateway_plugin_file = 'woocommerce-gateway-stripe/woocommerce-gateway-stripe.php';
+		if ( ! defined( 'WP_PLUGIN_DIR' ) || ! file_exists( WP_PLUGIN_DIR . '/' . $stripe_gateway_plugin_file ) ) {
+			return;
+		}
+
+		if ( ! function_exists( 'is_plugin_active' ) ) {
+			require_once ABSPATH . 'wp-admin/includes/plugin.php';
+		}
+
+		if ( ! function_exists( 'is_plugin_active' ) || ! is_plugin_active( $stripe_gateway_plugin_file ) ) {
+			return;
+		}
+
+		$stripe_gateway_settings  = get_option( 'woocommerce_stripe_settings', array() );
+		$stripe_gateway_test_mode = is_array( $stripe_gateway_settings ) && 'yes' === ( $stripe_gateway_settings['testmode'] ?? 'no' );
+		$stripe_tax_test_mode     = Options::MODE_TEST === Options::get_mode_type();
+		if ( $stripe_tax_test_mode === $stripe_gateway_test_mode ) {
+			return;
+		}
+
+		$stripe_tax_mode_label     = $stripe_tax_test_mode ? __( 'Sandbox (Test)', 'stripe-tax-for-woocommerce' ) : __( 'Live', 'stripe-tax-for-woocommerce' );
+		$stripe_gateway_mode_label = $stripe_gateway_test_mode ? __( 'Sandbox (Test)', 'stripe-tax-for-woocommerce' ) : __( 'Live', 'stripe-tax-for-woocommerce' );
+		$stripe_tax_settings_url   = admin_url( 'admin.php?page=wc-settings&tab=stripe_tax_for_woocommerce' );
+		include STRIPE_TAX_FOR_WOOCOMMERCE_TEMPLATES_DIR . 'gateway-mode-mismatch-notice.php';
 	}
 
 	/**

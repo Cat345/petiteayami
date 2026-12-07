@@ -1,5 +1,16 @@
 *** Stripe Tax - Sales tax automation for WooCommerce ***
 
+2026-11-26 - version 2.2.1
+* Improved handling of Stripe Tax registration types.
+* Added bulk creation of tax registrations for US states.
+* Added a warning when Stripe Tax and the Stripe Payment Gateway use different modes.
+* Fixed duplicate subscription shipping options becoming linked after checkout tax calculation and affecting recurring totals.
+* Fixed tax information overflowing the order summary box.
+* Removed state-specific tax registration options from the Add Tax Registration page.
+* Fixed the configuration warning appearing immediately after Stripe Tax is installed.
+* Fixed WooCommerce 11+ displaying 0% tax rates at checkout.
+* Avoided flushing the entire cache group when refreshing tax codes.
+
 2026-10-14 - version 2.2.0
 * Improved the live/sandbox mode toggle label to clearly convey the current state.
 * Fixed the key label mismatch between the Stripe App and WooCommerce connector.

@@ -1,5 +1,10 @@
 === Flexible Shipping Changelog ===
 
+## [6.13.10] - 2026-12-01 
+### Added
+- Support for WordPress 7.2
+- Support for WooCommerce 11.4
+
 == Archived Changelog Entries ==
 
 For the latest changes, see the Changelog section in the [readme.txt file](https://plugins.svn.wordpress.org/flexible-shipping/trunk/readme.txt).

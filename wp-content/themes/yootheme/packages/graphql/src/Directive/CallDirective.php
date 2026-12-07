@@ -29,7 +29,7 @@ class CallDirective extends Directive
     /**
      * Resolve value from function callback.
      *
-     * @param array{func: string|callable, args?: string} $params
+     * @param array{func: callable, args?: string} $params
      */
     public function __invoke(array $params, Middleware $resolver): ?\Closure
     {

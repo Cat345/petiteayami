@@ -743,6 +743,45 @@ if ( ! class_exists( 'WFOCU_Common' ) ) {
 			update_post_meta( $funnel_id, '_funnel_offers', $data );
 		}
 
+		/**
+		 * Changes an upsell step's offer list: reads the stored list, passes it to $change, saves what comes back.
+		 *
+		 * The list is one serialized meta value, so two requests that read it together each write back a list
+		 * without the other's change. A per-step database lock keeps the read and the write together; when the
+		 * lock cannot be had in time the change is still made, as it was before the lock.
+		 *
+		 * @param int      $funnel_id Upsell step id.
+		 * @param callable $change    Receives the stored list; returns the list to save, or null to save nothing.
+		 *
+		 * @return array|null What was saved.
+		 */
+		public static function change_funnel_steps( $funnel_id, $change ) {
+			global $wpdb;
+
+			$lock_name = 'wfocu_steps_' . get_current_blog_id() . '_' . absint( $funnel_id );
+			$locked    = '1' === (string) $wpdb->get_var( $wpdb->prepare( 'SELECT GET_LOCK( %s, %d )', $lock_name, 5 ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- named lock, nothing to cache.
+			$saved     = null;
+
+			if ( ! $locked ) {
+				WFOCU_Core()->log->log( sprintf( 'Offer list of upsell %d changed without its lock: no lock within 5 seconds, or not one this connection can hold.', absint( $funnel_id ) ), 'warning' );
+			}
+
+			try {
+				$steps = WFOCU_Core()->funnels->get_funnel_steps( $funnel_id, false );
+				$saved = call_user_func( $change, is_array( $steps ) ? $steps : array() );
+
+				if ( is_array( $saved ) ) {
+					self::update_funnel_steps( $funnel_id, $saved );
+				}
+			} finally {
+				if ( $locked ) {
+					$wpdb->get_var( $wpdb->prepare( 'SELECT RELEASE_LOCK( %s )', $lock_name ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- releases the lock taken above.
+				}
+			}
+
+			return $saved;
+		}
+
 		public static function update_funnel_steps( $funnel_id, $data ) {
 			$data = apply_filters( 'update_funnel_steps', $data, $funnel_id );
 			update_post_meta( $funnel_id, '_funnel_steps', $data );

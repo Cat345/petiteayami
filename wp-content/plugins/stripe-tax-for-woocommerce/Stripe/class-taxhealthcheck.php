@@ -73,7 +73,7 @@ class TaxHealthCheck {
 				'stripe_api_key_missing',
 				sprintf(
 					/* translators: %s: URL to Stripe Dashboard API keys page */
-					__( 'Stripe Restricted key is missing. You can generate your Restricted key from the <a href="%s" target="_blank" rel="noopener noreferrer" class="js-target-blank">Woo Commerce Tax Stripe App</a>.', 'stripe-tax-for-woocommerce' ),
+					__( 'Stripe Restricted key is missing. You can generate your Restricted key from the <a href="%s" target="_blank" rel="noopener" class="js-target-blank">Woo Commerce Tax Stripe App</a>.', 'stripe-tax-for-woocommerce' ),
 					esc_url( 'https://marketplace.stripe.com/apps/install/link/com.stripe.woocommerce-tax' )
 				)
 			);
@@ -174,6 +174,15 @@ class TaxHealthCheck {
 		}
 
 		return isset( $report['issues'][0]['code'] ) && 'stripe_api_key_missing' === $report['issues'][0]['code'];
+	}
+
+	/**
+	 * Determine whether the merchant has started configuring Stripe Tax.
+	 *
+	 * @return bool
+	 */
+	public static function has_started_configuration(): bool {
+		return Options::is_live_mode_enabled() || '' !== Options::get_current_mode_key();
 	}
 
 	/**

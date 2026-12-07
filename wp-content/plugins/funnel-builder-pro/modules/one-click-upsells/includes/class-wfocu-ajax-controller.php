@@ -2743,7 +2743,7 @@ if ( ! class_exists( 'WFOCU_AJAX_Controller' ) ) {
 			if ( $include_batch_items ) {
 				foreach ( $get_order->get_items() as $item_id => $item ) {
 					$price = wc_get_order_item_meta( $item_id, '_line_total', true );
-					if ( WFOCU_WC_Compatibility::display_prices_including_tax() ) {
+					if ( wc_prices_include_tax() ) {
 						$price += wc_get_order_item_meta( $item_id, '_line_tax', true );
 					}
 
@@ -2827,7 +2827,7 @@ if ( ! class_exists( 'WFOCU_AJAX_Controller' ) ) {
 						'product_id'   => (int) $product_id,
 						'variation_id' => $variation_id,
 						'qty'          => $qty,
-						'price'        => WFOCU_Core()->offers->get_product_price( $variation_id ? $variation_id : $product_id, $build_offer_data->fields->{$key}, true, $build_offer_data->fields ),
+						'price'        => WFOCU_Core()->offers->get_product_price( $variation_id ? $variation_id : $product_id, $build_offer_data->fields->{$key}, wc_prices_include_tax(), $build_offer_data->fields ),
 						'offer_key'    => $key, // This is crucial for mapping back to frontend
 					);
 

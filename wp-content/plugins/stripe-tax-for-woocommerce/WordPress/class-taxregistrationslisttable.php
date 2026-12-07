@@ -201,9 +201,13 @@ class TaxRegistrationsListTable extends WP_List_Table {
 				$state        = StripeTaxPluginHelper::get_tax_registration_us_state_label( $state_name, $us_type, $jurisdiction );
 				if ( array_key_exists( $item->country_options->$country->type, $tax_registration_us_tax_types ) ) {
 					$tax_type = $tax_registration_us_tax_types[ $item->country_options->$country->type ];
+				} else {
+					$tax_type = StripeTaxPluginHelper::SALES_TAX_LABEL;
 				}
 				if ( array_key_exists( $item->country_options->$country->type, $tax_registration_us_type_of_registration ) ) {
 					$type_of_registration = $tax_registration_us_type_of_registration[ $item->country_options->$country->type ];
+				} else {
+					$type_of_registration = StripeTaxPluginHelper::format_tax_registration_type_key( $us_type );
 				}
 			} elseif ( 'ca' === $country ) {
 				$state = $tax_registration_ca_provinces[ $item->country_options->$country->province_standard->province ?? '' ] ?? '—';

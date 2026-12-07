@@ -179,6 +179,7 @@ if ( ! class_exists( 'WFOCU_Gateways' ) ) {
 				'fkwcs_stripe_ideal',
 				'payplug',
 				'fkwcs_stripe_swish',
+				'fkwcs_stripe_bizum',
 			);
 
 			$gateways = apply_filters(

@@ -664,37 +664,16 @@ class StripeTaxPluginHelper {
 	);
 
 	/**
-	 * Colorado incorporated-place names keyed by 5-digit Census place code.
-	 * Stripe returns these place codes for several Colorado local registrations.
-	 *
-	 * @var string[]
+	 * US registrations catalog file generated from Stripe export.
 	 */
-	public const COLORADO_PLACE_CODES = array(
-		'03455' => 'Arvada',
-		'07850' => 'Boulder',
-		'20000' => 'Denver',
-		'23135' => 'Edgewater',
-		'26270' => 'Federal Heights',
-		'30340' => 'Glendale',
-		'43550' => 'Larkspur',
-		'45955' => 'Lone Tree',
-		'48445' => 'Manitou Springs',
-		'52570' => 'Mount Crested Butte',
-		'54330' => 'Northglenn',
-		'83835' => 'Westminster',
-		'84440' => 'Wheat Ridge',
-	);
+	public const TAX_REGISTRATION_US_CATALOG_FILE = STRIPE_TAX_FOR_WOOCOMMERCE_DIR . 'registration-types.json';
 
 	/**
-	 * Minnesota place names keyed by 5-digit Census place code.
+	 * Jurisdiction place names from the generated US registration catalog.
 	 *
-	 * @var string[]
+	 * @var array<string, array<string, string>>|null
 	 */
-	public const MINNESOTA_PLACE_CODES = array(
-		'06616' => 'Bloomington',
-		'39878' => 'Mankato',
-		'43000' => 'Minneapolis',
-	);
+	protected static $tax_registration_us_place_names_by_state;
 
 	/**
 	 * Valid US tax type keys. The display label for each is SALES_TAX_LABEL.
@@ -1216,12 +1195,22 @@ class StripeTaxPluginHelper {
 
 	/**
 	 * Get tax registration US tax types (key => label mapping).
-	 * All types use SALES_TAX_LABEL as the display label.
+	 * State sales tax remains "Sales tax"; specialized registrations use their own tax label.
 	 *
 	 * @return string[]
 	 */
 	public static function get_tax_registration_us_tax_types(): array {
-		return array_fill_keys( self::US_TAX_TYPE_KEYS, self::SALES_TAX_LABEL );
+		$tax_types = array_fill_keys( self::US_TAX_TYPE_KEYS, self::SALES_TAX_LABEL );
+
+		foreach ( self::TAX_REGISTRATION_US_TYPE_OF_REGISTRATION as $type => $label ) {
+			if ( 'state_sales_tax' === $type ) {
+				continue;
+			}
+
+			$tax_types[ $type ] = $label;
+		}
+
+		return $tax_types;
 	}
 
 	/**
@@ -1268,8 +1257,8 @@ class StripeTaxPluginHelper {
 
 	/**
 	 * Build the admin-facing State/Province label for a US tax registration.
-	 * Matches Stripe Dashboard formatting for jurisdiction-specific registrations, e.g.
-	 * "Colorado - Arvada Admissions Tax".
+	 * For jurisdiction-specific registrations this is "State - Jurisdiction", e.g.
+	 * "Colorado - Arvada".
 	 *
 	 * @param string $state_name Human-readable US state name.
 	 * @param string $type US registration type.
@@ -1286,7 +1275,23 @@ class StripeTaxPluginHelper {
 		}
 
 		if ( ! in_array( $type, self::TAX_REGISTRATION_US_JURISDICTION_TYPES, true ) ) {
-			return '' !== $state_name ? $state_name : '—';
+			if ( '' === $jurisdiction ) {
+				return '' !== $state_name ? $state_name : '—';
+			}
+
+			$registration_type = self::TAX_REGISTRATION_US_TYPE_OF_REGISTRATION[ $type ] ?? self::format_tax_registration_type_key( $type );
+			$jurisdiction_name = self::get_tax_registration_us_jurisdiction_name( $type, $jurisdiction );
+			$jurisdiction_name = self::normalize_tax_registration_us_jurisdiction_name( $state_name, $type, $jurisdiction, $jurisdiction_name );
+
+			if ( self::is_machine_tax_registration_us_jurisdiction_code( $jurisdiction ) && self::is_machine_tax_registration_us_jurisdiction_code( $jurisdiction_name ) ) {
+				$jurisdiction_name = '';
+			}
+
+			if ( '' !== $jurisdiction_name ) {
+				return self::join_tax_registration_label_parts( $state_name, $jurisdiction_name );
+			}
+
+			return self::join_tax_registration_label_parts( $state_name, $registration_type );
 		}
 
 		$jurisdiction_name = self::get_tax_registration_us_jurisdiction_name( $type, $jurisdiction );
@@ -1295,17 +1300,22 @@ class StripeTaxPluginHelper {
 		if ( self::is_machine_tax_registration_us_jurisdiction_code( $jurisdiction ) && self::is_machine_tax_registration_us_jurisdiction_code( $jurisdiction_name ) ) {
 			$jurisdiction_name = '';
 		}
-		$jurisdiction_fragment = $jurisdiction_name;
-
-		if ( '' === $jurisdiction_fragment ) {
-			$jurisdiction_fragment = $registration_type;
+		if ( '' !== $jurisdiction_name ) {
+			return self::join_tax_registration_label_parts( $state_name, $jurisdiction_name );
 		}
 
-		if ( ! self::string_ends_with( $jurisdiction_fragment, $registration_type ) ) {
-			$jurisdiction_fragment = trim( $jurisdiction_fragment . ' ' . $registration_type );
-		}
+		return self::join_tax_registration_label_parts( $state_name, $registration_type );
+	}
 
-		return self::join_tax_registration_label_parts( $state_name, $jurisdiction_fragment );
+	/**
+	 * Format registration type key into human-readable title.
+	 *
+	 * @param string $type_key Registration type key (e.g. "home_rule_tax").
+	 *
+	 * @return string
+	 */
+	public static function format_tax_registration_type_key( string $type_key ): string {
+		return ucwords( str_replace( '_', ' ', trim( $type_key ) ) );
 	}
 
 	/**
@@ -1346,15 +1356,100 @@ class StripeTaxPluginHelper {
 	 * @return string
 	 */
 	private static function get_tax_registration_us_place_name_by_state( string $state_name, string $jurisdiction_place_code ): string {
-		if ( 'Colorado' === $state_name ) {
-			return self::COLORADO_PLACE_CODES[ $jurisdiction_place_code ] ?? '';
-		}
+		$state_name         = self::normalize_tax_registration_us_state_name( $state_name );
+		$jurisdiction_names = self::get_tax_registration_us_place_names_by_state();
 
-		if ( 'Minnesota' === $state_name ) {
-			return self::MINNESOTA_PLACE_CODES[ $jurisdiction_place_code ] ?? '';
+		if ( isset( $jurisdiction_names[ $state_name ][ $jurisdiction_place_code ] ) ) {
+			return $jurisdiction_names[ $state_name ][ $jurisdiction_place_code ];
 		}
 
 		return '';
+	}
+
+	/**
+	 * Get jurisdiction place names from the generated US registration catalog JSON.
+	 *
+	 * @return array<string, array<string, string>>
+	 */
+	private static function get_tax_registration_us_place_names_by_state(): array {
+		if ( is_array( self::$tax_registration_us_place_names_by_state ) ) {
+			return self::$tax_registration_us_place_names_by_state;
+		}
+
+		self::$tax_registration_us_place_names_by_state = array();
+
+		if ( ! file_exists( self::TAX_REGISTRATION_US_CATALOG_FILE ) ) {
+			return self::$tax_registration_us_place_names_by_state;
+		}
+
+		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
+		$catalog_json = file_get_contents( self::TAX_REGISTRATION_US_CATALOG_FILE );
+		if ( ! is_string( $catalog_json ) || '' === $catalog_json ) {
+			return self::$tax_registration_us_place_names_by_state;
+		}
+
+		$catalog_data = json_decode( $catalog_json, true );
+		if ( ! is_array( $catalog_data ) || ! isset( $catalog_data['states'] ) || ! is_array( $catalog_data['states'] ) ) {
+			return self::$tax_registration_us_place_names_by_state;
+		}
+
+		foreach ( $catalog_data['states'] as $state_name => $types ) {
+			if ( ! is_array( $types ) ) {
+				continue;
+			}
+
+			$normalized_state_name = self::normalize_tax_registration_us_state_name( (string) $state_name );
+			if ( '' === $normalized_state_name ) {
+				continue;
+			}
+
+			foreach ( $types as $type_data ) {
+				if ( ! is_array( $type_data ) || ! isset( $type_data['jurisdictions'] ) || ! is_array( $type_data['jurisdictions'] ) ) {
+					continue;
+				}
+
+				foreach ( $type_data['jurisdictions'] as $jurisdiction_code => $jurisdiction_data ) {
+					if ( ! is_array( $jurisdiction_data ) || ! isset( $jurisdiction_data['name'] ) || ! is_string( $jurisdiction_data['name'] ) ) {
+						continue;
+					}
+
+					$jurisdiction_name = trim( $jurisdiction_data['name'] );
+					if ( '' === $jurisdiction_name ) {
+						continue;
+					}
+
+					$jurisdiction_code = trim( (string) $jurisdiction_code );
+					if ( '' === $jurisdiction_code ) {
+						continue;
+					}
+
+					if ( preg_match( '/^\d{1,5}$/', $jurisdiction_code ) ) {
+						$jurisdiction_code = str_pad( $jurisdiction_code, 5, '0', STR_PAD_LEFT );
+					}
+
+					if ( ! isset( self::$tax_registration_us_place_names_by_state[ $normalized_state_name ] ) ) {
+						self::$tax_registration_us_place_names_by_state[ $normalized_state_name ] = array();
+					}
+
+					if ( ! isset( self::$tax_registration_us_place_names_by_state[ $normalized_state_name ][ $jurisdiction_code ] ) ) {
+						self::$tax_registration_us_place_names_by_state[ $normalized_state_name ][ $jurisdiction_code ] = $jurisdiction_name;
+					}
+				}
+			}
+		}
+
+		return self::$tax_registration_us_place_names_by_state;
+	}
+
+	/**
+	 * Normalize a US state name for stable map keys.
+	 *
+	 * @param string $state_name State name.
+	 *
+	 * @return string
+	 */
+	private static function normalize_tax_registration_us_state_name( string $state_name ): string {
+		return strtolower( trim( $state_name ) );
 	}
 
 	/**
@@ -1405,22 +1500,6 @@ class StripeTaxPluginHelper {
 		}
 
 		return '—';
-	}
-
-	/**
-	 * Polyfill for checking whether a string ends with a suffix.
-	 *
-	 * @param string $haystack Full string.
-	 * @param string $needle Suffix to check.
-	 *
-	 * @return bool
-	 */
-	private static function string_ends_with( string $haystack, string $needle ): bool {
-		if ( '' === $needle ) {
-			return true;
-		}
-
-		return substr( $haystack, -strlen( $needle ) ) === $needle;
 	}
 
 	/**

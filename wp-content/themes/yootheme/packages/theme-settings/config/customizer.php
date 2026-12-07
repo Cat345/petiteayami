@@ -117,6 +117,7 @@ return [
             'fields' => [
                 'yootheme_apikey' => [
                     'label' => 'YOOtheme API Key',
+                    'trim' => true,
                     'description' =>
                         'Enter the API key to enable 1-click updates for YOOtheme Pro and to access the layout library as well as the Unsplash image library. You can create an API Key for this website in your <a href="https://yootheme.com/shop/my-account/websites/" target="_blank">Account settings</a>.',
                     'show' => 'yootheme_apikey !== false',

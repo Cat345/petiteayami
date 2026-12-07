@@ -32,7 +32,18 @@ trait StripeClientTrait {
 	 */
 	protected function get_stripe_client( string $api_key ): StripeClient {
 		if ( is_null( $this->stripe_client ) ) {
-			$this->stripe_client = new StripeClient( $api_key );
+			$api_base = getenv( 'STRIPE_API_BASE' );
+
+			if ( is_string( $api_base ) && '' !== trim( $api_base ) ) {
+				$this->stripe_client = new StripeClient(
+					array(
+						'api_key'  => $api_key,
+						'api_base' => trim( $api_base ),
+					)
+				);
+			} else {
+				$this->stripe_client = new StripeClient( $api_key );
+			}
 		}
 		return $this->stripe_client;
 	}

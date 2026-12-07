@@ -125,7 +125,7 @@ class Attributes implements Stringable
             }
         }
 
-        $this->class = array_unique(array_merge($this->class, $classes));
+        $this->class = array_unique([...$this->class, ...$classes]);
     }
 
     /**

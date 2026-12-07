@@ -2,7 +2,7 @@
 # This file is distributed under the same license as the WordPress - 7.1.x - Development - Administration package.
 msgid ""
 msgstr ""
-"PO-Revision-Date: 2026-09-22 15:00:03+0000\n"
+"PO-Revision-Date: 2026-11-18 16:10:12+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -36,6 +36,14 @@ msgstr "1"
 msgctxt "default GMT offset or timezone string"
 msgid "0"
 msgstr "3"
+
+#: wp-admin/includes/comment.php:259 wp-admin/includes/comment.php:283
+msgid "Sorry, you are not allowed to move this comment to that post."
+msgstr "Вам не разрешено перемещение этого комментария в ту запись."
+
+#: wp-admin/includes/comment.php:89
+msgid "The comment type cannot be changed."
+msgstr "Тип комментария не может быть изменён."
 
 #: wp-admin/users.php:757
 msgid "Users could not be deleted because no user was selected for content reassignment."
@@ -128,23 +136,23 @@ msgstr "У пользователя нет содержимого."
 msgid "%1$s (ID #%2$s): What should be done with the content owned by this user?"
 msgstr "%1$s (ID #%2$s): Что следует сделать с содержимым во владении данного пользователя?"
 
-#: wp-admin/includes/comment.php:155
+#: wp-admin/includes/comment.php:193
 msgid "The comment cannot be moved there because it or its replies would exceed the maximum threading depth."
 msgstr "Комментарий нельзя переместить туда, поскольку он или ответы на него превысят максимальную глубину ветки."
 
-#: wp-admin/includes/comment.php:118
+#: wp-admin/includes/comment.php:156
 msgid "A comment cannot be a reply to one of its own replies."
 msgstr "Комментарий не может быть ответом на один из собственных ответов."
 
-#: wp-admin/includes/comment.php:108
+#: wp-admin/includes/comment.php:146
 msgid "Invalid parent comment."
 msgstr "Недопустимый родительский комментарий."
 
-#: wp-admin/includes/comment.php:92
+#: wp-admin/includes/comment.php:130
 msgid "A comment cannot be a reply to itself."
 msgstr "Комментарий не может быть ответом на себя."
 
-#: wp-admin/includes/comment.php:88
+#: wp-admin/includes/comment.php:126
 msgid "The comment parent cannot be changed because threaded comments are disabled."
 msgstr "Родитель комментария не может быть изменен, поскольку цепочки комментариев отключены."
 
@@ -190,67 +198,67 @@ msgctxt "label for responsive previews group"
 msgid "Responsive Views"
 msgstr "Адаптируемый просмотр"
 
-#: wp-admin/about.php:224
+#: wp-admin/about.php:264
 msgid "WordPress 7.1 continues to polish accessibility across WordPress Core and Gutenberg, advancing the goals to meet accessibility standards. In this release, high impact changes include the new accessible tooltips API, improved predictability for screen readers, and improved labeling in many places in the admin. The editor adds extensive improvements to navigation and interaction."
 msgstr "WordPress 7.1 продолжает совершенствовать специальные возможности ядра WordPress и редактора Gutenberg, достигая целей по обеспечению соответствия стандартам доступности. В этом выпуске важные изменения включают в себя новый API доступных всплывающих подсказок, улучшенную предсказуемость для программ чтения с экрана и улучшенную маркировку во многих местах панели администратора. Редактор вносит значительные улучшения в навигацию и взаимодействие."
 
-#: wp-admin/about.php:215
+#: wp-admin/about.php:255
 msgid "Image compression, resizing, and thumbnail generation now happen in the browser, via a WebAssembly build of libvips, so large uploads won&#8217;t hit PHP memory limits or time out on shared hosts. This also frees up server CPU and memory, while producing smaller files for visitors. Media handling includes built-in support for AVIF, HEIC and HDR gain maps."
 msgstr "Сжатие изображений, изменение размера и создание миниатюр теперь происходит в браузере с помощью сборки libvips WebAssembly, поэтому большие загрузки не будут нарушать ограничения памяти PHP или время ожидания на общих хостах. Это также освобождает процессор и память сервера, создавая при этом файлы меньшего размера для посетителей. Обработка мультимедиа включает встроенную поддержку карт усиления для AVIF, HEIC и HDR."
 
-#: wp-admin/about.php:214
+#: wp-admin/about.php:254
 msgid "Improved media handling"
 msgstr "Улучшенная обработка мультимедиа"
 
-#: wp-admin/about.php:199
+#: wp-admin/about.php:239
 msgid "Notes now support rich text and @mentions. Add bold, italic, code, and links so feedback reads clearly. Type &#8220;@&#8221; to pull up a list of collaborators to tag the right person directly, with built-in email notifications. Leave a note on a specific text selection instead of an entire block. Start more than one conversation on the same block. Collapse long notes to keep the margin tidy."
 msgstr "Заметки теперь поддерживают форматированный текст и @-упоминания. Добавляйте жирный шрифт, курсив, код и ссылки, чтобы отзывы читались четко. Введите «@», чтобы открыть список соавторов и напрямую уведомить нужного человека по электронной почте. Оставляйте заметку к конкретному выделенному тексту, а не ко всему блоку. Начните более одного разговора в одном блоке. Сворачивайте длинные заметки, чтобы поля были аккуратными."
 
-#: wp-admin/about.php:198
+#: wp-admin/about.php:238
 msgid "More ways to leave feedback."
 msgstr "Больше способов оставить отзыв."
 
-#: wp-admin/about.php:196
+#: wp-admin/about.php:236
 msgid "Inline notes with mentions and rich text"
 msgstr "Встроенные заметки с упоминаниями и форматированным текстом"
 
-#: wp-admin/about.php:179
+#: wp-admin/about.php:219
 msgid "A new media editor modal replaces the old inline cropping tool, bringing freeform and aspect-ratio cropping, flip, precise rotation, and metadata editing together in a single streamlined workflow. The familiar Crop button still gets you there, now opening a dedicated space to crop, rotate, and adjust images before publishing."
 msgstr "Новое модальное окно медиаредактора заменяет старый встроенный инструмент обрезки, объединяя обрезку произвольной формы и соотношения сторон, переворот, точное вращение и редактирование метаданных в едином оптимизированном рабочем процессе. Знакомая кнопка «Обрезать» по-прежнему позволяет вам туда попасть, открывая специальное пространство для обрезки, поворота и настройки изображений перед публикацией."
 
-#: wp-admin/about.php:178
+#: wp-admin/about.php:218
 msgid "One dedicated workflow for editing your images."
 msgstr "Один специальный рабочий процесс для редактирования изображений."
 
-#: wp-admin/about.php:176
+#: wp-admin/about.php:216
 msgid "A new way to crop"
 msgstr "Новый способ обрезки"
 
-#: wp-admin/about.php:169
+#: wp-admin/about.php:209
 msgid "The admin bar now stays with you across all editors, so you always know where you are. The admin bar also gets a small visual refresh."
 msgstr "Панель администратора теперь остается с вами во всех редакторах, поэтому вы всегда знаете, где находитесь. Она также получила небольшое визуальное обновление."
 
-#: wp-admin/about.php:168
+#: wp-admin/about.php:208
 msgid "Consistent navigation, from dashboard to editor."
 msgstr "Последовательная навигация от консоли до редактора."
 
-#: wp-admin/about.php:166
+#: wp-admin/about.php:206
 msgid "Admin bar, now in every editor"
 msgstr "Панель администратора, теперь в каждом редакторе"
 
-#: wp-admin/about.php:149
+#: wp-admin/about.php:189
 msgid "WordPress 7.1 takes a major step toward built-in responsive design. Set how a block looks at different screen sizes directly in the editor, for both Global Styles and individual blocks, all without writing custom CSS."
 msgstr "WordPress 7.1 делает важный шаг на пути к встроенному адаптивному дизайну. Настройте внешний вид блока на экранах разных размеров непосредственно в редакторе как для глобальных стилей, так и для отдельных блоков, и все это без написания собственного CSS."
 
-#: wp-admin/about.php:148
+#: wp-admin/about.php:188
 msgid "Style content your way, on every screen."
 msgstr "Создавайте свой стиль содержимого на каждом экране."
 
-#: wp-admin/about.php:146
+#: wp-admin/about.php:186
 msgid "Apply responsive styles"
 msgstr "Применение адаптивных стилей"
 
-#: wp-admin/about.php:140
+#: wp-admin/about.php:180
 msgid "WordPress 7.1 makes styling and collaborating easier. Style how all blocks look across screen sizes and how the Button block responds to hover, focus, and active states, all without writing custom CSS. A streamlined media editor brings cropping, rotation, and metadata editing together in one workflow. Notes now support rich text and @mentions, and the admin bar travels with you into every editor, so the tools you rely on stay with you wherever you&#8217;re working."
 msgstr "WordPress 7.1 упрощает стилизацию и совместную работу. Настраивайте внешний вид всех блоков на разных размерах экрана и то, как блок «Кнопка» реагирует на наведение курсора, фокус и активные состояния, и все это без написания специального CSS. Оптимизированный медиаредактор объединяет обрезку, поворот и редактирование метаданных в одном рабочем процессе. Заметки теперь поддерживают форматированный текст и @-упоминания, а панель администратора перемещается вместе с вами в каждый редактор, поэтому инструменты, на которые вы полагаетесь, остаются с вами, где бы вы ни работали."
 
@@ -784,12 +792,12 @@ msgid "Skip to Editor"
 msgstr "Перейти в редактор"
 
 #. translators: %s: WordPress version number.
-#: wp-admin/about.php:319
+#: wp-admin/about.php:359
 msgid "WordPress %s Field Guide"
 msgstr "Полевое руководство WordPress %s"
 
 #. translators: %s: WordPress version number.
-#: wp-admin/about.php:292
+#: wp-admin/about.php:332
 msgid "WordPress %s Release Notes"
 msgstr "Примечания к выпуску WordPress %s"
 
@@ -948,7 +956,7 @@ msgstr "Если вы автор плагина, узнайте больше о 
 msgid "If you are a plugin author, you can learn more about <a href=\"https://developer.wordpress.org/plugins/privacy/adding-the-personal-data-eraser-to-your-plugin/\">how to add the Personal Data Eraser to a plugin</a>."
 msgstr "Если вы автор плагина, узнайте больше о том, <a href=\"https://developer.wordpress.org/plugins/privacy/adding-the-personal-data-eraser-to-your-plugin/\">как добавить удаление персональных данных в плагин</a>."
 
-#: wp-admin/about.php:245
+#: wp-admin/about.php:285
 msgid "See everything new"
 msgstr "Смотрите всё новое"
 
@@ -958,11 +966,11 @@ msgid "https://wordpress.org/download/releases/%s/"
 msgstr "https://ru.wordpress.org/download/releases/%s/"
 
 #. translators: %s: Version number.
-#: wp-admin/about.php:237
+#: wp-admin/about.php:277
 msgid "For a comprehensive overview of all the new features and enhancements in WordPress %s, please visit the feature-showcase website."
 msgstr "Чтобы получить полный обзор всех новых функций и улучшений WordPress %s, посетите веб-сайт с демонстрацией функций."
 
-#: wp-admin/about.php:231
+#: wp-admin/about.php:271
 msgid "And much more"
 msgstr "И многое другое"
 
@@ -1172,12 +1180,12 @@ msgid "When using Bulk Edit, you can change the metadata (categories, author, et
 msgstr "При использовании массового редактирования вы можете изменить метаданные (рубрики, автора и др.) сразу для всех выбранных записей. Чтобы удалить сообщение из группы, просто нажмите кнопку %s<span class=\"screen-reader-text\">удалить</span> рядом с его именем в появившейся области массового редактирования."
 
 #. translators: %s: WordPress version number.
-#: wp-admin/about.php:302
+#: wp-admin/about.php:342
 msgid "Read the WordPress %s Release Notes for information on installation, enhancements, fixed issues, release contributors, learning resources, and the list of file changes."
 msgstr "Прочитайте примечания к выпуску WordPress %s, чтобы получить информацию об установке, улучшениях, исправленных проблемах, участниках выпуска, образовательных ресурсах и списке измененных файлов."
 
 #. translators: %s: WordPress version number.
-#: wp-admin/about.php:329
+#: wp-admin/about.php:369
 msgid "Explore the WordPress %s Field Guide. Learn about the changes in this release with detailed developer notes to help you build with WordPress."
 msgstr "Ознакомьтесь с Полевым руководством по %s. Узнайте об изменениях в этом выпуске с подробными примечаниями для разработчиков, которые помогут вам работать с WordPress."
 
@@ -1660,7 +1668,7 @@ msgid "Be the future of WordPress"
 msgstr "Станьте будущим WordPress"
 
 #. translators: 1: Learn WordPress link, 2: Workshops link.
-#: wp-admin/about.php:270
+#: wp-admin/about.php:310
 msgid "<a href=\"%1$s\">Learn WordPress</a> is a free resource for new and experienced WordPress users. Learn is stocked with how-to videos on using various features in WordPress, <a href=\"%2$s\">interactive workshops</a> for exploring topics in-depth, and lesson plans for diving deep into specific areas of WordPress."
 msgstr "<a href=\"%1$s\">Learn WordPress</a> – это бесплатный ресурс для новых и опытных пользователей WordPress. В Learn есть видеоролики с инструкциями по использованию различных функций WordPress, <a href=\"%2$s\">интерактивные мероприятия</a> для подробного изучения тем и планы уроков для углублённого изучения определенных областей WordPress."
 
@@ -1806,12 +1814,12 @@ msgid "<a href=\"https://wordpress.org/documentation/article/customizer/\">Docum
 msgstr "<a href=\"https://wordpress.org/documentation/article/customizer/\">Документация по интерфейсу настройки тем</a>"
 
 #. translators: The localized WordPress download URL.
-#: wp-admin/about.php:410
+#: wp-admin/about.php:450
 msgid "https://wordpress.org/download/"
 msgstr "https://ru.wordpress.org/download/releases/"
 
 #. translators: %s: The major version of WordPress for this branch.
-#: wp-admin/about.php:407
+#: wp-admin/about.php:447
 msgid "This is the final release of WordPress %s"
 msgstr "Это последний выпуск WordPress %s"
 
@@ -2132,12 +2140,12 @@ msgid "Reach out to WordPress Core developers to ensure you'll never have this p
 msgstr "Обратитесь к разработчикам ядра WordPress, чтобы убедиться, что у вас больше никогда не возникнет эта проблема."
 
 #. translators: 1: WordPress version number, 2: Link to update WordPress
-#: wp-admin/about.php:404
+#: wp-admin/about.php:444
 msgid "Important! Your version of WordPress (%1$s) will stop receiving security updates in the near future. To keep your site secure, please <a href=\"%2$s\">update to the latest version of WordPress</a>."
 msgstr "Важно! Ваша версия WordPress (%1$s) прекратит получать обновления безопасности в ближайшем будущем. Чтобы ваш сайт оставался в безопасности, <a href=\"%2$s\">обновите WordPress до последней версии</a>."
 
 #. translators: 1: WordPress version number, 2: Link to update WordPress
-#: wp-admin/about.php:401
+#: wp-admin/about.php:441
 msgid "Important! Your version of WordPress (%1$s) is no longer supported, you will not receive any security updates for your website. To keep your site secure, please <a href=\"%2$s\">update to the latest version of WordPress</a>."
 msgstr "Важно! Ваша версия WordPress (%1$s) более не поддерживается, ваш сайт больше не будет получать обновления безопасности. Чтобы ваш сайт оставался в безопасности, <a href=\"%2$s\">обновите WordPress до последней версии</a>."
 
@@ -2147,7 +2155,7 @@ msgid "https://make.wordpress.org/core/wordpress-%s-field-guide/"
 msgstr "https://make.wordpress.org/core/wordpress-%s-field-guide/"
 
 #. translators: %s: Version number.
-#: wp-admin/about.php:261
+#: wp-admin/about.php:301
 msgid "Learn more about WordPress %s"
 msgstr "Узнайте больше о WordPress %s"
 
@@ -3045,7 +3053,7 @@ msgstr "Добавить новый пароль приложения"
 msgid "Required to create an Application Password, but not to update the user."
 msgstr "Требуется для создания паролей приложений, но не для обновления данных пользователя."
 
-#: wp-admin/about.php:345
+#: wp-admin/about.php:385
 msgid "Go to Updates"
 msgstr "Перейти к обновлениям"
 
@@ -6176,10 +6184,10 @@ msgstr "Этот плагин не будет работать с вашими �
 
 #. translators: %s: WordPress version number.
 #. translators: %s: WordPress version.
-#: wp-admin/about.php:21 wp-admin/about.php:83 wp-admin/about.php:103
-#: wp-admin/about.php:128 wp-admin/includes/update.php:321
-#: wp-admin/index.php:119 wp-admin/install.php:242 wp-admin/update-core.php:94
-#: wp-admin/upgrade.php:96
+#: wp-admin/about.php:21 wp-admin/about.php:78 wp-admin/about.php:98
+#: wp-admin/about.php:123 wp-admin/about.php:143 wp-admin/about.php:168
+#: wp-admin/includes/update.php:321 wp-admin/index.php:119
+#: wp-admin/install.php:242 wp-admin/update-core.php:94 wp-admin/upgrade.php:96
 msgid "https://wordpress.org/documentation/wordpress-version/version-%s/"
 msgstr "https://wordpress.org/documentation/wordpress-version/version-%s/"
 
@@ -8438,7 +8446,7 @@ msgstr "(Сейчас отображает меню «%s»)"
 
 #. translators: %s: WordPress version.
 #. translators: %s: WordPress version number.
-#: wp-admin/about.php:93 wp-admin/about.php:375
+#: wp-admin/about.php:133 wp-admin/about.php:415
 msgid "<strong>Version %s</strong> addressed one security issue."
 msgstr "В <strong>версии %s</strong> решена проблема с безопасностью."
 
@@ -8451,15 +8459,15 @@ msgstr "https://ru.gravatar.com/"
 msgid "Profile Picture"
 msgstr "Аватар"
 
-#: wp-admin/about.php:63 wp-admin/about.php:372
+#: wp-admin/about.php:63 wp-admin/about.php:412
 msgid "Maintenance and Security Releases"
 msgstr "Технические обновления безопасности"
 
-#: wp-admin/about.php:369
+#: wp-admin/about.php:409
 msgid "Security Releases"
 msgstr "Обновления безопасности"
 
-#: wp-admin/about.php:366
+#: wp-admin/about.php:406
 msgid "Maintenance Releases"
 msgstr "Технические обновления"
 
@@ -10112,8 +10120,8 @@ msgstr "На вашем сайте %1$s произошла критическа�
 msgid "WordPress %s is also now available."
 msgstr "Также доступен WordPress %s."
 
-#: wp-admin/includes/update-core.php:1619
-#: wp-admin/includes/update-core.php:1655
+#: wp-admin/includes/update-core.php:1620
+#: wp-admin/includes/update-core.php:1656
 msgid "The update cannot be installed because your site is unable to copy some files. This is usually due to inconsistent file permissions."
 msgstr "Обновление не может быть установлено, потому что нам не удастся скопировать некоторые файлы. Обычно это связано с неверными правами на файлы."
 
@@ -10228,7 +10236,7 @@ msgstr "Обновить переводы"
 msgid "Background updates"
 msgstr "Фоновые обновления"
 
-#: wp-admin/includes/update-core.php:1722
+#: wp-admin/includes/update-core.php:1723
 msgid "There is not enough free disk space to complete the update."
 msgstr "Недостаточно места на диске, чтобы завершить обновление."
 
@@ -10306,7 +10314,7 @@ msgstr "Введённое имя пользователя содержит не
 msgid "Please provide a valid username."
 msgstr "Пожалуйста, введите корректное имя пользователя."
 
-#: wp-admin/includes/update-core.php:1636
+#: wp-admin/includes/update-core.php:1637
 msgid "Copying the required files&#8230;"
 msgstr "Копирование необходимых файлов&#8230;"
 
@@ -11001,7 +11009,7 @@ msgid "Search engine visibility"
 msgstr "Видимость для поисковых систем"
 
 #. translators: 1: WordPress version, 2: URL to About screen.
-#: wp-admin/includes/update-core.php:2024 wp-admin/update-core.php:923
+#: wp-admin/includes/update-core.php:2025 wp-admin/update-core.php:923
 msgid "Welcome to WordPress %1$s. You will be redirected to the About WordPress screen. If not, click <a href=\"%2$s\">here</a>."
 msgstr "Добро пожаловать в WordPress %1$s. Сейчас вы будете перенаправлены на экран &laquo;О WordPress&raquo;. Если этого не произошло, нажмите <a href=\"%2$s\">сюда</a>."
 
@@ -11713,15 +11721,15 @@ msgstr "Показывать верхнюю панель при просмотр
 
 #. translators: %s: HelpHub URL.
 #. translators: %s: Documentation URL.
-#: wp-admin/about.php:80 wp-admin/about.php:100 wp-admin/about.php:125
-#: wp-admin/about.php:398
+#: wp-admin/about.php:75 wp-admin/about.php:95 wp-admin/about.php:120
+#: wp-admin/about.php:140 wp-admin/about.php:165 wp-admin/about.php:438
 msgid "For more information, see <a href=\"%s\">the release notes</a>."
 msgstr "Дополнительную информацию можно найти в <a href=\"%s\">заметке о выпуске</a>."
 
 #. translators: 1: WordPress version number, 2: Plural number of bugs.
 #. translators: 1: WordPress version number, 2: Plural number of bugs. More
 #. than one security issue.
-#: wp-admin/about.php:68 wp-admin/about.php:113 wp-admin/about.php:392
+#: wp-admin/about.php:108 wp-admin/about.php:153 wp-admin/about.php:432
 msgid "<strong>Version %1$s</strong> addressed some security issues and fixed %2$s bug."
 msgid_plural "<strong>Version %1$s</strong> addressed some security issues and fixed %2$s bugs."
 msgstr[0] "В <strong>версии %1$s</strong> решены несколько проблем с безопасностью и исправлена %2$s ошибка."
@@ -11730,7 +11738,7 @@ msgstr[2] "В <strong>версии %1$s</strong> решены несколько
 
 #. translators: 1: WordPress version number, 2: Plural number of bugs. Singular
 #. security issue.
-#: wp-admin/about.php:386
+#: wp-admin/about.php:426
 msgid "<strong>Version %1$s</strong> addressed a security issue and fixed %2$s bug."
 msgid_plural "<strong>Version %1$s</strong> addressed a security issue and fixed %2$s bugs."
 msgstr[0] "В <strong>версии %1$s</strong> решена проблема с безопасностью и исправлена %2$s ошибка."
@@ -11738,27 +11746,28 @@ msgstr[1] "В <strong>версии %1$s</strong> решена проблема �
 msgstr[2] "В <strong>версии %1$s</strong> решена проблема с безопасностью и исправлены %2$s ошибок."
 
 #. translators: 1: WordPress version number, 2: Plural number of bugs.
-#: wp-admin/about.php:380
+#: wp-admin/about.php:420
 msgid "<strong>Version %1$s</strong> addressed %2$s bug."
 msgid_plural "<strong>Version %1$s</strong> addressed %2$s bugs."
 msgstr[0] "В <strong>версии %1$s</strong> исправлена %2$s ошибка."
 msgstr[1] "В <strong>версии %1$s</strong> исправлены %2$s ошибки."
 msgstr[2] "В <strong>версии %1$s</strong> исправлены %2$s ошибок."
 
+#. translators: %s: WordPress version.
 #. translators: %s: WordPress version number.
-#: wp-admin/about.php:377
+#: wp-admin/about.php:68 wp-admin/about.php:88 wp-admin/about.php:417
 msgid "<strong>Version %s</strong> addressed some security issues."
 msgstr "В <strong>версии %s</strong> решены несколько проблем с безопасностью."
 
-#: wp-admin/about.php:371
+#: wp-admin/about.php:411
 msgid "Maintenance and Security Release"
 msgstr "Техническое обновление безопасности"
 
-#: wp-admin/about.php:368
+#: wp-admin/about.php:408
 msgid "Security Release"
 msgstr "Обновление безопасности"
 
-#: wp-admin/about.php:365
+#: wp-admin/about.php:405
 msgid "Maintenance Release"
 msgstr "Техническое обновление"
 
@@ -11772,7 +11781,7 @@ msgid "This screen allows you to choose your permalink structure. You can choose
 msgstr "На этом экране можно выбрать структуру постоянных ссылок. Вы можете выбрать один из предложенных вариантов или создать произвольную структуру URL."
 
 #. translators: 1: WordPress version, 2: URL to About screen.
-#: wp-admin/includes/update-core.php:2032 wp-admin/update-core.php:931
+#: wp-admin/includes/update-core.php:2033 wp-admin/update-core.php:931
 msgid "Welcome to WordPress %1$s. <a href=\"%2$s\">Learn more</a>."
 msgstr "Добро пожаловать в WordPress %1$s. <a href=\"%2$s\">Узнать больше</a>."
 
@@ -12031,15 +12040,15 @@ msgstr "<strong>&laquo;Редактировать&raquo;</strong> &#8212; отк
 msgid "Because this is a multisite installation, you may add accounts that already exist on the Network by specifying a username or email, and defining a role. For more options, such as specifying a password, you have to be a Network Administrator and use the hover link under an existing user&#8217;s name to Edit the user profile under Network Admin > All Users."
 msgstr "Поскольку это сеть сайтов, можно добавлять существующие в ней учётные записи, указав имя пользователя или e-mail и выбрав роль. Чтобы иметь больше возможностей &#8212; например, назначать пароль &#8212; нужно быть администратором сети и использовать ссылку для редактирования профиля пользователя, которая появляется под его именем в разделе &laquo;Управление сетью&raquo; &rarr; &laquo;Все пользователи&raquo;."
 
-#: wp-admin/about.php:139
+#: wp-admin/about.php:179
 msgid "Welcome to WordPress 7.1"
 msgstr "Добро пожаловать в WordPress 7.1"
 
-#: wp-admin/about.php:352
+#: wp-admin/about.php:392
 msgid "Go to Dashboard &rarr; Home"
 msgstr "Перейти на страницу &laquo;Консоль&raquo; &rarr; &laquo;Главная&raquo;"
 
-#: wp-admin/about.php:345
+#: wp-admin/about.php:385
 msgid "Go to Dashboard &rarr; Updates"
 msgstr "Перейти на страницу &laquo;Консоль&raquo; &rarr; &laquo;Обновления&raquo;"
 
@@ -13698,7 +13707,7 @@ msgid "User already exists. Password inherited."
 msgstr "Пользователь уже существует. Пароль унаследован."
 
 #: wp-admin/includes/class-wp-automatic-updater.php:529
-#: wp-admin/includes/update-core.php:2018 wp-admin/update-core.php:919
+#: wp-admin/includes/update-core.php:2019 wp-admin/update-core.php:919
 msgid "WordPress updated successfully."
 msgstr "WordPress успешно обновлён."
 
@@ -13727,7 +13736,7 @@ msgstr "Обновления WordPress"
 msgid "Edit menu item"
 msgstr "Изменить пункт меню"
 
-#: wp-admin/about.php:352
+#: wp-admin/about.php:392
 msgid "Go to Dashboard"
 msgstr "Перейти на страницу &laquo;Консоль&raquo;"
 
@@ -14805,7 +14814,7 @@ msgstr "Обновить до %s"
 msgid "You are using a development version (%1$s). Cool! Please <a href=\"%2$s\">stay updated</a>."
 msgstr "Вы используете версию %1$s. Супер! <a href=\"%2$s\">Следите за обновлениями</a>."
 
-#: wp-admin/includes/update-core.php:1891
+#: wp-admin/includes/update-core.php:1892
 msgid "Upgrading database&#8230;"
 msgstr "Обновление базы данных&#8230;"
 
@@ -15661,7 +15670,7 @@ msgid "Empty archive."
 msgstr "Архив пуст."
 
 #: wp-admin/includes/file.php:1836 wp-admin/includes/file.php:1995
-#: wp-admin/includes/file.php:2053 wp-admin/includes/update-core.php:1829
+#: wp-admin/includes/file.php:2053 wp-admin/includes/update-core.php:1830
 msgid "Could not copy file."
 msgstr "Не удалось скопировать файл."
 
@@ -15966,12 +15975,12 @@ msgid "The plugin is at the latest version."
 msgstr "Используется свежая версия плагина."
 
 #: wp-admin/includes/class-wp-upgrader.php:210
-#: wp-admin/includes/update-core.php:1776
+#: wp-admin/includes/update-core.php:1777
 msgid "Disabling Maintenance mode&#8230;"
 msgstr "Отключение режима обслуживания&#8230;"
 
 #: wp-admin/includes/class-wp-upgrader.php:209
-#: wp-admin/includes/update-core.php:1627
+#: wp-admin/includes/update-core.php:1628
 msgid "Enabling Maintenance mode&#8230;"
 msgstr "Включение режима обслуживания&#8230;"
 
@@ -16493,7 +16502,7 @@ msgid "This comment is in the Trash. Please move it out of the Trash if you want
 msgstr "Этот комментарий в корзине. Пожалуйста, восстановите его, если хотите отредактировать."
 
 #: wp-admin/comment.php:296 wp-admin/edit-comments.php:300
-#: wp-admin/includes/comment.php:56
+#: wp-admin/includes/comment.php:58
 msgid "Sorry, you are not allowed to edit comments on this post."
 msgstr "Извините, вам не разрешено изменять комментарии к этой записи."
 

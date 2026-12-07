@@ -9,6 +9,7 @@ use YOOtheme\Builder\Source;
 use YOOtheme\Builder\Wordpress\Acf\AcfHelper;
 use YOOtheme\Builder\Wordpress\Source\Helper;
 use YOOtheme\Event;
+use YOOtheme\GraphQL\Type\Definition\ResolveInfo;
 use YOOtheme\Str;
 use function YOOtheme\trans;
 
@@ -42,7 +43,7 @@ class FieldsType
                     'extensions' => [
                         'call' => [
                             'func' => __CLASS__ . '::resolve',
-                            'args' => ['field' => $field['name']],
+                            'args' => ['field' => $field['key']],
                         ],
                     ],
                 ],
@@ -360,7 +361,7 @@ class FieldsType
         }
 
         if ($fields) {
-            $type = Str::camelCase(['Field', $field['name']], true);
+            $type = Str::camelCase(['Field', $field['key']], true);
             $source->objectType($type, ['fields' => $fields]);
 
             return (static::isMultiple($field)
@@ -388,26 +389,14 @@ class FieldsType
     /**
      * @param WP_Post|WP_User|WP_Term|array<string, mixed> $post
      * @param array<string, mixed>    $args
+     * @param mixed $context
      *
      * @return mixed
      */
-    public static function resolve($post, $args)
+    public static function resolve($post, $args, $context, ResolveInfo $info)
     {
         if ($field = acf_get_field($args['field'])) {
-            if (
-                $field['parent'] &&
-                ($parent = acf_get_field($field['parent'])) &&
-                $field['name'] === $parent['name']
-            ) {
-                $field = $parent;
-            }
-
-            if (
-                is_array($post) &&
-                $field['parent'] &&
-                ($group = acf_get_field_group($field['parent'])) &&
-                AcfHelper::matchGroup($group, 'option', '')
-            ) {
+            if ($info->parentType->name === 'SiteFields') {
                 $post = 'options';
             }
 
@@ -525,7 +514,9 @@ class FieldsType
 
         $postId = acf_get_valid_post_id($post);
 
-        for ($i = 0; $i < acf_get_metadata($postId, $field['name']); $i++) {
+        $count = (int) acf_get_metadata($postId, $field['name']);
+
+        for ($i = 0; $i < $count; $i++) {
             $subfields = [];
 
             foreach ($field['sub_fields'] as $subfield) {

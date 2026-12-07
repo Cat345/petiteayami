@@ -209,6 +209,12 @@ if ( ! class_exists( 'WFOCU_Funnels' ) ) {
 			if ( $use_cache === true && array_key_exists( $funnel_id, $this->steps ) ) {
 				return $this->steps[ $funnel_id ];
 			}
+
+			if ( false === $use_cache ) {
+				// get_post_meta() would answer from the meta cache filled earlier in this request, not from the database.
+				wp_cache_delete( $funnel_id, 'post_meta' );
+			}
+
 			$data = get_post_meta( $funnel_id, '_funnel_steps', true );
 			if ( is_array( $data ) && count( $data ) > 0 ) {
 				foreach ( $data as &$step ) {

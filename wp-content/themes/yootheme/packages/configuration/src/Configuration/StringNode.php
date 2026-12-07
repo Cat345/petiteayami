@@ -27,7 +27,7 @@ class StringNode extends Node
      */
     public function resolve(array $params)
     {
-        $arguments = array_merge([$this->format], $this->arguments);
+        $arguments = [$this->format, ...$this->arguments];
         $arguments = $this->resolveArgs($arguments, $params);
 
         return sprintf(...$arguments);

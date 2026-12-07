@@ -237,7 +237,9 @@ class CustomMenuItemQueryType
      */
     protected static function getItems(int $menu): array
     {
-        $items = wp_get_nav_menu_items($menu);
+        if (!($items = wp_get_nav_menu_items($menu))) {
+            return [];
+        }
 
         _wp_menu_item_classes_by_context($items);
 

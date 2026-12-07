@@ -18,9 +18,10 @@ use Exception;
 class TaxCodeList {
 	use StripeClientTrait;
 
-	const CACHE_GROUP = 'stripe-tax-for-woocommerce';
-	const CACHE_KEY   = 'tax-codes';
-	const TABLE_NAME  = STRIPE_TAX_FOR_WOOCOMMERCE_DB_PREFIX . 'tax_codes';
+	const CACHE_GROUP         = 'stripe-tax-for-woocommerce';
+	const CACHE_KEY           = 'tax-codes';
+	const KEY_VALUE_CACHE_KEY = 'tax-codes-key-value';
+	const TABLE_NAME          = STRIPE_TAX_FOR_WOOCOMMERCE_DB_PREFIX . 'tax_codes';
 	/**
 	 * Stripe API key
 	 *
@@ -132,8 +133,8 @@ class TaxCodeList {
 	 * @return void
 	 */
 	protected function set_to_object_cache( array $items ): void {
-		wp_cache_flush_group( static::CACHE_GROUP );
 		wp_cache_set( static::CACHE_KEY, $items, static::CACHE_GROUP, 2 * HOUR_IN_SECONDS );
+		wp_cache_delete( static::KEY_VALUE_CACHE_KEY, static::CACHE_GROUP );
 	}
 
 	/**
@@ -261,13 +262,13 @@ class TaxCodeList {
 	 * @throws Exception If data is not correct.
 	 */
 	public function get_as_key_value( bool $skip_object_cache = false, bool $skip_database_cache = false ): array {
-		$cached_value = wp_cache_get( 'tax-codes-key-value', static::CACHE_GROUP );
+		$cached_value = wp_cache_get( static::KEY_VALUE_CACHE_KEY, static::CACHE_GROUP );
 		if ( $cached_value && ! $skip_object_cache ) {
 			return $cached_value;
 		}
 		$items        = $this->get( $skip_object_cache, $skip_database_cache );
 		$cached_value = array_combine( array_keys( $items ), array_column( $items, 'name' ) );
-		wp_cache_set( 'tax-codes-key-value', $cached_value, static::CACHE_GROUP, 2 * HOUR_IN_SECONDS );
+		wp_cache_set( static::KEY_VALUE_CACHE_KEY, $cached_value, static::CACHE_GROUP, 2 * HOUR_IN_SECONDS );
 
 		return $cached_value;
 	}

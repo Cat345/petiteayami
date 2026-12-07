@@ -117,7 +117,7 @@ class ImageSvg extends Image
      */
     protected static function parseAttributes(string $tag): array
     {
-        $regex = '/(?<prop>width|height|viewBox)\s*=\s*(["\'])\s*(?<value>.+?)?\s*\2/i';
+        $regex = '/\s(?<prop>width|height|viewBox)\s*=\s*(["\'])\s*(?<value>.+?)?\s*\2/i';
         preg_match_all($regex, $tag, $matches, PREG_SET_ORDER);
 
         $attrs = [];

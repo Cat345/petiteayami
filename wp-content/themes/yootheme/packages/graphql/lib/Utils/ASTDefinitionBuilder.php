@@ -24,6 +24,7 @@ use YOOtheme\GraphQL\Language\AST\ObjectTypeDefinitionNode;
 use YOOtheme\GraphQL\Language\AST\ObjectTypeExtensionNode;
 use YOOtheme\GraphQL\Language\AST\ScalarTypeDefinitionNode;
 use YOOtheme\GraphQL\Language\AST\ScalarTypeExtensionNode;
+use YOOtheme\GraphQL\Language\AST\StringValueNode;
 use YOOtheme\GraphQL\Language\AST\TypeDefinitionNode;
 use YOOtheme\GraphQL\Language\AST\TypeExtensionNode;
 use YOOtheme\GraphQL\Language\AST\TypeNode;
@@ -86,9 +87,13 @@ class ASTDefinitionBuilder
     /** @var array<string, array<int, Node&TypeExtensionNode>> */
     private array $typeExtensionsMap;
 
+    /** @var array<string, Type&NamedType> */
+    private array $typeOverrides;
+
     /**
      * @param array<string, Node&TypeDefinitionNode> $typeDefinitionsMap
      * @param array<string, array<int, Node&TypeExtensionNode>> $typeExtensionsMap
+     * @param array<string, Type&NamedType> $typeOverrides
      *
      * @phpstan-param ResolveType $resolveType
      * @phpstan-param TypeConfigDecorator|null $typeConfigDecorator
@@ -100,13 +105,15 @@ class ASTDefinitionBuilder
         array $typeExtensionsMap,
         callable $resolveType,
         ?callable $typeConfigDecorator = null,
-        ?callable $fieldConfigDecorator = null
+        ?callable $fieldConfigDecorator = null,
+        array $typeOverrides = []
     ) {
         $this->typeDefinitionsMap = $typeDefinitionsMap;
         $this->typeExtensionsMap = $typeExtensionsMap;
         $this->resolveType = $resolveType;
         $this->typeConfigDecorator = $typeConfigDecorator;
         $this->fieldConfigDecorator = $fieldConfigDecorator;
+        $this->typeOverrides = $typeOverrides;
 
         $this->cache = Type::builtInTypes();
     }
@@ -263,6 +270,10 @@ class ASTDefinitionBuilder
             return $this->cache[$typeName];
         }
 
+        if (isset($this->typeOverrides[$typeName])) {
+            return $this->cache[$typeName] = $this->typeOverrides[$typeName];
+        }
+
         if (isset($this->typeDefinitionsMap[$typeName])) {
             $type = $this->makeSchemaDef($this->typeDefinitionsMap[$typeName]);
 
@@ -390,7 +401,7 @@ class ASTDefinitionBuilder
         ];
 
         if ($this->fieldConfigDecorator !== null) {
-            $config = ($this->fieldConfigDecorator)($config, $field, $node);
+            return ($this->fieldConfigDecorator)($config, $field, $node);
         }
 
         return $config;
@@ -403,7 +414,6 @@ class ASTDefinitionBuilder
      * @param EnumValueDefinitionNode|FieldDefinitionNode|InputValueDefinitionNode $node
      *
      * @throws \Exception
-     * @throws \ReflectionException
      * @throws InvariantViolation
      */
     private function getDeprecationReason(Node $node): ?string
@@ -414,6 +424,33 @@ class ASTDefinitionBuilder
         );
 
         return $deprecated['reason'] ?? null;
+    }
+
+    /**
+     * Returns the specifiedBy URL from a scalar type's definition and extension directives,
+     * reading directly from the AST to safely handle custom @specifiedBy directive definitions
+     * with different argument shapes.
+     *
+     * @param array<ScalarTypeExtensionNode> $extensionNodes
+     */
+    private function getSpecifiedByURL(ScalarTypeDefinitionNode $def, array $extensionNodes = []): ?string
+    {
+        foreach ([$def, ...$extensionNodes] as $node) {
+            foreach ($node->directives as $directive) {
+                if ($directive->name->value !== Directive::SPECIFIED_BY_NAME) {
+                    continue;
+                }
+
+                foreach ($directive->arguments as $argument) {
+                    if ($argument->name->value === Directive::URL_ARGUMENT_NAME
+                        && $argument->value instanceof StringValueNode) {
+                        return $argument->value->value;
+                    }
+                }
+            }
+        }
+
+        return null;
     }
 
     /**
@@ -533,6 +570,7 @@ class ASTDefinitionBuilder
             'serialize' => static fn ($value) => $value,
             'astNode' => $def,
             'extensionASTNodes' => $extensionASTNodes,
+            'specifiedByURL' => $this->getSpecifiedByURL($def, $extensionASTNodes),
         ]);
     }
 

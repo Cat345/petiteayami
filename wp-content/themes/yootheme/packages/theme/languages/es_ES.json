@@ -25,7 +25,7 @@
     "%smart_count% Layout |||| %smart_count% Layouts": "%smart_count% Diseño |||| %smart_count% Diseños",
     "%smart_count% media file download failed: |||| %smart_count% media file downloads failed:": "%smart_count% la descarga del archivo multimedia falló: |||| %smart_count% la descarga de los archivos multimedia falló:",
     "%smart_count% Photo |||| %smart_count% Photos": "%smart_count% Fotografia |||| %smart_count% Fotografias",
-    "%smart_count% Preset |||| %smart_count% Presets": "%smart_count% Preajuste|||| %smart_count% Preajustes",
+    "%smart_count% Preset |||| %smart_count% Presets": "%smart_count% Preajuste |||| %smart_count% Preajustes",
     "%smart_count% Style |||| %smart_count% Styles": "%smart_count% Estilo |||| %smart_count% Estilos",
     "%smart_count% User |||| %smart_count% Users": "%smart_count% Usuario |||| %smart_count% Usuarios",
     "%taxonomies% are only loaded from the selected parent %taxonomy%.": "%taxonomies% solo se cargan desde el padre seleccionado %taxonomy%.",

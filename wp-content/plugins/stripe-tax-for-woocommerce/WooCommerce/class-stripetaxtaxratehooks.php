@@ -20,6 +20,7 @@ class StripeTaxTaxRateHooks extends Hook_Handlers {
 		'rate_code',
 		'rate_label',
 		'rate_compound',
+		'rate_percent',
 	);
 
 	/**
@@ -69,5 +70,18 @@ class StripeTaxTaxRateHooks extends Hook_Handlers {
 		$stripe_compound = StripeTaxTaxRateMemRepo::read_rate_compound( $rate_id );
 
 		return is_null( $stripe_compound ) ? $rate_compound : $stripe_compound;
+	}
+
+	/**
+	 * Override rate percent if present; else passthrough.
+	 *
+	 * @param string $rate_percent Rate percent string (e.g. "21%").
+	 * @param mixed  $key_or_rate Rate id or rate object.
+	 */
+	public static function rate_percent( $rate_percent, $key_or_rate ) {
+		$rate_id        = is_object( $key_or_rate ) && isset( $key_or_rate->tax_rate_id ) ? $key_or_rate->tax_rate_id : $key_or_rate;
+		$stripe_percent = StripeTaxTaxRateMemRepo::read_rate_percent( $rate_id );
+
+		return is_null( $stripe_percent ) ? $rate_percent : $stripe_percent . '%';
 	}
 }

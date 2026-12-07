@@ -217,7 +217,7 @@ class Response extends BaseResponse
      */
     public function isRedirect(): bool
     {
-        return in_array($this->getStatusCode(), [301, 302, 303, 307]);
+        return in_array($this->getStatusCode(), [301, 302, 303, 307, 308]);
     }
 
     /**

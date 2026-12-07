@@ -1,5 +1,11 @@
 *** FunnelKit Funnel Builder Pro ***
 
+= 3.19.0.3 (Dec 04, 2026) =
+* Improved: Checkout: Improved compatibility with Divi 5. (#10059)
+* Improved: FunnelKit AI: MCP abilities improved. (#9878, #9921, #9985, #10001)
+* Fixed: Upsells: Schedule job to gracefully handle the order stuck in pipelines due to paid marking yet meta exists. (#9835)
+* Fixed: Upsells: Upsell charge amount to not over calculate taxes in case of Dynamic Tax enabled with product prices set to exclude taxes in a few edge cases. (#9942)
+
 = 3.19.0.3 (Nov 20, 2026) =
 * Fixed: Fixed: Admin app licensing issue since today's update. (#500)
 

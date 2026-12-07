@@ -118,6 +118,22 @@ abstract class StripeTaxTaxRateMemRepo {
 	}
 
 	/**
+	 * Restores a previously stored tax rate under its original id.
+	 *
+	 * @param int   $rate_id Tax rate id.
+	 * @param array $tax_rate Tax rate properties.
+	 */
+	public static function restore( $rate_id, $tax_rate ) {
+		$rate_id = (int) $rate_id;
+
+		if ( ! $rate_id || ! is_array( $tax_rate ) || static::read( $rate_id ) ) {
+			return;
+		}
+
+		static::$tax_rates[ $rate_id ] = TaxRate::clone_with_id( $rate_id, $tax_rate );
+	}
+
+	/**
 	 * Finds a tax rate by its code.
 	 *
 	 * @param string $rate_code Tax rate code.
@@ -209,6 +225,23 @@ abstract class StripeTaxTaxRateMemRepo {
 		}
 
 		return $rate['name'];
+	}
+
+	/**
+	 * Finds a tax rate by rate id and returns its percent value.
+	 *
+	 * @param int $rate_id Tax rate id.
+	 *
+	 * @return float|null Rate percent when Stripe rate exists, null otherwise.
+	 */
+	public static function read_rate_percent( $rate_id ) {
+		$rate = static::read( $rate_id );
+
+		if ( ! $rate ) {
+			return null;
+		}
+
+		return (float) $rate['rate'];
 	}
 
 	/**

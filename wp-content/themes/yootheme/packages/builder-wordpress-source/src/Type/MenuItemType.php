@@ -26,6 +26,13 @@ class MenuItemType
                         'filters' => ['limit', 'preserve'],
                     ],
                 ],
+                'description' => [
+                    'type' => 'String',
+                    'metadata' => [
+                        'label' => trans('Description'),
+                        'filters' => ['limit', 'preserve'],
+                    ],
+                ],
                 'image' => [
                     'type' => 'String',
                     'metadata' => [

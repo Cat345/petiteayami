@@ -2,7 +2,7 @@
 # This file is distributed under the same license as the Plugins - WooCommerce PayPal Payments - Stable (latest release) package.
 msgid ""
 msgstr ""
-"PO-Revision-Date: 2026-09-09 15:49:20+0000\n"
+"PO-Revision-Date: 2026-11-15 00:31:01+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -10,6 +10,72 @@ msgstr ""
 "X-Generator: GlotPress/4.1.0\n"
 "Language: en_GB\n"
 "Project-Id-Version: Plugins - WooCommerce PayPal Payments - Stable (latest release)\n"
+
+#. translators: %1$s is the PayPal capture ID, %2$s the captured amount with
+#. its currency.
+#: modules/ppcp-webhooks/src/Handler/PaymentCaptureCompleted.php:127
+msgid "PayPal capture %1$s of %2$s does not cover the order total. The order was not marked as paid."
+msgstr "PayPal capture %1$s of %2$s does not cover the order total. The order was not marked as paid."
+
+#. translators: %s is the PayPal order ID.
+#: modules/ppcp-webhooks/src/Handler/CheckoutOrderCompleted.php:124
+msgid "PayPal order %s has no completed capture of the order total. The order was not marked as paid."
+msgstr "PayPal order %s has no completed capture of the order total. The order was not marked as paid."
+
+#: modules/ppcp-blocks/resources/js/ProductSmartButtonsBlock/block.json
+msgctxt "block description"
+msgid "PayPal Smart Buttons shown on the single product page so eligible customers can check out directly."
+msgstr "PayPal Smart Buttons shown on the single product page so eligible customers can check out directly."
+
+#: modules/ppcp-blocks/resources/js/ProductSmartButtonsBlock/block.json
+msgctxt "block title"
+msgid "Single Product - PayPal buttons"
+msgstr "Single Product - PayPal buttons"
+
+#: modules/ppcp-blocks/resources/js/ProductPayLaterMessagesBlock/block.json
+msgctxt "block description"
+msgid "PayPal Pay Later messaging shown on the single product page. Customers automatically see the most relevant Pay Later offering."
+msgstr "PayPal Pay Later messaging shown on the single product page. Customers automatically see the most relevant Pay Later offering."
+
+#: modules/ppcp-blocks/resources/js/ProductPayLaterMessagesBlock/block.json
+msgctxt "block title"
+msgid "Single Product - PayPal Pay Later messaging"
+msgstr "Single Product - PayPal Pay Later messaging"
+
+#: modules/ppcp-blocks/resources/js/MiniCartSmartButtonsBlock/block.json
+msgctxt "block description"
+msgid "PayPal Smart Buttons shown in the Mini-Cart so eligible customers can check out directly."
+msgstr "PayPal Smart Buttons shown in the Mini-Basket so eligible customers can check out directly."
+
+#: modules/ppcp-blocks/resources/js/MiniCartSmartButtonsBlock/block.json
+msgctxt "block title"
+msgid "Mini-Cart - PayPal buttons"
+msgstr "Mini-Basket - PayPal buttons"
+
+#: modules/ppcp-wc-gateway/src/Gateway/ProcessPaymentTrait.php:60
+msgid "We could not complete the payment. Try again or choose a different payment method."
+msgstr "We could not complete the payment. Try again or choose a different payment method."
+
+#: modules/ppcp-wc-gateway/src/Endpoint/ReturnUrlEndpoint.php:124
+msgid "We could not confirm this payment session. Please try again."
+msgstr "We could not confirm this payment session. Please try again."
+
+#: modules/ppcp-save-payment-methods/src/Endpoint/FreeTrialVaultReturnEndpoint.php:86
+msgid "Could not save the PayPal account. Please try again."
+msgstr "Could not save the PayPal account. Please try again."
+
+#: modules/ppcp-save-payment-methods/src/Endpoint/FreeTrialVaultReturnEndpoint.php:67
+msgid "Payment information is missing. Please try placing your order again."
+msgstr "Payment information is missing. Please try placing your order again."
+
+#: modules/ppcp-abilities/src/Domain/GetPaypalOrder.php:40
+msgid "When true, returns the payer block (email, name, address, phone) and per-purchase-unit shipping addresses. Defaults to false; only opt in when the calling context legitimately needs payer identity. Sites can deny payer PII outright via the woocommerce_paypal_payments_abilities_allow_payer_pii filter, in which case this flag has no effect."
+msgstr "When true, returns the payer block (email, name, address, phone) and per-purchase-unit shipping addresses. Defaults to false; only opt in when the calling context legitimately needs payer identity. Sites can deny payer PII outright via the woocommerce_paypal_payments_abilities_allow_payer_pii filter, in which case this flag has no effect."
+
+#. translators: %s: ability name.
+#: modules/ppcp-abilities/src/AbilityHandlers.php:75
+msgid "The %s ability is not wired yet."
+msgstr "The %s ability is not wired yet."
 
 #. translators: 1: host(s) and path(s) receiving the webhooks, 2: this site's
 #. own webhook host and path.
@@ -58,23 +124,23 @@ msgstr "Apple Pay availability cannot be determined before the wp_loaded action 
 msgid "Nothing has been charged yet. Tax for %1$s differs from our estimate, so your total is now %2$s. Please try again."
 msgstr "Nothing has been charged yet. Tax for %1$s differs from our estimate, so your total is now %2$s. Please try again."
 
-#: modules/ppcp-sdk-v6/src/Assets/SdkV6Manager.php:1077
+#: modules/ppcp-sdk-v6/src/Assets/SdkV6Manager.php:1121
 msgid "Tax"
 msgstr "Tax"
 
-#: modules/ppcp-sdk-v6/src/Assets/SdkV6Manager.php:1076
+#: modules/ppcp-sdk-v6/src/Assets/SdkV6Manager.php:1120
 msgid "Shipping"
 msgstr "Shipping"
 
-#: modules/ppcp-sdk-v6/src/Assets/SdkV6Manager.php:1075
+#: modules/ppcp-sdk-v6/src/Assets/SdkV6Manager.php:1119
 msgid "Subtotal"
 msgstr "Subtotal"
 
-#: modules/ppcp-sdk-v6/src/Assets/SdkV6Manager.php:1071
+#: modules/ppcp-sdk-v6/src/Assets/SdkV6Manager.php:1115
 msgid "Cannot ship to the selected address."
 msgstr "Cannot ship to the selected address."
 
-#: modules/ppcp-sdk-v6/src/Assets/SdkV6Manager.php:1070
+#: modules/ppcp-sdk-v6/src/Assets/SdkV6Manager.php:1114
 msgid "The card could not be charged. Please check the details or try a different card."
 msgstr "The card could not be charged. Please check the details or try a different card."
 
@@ -232,8 +298,8 @@ msgstr[1] "PayPal Payments is now your active checkout gateway, but <a href=\"%2
 msgid "Order validation failed."
 msgstr "Order validation failed."
 
-#: modules/ppcp-axo/src/Gateway/AxoGateway.php:259
-#: modules/ppcp-axo/src/Gateway/AxoGateway.php:271
+#: modules/ppcp-axo/src/Gateway/AxoGateway.php:270
+#: modules/ppcp-axo/src/Gateway/AxoGateway.php:282
 msgid "Payment validation failed. Please try again."
 msgstr "Payment validation failed. Please try again."
 
@@ -348,7 +414,7 @@ msgid "Response Code: %s"
 msgstr "Response Code: %s"
 
 #. translators: %s: PayPal transaction ID
-#: modules/ppcp-store-sync/src/Helper/AgenticCheckoutProcessor.php:246
+#: modules/ppcp-store-sync/src/Helper/AgenticCheckoutProcessor.php:249
 msgid "PayPal payment captured. Transaction ID: %s"
 msgstr "PayPal payment captured. Transaction ID: %s"
 
@@ -392,7 +458,7 @@ msgstr "Invalid or expired order access"
 
 #: modules/ppcp-applepay/src/Assets/ApplePayButton.php:383
 #: modules/ppcp-applepay/src/Assets/ResponsesToApple.php:129
-#: modules/ppcp-sdk-v6/src/Assets/SdkV6Manager.php:1078
+#: modules/ppcp-sdk-v6/src/Assets/SdkV6Manager.php:1122
 msgid "Discount"
 msgstr "Discount"
 
@@ -529,42 +595,6 @@ msgstr "Complete the items below to ensure your payment configuration is optimis
 msgid "You're now using the new PayPal Payments interface!"
 msgstr "You're now using the new PayPal Payments interface!"
 
-#: modules/ppcp-button/src/Endpoint/GetOrderEndpoint.php:46
-msgid "Order ID is required"
-msgstr "Order ID is required"
-
-#: modules/ppcp-axo/src/Gateway/AxoGateway.php:375
-msgid "Card verification hold"
-msgstr "Card verification hold"
-
-#: modules/ppcp-axo/src/Gateway/AxoGateway.php:310
-#: modules/ppcp-wc-gateway/src/Endpoint/ReturnUrlEndpoint.php:363
-msgid "There was an error processing your payment. Please try again or contact support."
-msgstr "There was an error processing your payment. Please try again or contact support."
-
-#: modules/ppcp-axo/src/Gateway/AxoGateway.php:308
-msgid "Payment session expired. Please try your payment again."
-msgstr "Payment session expired. Please try your payment again."
-
-#: modules/ppcp-axo/src/Gateway/AxoGateway.php:305
-#: modules/ppcp-wc-gateway/src/Endpoint/ReturnUrlEndpoint.php:343
-#: modules/ppcp-wc-gateway/src/Endpoint/ReturnUrlEndpoint.php:361
-msgid "Your payment was declined after 3D Secure verification. Please try a different payment method or contact your bank."
-msgstr "Your payment was declined after 3D Secure verification. Please try a different payment method or contact your bank."
-
-#: modules/ppcp-axo/src/Gateway/AxoGateway.php:301
-#: modules/ppcp-wc-gateway/src/Endpoint/ReturnUrlEndpoint.php:340
-msgid "3D Secure authentication was unavailable or failed. Please try a different payment method or contact your bank."
-msgstr "3D Secure authentication was unavailable or failed. Please try a different payment method or contact your bank."
-
-#: modules/ppcp-axo/src/Gateway/AxoGateway.php:253
-msgid "3D Secure authentication was not completed successfully. Please try again."
-msgstr "3D Secure authentication was not completed successfully. Please try again."
-
-#: modules/ppcp-axo/src/Gateway/AxoGateway.php:205
-msgid "No payment token provided. Please try again."
-msgstr "No payment token provided. Please try again."
-
 #: woocommerce-paypal-payments.php:77
 msgid "You can download WooCommerce here."
 msgstr "You can download WooCommerce here."
@@ -612,6 +642,42 @@ msgstr "Could not retrieve payment information. Please try again."
 msgid "Payment session expired. Please try placing your order again."
 msgstr "Payment session expired. Please try placing your order again."
 
+#: modules/ppcp-button/src/Endpoint/GetOrderEndpoint.php:46
+msgid "Order ID is required"
+msgstr "Order ID is required"
+
+#: modules/ppcp-axo/src/Gateway/AxoGateway.php:386
+msgid "Card verification hold"
+msgstr "Card verification hold"
+
+#: modules/ppcp-axo/src/Gateway/AxoGateway.php:321
+#: modules/ppcp-wc-gateway/src/Endpoint/ReturnUrlEndpoint.php:363
+msgid "There was an error processing your payment. Please try again or contact support."
+msgstr "There was an error processing your payment. Please try again or contact support."
+
+#: modules/ppcp-axo/src/Gateway/AxoGateway.php:319
+msgid "Payment session expired. Please try your payment again."
+msgstr "Payment session expired. Please try your payment again."
+
+#: modules/ppcp-axo/src/Gateway/AxoGateway.php:316
+#: modules/ppcp-wc-gateway/src/Endpoint/ReturnUrlEndpoint.php:343
+#: modules/ppcp-wc-gateway/src/Endpoint/ReturnUrlEndpoint.php:361
+msgid "Your payment was declined after 3D Secure verification. Please try a different payment method or contact your bank."
+msgstr "Your payment was declined after 3D Secure verification. Please try a different payment method or contact your bank."
+
+#: modules/ppcp-axo/src/Gateway/AxoGateway.php:312
+#: modules/ppcp-wc-gateway/src/Endpoint/ReturnUrlEndpoint.php:340
+msgid "3D Secure authentication was unavailable or failed. Please try a different payment method or contact your bank."
+msgstr "3D Secure authentication was unavailable or failed. Please try a different payment method or contact your bank."
+
+#: modules/ppcp-axo/src/Gateway/AxoGateway.php:264
+msgid "3D Secure authentication was not completed successfully. Please try again."
+msgstr "3D Secure authentication was not completed successfully. Please try again."
+
+#: modules/ppcp-axo/src/Gateway/AxoGateway.php:216
+msgid "No payment token provided. Please try again."
+msgstr "No payment token provided. Please try again."
+
 #: modules/ppcp-wc-gateway/src/WCGatewayModule.php:813
 msgid "The customer entered these contact details during checkout, but provided different details in the PayPal popup. These details are kept for reference only."
 msgstr "The customer entered these contact details during checkout, but provided different details in the PayPal popup. These details are kept for reference only."
@@ -640,6 +706,10 @@ msgstr "Use 3D Secure when required by the card issuer or payment processor."
 msgid "Do not use 3D Secure authentication for any transactions."
 msgstr "Do not use 3D Secure authentication for any transactions."
 
+#: modules/ppcp-settings/src/Data/Definition/TodosDefinition.php:57
+msgid "Allow your customers to pay in installments without interest while you receive the full payment in a single transaction"
+msgstr "Allow your customers to pay in instalments without interest while you receive the full payment in a single transaction"
+
 #: modules/ppcp-settings/src/Data/Definition/FeaturesDefinition.php:132
 msgid "terms and conditions"
 msgstr "terms and conditions"
@@ -648,10 +718,6 @@ msgstr "terms and conditions"
 #: modules/ppcp-settings/src/Data/Definition/FeaturesDefinition.php:131
 msgid "*You will receive the full payment minus the applicable PayPal fee. See %s."
 msgstr "*You will receive the full payment minus the applicable PayPal fee. See %s."
-
-#: modules/ppcp-settings/src/Data/Definition/TodosDefinition.php:57
-msgid "Allow your customers to pay in installments without interest while you receive the full payment in a single transaction"
-msgstr "Allow your customers to pay in instalments without interest while you receive the full payment in a single transaction"
 
 #: modules/ppcp-settings/src/Data/Definition/FeaturesDefinition.php:129
 msgid "Activate your Installments without interest with PayPal."
@@ -703,30 +769,6 @@ msgstr "Not allowed period interval combination for PayPal Subscriptions!"
 #: modules/ppcp-paypal-subscriptions/src/PayPalSubscriptionsModule.php:390
 msgid "Prices must be above zero for PayPal Subscriptions!"
 msgstr "Prices must be above zero for PayPal Subscriptions!"
-
-#: modules/ppcp-settings/src/Data/Definition/TodosDefinition.php:57
-msgid "Allow customers to check out quickly and securely from the Cart page. Customers save time and get through checkout in fewer clicks."
-msgstr "Allow customers to check out quickly and securely from the Basket page. Customers save time and get through checkout in fewer clicks."
-
-#: modules/ppcp-settings/src/Data/Definition/TodosDefinition.php:57
-msgid "Present Pay Later messaging on your Cart page to boost conversion rate and increase cart size"
-msgstr "Present Pay Later messaging on your Basket page to boost conversion rate and increase cart size"
-
-#: modules/ppcp-settings/src/Data/Definition/TodosDefinition.php:57
-msgid "Add Pay Later messaging to the Cart page"
-msgstr "Add Pay Later messaging to the Basket page"
-
-#: modules/ppcp-settings/src/Data/Definition/TodosDefinition.php:57
-msgid "Present Pay Later messaging on your Product page to boost conversion rate and increase cart size"
-msgstr "Present Pay Later messaging on your Product page to boost conversion rate and increase basket size"
-
-#: modules/ppcp-settings/src/Data/Definition/TodosDefinition.php:57
-msgid "Show Pay Later messaging to boost conversion rate and increase cart size"
-msgstr "Show Pay Later messaging to boost conversion rate and increase basket size"
-
-#: modules/ppcp-settings/src/Data/Definition/PaymentMethodsDefinition.php:149
-msgid "Get paid in full at checkout while giving your customers the flexibility to pay in installments over time with no late fees."
-msgstr "Get paid in full at checkout while giving your customers the flexibility to pay in instalments over time with no late fees."
 
 #: modules/ppcp-settings/src/Endpoint/ResetDismissedTodosEndpoint.php:68
 #: modules/ppcp-settings/src/Endpoint/TodosRestEndpoint.php:165
@@ -810,6 +852,10 @@ msgid "Add PayPal buttons to the Express Checkout page"
 msgstr "Add PayPal buttons to the Express Checkout page"
 
 #: modules/ppcp-settings/src/Data/Definition/TodosDefinition.php:57
+msgid "Allow customers to check out quickly and securely from the Cart page. Customers save time and get through checkout in fewer clicks."
+msgstr "Allow customers to check out quickly and securely from the Basket page. Customers save time and get through checkout in fewer clicks."
+
+#: modules/ppcp-settings/src/Data/Definition/TodosDefinition.php:57
 msgid "Connect a subscriptions-type product from WooCommerce with PayPal"
 msgstr "Connect a subscriptions-type product from WooCommerce with PayPal"
 
@@ -819,15 +865,31 @@ msgstr "Configure a PayPal Subscription"
 
 #: modules/ppcp-settings/src/Data/Definition/TodosDefinition.php:57
 msgid "Present Pay Later messaging on your Checkout page to boost conversion rate and increase cart size"
-msgstr "Present Pay Later messaging on your Checkout page to boost conversion rate and increase cart size"
+msgstr "Present Pay Later messaging on your Checkout page to boost conversion rate and increase basket size"
 
 #: modules/ppcp-settings/src/Data/Definition/TodosDefinition.php:57
 msgid "Add Pay Later messaging to the Checkout page"
 msgstr "Add Pay Later messaging to the Checkout page"
 
 #: modules/ppcp-settings/src/Data/Definition/TodosDefinition.php:57
+msgid "Present Pay Later messaging on your Cart page to boost conversion rate and increase cart size"
+msgstr "Present Pay Later messaging on your Basket page to boost conversion rate and increase basket size"
+
+#: modules/ppcp-settings/src/Data/Definition/TodosDefinition.php:57
+msgid "Add Pay Later messaging to the Cart page"
+msgstr "Add Pay Later messaging to the Basket page"
+
+#: modules/ppcp-settings/src/Data/Definition/TodosDefinition.php:57
+msgid "Present Pay Later messaging on your Product page to boost conversion rate and increase cart size"
+msgstr "Present Pay Later messaging on your Product page to boost conversion rate and increase basket size"
+
+#: modules/ppcp-settings/src/Data/Definition/TodosDefinition.php:57
 msgid "Add Pay Later messaging to the Product page"
 msgstr "Add Pay Later messaging to the Product page"
+
+#: modules/ppcp-settings/src/Data/Definition/TodosDefinition.php:57
+msgid "Show Pay Later messaging to boost conversion rate and increase cart size"
+msgstr "Show Pay Later messaging to boost conversion rate and increase basket size"
 
 #: modules/ppcp-settings/src/Data/Definition/TodosDefinition.php:57
 msgid "Accelerate your guest checkout with Fastlane by PayPal"
@@ -836,6 +898,10 @@ msgstr "Accelerate your guest checkout with Fastlane by PayPal"
 #: modules/ppcp-settings/src/Data/Definition/TodosDefinition.php:57
 msgid "Enable Fastlane"
 msgstr "Enable Fastlane"
+
+#: modules/ppcp-settings/src/Data/Definition/PaymentMethodsDefinition.php:149
+msgid "Get paid in full at checkout while giving your customers the flexibility to pay in installments over time with no late fees."
+msgstr "Get paid in full at checkout while giving your customers the flexibility to pay in instalments over time with no late fees."
 
 #: modules/ppcp-settings/src/Data/Definition/FeaturesDefinition.php:129
 #: modules/ppcp-settings/src/Data/Definition/FeaturesDefinition.php:133
@@ -878,35 +944,6 @@ msgstr "Feature status refreshed successfully."
 msgid "PayPal Settings"
 msgstr "PayPal Settings"
 
-#: modules/ppcp-wc-gateway/src/Assets/VoidButtonAssets.php:102
-msgid "Void authorization"
-msgstr "Void authorisation"
-
-#. translators: %1$s: URL to the Checkout edit page.
-#: modules/ppcp-wc-gateway/services.php:564
-msgid "<span class=\"highlight\">Important:</span> The <code>Cart</code> & <code>Express Checkout</code> <strong>Smart Button Stylings</strong> may be controlled by the %1$s configuration."
-msgstr "<span class=\"highlight\">Important:</span> The <code>Basket</code> & <code>Express Checkout</code> <strong>Smart Button Stylings</strong> may be controlled by the %1$s configuration."
-
-#: modules/ppcp-settings/src/Data/Definition/PaymentMethodsDefinition.php:172
-msgid "Tap into the scale and trust of PayPal's customer network to recognize shoppers and make guest checkout more seamless than ever."
-msgstr "Tap into the scale and trust of PayPal's customer network to recognise shoppers and make guest checkout more seamless than ever."
-
-#: modules/ppcp-settings/src/Data/Definition/PaymentMethodsDefinition.php:149
-msgid "Our all-in-one checkout solution lets you offer PayPal, Venmo, Pay Later options, and more to help maximize conversion."
-msgstr "Our all-in-one checkout solution lets you offer PayPal, Venmo, Pay Later options, and more to help maximise conversion."
-
-#: modules/ppcp-settings/src/Data/Definition/TodosDefinition.php:57
-msgid "Add PayPal buttons to the Cart page"
-msgstr "Add PayPal buttons to the Basket page"
-
-#: modules/ppcp-wc-gateway/src/Endpoint/VoidOrderEndpoint.php:141
-msgid "Voided authorization"
-msgstr "Voided authorisation"
-
-#: modules/ppcp-wc-gateway/src/Assets/VoidButtonAssets.php:102
-msgid "After voiding an authorized transaction, you cannot capture any funds associated with that transaction, and the funds are returned to the customer. Voiding an authorization cancels the entire open amount."
-msgstr "After voiding an authorised transaction, you cannot capture any funds associated with that transaction, and the funds are returned to the customer. Voiding an authorisation cancels the entire open amount."
-
 #: modules/ppcp-settings/src/Data/Definition/PaymentMethodsDefinition.php:174
 msgid "Allow customers to pay via their Google Pay digital wallet."
 msgstr "Allow customers to pay via their Google Pay digital wallet."
@@ -922,6 +959,10 @@ msgstr "Display Fastlane Watermark"
 #: modules/ppcp-settings/src/Data/Definition/PaymentMethodsDefinition.php:167
 msgid "Display cardholder name"
 msgstr "Display cardholder name"
+
+#: modules/ppcp-settings/src/Data/Definition/PaymentMethodsDefinition.php:172
+msgid "Tap into the scale and trust of PayPal's customer network to recognize shoppers and make guest checkout more seamless than ever."
+msgstr "Tap into the scale and trust of PayPal's customer network to recognise shoppers and make guest checkout more seamless than ever."
 
 #: modules/ppcp-settings/src/Service/ScriptDataHandler.php:87
 msgid "Always require 3D Secure"
@@ -962,6 +1003,10 @@ msgstr "Checkout page description"
 #: modules/ppcp-settings/src/Data/Definition/PaymentMethodsDefinition.php:133
 msgid "Checkout page title"
 msgstr "Checkout page title"
+
+#: modules/ppcp-settings/src/Data/Definition/PaymentMethodsDefinition.php:149
+msgid "Our all-in-one checkout solution lets you offer PayPal, Venmo, Pay Later options, and more to help maximize conversion."
+msgstr "Our all-in-one checkout solution lets you offer PayPal, Venmo, Pay Later options, and more to help maximise conversion."
 
 #: modules/ppcp-settings/src/Data/Definition/FeaturesDefinition.php:129
 msgid "Domain registration"
@@ -1009,6 +1054,10 @@ msgid "Save PayPal and Venmo"
 msgstr "Save PayPal and Venmo"
 
 #: modules/ppcp-settings/src/Data/Definition/TodosDefinition.php:57
+msgid "Add PayPal buttons to the Cart page"
+msgstr "Add PayPal buttons to the Basket page"
+
+#: modules/ppcp-settings/src/Data/Definition/TodosDefinition.php:57
 msgid "Enable Pay Later messaging"
 msgstr "Enable Pay Later messaging"
 
@@ -1021,9 +1070,26 @@ msgstr "Email address"
 msgid "Enable the PayPal gateway and more features for your store."
 msgstr "Enable the PayPal gateway and more features for your store."
 
+#: modules/ppcp-wc-gateway/src/Endpoint/VoidOrderEndpoint.php:141
+msgid "Voided authorization"
+msgstr "Voided authorisation"
+
 #: modules/ppcp-wc-gateway/src/Assets/VoidButtonAssets.php:102
 msgid "The operation failed. Use the Refund button if the funds were already captured."
 msgstr "The operation failed. Use the Refund button if the funds were already captured."
+
+#: modules/ppcp-wc-gateway/src/Assets/VoidButtonAssets.php:102
+msgid "After voiding an authorized transaction, you cannot capture any funds associated with that transaction, and the funds are returned to the customer. Voiding an authorization cancels the entire open amount."
+msgstr "After voiding an authorised transaction, you cannot capture any funds associated with that transaction, and the funds are returned to the customer. Voiding an authorisation cancels the entire open amount."
+
+#: modules/ppcp-wc-gateway/src/Assets/VoidButtonAssets.php:102
+msgid "Void authorization"
+msgstr "Void authorisation"
+
+#. translators: %1$s: URL to the Checkout edit page.
+#: modules/ppcp-wc-gateway/services.php:564
+msgid "<span class=\"highlight\">Important:</span> The <code>Cart</code> & <code>Express Checkout</code> <strong>Smart Button Stylings</strong> may be controlled by the %1$s configuration."
+msgstr "<span class=\"highlight\">Important:</span> The <code>Basket</code> & <code>Express Checkout</code> <strong>Smart Button Stylings</strong> may be controlled by the %1$s configuration."
 
 #: modules/ppcp-wc-gateway/services.php:558
 #: modules/ppcp-wc-gateway/services.php:560
@@ -1038,13 +1104,13 @@ msgstr "<strong>Important</strong>: Your current WooCommerce store location is i
 msgid "Return to payments"
 msgstr "Return to payments"
 
-#: modules/ppcp-axo-block/src/AxoBlockModule.php:41
-msgid "Fastlane checkout block initialization failed, possibly old WooCommerce version or disabled WooCommerce Blocks plugin."
-msgstr "Fastlane checkout block initialisation failed, possibly old WooCommerce version or disabled WooCommerce Blocks plugin."
-
 #: modules/ppcp-axo/src/Helper/CompatibilityChecker.php:145
 msgid "https://woocommerce.com/document/woocommerce-store-editing/customizing-cart-and-checkout/#using-the-cart-and-checkout-blocks"
 msgstr "https://woocommerce.com/document/woocommerce-store-editing/customizing-cart-and-checkout/#using-the-cart-and-checkout-blocks"
+
+#: modules/ppcp-axo-block/src/AxoBlockModule.php:41
+msgid "Fastlane checkout block initialization failed, possibly old WooCommerce version or disabled WooCommerce Blocks plugin."
+msgstr "Fastlane checkout block initialisation failed, possibly old WooCommerce version or disabled WooCommerce Blocks plugin."
 
 #: modules/ppcp-wc-gateway/services.php:619
 msgid "Decide where you want dynamic Pay Later messaging to show up and how you want it to look on your site."
@@ -1291,9 +1357,13 @@ msgstr "Google Pay (via PayPal) "
 msgid "Cannot add this product to cart (invalid product)."
 msgstr "Cannot add this product to basket (invalid product)."
 
-#: modules/ppcp-axo/src/Gateway/AxoGateway.php:152
+#: modules/ppcp-axo/src/Gateway/AxoGateway.php:163
 msgid "Enter your email address above to continue."
 msgstr "Enter your email address above to continue."
+
+#: modules/ppcp-wc-gateway/src/Processor/OrderProcessor.php:114
+msgid "There was an error processing your order. Please check for any charges in your payment method and review your order history before placing the order again."
+msgstr "There was an error processing your order. Please check for any charges in your payment method and review your order history before placing the order again."
 
 #: modules/ppcp-paypal-subscriptions/src/PayPalSubscriptionsModule.php:157
 msgid "You can only have one PayPal Subscription product in your cart."
@@ -1303,18 +1373,14 @@ msgstr "You can only have one PayPal Subscription product in your basket."
 msgid "You cannot add a PayPal Subscription product to a cart with other items."
 msgstr "You cannot add a PayPal Subscription product to a basket with other items."
 
-#. translators: %1$s: URL to the Checkout edit page.
-#: modules/ppcp-axo/services.php:137
-msgid "<span class=\"highlight\">Important:</span> The <code>Cart</code> & <code>Classic Cart</code> <strong>Smart Button Locations</strong> cannot be disabled while <a href=\"%1$s\">Fastlane</a> is active."
-msgstr "<span class=\"highlight\">Important:</span> The <code>Basket</code> & <code>Classic Basket</code> <strong>Smart Button Locations</strong> cannot be disabled while <a href=\"%1$s\">Fastlane</a> is active."
-
-#: modules/ppcp-wc-gateway/src/Processor/OrderProcessor.php:113
-msgid "There was an error processing your order. Please check for any charges in your payment method and review your order history before placing the order again."
-msgstr "There was an error processing your order. Please check for any charges in your payment method and review your order history before placing the order again."
-
-#: modules/ppcp-order-endpoints/src/Helper/WooCommerceOrderCreator.php:299
+#: modules/ppcp-order-endpoints/src/Helper/WooCommerceOrderCreator.php:302
 msgid "Items"
 msgstr "Items"
+
+#. translators: %1$s: URL to the Checkout edit page.
+#: modules/ppcp-axo/services.php:139
+msgid "<span class=\"highlight\">Important:</span> The <code>Cart</code> & <code>Classic Cart</code> <strong>Smart Button Locations</strong> cannot be disabled while <a href=\"%1$s\">Fastlane</a> is active."
+msgstr "<span class=\"highlight\">Important:</span> The <code>Basket</code> & <code>Classic Basket</code> <strong>Smart Button Locations</strong> cannot be disabled while <a href=\"%1$s\">Fastlane</a> is active."
 
 #. translators: %1$s and %2$s are the opening and closing of HTML <a> tag.
 #: modules/ppcp-wc-gateway/src/Assets/SettingsPageAssets.php:160
@@ -1329,11 +1395,11 @@ msgstr "Enable saving PayPal & Venmo"
 msgid "Capture ID"
 msgstr "Capture ID"
 
-#: modules/ppcp-axo/src/Gateway/AxoGateway.php:199
+#: modules/ppcp-axo/src/Gateway/AxoGateway.php:210
 msgid "Debit & Credit Cards (via Fastlane by PayPal)"
 msgstr "Debit & Credit Cards (via Fastlane by PayPal)"
 
-#: modules/ppcp-axo/src/Gateway/AxoGateway.php:147
+#: modules/ppcp-axo/src/Gateway/AxoGateway.php:158
 msgid "Fastlane accelerates the checkout experience for guest shoppers and autofills their details so they can pay in seconds. When enabled, Fastlane is presented as the default payment method for guests."
 msgstr "Fastlane accelerates the checkout experience for guest shoppers and autofills their details so they can pay in seconds. When enabled, Fastlane is presented as the default payment method for guests."
 
@@ -1349,24 +1415,20 @@ msgstr "<span class=\"highlight\">Warning:</span> The <a href=\"%1$s\">Checkout 
 msgid "<span class=\"highlight\">Warning:</span> The <a href=\"%1$s\">Checkout page</a> of your store currently uses the <code>Elementor Checkout widget</code>. To enable Fastlane and accelerate payments, the page must include either the <code>Checkout</code> block, <code>Classic Checkout</code>, or the <code>[woocommerce_checkout]</code> shortcode. See <a href=\"%2$s\">this page</a> for instructions on how to switch to the Checkout block."
 msgstr "<span class=\"highlight\">Warning:</span> The <a href=\"%1$s\">Checkout page</a> of your store currently uses the <code>Elementor Checkout widget</code>. To enable Fastlane and accelerate payments, the page must include either the <code>Checkout</code> block, <code>Classic Checkout</code>, or the <code>[woocommerce_checkout]</code> shortcode. See <a href=\"%2$s\">this page</a> for instructions on how to switch to the Checkout block."
 
-#: modules/ppcp-paylater-wc-blocks/resources/js/CartPayLaterMessagesBlock/block.json
-msgctxt "block title"
-msgid "Cart - PayPal Pay Later messaging"
-msgstr "Basket - PayPal Pay Later messaging"
-
 #: modules/ppcp-paylater-wc-blocks/resources/js/CheckoutPayLaterMessagesBlock/block.json
 msgctxt "block title"
 msgid "Checkout - PayPal Pay Later messaging"
 msgstr "Checkout - PayPal Pay Later messaging"
 
+#: modules/ppcp-paylater-wc-blocks/resources/js/CartPayLaterMessagesBlock/block.json
+msgctxt "block title"
+msgid "Cart - PayPal Pay Later messaging"
+msgstr "Basket - PayPal Pay Later messaging"
+
 #: modules/ppcp-wc-gateway/services.php:279
 msgctxt "Name of payment method"
 msgid "PayPal Pay Later"
 msgstr "PayPal Pay Later"
-
-#: modules/ppcp-api-client/src/Exception/PayPalApiException.php:148
-msgid "The requested agreement is already canceled. Please reach out to the PayPal support for more information."
-msgstr "The requested agreement is already cancelled. Please reach out to the PayPal support for more information."
 
 #: modules/ppcp-paylater-wc-blocks/src/PayLaterWCBlocksModule.php:179
 msgid "PayPal Blocks"
@@ -1381,11 +1443,11 @@ msgstr "PayPal Blocks"
 msgid "Google Pay"
 msgstr "Google Pay"
 
-#: modules/ppcp-axo/src/Gateway/AxoGateway.php:175
+#: modules/ppcp-axo/src/Gateway/AxoGateway.php:186
 msgid "Enable/Disable AXO payment gateway."
 msgstr "Enable/Disable AXO payment gateway."
 
-#: modules/ppcp-axo/src/Gateway/AxoGateway.php:175
+#: modules/ppcp-axo/src/Gateway/AxoGateway.php:186
 msgid "AXO"
 msgstr "AXO"
 
@@ -1393,13 +1455,17 @@ msgstr "AXO"
 msgid "Fastlane by PayPal"
 msgstr "Fastlane by PayPal"
 
-#: modules/ppcp-axo/src/Gateway/AxoGateway.php:146
+#: modules/ppcp-axo/src/Gateway/AxoGateway.php:157
 msgid "Fastlane Debit & Credit Cards"
 msgstr "Fastlane Debit & Credit Cards"
 
 #: modules/ppcp-status-report/src/StatusReportModule.php:79
 msgid "Fastlane"
 msgstr "Fastlane"
+
+#: modules/ppcp-api-client/src/Exception/PayPalApiException.php:148
+msgid "The requested agreement is already canceled. Please reach out to the PayPal support for more information."
+msgstr "The requested agreement is already cancelled. Please reach out to the PayPal support for more information."
 
 #: modules/ppcp-api-client/src/Exception/PayPalApiException.php:148
 msgid "There was a problem processing this transaction. Please reach out to the store owner."
@@ -1437,15 +1503,15 @@ msgstr "Reauthorisation with PayPal failed: "
 msgid "Reauthorize PayPal payment"
 msgstr "Reauthorise PayPal payment"
 
-#. translators: %s is enrollment status
-#: modules/ppcp-wc-gateway/src/Processor/CreditCardOrderInfoHandlingTrait.php:53
-msgid "Enrollment Status: %s"
-msgstr "Enrolment Status: %s"
-
 #. translators: %s is authentication status
 #: modules/ppcp-wc-gateway/src/Processor/CreditCardOrderInfoHandlingTrait.php:55
 msgid "Authentication Status: %s"
 msgstr "Authentication Status: %s"
+
+#. translators: %s is enrollment status
+#: modules/ppcp-wc-gateway/src/Processor/CreditCardOrderInfoHandlingTrait.php:53
+msgid "Enrollment Status: %s"
+msgstr "Enrolment Status: %s"
 
 #. translators: %s is liability shift
 #: modules/ppcp-wc-gateway/src/Processor/CreditCardOrderInfoHandlingTrait.php:51
@@ -1732,11 +1798,6 @@ msgstr "Share Package Tracking Data with PayPal"
 msgid "Missing required information: "
 msgstr "Missing required information: "
 
-#: modules/ppcp-applepay/src/Assets/ApplePayButton.php:126
-#: modules/ppcp-applepay/src/Assets/ApplePayButton.php:158
-msgid "Error processing cart"
-msgstr "Error processing basket"
-
 #: modules/ppcp-wc-gateway/services.php:602
 msgid "Chinese (Traditional)"
 msgstr "Chinese (Traditional)"
@@ -1862,6 +1923,11 @@ msgstr "Browser language"
 msgid "Continue"
 msgstr "Continue"
 
+#: modules/ppcp-applepay/src/Assets/ApplePayButton.php:126
+#: modules/ppcp-applepay/src/Assets/ApplePayButton.php:158
+msgid "Error processing cart"
+msgstr "Error processing basket"
+
 #: modules/ppcp-applepay/src/ApplePayGateway.php:86
 #: modules/ppcp-applepay/src/Assets/ApplePayButton.php:48
 #: modules/ppcp-settings/src/Data/Definition/FeaturesDefinition.php:129
@@ -1942,6 +2008,12 @@ msgstr "This subscription is linked to a PayPal Subscription, Cancel it to unlin
 msgid "Whether subscriptions are active and their mode."
 msgstr "Whether subscriptions are active and their mode."
 
+#. translators: %1$s the shop currency, %2$s the PayPal currency support page
+#. link opening HTML tag, %3$s the link ending HTML tag.
+#: modules/ppcp-wc-gateway/src/Notice/UnsupportedCurrencyAdminNotice.php:78
+msgid "Attention: Your current WooCommerce store currency (%1$s) is not supported by PayPal. Please update your store currency to one that is supported by PayPal to ensure smooth transactions. Visit the %2$sPayPal currency support page%3$s for more information on supported currencies."
+msgstr "Attention: Your current WooCommerce store currency (%1$s) is not supported by PayPal. Please update your store currency to one that is supported by PayPal to ensure smooth transactions. Visit the %2$sPayPal currency support page%3$s for more information on supported currencies."
+
 #. translators: %1$s the gateway name, %2$s URL.
 #: modules/ppcp-wc-gateway/src/Notice/GatewayWithoutPayPalAdminNotice.php:90
 msgid "%1$s cannot be used without enabling the Checkout location for the PayPal gateway. <a href=\"%2$s\">Enable the Checkout location</a>."
@@ -1959,12 +2031,6 @@ msgstr "ACDC Vault enabled"
 msgid "Whether vaulting option is enabled on Standard Payments settings or not."
 msgstr "Whether vaulting option is enabled on Standard Payments settings or not."
 
-#. translators: %1$s the shop currency, %2$s the PayPal currency support page
-#. link opening HTML tag, %3$s the link ending HTML tag.
-#: modules/ppcp-wc-gateway/src/Notice/UnsupportedCurrencyAdminNotice.php:78
-msgid "Attention: Your current WooCommerce store currency (%1$s) is not supported by PayPal. Please update your store currency to one that is supported by PayPal to ensure smooth transactions. Visit the %2$sPayPal currency support page%3$s for more information on supported currencies."
-msgstr "Attention: Your current WooCommerce store currency (%1$s) is not supported by PayPal. Please update your store currency to one that is supported by PayPal to ensure smooth transactions. Visit the %2$sPayPal currency support page%3$s for more information on supported currencies."
-
 #: modules/ppcp-status-report/src/StatusReportModule.php:79
 msgid "PayPal Vault enabled"
 msgstr "PayPal Vault enabled"
@@ -1976,22 +2042,9 @@ msgid "You are currently paying with %3$s. %4$s%1$sChoose another payment method
 msgstr "You are currently paying with %3$s. %4$s%1$sChoose another payment method%2$s."
 
 #: modules/ppcp-button/src/Assets/SmartButton.php:745
-#: modules/ppcp-sdk-v6/src/Assets/SdkV6Manager.php:1072
+#: modules/ppcp-sdk-v6/src/Assets/SdkV6Manager.php:1116
 msgid "Card payment details are missing. Please fill in all required fields."
 msgstr "Card payment details are missing. Please fill in all required fields."
-
-#: modules/ppcp-wc-gateway/services.php:276
-msgid "Utilize PayPal Vaulting for flexible subscription processing with saved payment methods, create “PayPal Subscriptions” to bill customers at regular intervals, or disable PayPal for subscription-type products."
-msgstr "Utilise PayPal Vaulting for flexible subscription processing with saved payment methods, create “PayPal Subscriptions” to bill customers at regular intervals, or disable PayPal for subscription-type products."
-
-#: modules/ppcp-blocks/src/BlocksModule.php:54
-msgid "PayPal checkout block initialization failed, possibly old WooCommerce version or disabled WooCommerce Blocks plugin."
-msgstr "PayPal checkout block initialisation failed, possibly old WooCommerce version or disabled WooCommerce Blocks plugin."
-
-#: modules/ppcp-blocks/extensions.php:13
-msgctxt "Name of Buttons Location"
-msgid "Cart"
-msgstr "Basket"
 
 #: modules/ppcp-wc-gateway/services.php:267
 msgid "Disable PayPal for subscriptions"
@@ -2000,6 +2053,10 @@ msgstr "Disable PayPal for subscriptions"
 #: modules/ppcp-wc-gateway/services.php:267
 msgid "PayPal Subscriptions"
 msgstr "PayPal Subscriptions"
+
+#: modules/ppcp-wc-gateway/services.php:276
+msgid "Utilize PayPal Vaulting for flexible subscription processing with saved payment methods, create “PayPal Subscriptions” to bill customers at regular intervals, or disable PayPal for subscription-type products."
+msgstr "Utilise PayPal Vaulting for flexible subscription processing with saved payment methods, create “PayPal Subscriptions” to bill customers at regular intervals, or disable PayPal for subscription-type products."
 
 #: modules/ppcp-status-report/src/StatusReportModule.php:79
 #: modules/ppcp-wc-gateway/services.php:276
@@ -2018,6 +2075,15 @@ msgstr "Invalid payment method."
 #: modules/ppcp-paypal-subscriptions/src/PayPalSubscriptionsModule.php:415
 msgid "PayPal Subscription"
 msgstr "PayPal Subscription"
+
+#: modules/ppcp-blocks/src/BlocksModule.php:54
+msgid "PayPal checkout block initialization failed, possibly old WooCommerce version or disabled WooCommerce Blocks plugin."
+msgstr "PayPal checkout block initialisation failed, possibly old WooCommerce version or disabled WooCommerce Blocks plugin."
+
+#: modules/ppcp-blocks/extensions.php:13
+msgctxt "Name of Buttons Location"
+msgid "Cart"
+msgstr "Basket"
 
 #: modules/ppcp-blocks/extensions.php:13
 msgctxt "Name of Buttons Location"
@@ -2064,7 +2130,7 @@ msgstr "An account is already registered with your email address. <a href=\"#\" 
 msgid "Manage online risk with %1$sFraudNet%2$s."
 msgstr "Manage online risk with %1$sFraudNet%2$s."
 
-#: modules/ppcp-wc-gateway/src/Processor/OrderProcessor.php:105
+#: modules/ppcp-wc-gateway/src/Processor/OrderProcessor.php:106
 msgid "Could not retrieve PayPal order."
 msgstr "Could not retrieve PayPal order."
 
@@ -2159,7 +2225,7 @@ msgctxt "Name of carrier"
 msgid "Other"
 msgstr "Other"
 
-#: modules/ppcp-webhooks/src/Handler/PaymentCapturePending.php:80
+#: modules/ppcp-webhooks/src/Handler/PaymentCapturePending.php:79
 msgid "Payment initiation was successful, and is waiting for the buyer to complete the payment."
 msgstr "Payment initiation was successful, and is waiting for the buyer to complete the payment."
 
@@ -2243,7 +2309,7 @@ msgstr "Required form fields are not filled."
 msgid "Could not process WC order because PAYMENT.CAPTURE.COMPLETED webhook not received."
 msgstr "Could not process WC order because PAYMENT.CAPTURE.COMPLETED webhook not received."
 
-#: modules/ppcp-wc-gateway/src/Processor/OrderProcessor.php:124
+#: modules/ppcp-wc-gateway/src/Processor/OrderProcessor.php:125
 msgid "The payment is not ready for processing yet."
 msgstr "The payment is not ready for processing yet."
 
@@ -2379,6 +2445,22 @@ msgid "BLIK"
 msgstr "BLIK"
 
 #: modules/ppcp-status-report/src/StatusReportModule.php:79
+msgid "Whether the PayPal Checkout Gateway plugin was configured previously or not"
+msgstr "Whether the PayPal Checkout Gateway plugin was configured previously or not"
+
+#: modules/ppcp-status-report/src/StatusReportModule.php:79
+msgid "Used PayPal Checkout plugin"
+msgstr "Used PayPal Checkout plugin"
+
+#: modules/ppcp-status-report/src/StatusReportModule.php:79
+msgid "Whether Reference Transactions are enabled for the connected account"
+msgstr "Whether Reference Transactions are enabled for the connected account"
+
+#: modules/ppcp-status-report/src/StatusReportModule.php:79
+msgid "Reference Transactions"
+msgstr "Reference Transactions"
+
+#: modules/ppcp-status-report/src/StatusReportModule.php:79
 msgid "Whether logging of plugin events and errors is enabled."
 msgstr "Whether logging of plugin events and errors is enabled."
 
@@ -2405,22 +2487,6 @@ msgstr "WooCommerce currency supported"
 #: modules/ppcp-button/src/Assets/SmartButton.php:745
 msgid "Cardholder's first and last name are required, please fill the checkout form required fields."
 msgstr "Cardholder's first and last name are required, please fill in the checkout form required fields."
-
-#: modules/ppcp-status-report/src/StatusReportModule.php:79
-msgid "Whether the PayPal Checkout Gateway plugin was configured previously or not"
-msgstr "Whether the PayPal Checkout Gateway plugin was configured previously or not"
-
-#: modules/ppcp-status-report/src/StatusReportModule.php:79
-msgid "Used PayPal Checkout plugin"
-msgstr "Used PayPal Checkout plugin"
-
-#: modules/ppcp-status-report/src/StatusReportModule.php:79
-msgid "Whether Reference Transactions are enabled for the connected account"
-msgstr "Whether Reference Transactions are enabled for the connected account"
-
-#: modules/ppcp-status-report/src/StatusReportModule.php:79
-msgid "Reference Transactions"
-msgstr "Reference Transactions"
 
 #. translators: %1$s - PENDING, DENIED, ... %2$s - text explaining the reason,
 #. ...
@@ -2478,6 +2544,10 @@ msgstr "The captured payment is pending manual review."
 msgid "No additional specific reason can be provided. For more information about this captured payment, visit your account online or contact PayPal."
 msgstr "No additional specific reason can be provided. For more information about this captured payment, visit your account online or contact PayPal."
 
+#: modules/ppcp-api-client/src/Entity/CaptureStatusDetails.php:80
+msgid "Visit your online account. In your Account Overview, accept and deny this payment."
+msgstr "Visit your online account. In your Account Overview, accept and deny this payment."
+
 #: modules/ppcp-api-client/src/Entity/CaptureStatusDetails.php:78
 #: modules/ppcp-api-client/src/Entity/RefundStatusDetails.php:64
 msgid "The payer paid by an eCheck that has not yet cleared."
@@ -2495,25 +2565,25 @@ msgstr "The payer initiated a dispute for this captured payment with PayPal."
 msgid "Authorization is pending manual review."
 msgstr "Authorisation is pending manual review."
 
-#: modules/ppcp-api-client/src/Entity/CaptureStatusDetails.php:80
-msgid "Visit your online account. In your Account Overview, accept and deny this payment."
-msgstr "Visit your online account. In your Account Overview, accept and deny this payment."
-
-#: modules/ppcp-webhooks/services.php:95
+#: modules/ppcp-webhooks/services.php:94
 msgid "Tracked events"
 msgstr "Tracked events"
 
-#: modules/ppcp-webhooks/services.php:95
+#: modules/ppcp-webhooks/services.php:94
 msgid "URL"
 msgstr "URL"
 
-#: modules/ppcp-webhooks/services.php:93
+#: modules/ppcp-webhooks/services.php:92
 msgid "Failed to load webhooks."
 msgstr "Failed to load webhooks."
 
-#: modules/ppcp-webhooks/services.php:88
+#: modules/ppcp-webhooks/services.php:87
 msgid "No webhooks found."
 msgstr "No webhooks found."
+
+#: modules/ppcp-wc-gateway/src/Gateway/PayPalGateway.php:480
+msgid "Instrument declined."
+msgstr "Instrument declined."
 
 #: modules/ppcp-status-report/src/StatusReportModule.php:79
 msgid "Whether Pay Later is available in country or not."
@@ -2532,22 +2602,6 @@ msgid "Yes"
 msgstr "Yes"
 
 #: modules/ppcp-status-report/src/StatusReportModule.php:79
-msgid "Shop country code"
-msgstr "Shop country code"
-
-#: modules/ppcp-status-report/src/StatusReportModule.php:79
-msgid "Whether PayPal account is correctly configured or not."
-msgstr "Whether PayPal account is correctly configured or not."
-
-#: modules/ppcp-status-report/src/StatusReportModule.php:79
-msgid "Onboarded"
-msgstr "Onboarded"
-
-#: modules/ppcp-wc-gateway/src/Gateway/PayPalGateway.php:480
-msgid "Instrument declined."
-msgstr "Instrument declined."
-
-#: modules/ppcp-status-report/src/StatusReportModule.php:79
 msgid "Whether Advanced Card Processing is available in country or not."
 msgstr "Whether Advanced Card Processing is available in country or not."
 
@@ -2559,32 +2613,40 @@ msgstr "Advanced Card Processing available in country"
 msgid "Country / State value on Settings / General / Store Address."
 msgstr "Country / State value on Settings / General / Store Address."
 
-#. Translators: placeholder is the gateway name.
-#: modules/ppcp-compat/services.php:25
-msgid "%s (Legacy)"
-msgstr "%s (Legacy)"
+#: modules/ppcp-status-report/src/StatusReportModule.php:79
+msgid "Shop country code"
+msgstr "Shop country code"
+
+#: modules/ppcp-status-report/src/StatusReportModule.php:79
+msgid "Whether PayPal account is correctly configured or not."
+msgstr "Whether PayPal account is correctly configured or not."
+
+#: modules/ppcp-status-report/src/StatusReportModule.php:79
+msgid "Onboarded"
+msgstr "Onboarded"
 
 #: modules/ppcp-wc-gateway/services.php:717
 msgid "Learn More"
 msgstr "Learn More"
 
+#. Translators: placeholder is the gateway name.
+#: modules/ppcp-compat/services.php:25
+msgid "%s (Legacy)"
+msgstr "%s (Legacy)"
+
 #: modules/ppcp-button/src/Assets/SmartButton.php:745
 msgid "MM/YY"
 msgstr "MM/YY"
-
-#: modules/ppcp-wc-gateway/services.php:279
-msgctxt "Name of payment method"
-msgid "Venmo"
-msgstr "Venmo"
-
-#: woocommerce-paypal-payments.php:82
-msgid "WooCommerce PayPal Payments requires PHP 7.4 or above."
-msgstr "WooCommerce PayPal Payments requires PHP 7.4 or above."
 
 #. translators: %1$s and %2$s are the opening and closing of HTML <a> tag.
 #: modules/ppcp-wc-gateway/services.php:407
 msgid " To use vaulting features, you must %1$senable vaulting on your account%2$s."
 msgstr " To use vaulting features, you must %1$senable vaulting on your account%2$s."
+
+#: modules/ppcp-wc-gateway/services.php:279
+msgctxt "Name of payment method"
+msgid "Venmo"
+msgstr "Venmo"
 
 #: modules/ppcp-settings/src/Data/Definition/FeaturesDefinition.php:129
 #: assets/ppcp-settings-js-index.js:17
@@ -2598,6 +2660,10 @@ msgstr "PayPal Vaulting"
 #: modules/ppcp-button/src/Assets/SmartButton.php:260
 msgid "Save your Credit Card"
 msgstr "Save your Credit Card"
+
+#: woocommerce-paypal-payments.php:82
+msgid "WooCommerce PayPal Payments requires PHP 7.4 or above."
+msgstr "WooCommerce PayPal Payments requires PHP 7.4 or above."
 
 #: modules/ppcp-wc-gateway/services.php:279
 msgctxt "Name of payment method"
@@ -2633,6 +2699,10 @@ msgstr "Awaiting payment."
 msgid "Payment captured"
 msgstr "Payment captured"
 
+#: modules/ppcp-wc-gateway/src/Admin/OrderTablePaymentStatusColumn.php:42
+msgid "Payment Captured"
+msgstr "Payment Captured"
+
 #: modules/ppcp-wc-gateway/src/Admin/PaymentStatusOrderDetail.php:51
 msgid "To capture the payment select capture action from the list below."
 msgstr "To capture the payment select capture action from the list below."
@@ -2660,6 +2730,10 @@ msgstr "Pay via PayPal."
 #: modules/ppcp-wc-gateway/src/Gateway/PayPalGateway.php:308
 msgid "Accept PayPal, Pay Later and alternative payment types."
 msgstr "Accept PayPal, Pay Later and alternative payment types."
+
+#: modules/ppcp-wc-gateway/src/Gateway/PayPalGateway.php:289
+msgid "In order to use PayPal or Advanced Card Processing, you need to enable the Gateway."
+msgstr "In order to use PayPal or Advanced Card Processing, you need to enable the Gateway."
 
 #: modules/ppcp-wc-gateway/src/Gateway/CreditCardGateway.php:224
 #: modules/ppcp-wc-gateway/src/Helper/CardPaymentsConfiguration.php:305
@@ -2703,32 +2777,239 @@ msgstr "American Express"
 #: modules/ppcp-settings/src/Service/ScriptDataHandler.php:86
 #: modules/ppcp-wc-gateway/services.php:109
 msgctxt "Name of credit card"
+msgid "Mastercard"
+msgstr "Mastercard"
+
+#: modules/ppcp-settings/src/Service/ScriptDataHandler.php:86
+#: modules/ppcp-wc-gateway/services.php:109
+msgctxt "Name of credit card"
 msgid "Visa"
 msgstr "Visa"
 
-#: modules/ppcp-applepay/services.php:324
-#: modules/ppcp-wc-gateway/services.php:510
-#: modules/ppcp-wc-gateway/services.php:523
-#: modules/ppcp-wc-gateway/services.php:542 woocommerce-paypal-payments.php:151
-#: assets/ppcp-paylater-block-js-paylater-block.js:1
-#: assets/ppcp-settings-js-index.js:17
-msgid "Settings"
-msgstr "Settings"
+#: modules/ppcp-wc-gateway/services.php:279
+msgctxt "Name of payment method"
+msgid "Przelewy24"
+msgstr "Przelewy24"
 
-#. Plugin URI of the plugin
+#: modules/ppcp-wc-gateway/services.php:279
+msgctxt "Name of payment method"
+msgid "MyBank"
+msgstr "MyBank"
+
+#: modules/ppcp-wc-gateway/services.php:279
+msgctxt "Name of payment method"
+msgid "iDEAL"
+msgstr "iDEAL"
+
+#: modules/ppcp-wc-gateway/services.php:279
+msgctxt "Name of payment method"
+msgid "eps"
+msgstr "EPS"
+
+#: modules/ppcp-wc-gateway/services.php:279
+msgctxt "Name of payment method"
+msgid "Bancontact"
+msgstr "Bancontact"
+
+#: modules/ppcp-wc-gateway/services.php:279
+msgctxt "Name of payment method"
+msgid "SEPA-Lastschrift"
+msgstr "SEPA-Lastschrift"
+
+#: modules/ppcp-wc-gateway/services.php:279
+msgctxt "Name of payment method"
+msgid "Credit or debit cards"
+msgstr "Credit or debit cards"
+
+#: modules/ppcp-applepay/src/ApplePayGateway.php:104
+#: modules/ppcp-googlepay/src/GooglePayGateway.php:103
+#: modules/ppcp-local-alternative-payment-methods/src/BancontactGateway.php:85
+#: modules/ppcp-local-alternative-payment-methods/src/BlikGateway.php:85
+#: modules/ppcp-local-alternative-payment-methods/src/EPSGateway.php:85
+#: modules/ppcp-local-alternative-payment-methods/src/IDealGateway.php:85
+#: modules/ppcp-local-alternative-payment-methods/src/MultibancoGateway.php:85
+#: modules/ppcp-local-alternative-payment-methods/src/MyBankGateway.php:85
+#: modules/ppcp-local-alternative-payment-methods/src/OXXOGateway.php:43
+#: modules/ppcp-local-alternative-payment-methods/src/P24Gateway.php:85
+#: modules/ppcp-local-alternative-payment-methods/src/PayUponInvoice/PayUponInvoiceGateway.php:70
+#: modules/ppcp-local-alternative-payment-methods/src/PWCGateway.php:88
+#: modules/ppcp-local-alternative-payment-methods/src/TrustlyGateway.php:85
+#: modules/ppcp-wc-gateway/src/Gateway/CardButtonGateway.php:143
+msgid "This controls the description which the user sees during checkout."
+msgstr "This controls the description which the user sees during checkout."
+
+#: modules/ppcp-applepay/src/ApplePayGateway.php:104
+#: modules/ppcp-googlepay/src/GooglePayGateway.php:103
+#: modules/ppcp-local-alternative-payment-methods/src/BancontactGateway.php:85
+#: modules/ppcp-local-alternative-payment-methods/src/BlikGateway.php:85
+#: modules/ppcp-local-alternative-payment-methods/src/EPSGateway.php:85
+#: modules/ppcp-local-alternative-payment-methods/src/IDealGateway.php:85
+#: modules/ppcp-local-alternative-payment-methods/src/MultibancoGateway.php:85
+#: modules/ppcp-local-alternative-payment-methods/src/MyBankGateway.php:85
+#: modules/ppcp-local-alternative-payment-methods/src/OXXOGateway.php:43
+#: modules/ppcp-local-alternative-payment-methods/src/P24Gateway.php:85
+#: modules/ppcp-local-alternative-payment-methods/src/PayUponInvoice/PayUponInvoiceGateway.php:70
+#: modules/ppcp-local-alternative-payment-methods/src/PWCGateway.php:88
+#: modules/ppcp-local-alternative-payment-methods/src/TrustlyGateway.php:85
+#: modules/ppcp-wc-gateway/src/Gateway/CardButtonGateway.php:143
+msgid "Description"
+msgstr "Description"
+
+#: modules/ppcp-settings/src/SettingsModule.php:407
+msgid "Once enabled, the Credit Card option will show up in the checkout."
+msgstr "Once enabled, the Credit Card option will show up in the checkout."
+
+#: modules/ppcp-applepay/src/ApplePayGateway.php:104
+#: modules/ppcp-axo/src/Gateway/AxoGateway.php:186
+#: modules/ppcp-googlepay/src/GooglePayGateway.php:103
+#: modules/ppcp-local-alternative-payment-methods/src/BancontactGateway.php:85
+#: modules/ppcp-local-alternative-payment-methods/src/BlikGateway.php:85
+#: modules/ppcp-local-alternative-payment-methods/src/EPSGateway.php:85
+#: modules/ppcp-local-alternative-payment-methods/src/IDealGateway.php:85
+#: modules/ppcp-local-alternative-payment-methods/src/MultibancoGateway.php:85
+#: modules/ppcp-local-alternative-payment-methods/src/MyBankGateway.php:85
+#: modules/ppcp-local-alternative-payment-methods/src/OXXOGateway.php:43
+#: modules/ppcp-local-alternative-payment-methods/src/P24Gateway.php:85
+#: modules/ppcp-local-alternative-payment-methods/src/PayUponInvoice/PayUponInvoiceGateway.php:70
+#: modules/ppcp-local-alternative-payment-methods/src/PWCGateway.php:88
+#: modules/ppcp-local-alternative-payment-methods/src/TrustlyGateway.php:85
+#: modules/ppcp-settings/src/SettingsModule.php:407
+#: modules/ppcp-wc-gateway/src/Gateway/CardButtonGateway.php:143
+#: modules/ppcp-wc-gateway/src/Gateway/PayPalGateway.php:289
+msgid "Enable/Disable"
+msgstr "Enable/Disable"
+
+#. Author of the plugin
 #: woocommerce-paypal-payments.php
-msgid "https://woocommerce.com/products/woocommerce-paypal-payments/"
-msgstr "https://woocommerce.com/products/woocommerce-paypal-payments/"
+#: modules/ppcp-settings/src/Data/Definition/PaymentMethodsDefinition.php:149
+#: modules/ppcp-settings/src/SettingsModule.php:767
+#: modules/ppcp-wc-gateway/src/Settings/Settings.php:151
+#: assets/ppcp-settings-js-index.js:1
+msgid "PayPal"
+msgstr "PayPal"
 
-#. Plugin Name of the plugin
-#: woocommerce-paypal-payments.php
-#: modules/ppcp-status-report/src/StatusReportModule.php:80
-msgid "WooCommerce PayPal Payments"
-msgstr "WooCommerce PayPal Payments"
+#: modules/ppcp-applepay/src/ApplePayGateway.php:104
+#: modules/ppcp-googlepay/src/GooglePayGateway.php:103
+#: modules/ppcp-local-alternative-payment-methods/src/BancontactGateway.php:85
+#: modules/ppcp-local-alternative-payment-methods/src/BlikGateway.php:85
+#: modules/ppcp-local-alternative-payment-methods/src/EPSGateway.php:85
+#: modules/ppcp-local-alternative-payment-methods/src/IDealGateway.php:85
+#: modules/ppcp-local-alternative-payment-methods/src/MultibancoGateway.php:85
+#: modules/ppcp-local-alternative-payment-methods/src/MyBankGateway.php:85
+#: modules/ppcp-local-alternative-payment-methods/src/OXXOGateway.php:43
+#: modules/ppcp-local-alternative-payment-methods/src/P24Gateway.php:85
+#: modules/ppcp-local-alternative-payment-methods/src/PayUponInvoice/PayUponInvoiceGateway.php:70
+#: modules/ppcp-local-alternative-payment-methods/src/PWCGateway.php:88
+#: modules/ppcp-local-alternative-payment-methods/src/TrustlyGateway.php:85
+#: modules/ppcp-wc-gateway/src/Gateway/CardButtonGateway.php:143
+msgid "This controls the title which the user sees during checkout."
+msgstr "This controls the title which the user sees during checkout."
 
-#: modules/ppcp-api-client/src/Endpoint/LoginSeller.php:68
-msgid "Could not fetch credentials."
-msgstr "Could not fetch credentials."
+#: modules/ppcp-applepay/src/ApplePayGateway.php:104
+#: modules/ppcp-googlepay/src/GooglePayGateway.php:103
+#: modules/ppcp-local-alternative-payment-methods/src/BancontactGateway.php:85
+#: modules/ppcp-local-alternative-payment-methods/src/BlikGateway.php:85
+#: modules/ppcp-local-alternative-payment-methods/src/EPSGateway.php:85
+#: modules/ppcp-local-alternative-payment-methods/src/IDealGateway.php:85
+#: modules/ppcp-local-alternative-payment-methods/src/MultibancoGateway.php:85
+#: modules/ppcp-local-alternative-payment-methods/src/MyBankGateway.php:85
+#: modules/ppcp-local-alternative-payment-methods/src/OXXOGateway.php:43
+#: modules/ppcp-local-alternative-payment-methods/src/P24Gateway.php:85
+#: modules/ppcp-local-alternative-payment-methods/src/PayUponInvoice/PayUponInvoiceGateway.php:70
+#: modules/ppcp-local-alternative-payment-methods/src/PWCGateway.php:88
+#: modules/ppcp-local-alternative-payment-methods/src/TrustlyGateway.php:85
+#: modules/ppcp-wc-gateway/src/Gateway/CardButtonGateway.php:143
+msgid "Title"
+msgstr "Title"
+
+#: modules/ppcp-wc-gateway/src/Notice/AuthorizeOrderActionNotice.php:49
+#: modules/ppcp-wc-gateway/src/Processor/AuthorizedPaymentsProcessor.php:174
+#: modules/ppcp-wc-gateway/src/Processor/AuthorizedPaymentsProcessor.php:191
+#: modules/ppcp-webhooks/src/Handler/PaymentCaptureCompleted.php:98
+msgid "Payment successfully captured."
+msgstr "Payment successfully captured."
+
+#: modules/ppcp-button/src/Assets/SmartButton.php:752
+#: modules/ppcp-order-endpoints/src/Endpoint/CreateOrderEndpoint.php:521
+msgid "Please read and accept the terms and conditions to proceed with your order."
+msgstr "Please read and accept the terms and conditions to proceed with your order."
+
+#: modules/ppcp-order-endpoints/src/Endpoint/CreateOrderEndpoint.php:248
+msgid "Order not found"
+msgstr "Order not found"
+
+#: modules/ppcp-order-endpoints/src/Endpoint/ApproveOrderEndpoint.php:244
+msgid "Unfortunately, we can't accept your card. Please choose a different payment method."
+msgstr "Unfortunately, we can't accept your card. Please choose a different payment method."
+
+#: modules/ppcp-order-endpoints/src/Endpoint/ApproveOrderEndpoint.php:241
+msgid "Something went wrong. Please try again."
+msgstr "Something went wrong. Please try again."
+
+#: modules/ppcp-order-endpoints/src/Endpoint/ApproveOrderEndpoint.php:141
+msgid "Unfortunately, we do not accept this card."
+msgstr "Unfortunately, we do not accept this card."
+
+#: modules/ppcp-local-alternative-payment-methods/src/PWCGateway.php:101
+msgid "Order not found."
+msgstr "Order not found."
+
+#: modules/ppcp-order-endpoints/src/Endpoint/AbstractCartEndpoint.php:100
+msgid "Something went wrong. Action aborted"
+msgstr "Something went wrong. Action aborted"
+
+#: modules/ppcp-order-endpoints/src/Endpoint/AbstractCartEndpoint.php:126
+msgid "Necessary fields not defined. Action aborted."
+msgstr "Necessary fields not defined. Action aborted."
+
+#: modules/ppcp-button/src/Assets/SmartButton.php:746
+#: modules/ppcp-save-payment-methods/src/SavePaymentMethodsModule.php:230
+#: modules/ppcp-sdk-v6/src/Assets/AddPaymentMethodManager.php:141
+#: modules/ppcp-sdk-v6/src/Assets/SdkV6Manager.php:1111
+msgid "Something went wrong. Please try again or choose another payment source."
+msgstr "Something went wrong. Please try again or choose another payment source."
+
+#: modules/ppcp-button/src/Assets/SmartButton.php:745
+msgid "Unfortunately, we do not support your credit card."
+msgstr "Unfortunately, we do not support your credit card."
+
+#: modules/ppcp-button/src/Assets/SmartButton.php:745
+#: modules/ppcp-sdk-v6/src/Assets/SdkV6Manager.php:1117
+msgid "Unfortunately, your credit card details are not valid."
+msgstr "Unfortunately, your credit card details are not valid."
+
+#: modules/ppcp-wc-gateway/src/Gateway/CreditCardGateway.php:264
+#: modules/ppcp-wc-gateway/src/Gateway/CreditCardGateway.php:280
+#: assets/ppcp-blocks-js-advanced-card-checkout-block.js:1
+#: assets/ppcp-sdk-v6-js-checkout-block.js:1
+msgid "CVV"
+msgstr "CVV"
+
+#: modules/ppcp-button/src/Assets/SmartButton.php:624
+msgid "Pay for order"
+msgstr "Pay for order"
+
+#: modules/ppcp-axo/src/Assets/AxoManager.php:133
+#: modules/ppcp-button/src/Assets/SmartButton.php:624
+#: modules/ppcp-local-alternative-payment-methods/src/PayUponInvoice/PayUponInvoiceIntegration.php:173
+#: modules/ppcp-local-alternative-payment-methods/src/PayUponInvoice/PUIPaymentMethod.php:48
+msgid "Place order"
+msgstr "Place order"
+
+#: modules/ppcp-blocks/src/AdvancedCardPaymentMethod.php:103
+msgid "Save your card"
+msgstr "Save your card"
+
+#. translators: %1$s is the first name and %2$s is the second name. wc
+#. translation.
+#: modules/ppcp-api-client/src/Factory/ShippingFactory.php:55
+msgctxt "full name"
+msgid "%1$s %2$s"
+msgstr "%1$s %2$s"
+
+#: modules/ppcp-api-client/src/Exception/PayPalApiException.php:48
+msgid "Error"
+msgstr "Error"
 
 #: modules/ppcp-api-client/src/Repository/PartnerReferralsData.php:59
 msgid "Return to your shop."
@@ -2774,246 +3055,31 @@ msgstr "Could not create token."
 msgid "Credentials not found."
 msgstr "Credentials not found."
 
-#. translators: %1$s is the first name and %2$s is the second name. wc
-#. translation.
-#: modules/ppcp-api-client/src/Factory/ShippingFactory.php:55
-msgctxt "full name"
-msgid "%1$s %2$s"
-msgstr "%1$s %2$s"
+#: modules/ppcp-api-client/src/Endpoint/LoginSeller.php:68
+msgid "Could not fetch credentials."
+msgstr "Could not fetch credentials."
 
-#: modules/ppcp-api-client/src/Exception/PayPalApiException.php:48
-msgid "Error"
-msgstr "Error"
-
-#: modules/ppcp-order-endpoints/src/Endpoint/AbstractCartEndpoint.php:126
-msgid "Necessary fields not defined. Action aborted."
-msgstr "Necessary fields not defined. Action aborted."
-
-#: modules/ppcp-button/src/Assets/SmartButton.php:746
-#: modules/ppcp-save-payment-methods/src/SavePaymentMethodsModule.php:230
-#: modules/ppcp-sdk-v6/src/Assets/AddPaymentMethodManager.php:99
-#: modules/ppcp-sdk-v6/src/Assets/SdkV6Manager.php:1067
-msgid "Something went wrong. Please try again or choose another payment source."
-msgstr "Something went wrong. Please try again or choose another payment source."
-
-#: modules/ppcp-button/src/Assets/SmartButton.php:745
-msgid "Unfortunately, we do not support your credit card."
-msgstr "Unfortunately, we do not support your credit card."
-
-#: modules/ppcp-button/src/Assets/SmartButton.php:745
-#: modules/ppcp-sdk-v6/src/Assets/SdkV6Manager.php:1073
-msgid "Unfortunately, your credit card details are not valid."
-msgstr "Unfortunately, your credit card details are not valid."
-
-#: modules/ppcp-wc-gateway/src/Gateway/CreditCardGateway.php:264
-#: modules/ppcp-wc-gateway/src/Gateway/CreditCardGateway.php:280
-#: assets/ppcp-blocks-js-advanced-card-checkout-block.js:1
-#: assets/ppcp-sdk-v6-js-checkout-block.js:1
-msgid "CVV"
-msgstr "CVV"
-
-#: modules/ppcp-button/src/Assets/SmartButton.php:624
-msgid "Pay for order"
-msgstr "Pay for order"
-
-#: modules/ppcp-axo/src/Assets/AxoManager.php:133
-#: modules/ppcp-button/src/Assets/SmartButton.php:624
-#: modules/ppcp-local-alternative-payment-methods/src/PayUponInvoice/PayUponInvoiceIntegration.php:173
-#: modules/ppcp-local-alternative-payment-methods/src/PayUponInvoice/PUIPaymentMethod.php:48
-msgid "Place order"
-msgstr "Place order"
-
-#: modules/ppcp-wc-gateway/src/Notice/AuthorizeOrderActionNotice.php:49
-#: modules/ppcp-wc-gateway/src/Processor/AuthorizedPaymentsProcessor.php:174
-#: modules/ppcp-wc-gateway/src/Processor/AuthorizedPaymentsProcessor.php:191
-#: modules/ppcp-webhooks/src/Handler/PaymentCaptureCompleted.php:102
-msgid "Payment successfully captured."
-msgstr "Payment successfully captured."
-
-#: modules/ppcp-button/src/Assets/SmartButton.php:752
-#: modules/ppcp-order-endpoints/src/Endpoint/CreateOrderEndpoint.php:521
-msgid "Please read and accept the terms and conditions to proceed with your order."
-msgstr "Please read and accept the terms and conditions to proceed with your order."
-
-#: modules/ppcp-order-endpoints/src/Endpoint/CreateOrderEndpoint.php:248
-msgid "Order not found"
-msgstr "Order not found"
-
-#: modules/ppcp-order-endpoints/src/Endpoint/ApproveOrderEndpoint.php:244
-msgid "Unfortunately, we can't accept your card. Please choose a different payment method."
-msgstr "Unfortunately, we can't accept your card. Please choose a different payment method."
-
-#: modules/ppcp-order-endpoints/src/Endpoint/ApproveOrderEndpoint.php:241
-msgid "Something went wrong. Please try again."
-msgstr "Something went wrong. Please try again."
-
-#: modules/ppcp-order-endpoints/src/Endpoint/ApproveOrderEndpoint.php:141
-msgid "Unfortunately, we do not accept this card."
-msgstr "Unfortunately, we do not accept this card."
-
-#: modules/ppcp-order-endpoints/src/Endpoint/AbstractCartEndpoint.php:100
-msgid "Something went wrong. Action aborted"
-msgstr "Something went wrong. Action aborted"
-
-#. Author of the plugin
-#: woocommerce-paypal-payments.php
-#: modules/ppcp-settings/src/Data/Definition/PaymentMethodsDefinition.php:149
-#: modules/ppcp-settings/src/SettingsModule.php:767
-#: modules/ppcp-wc-gateway/src/Settings/Settings.php:151
-#: assets/ppcp-settings-js-index.js:1
-msgid "PayPal"
-msgstr "PayPal"
-
-#: modules/ppcp-wc-gateway/services.php:279
-msgctxt "Name of payment method"
-msgid "Przelewy24"
-msgstr "Przelewy24"
-
-#: modules/ppcp-applepay/src/ApplePayGateway.php:104
-#: modules/ppcp-googlepay/src/GooglePayGateway.php:103
-#: modules/ppcp-local-alternative-payment-methods/src/BancontactGateway.php:85
-#: modules/ppcp-local-alternative-payment-methods/src/BlikGateway.php:85
-#: modules/ppcp-local-alternative-payment-methods/src/EPSGateway.php:85
-#: modules/ppcp-local-alternative-payment-methods/src/IDealGateway.php:85
-#: modules/ppcp-local-alternative-payment-methods/src/MultibancoGateway.php:85
-#: modules/ppcp-local-alternative-payment-methods/src/MyBankGateway.php:85
-#: modules/ppcp-local-alternative-payment-methods/src/OXXOGateway.php:43
-#: modules/ppcp-local-alternative-payment-methods/src/P24Gateway.php:85
-#: modules/ppcp-local-alternative-payment-methods/src/PayUponInvoice/PayUponInvoiceGateway.php:70
-#: modules/ppcp-local-alternative-payment-methods/src/PWCGateway.php:88
-#: modules/ppcp-local-alternative-payment-methods/src/TrustlyGateway.php:85
-#: modules/ppcp-wc-gateway/src/Gateway/CardButtonGateway.php:143
-msgid "This controls the description which the user sees during checkout."
-msgstr "This controls the description which the user sees during checkout."
-
-#: modules/ppcp-applepay/src/ApplePayGateway.php:104
-#: modules/ppcp-googlepay/src/GooglePayGateway.php:103
-#: modules/ppcp-local-alternative-payment-methods/src/BancontactGateway.php:85
-#: modules/ppcp-local-alternative-payment-methods/src/BlikGateway.php:85
-#: modules/ppcp-local-alternative-payment-methods/src/EPSGateway.php:85
-#: modules/ppcp-local-alternative-payment-methods/src/IDealGateway.php:85
-#: modules/ppcp-local-alternative-payment-methods/src/MultibancoGateway.php:85
-#: modules/ppcp-local-alternative-payment-methods/src/MyBankGateway.php:85
-#: modules/ppcp-local-alternative-payment-methods/src/OXXOGateway.php:43
-#: modules/ppcp-local-alternative-payment-methods/src/P24Gateway.php:85
-#: modules/ppcp-local-alternative-payment-methods/src/PayUponInvoice/PayUponInvoiceGateway.php:70
-#: modules/ppcp-local-alternative-payment-methods/src/PWCGateway.php:88
-#: modules/ppcp-local-alternative-payment-methods/src/TrustlyGateway.php:85
-#: modules/ppcp-wc-gateway/src/Gateway/CardButtonGateway.php:143
-msgid "Description"
-msgstr "Description"
-
-#: modules/ppcp-applepay/src/ApplePayGateway.php:104
-#: modules/ppcp-axo/src/Gateway/AxoGateway.php:175
-#: modules/ppcp-googlepay/src/GooglePayGateway.php:103
-#: modules/ppcp-local-alternative-payment-methods/src/BancontactGateway.php:85
-#: modules/ppcp-local-alternative-payment-methods/src/BlikGateway.php:85
-#: modules/ppcp-local-alternative-payment-methods/src/EPSGateway.php:85
-#: modules/ppcp-local-alternative-payment-methods/src/IDealGateway.php:85
-#: modules/ppcp-local-alternative-payment-methods/src/MultibancoGateway.php:85
-#: modules/ppcp-local-alternative-payment-methods/src/MyBankGateway.php:85
-#: modules/ppcp-local-alternative-payment-methods/src/OXXOGateway.php:43
-#: modules/ppcp-local-alternative-payment-methods/src/P24Gateway.php:85
-#: modules/ppcp-local-alternative-payment-methods/src/PayUponInvoice/PayUponInvoiceGateway.php:70
-#: modules/ppcp-local-alternative-payment-methods/src/PWCGateway.php:88
-#: modules/ppcp-local-alternative-payment-methods/src/TrustlyGateway.php:85
-#: modules/ppcp-settings/src/SettingsModule.php:407
-#: modules/ppcp-wc-gateway/src/Gateway/CardButtonGateway.php:143
-#: modules/ppcp-wc-gateway/src/Gateway/PayPalGateway.php:289
-msgid "Enable/Disable"
-msgstr "Enable/Disable"
-
-#: modules/ppcp-applepay/src/ApplePayGateway.php:104
-#: modules/ppcp-googlepay/src/GooglePayGateway.php:103
-#: modules/ppcp-local-alternative-payment-methods/src/BancontactGateway.php:85
-#: modules/ppcp-local-alternative-payment-methods/src/BlikGateway.php:85
-#: modules/ppcp-local-alternative-payment-methods/src/EPSGateway.php:85
-#: modules/ppcp-local-alternative-payment-methods/src/IDealGateway.php:85
-#: modules/ppcp-local-alternative-payment-methods/src/MultibancoGateway.php:85
-#: modules/ppcp-local-alternative-payment-methods/src/MyBankGateway.php:85
-#: modules/ppcp-local-alternative-payment-methods/src/OXXOGateway.php:43
-#: modules/ppcp-local-alternative-payment-methods/src/P24Gateway.php:85
-#: modules/ppcp-local-alternative-payment-methods/src/PayUponInvoice/PayUponInvoiceGateway.php:70
-#: modules/ppcp-local-alternative-payment-methods/src/PWCGateway.php:88
-#: modules/ppcp-local-alternative-payment-methods/src/TrustlyGateway.php:85
-#: modules/ppcp-wc-gateway/src/Gateway/CardButtonGateway.php:143
-msgid "This controls the title which the user sees during checkout."
-msgstr "This controls the title which the user sees during checkout."
-
-#: modules/ppcp-applepay/src/ApplePayGateway.php:104
-#: modules/ppcp-googlepay/src/GooglePayGateway.php:103
-#: modules/ppcp-local-alternative-payment-methods/src/BancontactGateway.php:85
-#: modules/ppcp-local-alternative-payment-methods/src/BlikGateway.php:85
-#: modules/ppcp-local-alternative-payment-methods/src/EPSGateway.php:85
-#: modules/ppcp-local-alternative-payment-methods/src/IDealGateway.php:85
-#: modules/ppcp-local-alternative-payment-methods/src/MultibancoGateway.php:85
-#: modules/ppcp-local-alternative-payment-methods/src/MyBankGateway.php:85
-#: modules/ppcp-local-alternative-payment-methods/src/OXXOGateway.php:43
-#: modules/ppcp-local-alternative-payment-methods/src/P24Gateway.php:85
-#: modules/ppcp-local-alternative-payment-methods/src/PayUponInvoice/PayUponInvoiceGateway.php:70
-#: modules/ppcp-local-alternative-payment-methods/src/PWCGateway.php:88
-#: modules/ppcp-local-alternative-payment-methods/src/TrustlyGateway.php:85
-#: modules/ppcp-wc-gateway/src/Gateway/CardButtonGateway.php:143
-msgid "Title"
-msgstr "Title"
-
-#: modules/ppcp-wc-gateway/services.php:279
-msgctxt "Name of payment method"
-msgid "MyBank"
-msgstr "MyBank"
-
-#: modules/ppcp-wc-gateway/services.php:279
-msgctxt "Name of payment method"
-msgid "iDEAL"
-msgstr "iDEAL"
-
-#: modules/ppcp-wc-gateway/services.php:279
-msgctxt "Name of payment method"
-msgid "Bancontact"
-msgstr "Bancontact"
-
-#: modules/ppcp-wc-gateway/services.php:279
-msgctxt "Name of payment method"
-msgid "eps"
-msgstr "EPS"
-
-#: modules/ppcp-wc-gateway/services.php:279
-msgctxt "Name of payment method"
-msgid "SEPA-Lastschrift"
-msgstr "SEPA-Lastschrift"
-
-#: modules/ppcp-wc-gateway/services.php:279
-msgctxt "Name of payment method"
-msgid "Credit or debit cards"
-msgstr "Credit or debit cards"
-
-#: modules/ppcp-wc-gateway/src/Admin/OrderTablePaymentStatusColumn.php:42
-msgid "Payment Captured"
-msgstr "Payment Captured"
-
-#: modules/ppcp-wc-gateway/src/Gateway/PayPalGateway.php:289
-msgid "In order to use PayPal or Advanced Card Processing, you need to enable the Gateway."
-msgstr "In order to use PayPal or Advanced Card Processing, you need to enable the Gateway."
-
-#: modules/ppcp-settings/src/Service/ScriptDataHandler.php:86
-#: modules/ppcp-wc-gateway/services.php:109
-msgctxt "Name of credit card"
-msgid "Mastercard"
-msgstr "Mastercard"
-
-#: modules/ppcp-settings/src/SettingsModule.php:407
-msgid "Once enabled, the Credit Card option will show up in the checkout."
-msgstr "Once enabled, the Credit Card option will show up in the checkout."
-
-#: modules/ppcp-local-alternative-payment-methods/src/PWCGateway.php:101
-msgid "Order not found."
-msgstr "Order not found."
-
-#: modules/ppcp-blocks/src/AdvancedCardPaymentMethod.php:103
-msgid "Save your card"
-msgstr "Save your card"
+#: modules/ppcp-applepay/services.php:324
+#: modules/ppcp-wc-gateway/services.php:510
+#: modules/ppcp-wc-gateway/services.php:523
+#: modules/ppcp-wc-gateway/services.php:542 woocommerce-paypal-payments.php:151
+#: assets/ppcp-paylater-block-js-paylater-block.js:1
+#: assets/ppcp-settings-js-index.js:17
+msgid "Settings"
+msgstr "Settings"
 
 #. Description of the plugin
 #: woocommerce-paypal-payments.php
 msgid "PayPal's latest complete payments processing solution. Accept PayPal, Pay Later, credit/debit cards, alternative digital wallets local payment types and bank accounts. Turn on only PayPal options or process a full suite of payment methods. Enable global transaction with extensive currency and country coverage."
 msgstr "PayPal's latest complete payments processing solution. Accept PayPal, Pay Later, credit/debit cards, alternative digital wallets local payment types and bank accounts. Turn on only PayPal options or process a full suite of payment methods. Enable global transaction with extensive currency and country coverage."
+
+#. Plugin URI of the plugin
+#: woocommerce-paypal-payments.php
+msgid "https://woocommerce.com/products/woocommerce-paypal-payments/"
+msgstr "https://woocommerce.com/products/woocommerce-paypal-payments/"
+
+#. Plugin Name of the plugin
+#: woocommerce-paypal-payments.php
+#: modules/ppcp-status-report/src/StatusReportModule.php:80
+msgid "WooCommerce PayPal Payments"
+msgstr "WooCommerce PayPal Payments"

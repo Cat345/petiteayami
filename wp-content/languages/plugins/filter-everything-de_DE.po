@@ -1,15 +1,15 @@
-# Translation of Plugins - Filter Everything&nbsp;— WordPress &amp; WooCommerce Filters - Stable (latest release) in German
-# This file is distributed under the same license as the Plugins - Filter Everything&nbsp;— WordPress &amp; WooCommerce Filters - Stable (latest release) package.
+# Translation of Plugins - Filter Everything — WordPress &amp; WooCommerce Filters - Stable (latest release) in German
+# This file is distributed under the same license as the Plugins - Filter Everything — WordPress &amp; WooCommerce Filters - Stable (latest release) package.
 msgid ""
 msgstr ""
-"PO-Revision-Date: 2026-10-22 08:16:38+0000\n"
+"PO-Revision-Date: 2026-12-02 15:19:40+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Generator: GlotPress/4.1.0\n"
 "Language: de\n"
-"Project-Id-Version: Plugins - Filter Everything&nbsp;— WordPress &amp; WooCommerce Filters - Stable (latest release)\n"
+"Project-Id-Version: Plugins - Filter Everything — WordPress &amp; WooCommerce Filters - Stable (latest release)\n"
 
 #: views/admin/review-notice.php:44
 msgid "Don't show this again"
@@ -94,48 +94,48 @@ msgctxt "benefits-landing"
 msgid "SEO ready & instant"
 msgstr "SEO-optimiert & sofort verfügbar"
 
-#: src/Plugin.php:1551
+#: src/Plugin.php:1557
 msgid "Saving..."
 msgstr "Wird gespeichert …"
 
-#: src/Plugin.php:1549
+#: src/Plugin.php:1555
 msgid "Error: No element selected"
 msgstr "Fehler: Es wurde kein Element ausgewählt"
 
-#: src/Plugin.php:1548
+#: src/Plugin.php:1554
 msgid "Error saving selector"
 msgstr "Fehler beim Speichern des Selektors"
 
-#: src/Plugin.php:1541
+#: src/Plugin.php:1547
 msgid "Choose another"
 msgstr "Anderes auswählen"
 
-#: src/Plugin.php:1540
+#: src/Plugin.php:1546
 msgid "The element does not have any CSS selectors"
 msgstr "Das Element hat keine CSS-Selektoren"
 
-#: src/Plugin.php:1539
+#: src/Plugin.php:1545
 msgid "Chosen Class: "
 msgstr "Gewählte Klasse: "
 
-#: src/Plugin.php:1538
+#: src/Plugin.php:1544
 msgid "Chosen ID: "
 msgstr "Ausgewählte ID: "
 
-#: src/Plugin.php:1025
+#: src/Plugin.php:1031
 msgctxt "Date Picker applyText"
 msgid "Apply"
 msgstr "Anwenden"
 
-#: src/Plugin.php:284 src/Settings/Tabs/SettingsTab.php:71
+#: src/Plugin.php:285 src/Settings/Tabs/SettingsTab.php:71
 msgid "Results container"
 msgstr "Ergebniscontainer"
 
-#: src/Entities/PostMetaNumEntity.php:484
+#: src/Entities/PostMetaNumEntity.php:471
 msgid "max"
 msgstr "max."
 
-#: src/Entities/PostMetaNumEntity.php:483
+#: src/Entities/PostMetaNumEntity.php:470
 msgid "min"
 msgstr "min."
 
@@ -425,7 +425,7 @@ msgstr "Beliebige %s Seite"
 msgid "Any %s page (for a common query across all %s pages)"
 msgstr "Beliebige %s Seite (zur allgemeinen Suche über alle %s Seiten)"
 
-#: src/Settings/Tabs/SettingsTab.php:148
+#: src/Settings/Tabs/SettingsTab.php:157
 msgid "Appear as a Pop-up"
 msgstr "Als Pop-up erscheinen"
 
@@ -880,16 +880,16 @@ msgstr "Websites / Benutzer weltweit"
 msgid "(auto-generated)"
 msgstr "(automatisch-erstellt)"
 
-#: src/PluginHelpers.php:459 src/wpc-utility-functions.php:151
+#: src/PluginHelpers.php:485 src/wpc-utility-functions.php:151
 msgid "All archive pages for this Post Type"
 msgstr "Alle Archivseiten für diesen Beitragstyp"
 
-#: src/PluginHelpers.php:501 src/PluginHelpers.php:513
-#: src/PluginHelpers.php:522 src/wpc-utility-functions.php:316
+#: src/PluginHelpers.php:527 src/PluginHelpers.php:539
+#: src/PluginHelpers.php:548 src/wpc-utility-functions.php:316
 msgid "Any %s"
 msgstr "Beliebige %s"
 
-#: src/PluginHelpers.php:416
+#: src/PluginHelpers.php:442
 msgid "Available on"
 msgstr "Erhältlich bei"
 
@@ -948,7 +948,7 @@ msgstr "Chips"
 msgid "Custom Field Date"
 msgstr "Benutzerdefiniertes Feld: Datum"
 
-#: src/Plugin.php:418
+#: src/Plugin.php:419
 msgid "Display filters side by side instead of one per row"
 msgstr "Filter nebeneinander anzeigen statt einer pro Zeile"
 
@@ -968,7 +968,7 @@ msgstr "Sortierlabel eingeben"
 msgid "Error: Automatic filters were not created. Please try again, or set them up manually."
 msgstr "Fehler: Automatische Filter wurden nicht erstellt. Bitte versuchen Sie es erneut oder richten Sie sie manuell ein."
 
-#: src/Admin/FilterFields.php:1798
+#: src/Admin/FilterFields.php:1804
 msgid "Error: invalid Horizontal layout field."
 msgstr "Fehler: Ungültiges Feld für das horizontale Layout."
 
@@ -984,23 +984,23 @@ msgstr "Fehler: Keine Taxonomien gefunden. Bitte erstellen Sie Ihre erste Taxono
 msgid "filters"
 msgstr "filter"
 
-#: src/Plugin.php:297
+#: src/Plugin.php:298
 msgid "Hide empty Filters"
 msgstr "Leere Filter ausblenden"
 
-#: src/Plugin.php:302
+#: src/Plugin.php:303
 msgid "Hide the Entire Filter if no one term contains posts"
 msgstr "Gesamten Filter ausblenden, wenn ein Begriff keine Beiträge enthält"
 
-#: src/Admin/Widgets/FiltersWidgetForm.php:40 src/Plugin.php:413
+#: src/Admin/Widgets/FiltersWidgetForm.php:40 src/Plugin.php:414
 msgid "Horizontal filters"
 msgstr "Horizontale Filter"
 
-#: src/Plugin.php:440
+#: src/Plugin.php:441
 msgid "Horizontal priority"
 msgstr "Horizontale Priorität"
 
-#: src/Plugin.php:433 src/Plugin.php:446
+#: src/Plugin.php:434 src/Plugin.php:447
 msgid "How many columns to use in horizontal mode"
 msgstr "Wie viele Spalten im horizontalen Modus verwendet werden sollen"
 
@@ -1008,24 +1008,24 @@ msgstr "Wie viele Spalten im horizontalen Modus verwendet werden sollen"
 msgid "Import/Export"
 msgstr "Importieren/Exportieren"
 
-#: src/Admin/FilterFields.php:82 src/Admin/FilterSet.php:305
+#: src/Admin/FilterFields.php:82 src/Admin/FilterSet.php:307
 msgid "Name of the Custom Field"
 msgstr "Name des benutzerdefinierten Feldes"
 
-#: src/PluginHelpers.php:213
+#: src/PluginHelpers.php:239
 msgid "No %s enabled lists found on the page"
 msgstr "Keine %s-aktivierten Listen auf der Seite gefunden"
 
-#: src/PluginHelpers.php:223 src/PluginHelpers.php:254
-#: src/PluginHelpers.php:297
+#: src/PluginHelpers.php:249 src/PluginHelpers.php:280
+#: src/PluginHelpers.php:323
 msgid "No list of %s found on this page"
 msgstr "Auf dieser Seite wurde keine Liste von %s gefunden."
 
-#: src/Admin/FilterSet.php:301
+#: src/Admin/FilterSet.php:303
 msgid "No taxonomies are associated with the selected post type."
 msgstr "Mit dem ausgewählten Beitragstyp sind keine Taxonomien verknüpft."
 
-#: src/Plugin.php:427
+#: src/Plugin.php:428
 msgid "Number of columns"
 msgstr "Anzahl der Spalten"
 
@@ -1041,7 +1041,7 @@ msgstr "Preis"
 msgid "PRO benefits"
 msgstr "PRO-Vorteile"
 
-#: src/Admin/FilterSet.php:315
+#: src/Admin/FilterSet.php:317
 msgid "Searching"
 msgstr "Suche"
 
@@ -1064,7 +1064,7 @@ msgstr "Sortieren"
 msgid "Sorting is unavailable on this page. It works only with content filtered by Filter Everything. To enable sorting, assign a Filter Set to this page."
 msgstr "Sortieren ist auf dieser Seite nicht verfügbar. Es funktioniert nur mit Inhalten, die durch Filter Everything gefiltert werden. Um das Sortieren zu aktivieren, weisen Sie dieser Seite ein Filterset zu."
 
-#: src/Admin/FilterSet.php:1244
+#: src/Admin/FilterSet.php:1246
 msgid "The request could not be verified. Please try again."
 msgstr "Die Anfrage konnte nicht überprüft werden. Bitte versuchen Sie es erneut."
 
@@ -1072,11 +1072,11 @@ msgstr "Die Anfrage konnte nicht überprüft werden. Bitte versuchen Sie es erne
 msgid "This setting has moved to the Filter Set"
 msgstr "Diese Einstellung wurde in das Filterset verschoben."
 
-#: src/Admin/FilterSet.php:314
+#: src/Admin/FilterSet.php:316
 msgid "Type to search for a custom field key"
 msgstr "Geben Sie ein, um nach einem Schlüssel für ein benutzerdefiniertes Feld zu suchen."
 
-#: src/Admin/AdminHooks.php:324 src/wpc-helpers.php:1225
+#: src/Admin/AdminHooks.php:324 src/wpc-helpers.php:1365
 msgid "Unlock with PRO"
 msgstr "Freischaltung mit PRO"
 
@@ -1088,7 +1088,7 @@ msgstr "Upgrade auf PRO"
 msgid "What to filter?"
 msgstr "Was soll gefiltert werden?"
 
-#: src/Admin/FilterSet.php:1240
+#: src/Admin/FilterSet.php:1242
 msgid "You do not have sufficient permissions to perform this action."
 msgstr "Sie verfügen nicht über ausreichende Berechtigungen, um diese Aktion auszuführen."
 
@@ -1122,8 +1122,8 @@ msgstr "Aufsteigend"
 msgid "Item"
 msgstr "Element"
 
-#: src/PluginHelpers.php:505 src/PluginHelpers.php:516
-#: src/PluginHelpers.php:526
+#: src/PluginHelpers.php:531 src/PluginHelpers.php:542
+#: src/PluginHelpers.php:552
 msgid "%s: %s"
 msgstr "%s: %s"
 
@@ -1174,7 +1174,7 @@ msgstr "Dasselbe wie auf einem Desktop"
 msgid "copy"
 msgstr "kopie"
 
-#: src/Admin/FilterSet.php:1187
+#: src/Admin/FilterSet.php:1189
 msgid "Duplicate"
 msgstr "Duplikat"
 
@@ -1235,7 +1235,7 @@ msgstr "z.B. Von {Wert}"
 msgid "e.g. To {value}"
 msgstr "z.B. An {Wert}"
 
-#: src/Plugin.php:1440
+#: src/Plugin.php:1446
 msgid "For example, \"Price from <span class=\"wpc-variable-inserter\" data-field=\"%s\" title=\"Click to insert the variable\">{value}</span> $\" will be displayed as \"Price from 150 $\""
 msgstr "Zum Beispiel wird \"Preis ab <span class=\"wpc-variable-inserter\" data-field=\"%s\" title=\"Klicken Sie, um die Variable einzufügen\">{value}</span> $\" als \"Preis ab 150 $\" angezeigt"
 
@@ -1251,17 +1251,17 @@ msgstr "Namen für Chips"
 msgid "Date Format"
 msgstr "Datumsformat"
 
-#: src/Plugin.php:1005
+#: src/Plugin.php:1011
 msgctxt "Date Time Picker hourText"
 msgid "Hour"
 msgstr "Stunde"
 
-#: src/Plugin.php:1006
+#: src/Plugin.php:1012
 msgctxt "Date Time Picker minuteText"
 msgid "Minute"
 msgstr "Minute"
 
-#: src/Plugin.php:1008
+#: src/Plugin.php:1014
 msgctxt "Date Time Picker timezoneText"
 msgid "Time Zone"
 msgstr "Zeitzone"
@@ -1284,27 +1284,27 @@ msgstr "Vor"
 msgid "Custom:"
 msgstr "Benutzerdefiniert:"
 
-#: src/Plugin.php:998
+#: src/Plugin.php:1004
 msgctxt "Date Picker closeText"
 msgid "Filter"
 msgstr "Filter"
 
-#: src/Plugin.php:999
+#: src/Plugin.php:1005
 msgctxt "Date Picker currentText"
 msgid "Today"
 msgstr "Heute"
 
-#: src/Plugin.php:1000
+#: src/Plugin.php:1006
 msgctxt "Date Picker nextText"
 msgid "Next"
 msgstr "Nächst"
 
-#: src/Plugin.php:1001
+#: src/Plugin.php:1007
 msgctxt "Date Picker prevText"
 msgid "Prev"
 msgstr "Vorherige"
 
-#: src/Plugin.php:1002
+#: src/Plugin.php:1008
 msgctxt "Date Picker weekHeader"
 msgid "Wk"
 msgstr "Wo."
@@ -1313,42 +1313,42 @@ msgstr "Wo."
 msgid "Date range"
 msgstr "Datumsbereich"
 
-#: src/Plugin.php:1011
+#: src/Plugin.php:1017
 msgctxt "Date Time Picker amText"
 msgid "AM"
 msgstr "AM"
 
-#: src/Plugin.php:1012
+#: src/Plugin.php:1018
 msgctxt "Date Time Picker amTextShort"
 msgid "A"
 msgstr "A"
 
-#: src/Plugin.php:1015
+#: src/Plugin.php:1021
 msgctxt "Date Time Picker pmText"
 msgid "PM"
 msgstr "PM"
 
-#: src/Plugin.php:1016
+#: src/Plugin.php:1022
 msgctxt "Date Time Picker pmTextShort"
 msgid "P"
 msgstr "P"
 
-#: src/Plugin.php:1007
+#: src/Plugin.php:1013
 msgctxt "Date Time Picker secondText"
 msgid "Second"
 msgstr "Sekunden"
 
-#: src/Plugin.php:1009
+#: src/Plugin.php:1015
 msgctxt "Date Time Picker selectText"
 msgid "Select"
 msgstr "Auswählen"
 
-#: src/Plugin.php:1003
+#: src/Plugin.php:1009
 msgctxt "Date Time Picker timeOnlyTitle"
 msgid "Choose Time"
 msgstr "Zeit auswählen"
 
-#: src/Plugin.php:1004
+#: src/Plugin.php:1010
 msgctxt "Date Time Picker timeText"
 msgid "Time"
 msgstr "Zeit"
@@ -1357,19 +1357,19 @@ msgstr "Zeit"
 msgid "Date Type"
 msgstr "Datentyp"
 
-#: src/Admin/FilterFields.php:1832
+#: src/Admin/FilterFields.php:1838
 msgid "Error: Invalid date format."
 msgstr "Fehler: Ungültiges Datumsformat."
 
-#: src/Admin/FilterFields.php:1834
+#: src/Admin/FilterFields.php:1840
 msgid "Error: Invalid date or time format."
 msgstr "Fehler: Ungültiges Datums- oder Zeitformat."
 
-#: src/Admin/FilterFields.php:1817
+#: src/Admin/FilterFields.php:1823
 msgid "Error: invalid Date Type parameter."
 msgstr "Fehler: Ungültiger Datentyp-Parameter."
 
-#: src/Admin/FilterFields.php:1833
+#: src/Admin/FilterFields.php:1839
 msgid "Error: Invalid time format."
 msgstr "Fehler: Ungültiges Zeitformat."
 
@@ -1406,25 +1406,25 @@ msgid "Date Time"
 msgstr "Datum und Uhrzeit"
 
 #: src/Admin/FilterFields.php:369 src/Admin/FilterFields.php:373
-#: src/Admin/FilterFields.php:1414 src/Admin/FilterFields.php:1469
+#: src/Admin/FilterFields.php:1420 src/Admin/FilterFields.php:1475
 #: src/helpers/dates.php:169
 msgid "g:i a"
 msgstr "G:i"
 
 #: src/Admin/FilterFields.php:358 src/Admin/FilterFields.php:363
-#: src/Admin/FilterFields.php:1411 src/Admin/FilterFields.php:1468
+#: src/Admin/FilterFields.php:1417 src/Admin/FilterFields.php:1474
 #: src/helpers/dates.php:166
 msgid "F j, Y g:i a"
 msgstr "j. F Y, G:i"
 
 #: src/Admin/FilterFields.php:144 src/Admin/FilterFields.php:346
-#: src/Admin/FilterFields.php:351 src/Admin/FilterFields.php:1406
-#: src/Admin/FilterFields.php:1463 src/Admin/FilterFields.php:1467
+#: src/Admin/FilterFields.php:351 src/Admin/FilterFields.php:1412
+#: src/Admin/FilterFields.php:1469 src/Admin/FilterFields.php:1473
 #: src/helpers/dates.php:159 src/helpers/dates.php:163
 msgid "F j, Y"
 msgstr "j. F Y"
 
-#: src/PostTypes.php:30
+#: src/PostTypes.php:58
 msgid "No Filter Sets were found in Trash"
 msgstr "Keine Filter-Sets im Papierkorb gefunden"
 
@@ -1471,7 +1471,7 @@ msgstr "1 Filter Set wurde nicht aktualisiert, jemand anders bearbeitet es gerad
 msgid "Edit, drag filter prefixes, and arrange them in the order you need.<br />This order determines the order of the filters in the URL."
 msgstr "Bearbeiten Sie die Filterpräfixe, ziehen Sie sie und ordnen Sie sie in der gewünschten Reihenfolge an.<br />Diese Reihenfolge bestimmt die Reihenfolge der Filter in der URL."
 
-#: src/Admin/FilterFields.php:1819
+#: src/Admin/FilterFields.php:1825
 msgid "Error: invalid the Sort Terms by parameter"
 msgstr "Fehler: Ungültiger \"Sortieren nach\" Parameter"
 
@@ -1531,7 +1531,7 @@ msgstr "Jede Beitragsliste wie z.B. „Beliebte Produkte“ oder „Neueste Beit
 msgid "How to?"
 msgstr "Wie geht das?"
 
-#: src/Admin/FilterSet.php:374
+#: src/Admin/FilterSet.php:376
 msgid "Note: if you modify the selected Posts list on the page, please update this Filter Set"
 msgstr "Hinweis: Wenn Sie die Liste der ausgewählten Beiträge auf der Seite ändern, aktualisieren Sie bitte diesen Filtersatz."
 
@@ -1539,23 +1539,23 @@ msgstr "Hinweis: Wenn Sie die Liste der ausgewählten Beiträge auf der Seite ä
 msgid "Determines what exactly the Posts list (WP_Query) on a page should be filtered"
 msgstr "Legt fest, worauf genau die Beitragsliste (WP_Query) auf einer Seite angewendet werden soll."
 
-#: src/Plugin.php:334
+#: src/Plugin.php:335
 msgid "Allows you to search by text among filtered posts"
 msgstr "Ermöglicht die Suche nach Text innerhalb gefilterter Beiträge"
 
-#: src/Plugin.php:365
+#: src/Plugin.php:366
 msgid "e.g. Search products, Search posts"
 msgstr "z.B. Produkte suchen, Beiträge suchen"
 
-#: src/Plugin.php:350
+#: src/Plugin.php:351
 msgid "Search Field Title"
 msgstr "Suchfeld Titel"
 
-#: src/Chips.php:220 src/Plugin.php:977
+#: src/Chips.php:220 src/Plugin.php:983
 msgid "search: %s"
 msgstr "suchen: %s"
 
-#: src/Plugin.php:355
+#: src/Plugin.php:356
 msgid "Specify if needed or leave empty"
 msgstr "Bei Bedarf angeben oder leer lassen"
 
@@ -1571,7 +1571,7 @@ msgstr "Fügen Sie ein Suchfeld hinzu, welches Ihnen erlaubt, schnell Filter-Beg
 msgid "Search ..."
 msgstr "Suchen ..."
 
-#: src/Plugin.php:361
+#: src/Plugin.php:362
 msgid "Search Field Placeholder"
 msgstr "Suchfeld Platzhalter"
 
@@ -1607,7 +1607,7 @@ msgstr "Bild"
 msgid "Color"
 msgstr "Farbe"
 
-#: src/Plugin.php:775
+#: src/Plugin.php:778
 msgid "Click to select taxonomies"
 msgstr "Zum Auswählen von Taxonomien anklicken"
 
@@ -1643,7 +1643,7 @@ msgstr "Die ausgewählte Farbe wird im Filterbegriff angezeigt."
 msgid "(Elementor Library)"
 msgstr "(Elementor Bibliothek)"
 
-#: src/Admin/FilterFields.php:1846
+#: src/Admin/FilterFields.php:1852
 msgid "Error: you can not update settings because the Filter Everything Pro plugin is locked. Please, ask your site Superadmin to enter the plugin license key to unlock it."
 msgstr "Fehler: Sie können die Einstellungen nicht aktualisieren, weil das Plugin Filter Everything Pro gesperrt ist. Bitten Sie den Superadmin Ihrer Website, den Lizenzschlüssel für das Plugin einzugeben, um es zu entsperren."
 
@@ -1659,11 +1659,11 @@ msgstr "Weniger anzeigen"
 msgid "See more"
 msgstr "Mehr anzeigen"
 
-#: src/Admin/FilterFields.php:587 src/Admin/FilterSet.php:308
+#: src/Admin/FilterFields.php:587 src/Admin/FilterSet.php:310
 msgid "Taxonomy"
 msgstr "Taxonomie"
 
-#: src/Admin/FilterFields.php:1824
+#: src/Admin/FilterFields.php:1830
 msgid "Error: only AND logic is supported for numeric filters."
 msgstr "Fehler: Für numerische Filter wird nur die UND-Logik unterstützt."
 
@@ -1675,7 +1675,7 @@ msgstr "Mehr/weniger"
 msgid "Show a toggle link after %s terms"
 msgstr "Einen Toggle-Link nach %s Begriffen anzeigen"
 
-#: src/Admin/FilterFields.php:1823
+#: src/Admin/FilterFields.php:1829
 msgid "Error: numeric filter can not be in the URL path."
 msgstr "Fehler: Numerischer Filter kann nicht im URL-Pfad enthalten sein."
 
@@ -1683,7 +1683,7 @@ msgstr "Fehler: Numerischer Filter kann nicht im URL-Pfad enthalten sein."
 msgid "Custom Field Numeric"
 msgstr "Benutzerdefiniertes Feld: Numerisch"
 
-#: src/Admin/FilterFields.php:1815
+#: src/Admin/FilterFields.php:1821
 msgid "Error: invalid Taxonomy"
 msgstr "Fehler: Ungültige Taxonomie"
 
@@ -1691,11 +1691,11 @@ msgstr "Fehler: Ungültige Taxonomie"
 msgid "Taxonomy Numeric - Available in PRO"
 msgstr "Taxonomie Numerisch - Verfügbar in PRO"
 
-#: src/Admin/FilterFields.php:588 src/Admin/FilterSet.php:309
+#: src/Admin/FilterFields.php:588 src/Admin/FilterSet.php:311
 msgid "Taxonomy with numeric values you need to filter by"
 msgstr "Taxonomie mit numerischen Werten, nach denen Sie filtern müssen"
 
-#: src/Admin/FilterFields.php:1837
+#: src/Admin/FilterFields.php:1843
 msgid "Error: you can not update settings because the Filter Everything Pro plugin is locked. Please, enter your <a href=\"%1$s\" target=\"_blank\">license key</a> to unlock it."
 msgstr "Fehler: Sie können die Einstellungen nicht aktualisieren, da das Plugin Filter Everything Pro gesperrt ist. Bitte geben Sie Ihren <a href=\"%1$s\" target=\"_blank\">Lizenzschlüssel</a> ein, um es zu entsperren."
 
@@ -1723,11 +1723,11 @@ msgstr "Dieser Filter ist inaktiv, da er sich nicht auf den ausgewählten Beitra
 msgid "Displays a dropdown with sort options"
 msgstr "Zeigt ein Dropdown-Menü mit Sortieroptionen an"
 
-#: src/Admin/FilterFields.php:1794
+#: src/Admin/FilterFields.php:1800
 msgid "Error: invalid value of the Where to filter? field."
 msgstr "Fehler: Ungültiger Wert im \"Wo filtern\" Feld."
 
-#: src/Admin/FilterFields.php:1814
+#: src/Admin/FilterFields.php:1820
 msgid "Error: you must enter Meta Key"
 msgstr "Fehler: Sie müssen einen Meta Key eingeben"
 
@@ -1760,7 +1760,7 @@ msgid "Parent Filter"
 msgstr "Übergeordneter Filter"
 
 #: src/Admin/FilterFields.php:263 src/Admin/FilterFields.php:430
-#: src/Admin/FilterSet.php:299
+#: src/Admin/FilterSet.php:301
 msgid "Please, add filters first"
 msgstr "Bitte zuerst Filter hinzufügen"
 
@@ -1781,15 +1781,15 @@ msgstr "Ausblenden bis übergeordneter Filter ausgewählt"
 msgid "If specified, current Filter terms become available only after the parent Filter selected"
 msgstr "Wenn angegeben, werden die aktuellen Filterbegriffe erst verfügbar, nachdem der übergeordnete Filter ausgewählt wurde"
 
-#: src/Plugin.php:377
+#: src/Plugin.php:378
 msgid "Enables filtering by clicking the Apply button"
 msgstr "Ermöglicht die Filterung durch Klicken auf die Schaltfläche Anwenden"
 
-#: src/Admin/FilterFields.php:1821
+#: src/Admin/FilterFields.php:1827
 msgid "Error: invalid include checkbox value"
 msgstr "Fehler: Ungültiger Wert im Kontrollkästchen \"Einbeziehen\""
 
-#: src/Admin/FilterSet.php:297
+#: src/Admin/FilterSet.php:299
 msgid "Select terms and"
 msgstr "Wählen Sie Begriffe und"
 
@@ -1797,34 +1797,34 @@ msgstr "Wählen Sie Begriffe und"
 msgid "Specify page(s) where the Posts list should be filtered is located"
 msgstr "Geben Sie die Seite(n) an, auf der/denen sich die Beitragsliste befindet, die gefiltert werden soll"
 
-#: src/Admin/FilterFields.php:428 src/Admin/FilterSet.php:300
+#: src/Admin/FilterFields.php:428 src/Admin/FilterSet.php:302
 msgid "— Select Filter —"
 msgstr "— Filter wählen —"
 
-#: src/Admin/AutoFilterSet.php:97 src/Plugin.php:407
+#: src/Admin/AutoFilterSet.php:97 src/Plugin.php:408
 #: views/admin/filter-apply-button.php:10 views/frontend/apply-button.php:43
 #: views/frontend/range.php:199 views/frontend/range.php:208
 msgid "Reset"
 msgstr "Zurücksetzen"
 
-#: src/Admin/AutoFilterSet.php:96 src/Plugin.php:397
+#: src/Admin/AutoFilterSet.php:96 src/Plugin.php:398
 #: views/admin/filter-apply-button.php:9
 msgid "Apply"
 msgstr "Anwenden"
 
-#: src/Admin/FilterSet.php:381
+#: src/Admin/FilterSet.php:383
 msgid "Apply filtering if the page is:"
 msgstr "Filter anwenden, wenn Seite:"
 
-#: src/Plugin.php:393
+#: src/Plugin.php:394
 msgid "Apply Button label"
 msgstr "\"Anwenden-Knopf\" Bezeichnung"
 
-#: src/Admin/FilterFields.php:1799
+#: src/Admin/FilterFields.php:1805
 msgid "Error: invalid «Apply Button» mode field."
 msgstr "Fehler: Ungültiges \"Anwenden-Schaltfläche\" Modus Feld"
 
-#: src/Plugin.php:403
+#: src/Plugin.php:404
 msgid "Reset Button label"
 msgstr "Name der Reset-Taste"
 
@@ -1832,7 +1832,7 @@ msgstr "Name der Reset-Taste"
 msgid "Where to filter?"
 msgstr "Wo filtern"
 
-#: src/Plugin.php:372
+#: src/Plugin.php:373
 msgid "«Apply Button» mode"
 msgstr "«Anwenden Knopf» Modus"
 
@@ -1891,7 +1891,7 @@ msgctxt "sorting"
 msgid "Author"
 msgstr "Autor"
 
-#: src/Plugin.php:774
+#: src/Plugin.php:777
 msgid "Select or enter hooks"
 msgstr "Hooks auswählen oder eingeben"
 
@@ -1931,7 +1931,7 @@ msgstr "Nur im ersten Filter ausblenden"
 msgid "Never hide"
 msgstr "Nie verbergen"
 
-#: src/Settings/Tabs/SettingsTab.php:130
+#: src/Settings/Tabs/SettingsTab.php:134
 msgid "Selected Filters (Chips) integration"
 msgstr "Integration ausgewählter Filter (Chips)"
 
@@ -1972,7 +1972,7 @@ msgstr "Aussehen"
 msgid "On backorder"
 msgstr "Im Rückstand"
 
-#: src/Settings/Tabs/SettingsTab.php:135
+#: src/Settings/Tabs/SettingsTab.php:139
 msgid "Select where to show Chips on your site. Or enter your theme's hooks. For example: before_main_content"
 msgstr "Wählen Sie aus, wo Chips auf Ihrer Website angezeigt werden soll. Oder geben Sie die Hooks Ihres Themes ein. Zum Beispiel: before_main_content"
 
@@ -2111,11 +2111,11 @@ msgstr "Nach Titel: alphabetisch"
 msgid "+ Add sorting option"
 msgstr "+ Sortieroption hinzufügen"
 
-#: src/Admin/FilterFields.php:1812
+#: src/Admin/FilterFields.php:1818
 msgid "Error: var name is not allowed because it matches a taxonomy or term name already used on your site."
 msgstr "Fehler: Variablenname ist nicht zulässig, da er mit einem bereits auf Ihrer Website verwendeten Taxonomie- oder Begriffsnamen übereinstimmt."
 
-#: src/Admin/FilterSet.php:354
+#: src/Admin/FilterSet.php:356
 msgid "Preview the selected location in a new tab"
 msgstr "Vorschau des ausgewählten Ortes in einer neuen Registerkarte"
 
@@ -2133,11 +2133,11 @@ msgstr "Nach Titel (umgekehrt)"
 msgid "Date"
 msgstr "Datum"
 
-#: src/Admin/FilterFields.php:1811
+#: src/Admin/FilterFields.php:1817
 msgid "Error: this prefix is not allowed because it matches a taxonomy or term name already used on your site. Please use a different prefix."
 msgstr "Fehler: Dieses Präfix ist nicht zulässig, da es mit einem Taxonomie- oder Begriffsnamen übereinstimmt, der bereits auf Ihrer Website verwendet wird. Bitte verwenden Sie ein anderes Präfix."
 
-#: src/PostTypes.php:29
+#: src/PostTypes.php:57
 msgid "Filter Sets are Filters grouped together. Create your first Filter Set."
 msgstr "Filter Sets sind gruppierte Filter. Erstellen Sie Ihr erstes Filter-Set."
 
@@ -2145,7 +2145,7 @@ msgstr "Filter Sets sind gruppierte Filter. Erstellen Sie Ihr erstes Filter-Set.
 msgid "Hide Woocommerce default sorting dropdown"
 msgstr "Woocommerce Standard-Sortier-Dropdown ausblenden"
 
-#: src/Plugin.php:788 src/Plugin.php:844 src/wpc-third-party.php:433
+#: src/Plugin.php:791 src/Plugin.php:847 src/wpc-third-party.php:433
 #: views/admin/sorting-item.php:9 views/admin/sorting-item.php:20
 #: src/Frontend/Builders/gutenberg/build/sorting/index.js:1
 #: src/Frontend/Builders/gutenberg/src/sorting/edit.js:49
@@ -2186,19 +2186,19 @@ msgstr "Woocommerce \"Sortieren nach\" Dropdown"
 msgid "Wrong Sorting widget id. Please, specify the correct."
 msgstr "Falsche Sortier-Widget-ID. Bitte geben Sie die korrekte an."
 
-#: src/Settings/Tabs/SettingsTab.php:139
+#: src/Settings/Tabs/SettingsTab.php:143
 msgid "Debug mode"
 msgstr "Debug-Modus"
 
-#: src/Settings/Tabs/SettingsTab.php:141
+#: src/Settings/Tabs/SettingsTab.php:145
 msgid "Enable debugging messages to help to configure filters"
 msgstr "Debugging-Meldungen zur Unterstützung bei der Konfiguration von Filtern aktivieren"
 
-#: src/wpc-helpers.php:699
+#: src/wpc-helpers.php:806
 msgid "Filter Everything debug"
 msgstr "Filter Everything Debuggen"
 
-#: src/wpc-helpers.php:702
+#: src/wpc-helpers.php:809
 msgid "Debug messages are visible for logged in administrators only. You can disable them in Filters -> <a href=\"%s\">Settings</a> -> Debug mode."
 msgstr "Debug-Meldungen sind nur für eingeloggte Administratoren sichtbar. Sie können sie in Filter -> <a href=\"%s\">Einstellungen</a> ->Debug-Modus deaktivieren."
 
@@ -2222,7 +2222,7 @@ msgstr "Mögliche Gründe: 1) Die Kriterien des Filters enthalten noch keine Beg
 msgid "There are no filters in the Filter Set yet. Please add them to the <a href=\"%s\">Filter Set</a> related to this page."
 msgstr "Es sind noch keine Filter im Filter-Set vorhanden. Bitte fügen Sie sie zu dem <a href=\"%s\">Filter-Set</a> für diese Seite hinzu."
 
-#: src/Settings/BaseSettings.php:118 src/Settings/BaseSettings.php:156
+#: src/Settings/BaseSettings.php:132 src/Settings/BaseSettings.php:170
 msgid "You must specify the Results container, otherwise AJAX will not work properly"
 msgstr "Du musst den Ergebniscontainer angeben, andernfalls funktioniert AJAX nicht ordnungsgemäß."
 
@@ -2256,12 +2256,12 @@ msgstr "Es wurde eine Variable Nichtübereinstimmung erkannt."
 #: src/Frontend/Builders/beaver/filters/FiltersBeaverWidget.php:23
 #: src/Frontend/Builders/beaver/sorting/SortingBeaverWidget.php:21
 #: src/Frontend/Builders/breakdance/widgets/breakdance.php:62
-#: src/Frontend/Builders/gutenberg/gutenberg.php:92 src/wpc-helpers.php:574
-#: src/wpc-third-party.php:870 src/wpc-third-party.php:1191
+#: src/Frontend/Builders/gutenberg/gutenberg.php:92 src/wpc-helpers.php:681
+#: src/wpc-third-party.php:933 src/wpc-third-party.php:1311
 msgid "Filter Everything"
 msgstr "Filter Everything"
 
-#: src/wpc-helpers.php:572
+#: src/wpc-helpers.php:679
 msgid "Filter Everything Pro"
 msgstr "Filter Everything Pro"
 
@@ -2277,12 +2277,12 @@ msgstr "Im Angebot"
 #: src/Frontend/Builders/beaver/filters/FiltersBeaverWidget.php:42
 #: src/Frontend/Builders/beaver/sorting/SortingBeaverWidget.php:41
 #: src/Frontend/Builders/beaver/sorting/SortingBeaverWidget.php:75
-#: src/Settings/Tabs/SettingsTab.php:287
+#: src/Settings/Tabs/SettingsTab.php:325
 msgid "General"
 msgstr "Allgemein"
 
 #: src/Settings/Tabs/ExperimentalTab.php:108
-#: src/Settings/Tabs/SettingsTab.php:113
+#: src/Settings/Tabs/SettingsTab.php:117
 msgid "Other"
 msgstr "Andere"
 
@@ -2299,21 +2299,21 @@ msgstr "Mobile Geräte"
 msgid "AJAX"
 msgstr "AJAX"
 
-#: src/Admin/FilterSet.php:1198 src/Admin/MetaBoxes.php:306
-#: src/wpc-helpers.php:1195 src/wpc-third-party.php:864
+#: src/Admin/FilterSet.php:1200 src/Admin/MetaBoxes.php:306
+#: src/wpc-helpers.php:1335 src/wpc-third-party.php:927
 #: views/admin/pro-modal.php:31
 msgid "PRO"
 msgstr "PRO"
 
-#: src/PostTypes.php:54
+#: src/PostTypes.php:84
 msgid "No Filters found"
 msgstr "Keine Filter gefunden"
 
-#: src/PostTypes.php:50
+#: src/PostTypes.php:80
 msgid "Edit Filter"
 msgstr "Filter bearbeiten"
 
-#: src/PostTypes.php:49
+#: src/PostTypes.php:79
 msgid "Add New Filter"
 msgstr "Neuen Filter hinzufügen"
 
@@ -2321,7 +2321,7 @@ msgstr "Neuen Filter hinzufügen"
 #: src/Frontend/Builders/beaver/filters/includes/frontend.php:20
 #: src/Frontend/Builders/bricks/FiltersBricksWidget.php:32
 #: src/Frontend/Builders/ElementorWidgets/FiltersElementorWidget.php:53
-#: src/PostTypes.php:47
+#: src/PostTypes.php:77
 msgid "Filter"
 msgstr "Filter"
 
@@ -2396,7 +2396,7 @@ msgstr "Intern veröffentlicht"
 msgid "Status:"
 msgstr "Status:"
 
-#: src/Admin/MetaBoxes.php:124 src/Plugin.php:1542 src/Plugin.php:1552
+#: src/Admin/MetaBoxes.php:124 src/Plugin.php:1548 src/Plugin.php:1558
 #: assets/js/wpc-widgets.js:37
 msgid "Save"
 msgstr "Speichern"
@@ -2411,8 +2411,8 @@ msgid "Less options"
 msgstr "Weniger Optionen"
 
 #: src/Admin/FilterFields.php:621 src/Admin/FilterFields.php:625
-#: src/Settings/Tabs/SettingsTab.php:148 src/wpc-helpers.php:382
-#: src/wp_query_source_detector.php:435
+#: src/Settings/Tabs/SettingsTab.php:157 src/wpc-helpers.php:489
+#: src/wp_query_source_detector.php:480
 msgid "Available in PRO"
 msgstr "Verfügbar in PRO"
 
@@ -2444,13 +2444,13 @@ msgstr "ODER"
 msgid "View in Widget"
 msgstr "Im Widget anzeigen"
 
-#: src/Admin/FilterFields.php:71 src/Admin/FilterFields.php:1593
+#: src/Admin/FilterFields.php:71 src/Admin/FilterFields.php:1599
 #: views/admin/filters-set.php:59
 msgid "Filter by"
 msgstr "Filtern nach"
 
-#: src/Admin/FilterFields.php:89 src/Admin/FilterSet.php:298
-#: src/PostTypes.php:51
+#: src/Admin/FilterFields.php:89 src/Admin/FilterSet.php:300
+#: src/PostTypes.php:81
 msgid "New Filter"
 msgstr "Neuer Filter"
 
@@ -2489,7 +2489,7 @@ msgstr "Einstellungen"
 #: src/Frontend/Builders/beaver/filters/FiltersBeaverWidget.php:21
 #: src/Frontend/Builders/bricks/FiltersBricksWidget.php:13
 #: src/Frontend/Builders/ElementorWidgets/FiltersElementorWidget.php:17
-#: src/Frontend/Widgets/FiltersWidget.php:58 src/PostTypes.php:46
+#: src/Frontend/Widgets/FiltersWidget.php:58 src/PostTypes.php:76
 #: views/frontend/filters-button.php:39
 #: src/Frontend/Builders/gutenberg/build/filters/index.js:1
 #: src/Frontend/Builders/gutenberg/src/filters/index.js:32
@@ -2536,75 +2536,75 @@ msgid_plural "Error: following filter prefixes <strong>%s</strong> are not allow
 msgstr[0] "Fehler: <strong>%s</strong> Filterpräfix ist nicht erlaubt und muss in den Filter %s-<a href=\"%s\" target=\"_blank\">Einstellungen</a> geändert werden. Andernfalls wird diese Seite nicht richtig funktionieren."
 msgstr[1] "Fehler: <strong>%s</strong> Die folgenden Filterpräfixe sind nicht erlaubt und müssen in den Filter %s-<a href=\"%s\" target=\"_blank\">Einstellungen</a> geändert werden. Andernfalls wird diese Seite nicht richtig funktionieren."
 
-#: src/Admin/FilterFields.php:1828
+#: src/Admin/FilterFields.php:1834
 msgid "Error: all SEO data fields could not be empty."
 msgstr "Fehler: Alle SEO-Datenfelder können nicht leer sein."
 
-#: src/Admin/FilterFields.php:1807
+#: src/Admin/FilterFields.php:1813
 msgid "Error: filter prefix is already used for another entity."
 msgstr "Fehler: Das Filterpräfix wird bereits für eine andere Entität verwendet."
 
-#: src/Admin/FilterFields.php:1809
+#: src/Admin/FilterFields.php:1815
 msgid "Error: filter prefix should not be empty."
 msgstr "Fehler: Filterpräfix sollte nicht leer sein."
 
-#: src/Admin/FilterFields.php:1803
+#: src/Admin/FilterFields.php:1809
 msgid "Error: invalid fields present."
 msgstr "Fehler: Ungültige Felder vorhanden."
 
-#: src/Admin/FilterFields.php:1806
+#: src/Admin/FilterFields.php:1812
 msgid "Error: invalid filter entity."
 msgstr "Fehler: Unfültige Filer-Entität."
 
-#: src/Admin/FilterFields.php:1804
+#: src/Admin/FilterFields.php:1810
 msgid "Error: invalid filter ID."
 msgstr "Fehler: Ungültige Filter ID."
 
-#: src/Admin/FilterFields.php:1796
+#: src/Admin/FilterFields.php:1802
 msgid "Error: invalid Hide empty field."
 msgstr "Fehler: Ungültig Leeres Feld ausblenden."
 
-#: src/Admin/FilterFields.php:1818
+#: src/Admin/FilterFields.php:1824
 msgid "Error: invalid Logic parameter"
 msgstr "Fehler: Ungültiger Logik Parameter"
 
-#: src/Admin/FilterFields.php:1813
+#: src/Admin/FilterFields.php:1819
 msgid "Error: invalid Meta key value"
 msgstr "Fehler: Ungültiger Meta-Schlüssel Wert"
 
-#: src/Admin/FilterFields.php:1829
+#: src/Admin/FilterFields.php:1835
 msgid "Error: invalid or forbidden filter presents."
 msgstr "Fehler: Ungültiger oder verbotener Filter vorhanden."
 
-#: src/Admin/FilterFields.php:1793
+#: src/Admin/FilterFields.php:1799
 msgid "Error: invalid post type."
 msgstr "Fehler: Ungültiger Betrags-Typ"
 
-#: src/Admin/FilterFields.php:1795
+#: src/Admin/FilterFields.php:1801
 msgid "Error: invalid query."
 msgstr "Fehler: Ungültige Abfrage."
 
-#: src/Admin/FilterFields.php:1830
+#: src/Admin/FilterFields.php:1836
 msgid "Error: invalid SEO Rule ID."
 msgstr "Fehler: Ungültige SEO Id."
 
-#: src/Admin/FilterFields.php:1805
+#: src/Admin/FilterFields.php:1811
 msgid "Error: invalid set ID."
 msgstr "Fehler: Ungültige SET Id."
 
-#: src/Admin/FilterFields.php:1816
+#: src/Admin/FilterFields.php:1822
 msgid "Error: invalid View parameter."
 msgstr "Fehler: Ungültiger Ansichts-Parameter"
 
-#: src/Admin/FilterFields.php:1827
+#: src/Admin/FilterFields.php:1833
 msgid "Error: SEO Rule must contain at least one filter."
 msgstr "Fehler: Die SEO-Regel muss mindestens einen Filter enthalten."
 
-#: src/Admin/FilterFields.php:1826
+#: src/Admin/FilterFields.php:1832
 msgid "Error: SEO Rule must have specified Post Type."
 msgstr "Fehler: SEO-Regel muss Beitrags-Typ angegeben haben."
 
-#: src/Admin/FilterFields.php:1831
+#: src/Admin/FilterFields.php:1837
 msgid "Error: SEO rule with selected Filters Combination already exists."
 msgstr "Fehler: SEO-Regel mit ausgewählter Filterkombination existiert bereits."
 
@@ -2645,7 +2645,7 @@ msgstr "Variable einfügen"
 msgid "Main Query."
 msgstr "Haupt-Abfrage"
 
-#: src/Admin/FilterFields.php:80 src/Admin/FilterSet.php:304
+#: src/Admin/FilterFields.php:80 src/Admin/FilterSet.php:306
 #: src/Frontend/Builders/gutenberg/build/sorting/index.js:1
 #: src/Frontend/Builders/gutenberg/src/sorting/edit.js:160
 msgid "Meta Key"
@@ -2655,7 +2655,7 @@ msgstr "Metaschlüssel"
 msgid "Post Type to filter"
 msgstr "Beitragstyp zum Filtern"
 
-#: src/Plugin.php:978 views/frontend/chips.php:32 views/frontend/chips.php:34
+#: src/Plugin.php:984 views/frontend/chips.php:32 views/frontend/chips.php:34
 msgid "Remove %s from results"
 msgstr "%s aus den Ergebnissen entfernen"
 
@@ -2694,7 +2694,7 @@ msgstr "Name des Begriffs &laquo;abc&raquo;"
 msgid "Term name &laquo;cba&raquo;"
 msgstr "Name des Begriffs &laquo;cba&raquo;"
 
-#: src/Settings/Tabs/SettingsTab.php:117
+#: src/Settings/Tabs/SettingsTab.php:121
 msgid "Widget Primary Color"
 msgstr "Widget primäre Farbe"
 
@@ -2778,15 +2778,15 @@ msgstr "<a href=\"%s\" target=\"_blank\">Dokumentation</a>. Allgemeine Informati
 msgid "<a href=\"%s\" target=\"_blank\">Support</a>. Create a technical support request if you are unable to resolve the issue yourself."
 msgstr "<a href=\"%s\" target=\"_blank\">Support</a>. Erstellen Sie eine technische Support Anfrage, wenn Sie das Problem nicht selbst lösen können."
 
-#: src/Admin/FilterFields.php:75 src/Admin/FilterFields.php:1600
+#: src/Admin/FilterFields.php:75 src/Admin/FilterFields.php:1606
 msgid "A thing by which posts will be filtered"
 msgstr "Eine Sache, nach welcher Beiträge gefiltert werden"
 
-#: src/PostTypes.php:23 src/PostTypes.php:24
+#: src/PostTypes.php:51 src/PostTypes.php:52
 msgid "Add Filter Set"
 msgstr "Filter Set hinzufügen"
 
-#: src/Admin/Admin.php:53 src/PostTypes.php:48
+#: src/Admin/Admin.php:53 src/PostTypes.php:78
 msgid "Add New"
 msgstr "Hinzufügen"
 
@@ -2794,24 +2794,24 @@ msgstr "Hinzufügen"
 msgid "AJAX loading icon (on desktop only)"
 msgstr "AJAX \"laden\" Icon (nur auf Desktop)"
 
-#: src/Admin/FilterFields.php:1601
+#: src/Admin/FilterFields.php:1607
 msgid "An already selected value cannot be changed. But you can always delete the current one and create a new filter if you need."
 msgstr "Ein bereits gewählter Wert kann nicht geändert werden. Aber Sie können jederzeit den aktuellen Filter löschen und einen neuen erstellen, falls erforderlich."
 
-#: src/Admin/FilterFields.php:1789
+#: src/Admin/FilterFields.php:1795
 msgid "An error occurred. Filter Set fields were not saved, please try again."
 msgstr "Es ist ein Fehler aufgetreten. Die Set-Felder wurden nicht gespeichert. Bitte versuchen Sie es nochmals."
 
-#: src/Admin/FilterFields.php:1375 src/Admin/FilterFields.php:1447
-#: src/Admin/FilterFields.php:1508 src/PluginHelpers.php:20
+#: src/Admin/FilterFields.php:1381 src/Admin/FilterFields.php:1453
+#: src/Admin/FilterFields.php:1514 src/PluginHelpers.php:20
 msgid "An error occurred. Please, refresh the page and try again."
 msgstr "Es ist ein Fehler aufgetreten. Bitte aktualisieren Sie die Seite und versuchen Sie es nochmals."
 
-#: src/Admin/FilterFields.php:1790
+#: src/Admin/FilterFields.php:1796
 msgid "An error occurred. SEO Rule fields were not saved, please try again."
 msgstr "Es ist ein Fehler aufgetreten. Die Regel-Felder wurden nicht gespeichert. Bitte versuchen Sie es nochmals."
 
-#: src/Admin/FilterFields.php:1791
+#: src/Admin/FilterFields.php:1797
 msgid "An error occurred. You do not have permission to edit this."
 msgstr "Es ist ein Fehler aufgetreten. Sie haben nicht die Berechtigung zur Bearbeitung."
 
@@ -2859,10 +2859,6 @@ msgstr "Legt fest, wie der numerische Wert geändert wird, wenn Sie die Schieber
 msgid "Determines how to select posts when two or more terms of this filter are selected"
 msgstr "Legt fest, wie Beiträge ausgewählt werden sollen, wenn zwei oder mehr Begriffe dieses Filters ausgewählt wurden"
 
-#: src/Admin/AdminHooks.php:212 views/admin/xml-create-row.php:17
-msgid "Dismiss this notice."
-msgstr "Diese Mitteilung schliessen."
-
 #: src/Admin/FilterSet.php:72
 msgid "Displays the number of posts in a term"
 msgstr "Zeigt die Anzahl der Beiträge in einem Begriff an"
@@ -2871,43 +2867,43 @@ msgstr "Zeigt die Anzahl der Beiträge in einem Begriff an"
 msgid "Dropdown"
 msgstr "Dropdown"
 
-#: src/PostTypes.php:25
+#: src/PostTypes.php:53
 msgid "Edit Filter Set"
 msgstr "Filter Set bearbeiten"
 
-#: src/Plugin.php:773 src/Settings/BaseSettings.php:427
+#: src/Plugin.php:776 src/Settings/BaseSettings.php:441
 msgid "Editing the order of URL prefixes is available in the PRO version"
 msgstr "Die Bearbeitung der Reihenfolge der URL-Präfixe ist in der PRO-Version verfügbar"
 
-#: src/Admin/FilterFields.php:1808
+#: src/Admin/FilterFields.php:1814
 msgid "Error: filter prefix should have at least one alphabetic symbol."
 msgstr "Fehler: Das Filterpräfix muss mindestens ein alphabetisches Zeichen enthalten."
 
-#: src/Admin/FilterFields.php:1822
+#: src/Admin/FilterFields.php:1828
 msgid "Error: for filter Post Author logic OR is acceptable only."
 msgstr "Fehler: Für die Logik des Filters Beitrags-Autor wird nur ODER akzeptiert."
 
-#: src/Admin/FilterFields.php:1820
+#: src/Admin/FilterFields.php:1826
 msgid "Error: invalid exclude terms"
 msgstr "Fehler: Ungültige Ausschluss-Begriffe"
 
-#: src/Admin/FilterFields.php:1797
+#: src/Admin/FilterFields.php:1803
 msgid "Error: invalid Show count field."
 msgstr "Fehler: Ungültiger \"Zeige Anzahl\" Feld."
 
-#: src/Admin/FilterFields.php:1792
+#: src/Admin/FilterFields.php:1798
 msgid "Error: invalid WP Page type."
 msgstr "Fehler: Ungültiger WP-Seiten Typ"
 
-#: src/Admin/FilterFields.php:1810
+#: src/Admin/FilterFields.php:1816
 msgid "Error: prefix part before \"-\" character can not be equal to another existing prefix."
 msgstr "Fehler: Der Präfix-Teil vor dem \"-\"-Zeichen kann nicht mit einem anderen bestehenden Präfix übereinstimmen."
 
-#: src/Admin/FilterFields.php:1825
+#: src/Admin/FilterFields.php:1831
 msgid "Error: Range slider is acceptable for Post Meta Num filters only."
 msgstr "Fehler: Schieberegler ist nur für Post-Meta-Num-Filter zulässig."
 
-#: src/Admin/FilterFields.php:1802
+#: src/Admin/FilterFields.php:1808
 msgid "Error: two or more filters with equal Filter By and Meta key values are forbidden in the same Set. Please, remove or change equal filters."
 msgstr "Fehler: zwei oder mehr Filter mit gleichen \"Filtern nach\" und Meta-Schlüsselwerten sind im selben Set verboten. Bitte, entfernen oder ändern Sie gleiche Filter."
 
@@ -2925,11 +2921,11 @@ msgstr "Filter Everything — WordPress & WooCommerce Produktfiler Plugin, das e
 msgid "Filter Logic"
 msgstr "Filter Logik"
 
-#: src/PostTypes.php:22
+#: src/PostTypes.php:50
 msgid "Filter Set"
 msgstr "Filter Set"
 
-#: src/Admin/Admin.php:52 src/PostTypes.php:19 src/PostTypes.php:21
+#: src/Admin/Admin.php:52 src/PostTypes.php:47 src/PostTypes.php:49
 msgid "Filter Sets"
 msgstr "Filter Sets"
 
@@ -2981,7 +2977,7 @@ msgstr "Mehr Optionen"
 msgid "Name of a part of the URL responsible for this filter"
 msgstr "Name eines Teils der URL, der für diesen Filter verantwortlich ist"
 
-#: src/PostTypes.php:26
+#: src/PostTypes.php:54
 msgid "New Filter Set"
 msgstr "Neues Filter-Set"
 
@@ -2989,7 +2985,7 @@ msgstr "Neues Filter-Set"
 msgid "No filters have been created on this site yet. <a href=\"%s\" target=\"_blank\">Create your first one!</a>"
 msgstr "Es wurden noch keine Filter auf dieser Website erstellt. <a href=\"%s\" target=\"_blank\">Erstellen Sie Ihren ersten!</a>"
 
-#: src/PostTypes.php:55
+#: src/PostTypes.php:85
 msgid "No Filters were found in Trash"
 msgstr "Keine Filter-Sets im Papierkorb gefunden"
 
@@ -3033,21 +3029,21 @@ msgstr "Das Präfix \"%s\" ist nicht zulässig, da dieser Begriff bereits existi
 msgid "Radio buttons"
 msgstr "Optionsfelder"
 
-#: src/Chips.php:96 src/Plugin.php:979 views/frontend/chips.php:30
+#: src/Chips.php:96 src/Plugin.php:985 views/frontend/chips.php:30
 msgid "Reset all"
 msgstr "Alles zurücksetzen"
 
-#: src/Admin/AutoFilterSet.php:94 src/helpers/ui.php:604 src/Plugin.php:354
+#: src/Admin/AutoFilterSet.php:94 src/helpers/ui.php:604 src/Plugin.php:355
 #: src/WpManager.php:753 views/admin/filter-search-field.php:10
 #: views/frontend/search.php:21 views/frontend/search.php:35
 msgid "Search"
 msgstr "Suchen"
 
-#: src/PostTypes.php:28
+#: src/PostTypes.php:56
 msgid "Search Filter Sets"
 msgstr "Filter-Sets suchen"
 
-#: src/PostTypes.php:53
+#: src/PostTypes.php:83
 msgid "Search Filters"
 msgstr "Filter suchen"
 
@@ -3098,7 +3094,7 @@ msgstr "Auf Mobilgerät anzeigen"
 msgid "Show the number of posts found"
 msgstr "Anzahl gefundener Beiträge anzeigen"
 
-#: src/Admin/FilterSet.php:386
+#: src/Admin/FilterSet.php:388
 msgid "Show this Filter Set if the page is:"
 msgstr "Diesen Filter anzeigen, wenn die Seite:"
 
@@ -3196,11 +3192,11 @@ msgstr "Ansehen"
 msgid "View details"
 msgstr "Details ansehen"
 
-#: src/PostTypes.php:52
+#: src/PostTypes.php:82
 msgid "View Filter"
 msgstr "Filter ansehen"
 
-#: src/PostTypes.php:27
+#: src/PostTypes.php:55
 msgid "View Filter Set"
 msgstr "Filter-Set ansehen"
 
@@ -3220,11 +3216,11 @@ msgstr "«ODER» heisst, dass Beiträge angezeigt werden, wenn sie wenigstens ei
 msgid "Sorry, you are not allowed to access this page."
 msgstr "Du bist leider nicht berechtigt, auf diese Seite zuzugreifen."
 
-#: src/Settings/Tabs/SettingsTab.php:132
+#: src/Settings/Tabs/SettingsTab.php:136
 msgid "Try to show selected terms above the Results container"
 msgstr "Versuche, die ausgewählten Begriffe über dem Ergebniscontainer anzuzeigen."
 
-#: src/Settings/Tabs/SettingsTab.php:124
+#: src/Settings/Tabs/SettingsTab.php:128
 msgid "Filter Container max height, px"
 msgstr "Maximale Höhe des Filtercontainers, in px"
 
@@ -3242,7 +3238,7 @@ msgstr "nach Produktgewicht filtern"
 msgid "For example, in the URL path:<br />/?color=blue&size=large<br />\"color\" and \"size\" are the names of the URL vars.<br />In the PRO version of the plugin, the URL part after \"?\" becomes <br />/color-blue/size-large/"
 msgstr "Zum Beispiel im URL-Pfad:<br />/?color=blue&size=large<br />„color“ und „size“ sind die Namen der URL-Variablen.<br />In der PRO-Version des Plugins wird der Teil der URL nach „?“ zu:<br />/color-blue/size-large/"
 
-#: src/Admin/FilterSet.php:322 src/FormFields/Input.php:338
+#: src/Admin/FilterSet.php:324 src/FormFields/Input.php:341
 msgid "Label"
 msgstr "Beschriftung"
 
@@ -3272,3 +3268,7 @@ msgstr "Dieser Entwurf stammt aus deinen <a href=\"%s\">nicht veröffentlichten 
 #: src/Admin/MetaBoxes.php:189
 msgid "Schedule for: %s"
 msgstr "Planen für: %s"
+
+#: src/Admin/AdminHooks.php:212 views/admin/xml-create-row.php:17
+msgid "Dismiss this notice."
+msgstr "Diesen Hinweis verwerfen."

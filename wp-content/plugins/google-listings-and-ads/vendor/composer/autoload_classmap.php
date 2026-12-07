@@ -118,6 +118,7 @@ return array(
     'Automattic\\WooCommerce\\GoogleListingsAndAds\\API\\Site\\Controllers\\EmptySchemaPropertiesTrait' => $baseDir . '/src/API/Site/Controllers/EmptySchemaPropertiesTrait.php',
     'Automattic\\WooCommerce\\GoogleListingsAndAds\\API\\Site\\Controllers\\GTINMigrationController' => $baseDir . '/src/API/Site/Controllers/GTINMigrationController.php',
     'Automattic\\WooCommerce\\GoogleListingsAndAds\\API\\Site\\Controllers\\Google\\AccountController' => $baseDir . '/src/API/Site/Controllers/Google/AccountController.php',
+    'Automattic\\WooCommerce\\GoogleListingsAndAds\\API\\Site\\Controllers\\InteractiveSessionTrait' => $baseDir . '/src/API/Site/Controllers/InteractiveSessionTrait.php',
     'Automattic\\WooCommerce\\GoogleListingsAndAds\\API\\Site\\Controllers\\Jetpack\\AccountController' => $baseDir . '/src/API/Site/Controllers/Jetpack/AccountController.php',
     'Automattic\\WooCommerce\\GoogleListingsAndAds\\API\\Site\\Controllers\\MerchantCenter\\AccountController' => $baseDir . '/src/API/Site/Controllers/MerchantCenter/AccountController.php',
     'Automattic\\WooCommerce\\GoogleListingsAndAds\\API\\Site\\Controllers\\MerchantCenter\\AttributeMappingCategoriesController' => $baseDir . '/src/API/Site/Controllers/MerchantCenter/AttributeMappingCategoriesController.php',

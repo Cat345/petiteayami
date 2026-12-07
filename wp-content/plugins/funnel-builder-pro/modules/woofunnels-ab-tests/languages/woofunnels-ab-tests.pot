@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-20T18:52:53+00:00\n"
+"POT-Creation-Date: 2026-12-07T11:40:37+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: woofunnels-ab-tests\n"
@@ -265,7 +265,7 @@ msgid "Unable to get controls, due to empty experiment type."
 msgstr ""
 
 #: includes/class-bwfabt-ajax-controller.php:195
-#: includes/class-bwfabt-rest-experiment.php:998
+#: includes/class-bwfabt-rest-experiment.php:1032
 msgid "Unable to delete the test."
 msgstr ""
 
@@ -354,14 +354,14 @@ msgid "No experiment id."
 msgstr ""
 
 #: includes/class-bwfabt-ajax-controller.php:518
-#: includes/class-bwfabt-rest-experiment.php:882
+#: includes/class-bwfabt-rest-experiment.php:885
 msgid "Test started successfully."
 msgstr ""
 
 #: includes/class-bwfabt-ajax-controller.php:543
 #: includes/class-bwfabt-ajax-controller.php:606
 #: includes/class-bwfabt-rest-experiment.php:749
-#: includes/class-bwfabt-rest-experiment.php:912
+#: includes/class-bwfabt-rest-experiment.php:946
 msgid "No experiment id"
 msgstr ""
 
@@ -371,18 +371,18 @@ msgid "No controller type is defined"
 msgstr ""
 
 #: includes/class-bwfabt-ajax-controller.php:602
-#: includes/class-bwfabt-rest-experiment.php:908
+#: includes/class-bwfabt-rest-experiment.php:942
 msgid "Unable to stop this test."
 msgstr ""
 
 #: includes/class-bwfabt-ajax-controller.php:624
-#: includes/class-bwfabt-rest-experiment.php:931
+#: includes/class-bwfabt-rest-experiment.php:965
 msgid "Test Paused successfully."
 msgstr ""
 
 #. translators: %s: success message
 #: includes/class-bwfabt-ajax-controller.php:629
-#: includes/class-bwfabt-rest-experiment.php:940
+#: includes/class-bwfabt-rest-experiment.php:974
 #, php-format
 msgid "Success: %s."
 msgstr ""
@@ -425,46 +425,46 @@ msgid "Variant published successfully."
 msgstr ""
 
 #: includes/class-bwfabt-ajax-controller.php:741
-#: includes/class-bwfabt-rest-experiment.php:1033
+#: includes/class-bwfabt-rest-experiment.php:1067
 msgid "Unable to declare the winner."
 msgstr ""
 
 #: includes/class-bwfabt-ajax-controller.php:788
-#: includes/class-bwfabt-rest-experiment.php:1088
+#: includes/class-bwfabt-rest-experiment.php:1122
 msgid "Unable to transfer the control"
 msgstr ""
 
 #. translators: %d: control variant ID
 #: includes/class-bwfabt-ajax-controller.php:795
-#: includes/class-bwfabt-rest-experiment.php:1096
+#: includes/class-bwfabt-rest-experiment.php:1130
 #, php-format
 msgid "Unable to delete the old control variant %d"
 msgstr ""
 
 #. translators: %d: variant ID
 #: includes/class-bwfabt-ajax-controller.php:805
-#: includes/class-bwfabt-rest-experiment.php:1107
+#: includes/class-bwfabt-rest-experiment.php:1141
 #, php-format
 msgid "Unable to draft the variant %d"
 msgstr ""
 
 #: includes/class-bwfabt-ajax-controller.php:823
-#: includes/class-bwfabt-rest-experiment.php:1130
+#: includes/class-bwfabt-rest-experiment.php:1164
 msgid "Winner selected successfully."
 msgstr ""
 
 #: includes/class-bwfabt-ajax-controller.php:840
-#: includes/class-bwfabt-rest-experiment.php:957
+#: includes/class-bwfabt-rest-experiment.php:991
 msgid "Unable to reset stats."
 msgstr ""
 
 #: includes/class-bwfabt-ajax-controller.php:844
-#: includes/class-bwfabt-rest-experiment.php:961
+#: includes/class-bwfabt-rest-experiment.php:995
 msgid "No experiment id provided"
 msgstr ""
 
 #: includes/class-bwfabt-ajax-controller.php:860
-#: includes/class-bwfabt-rest-experiment.php:979
+#: includes/class-bwfabt-rest-experiment.php:1013
 msgid "Analytics reset successfully."
 msgstr ""
 
@@ -741,30 +741,48 @@ msgid "Successfully created"
 msgstr ""
 
 #. translators: %s: variant titles
-#: includes/class-bwfabt-rest-experiment.php:820
+#: includes/class-bwfabt-rest-experiment.php:824
 #, php-format
 msgid "Template missing for steps: %s"
 msgstr ""
 
 #. translators: %s: variant titles
-#: includes/class-bwfabt-rest-experiment.php:837
+#: includes/class-bwfabt-rest-experiment.php:841
 #, php-format
 msgid "Product missing for steps: %s"
 msgstr ""
 
-#: includes/class-bwfabt-rest-experiment.php:856
+#: includes/class-bwfabt-rest-experiment.php:860
 msgid "At least one Original & Variant step should be active."
 msgstr ""
 
-#: includes/class-bwfabt-rest-experiment.php:861
+#. translators: %s: comma separated variant titles
+#: includes/class-bwfabt-rest-experiment.php:912
+#, php-format
+msgid "every active variant needs more than 0%% traffic, but none is set for: %s"
+msgstr ""
+
+#. translators: %s: current traffic total
+#: includes/class-bwfabt-rest-experiment.php:919
+#, php-format
+msgid "traffic across the active variants must add up to 100%%, but it adds up to %s%%"
+msgstr ""
+
+#: includes/class-bwfabt-rest-experiment.php:923
 msgid "Invalid traffic"
 msgstr ""
 
-#: includes/class-bwfabt-rest-experiment.php:1014
+#. translators: %s: reasons the traffic split is invalid
+#: includes/class-bwfabt-rest-experiment.php:927
+#, php-format
+msgid "Invalid traffic: %s."
+msgstr ""
+
+#: includes/class-bwfabt-rest-experiment.php:1048
 msgid "Successfully deleted test."
 msgstr ""
 
-#: includes/class-bwfabt-rest-experiment.php:1043
+#: includes/class-bwfabt-rest-experiment.php:1077
 msgid "Winner already declared"
 msgstr ""
 

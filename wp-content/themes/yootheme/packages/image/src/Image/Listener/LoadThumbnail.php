@@ -43,12 +43,12 @@ class LoadThumbnail
                 );
 
                 if ((!$width || !$height) && $target->getHeight()) {
-                    if ($flip) {
-                        if ($target->isPortrait() && $width > $height) {
-                            [$width, $height] = [$height, $width];
-                        } elseif ($target->isLandscape() && $height > $width) {
-                            [$width, $height] = [$height, $width];
-                        }
+                    if (
+                        $flip &&
+                        (($target->isPortrait() && $width > $height) ||
+                            ($target->isLandscape() && $height > $width))
+                    ) {
+                        [$width, $height] = [$height, $width];
                     }
 
                     $ratio = $target->getWidth() / $target->getHeight();

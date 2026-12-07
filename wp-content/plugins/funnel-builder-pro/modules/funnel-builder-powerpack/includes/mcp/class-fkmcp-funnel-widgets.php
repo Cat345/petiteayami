@@ -50,7 +50,8 @@ class FKMCP_Funnel_Widgets {
 				continue;
 			}
 
-			$controls = self::widget_controls( $node['widgetType'] );
+			// A setting's per-device copies are listed on it (devices), not one by one.
+			$controls = array_filter( self::widget_controls( $node['widgetType'] ), static fn( $control ) => ! isset( $control['fkmcp_device_of'] ) );
 			$entry    = array(
 				'element_id'     => (string) $node['id'],
 				'widget_type'    => (string) $node['widgetType'],
@@ -542,6 +543,75 @@ class FKMCP_Funnel_Widgets {
 			$controls[ (string) $name ] = $control;
 		}
 
+		return self::with_devices( $controls, self::responsive_devices() );
+	}
+
+	/**
+	 * The site's breakpoints below and above desktop, as Elementor suffixes a
+	 * responsive setting's name with them (mobile, tablet, and any custom
+	 * breakpoint the site turned on).
+	 *
+	 * @return string[]
+	 */
+	private static function responsive_devices() {
+		$breakpoints = isset( \Elementor\Plugin::$instance->breakpoints ) ? \Elementor\Plugin::$instance->breakpoints : null;
+
+		if ( ! $breakpoints || ! method_exists( $breakpoints, 'get_active_devices_list' ) ) {
+			return array();
+		}
+
+		return array_values( array_diff( array_map( 'strval', (array) $breakpoints->get_active_devices_list() ), array( 'desktop' ) ) );
+	}
+
+	/**
+	 * Adds a responsive setting's per-device settings (_margin_mobile beside
+	 * _margin). Elementor registers one control for a responsive setting and
+	 * leaves its device copies to the editor, yet saves and renders them: each
+	 * copy takes its setting's rules (and any device_args for that device), and
+	 * the setting lists its devices (fkmcp_devices) for get-funnel-widgets. A
+	 * stack Elementor already duplicated has no is_responsive control and
+	 * comes back as it was.
+	 *
+	 * @param array    $controls Controls by name.
+	 * @param string[] $devices  Breakpoints other than desktop.
+	 *
+	 * @return array
+	 */
+	private static function with_devices( array $controls, array $devices ) {
+		foreach ( $controls as $name => $control ) {
+			if ( empty( $control['is_responsive'] ) ) {
+				continue;
+			}
+
+			$takes = isset( $control['responsive']['devices'] ) ? array_values( array_intersect( $devices, (array) $control['responsive']['devices'] ) ) : $devices;
+
+			if ( ! $takes ) {
+				continue;
+			}
+
+			$controls[ $name ]['fkmcp_devices'] = $takes;
+
+			foreach ( $takes as $device ) {
+				$variant = $control;
+
+				if ( isset( $control['device_args'][ $device ] ) && is_array( $control['device_args'][ $device ] ) ) {
+					$variant = array_merge( $variant, $control['device_args'][ $device ] );
+				}
+
+				unset( $variant['is_responsive'], $variant['device_args'], $variant['default'] );
+
+				if ( isset( $control[ $device . '_default' ] ) ) {
+					$variant['default'] = $control[ $device . '_default' ];
+				}
+
+				$variant['fkmcp_device_of'] = (string) $name;
+
+				if ( ! isset( $controls[ $name . '_' . $device ] ) ) {
+					$controls[ $name . '_' . $device ] = $variant;
+				}
+			}
+		}
+
 		return $controls;
 	}
 
@@ -566,6 +636,9 @@ class FKMCP_Funnel_Widgets {
 		}
 		if ( ! empty( $control['size_units'] ) ) {
 			$out['units'] = array_values( (array) $control['size_units'] );
+		}
+		if ( ! empty( $control['fkmcp_devices'] ) ) {
+			$out['devices'] = array_values( array_map( 'strval', (array) $control['fkmcp_devices'] ) );
 		}
 
 		return $out;

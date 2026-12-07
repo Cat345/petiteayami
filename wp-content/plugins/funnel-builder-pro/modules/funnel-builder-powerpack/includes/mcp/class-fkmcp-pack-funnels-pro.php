@@ -4698,22 +4698,34 @@ class FKMCP_Pack_Funnels_Pro extends FKMCP_Pack {
 			return new WP_Error( 'fkmcp_invalid_state', 'The Upsell funnel has no steps store to switch the Offer in.' );
 		}
 
-		$found = false;
+		$found  = false;
+		$switch = static function ( $list ) use ( $offer_id, $enabled, &$found ) {
+			foreach ( $list as &$entry ) {
+				if ( is_array( $entry ) && isset( $entry['id'] ) && absint( $entry['id'] ) === $offer_id ) {
+					$entry['state'] = $enabled ? '1' : '0';
+					$found          = true;
+				}
+			}
 
-		foreach ( $steps as &$entry ) {
-			if ( is_array( $entry ) && isset( $entry['id'] ) && absint( $entry['id'] ) === $offer_id ) {
-				$entry['state'] = $enabled ? '1' : '0';
-				$found          = true;
+			unset( $entry );
+
+			return $found ? $list : null;
+		};
+
+		// One-Click Upsells serialises changes to the list, so a create-offer running beside this switch keeps its entry; older builds lack the helper.
+		if ( is_callable( array( 'WFOCU_Common', 'change_funnel_steps' ) ) ) {
+			WFOCU_Common::change_funnel_steps( $upsell, $switch );
+		} else {
+			$switched = $switch( $steps );
+
+			if ( is_array( $switched ) ) {
+				update_post_meta( $upsell, '_funnel_steps', $switched );
 			}
 		}
-
-		unset( $entry );
 
 		if ( ! $found ) {
 			return new WP_Error( 'fkmcp_invalid_state', 'The Offer is not listed in its Upsell funnel.' );
 		}
-
-		update_post_meta( $upsell, '_funnel_steps', $steps );
 		wp_update_post(
 			array(
 				'ID'          => $offer_id,

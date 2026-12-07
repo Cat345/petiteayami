@@ -3,6 +3,7 @@
 namespace YOOtheme\Builder;
 
 use JsonSerializable;
+use YOOtheme\Arr;
 use YOOtheme\Config;
 use YOOtheme\Configuration\Configuration;
 use YOOtheme\Event;
@@ -76,10 +77,14 @@ class ElementType implements JsonSerializable
      */
     public function jsonSerialize(): array
     {
-        $type = array_diff_key(
-            get_object_vars($this),
-            array_flip(['templates', 'transforms', 'updates', 'path', 'file', 'placeholder']),
-        );
+        $type = Arr::omit(get_object_vars($this), [
+            'templates',
+            'transforms',
+            'updates',
+            'path',
+            'file',
+            'placeholder',
+        ]);
 
         if (!empty($this->file)) {
             /** @var Configuration $config */

@@ -333,137 +333,107 @@ class StripeTax extends WC_Settings_Page {
 				}
 			}
 		} elseif ( 'US' === $country ) {
+			$us_states = array();
 			if ( isset( $_POST['stripe_tax_for_woocommerce_tax_registration_us_state'] ) ) {
-				$us_state = sanitize_text_field( wp_unslash( $_POST['stripe_tax_for_woocommerce_tax_registration_us_state'] ) );
-				if ( in_array( $us_state, StripeTaxPluginHelper::get_tax_registration_us_states(), true ) ) {
-					if ( ! in_array( $us_state, StripeTaxPluginHelper::get_tax_registration_no_sales_tax_us_states(), true ) ) {
-						if ( in_array( $us_state, StripeTaxPluginHelper::get_tax_registration_local_communications_tax_us_states(), true ) ) {
-							if ( isset( $_POST['stripe_tax_for_woocommerce_tax_registration_type_us_state_communications'] ) && '1' === $_POST['stripe_tax_for_woocommerce_tax_registration_type_us_state_communications'] ) {
-								if ( ! in_array( $us_state, $locks[ StripeTaxPluginHelper::LOCK_LOCAL_COMMUNICATIONS ], true ) ) {
-									$tax_registrations->create_registration(
-										$country,
-										array(
-											'state' => $us_state,
-											'type'  => 'state_communications_tax',
-										)
-									);
-								} else {
-									$this->throw_duplicate_country_exception( $country, $us_state );
-								}
-							}
-						}
-						if ( in_array( $us_state, StripeTaxPluginHelper::get_tax_registration_lease_and_amusement_tax_us_states(), true ) ) {
-							if ( isset( $_POST['stripe_tax_for_woocommerce_tax_registration_type_us_state_lease_tax'] ) && '1' === $_POST['stripe_tax_for_woocommerce_tax_registration_type_us_state_lease_tax'] ) {
-								if ( ! in_array( $us_state, $locks[ StripeTaxPluginHelper::LOCK_CHICAGO_LEASE ], true ) ) {
-									$tax_registrations->create_registration(
-										$country,
-										array(
-											'state' => $us_state,
-											'type'  => 'local_lease_tax',
-											'local_lease_tax' => array(
-												'jurisdiction' => StripeTaxPluginHelper::FIPS_CHICAGO,
-											),
-										)
-									);
-								} else {
-									$this->throw_duplicate_country_exception( $country, $us_state );
-								}
-							}
-							if ( isset( $_POST['stripe_tax_for_woocommerce_tax_registration_type_us_state_chicago'] ) && '1' === $_POST['stripe_tax_for_woocommerce_tax_registration_type_us_state_chicago'] ) {
-								if ( ! in_array( $us_state, $locks[ StripeTaxPluginHelper::LOCK_CHICAGO_AMUSEMENT ], true ) ) {
-									$tax_registrations->create_registration(
-										$country,
-										array(
-											'state' => $us_state,
-											'type'  => 'local_amusement_tax',
-											'local_amusement_tax' => array(
-												'jurisdiction' => StripeTaxPluginHelper::FIPS_CHICAGO,
-											),
-										)
-									);
-								} else {
-									$this->throw_duplicate_country_exception( $country, $us_state );
-								}
-							}
-							if ( isset( $_POST['stripe_tax_for_woocommerce_tax_registration_type_us_state_bloomington'] ) && '1' === $_POST['stripe_tax_for_woocommerce_tax_registration_type_us_state_bloomington'] ) {
-								if ( ! in_array( $us_state, $locks[ StripeTaxPluginHelper::LOCK_BLOOMINGTON ], true ) ) {
-									$tax_registrations->create_registration(
-										$country,
-										array(
-											'state' => $us_state,
-											'type'  => 'local_amusement_tax',
-											'local_amusement_tax' => array(
-												'jurisdiction' => StripeTaxPluginHelper::FIPS_BLOOMINGTON,
-											),
-										)
-									);
-								} else {
-									$this->throw_duplicate_country_exception( $country, $us_state );
-								}
-							}
-							if ( isset( $_POST['stripe_tax_for_woocommerce_tax_registration_type_us_state_east_dundee'] ) && '1' === $_POST['stripe_tax_for_woocommerce_tax_registration_type_us_state_east_dundee'] ) {
-								if ( ! in_array( $us_state, $locks[ StripeTaxPluginHelper::LOCK_EAST_DUNDEE ], true ) ) {
-									$tax_registrations->create_registration(
-										$country,
-										array(
-											'state' => $us_state,
-											'type'  => 'local_amusement_tax',
-											'local_amusement_tax' => array(
-												'jurisdiction' => StripeTaxPluginHelper::FIPS_EAST_DUNDEE,
-											),
-										)
-									);
-								} else {
-									$this->throw_duplicate_country_exception( $country, $us_state );
-								}
-							}
-							if ( isset( $_POST['stripe_tax_for_woocommerce_tax_registration_type_us_state_evanston'] ) && '1' === $_POST['stripe_tax_for_woocommerce_tax_registration_type_us_state_evanston'] ) {
-								if ( ! in_array( $us_state, $locks[ StripeTaxPluginHelper::LOCK_EVANSTON ], true ) ) {
-									$tax_registrations->create_registration(
-										$country,
-										array(
-											'state' => $us_state,
-											'type'  => 'local_amusement_tax',
-											'local_amusement_tax' => array(
-												'jurisdiction' => StripeTaxPluginHelper::FIPS_EVANSTON,
-											),
-										)
-									);
-								} else {
-									$this->throw_duplicate_country_exception( $country, $us_state );
-								}
-							}
-							if ( isset( $_POST['stripe_tax_for_woocommerce_tax_registration_type_us_state_schiller_park'] ) && '1' === $_POST['stripe_tax_for_woocommerce_tax_registration_type_us_state_schiller_park'] ) {
-								if ( ! in_array( $us_state, $locks[ StripeTaxPluginHelper::LOCK_SCHILLER_PARK ], true ) ) {
-									$tax_registrations->create_registration(
-										$country,
-										array(
-											'state' => $us_state,
-											'type'  => 'local_amusement_tax',
-											'local_amusement_tax' => array(
-												'jurisdiction' => StripeTaxPluginHelper::FIPS_SCHILLER_PARK,
-											),
-										)
-									);
-								} else {
-									$this->throw_duplicate_country_exception( $country, $us_state );
-								}
-							}
-						}
-						if ( ! in_array( $us_state, $locks[ StripeTaxPluginHelper::LOCK_US_STATES ], true ) ) {
-							$tax_registrations->create_registration(
-								$country,
-								array(
-									'state' => $us_state,
-									'type'  => 'state_sales_tax',
-								)
-							);
-						} else {
-							$this->throw_duplicate_country_exception( $country, $us_state );
-						}
-					}
-				}
+				$us_states = array_map( 'sanitize_text_field', (array) wp_unslash( $_POST['stripe_tax_for_woocommerce_tax_registration_us_state'] ) );
+				$us_states = array_values( array_unique( array_intersect( $us_states, StripeTaxPluginHelper::get_tax_registration_us_states() ) ) );
 			}
+
+			if ( empty( $us_states ) ) {
+				throw new Exception( esc_html__( 'Please select at least one state.', 'stripe-tax-for-woocommerce' ) );
+			}
+
+			if ( 1 === count( $us_states ) ) {
+				$this->add_us_state_registration( $us_states[0], $locks, $tax_registrations );
+			} else {
+				$this->add_us_state_registrations_bulk( $us_states, $locks, $tax_registrations );
+			}
+		}
+	}
+
+	/**
+	 * Adds a state sales tax registration for each of the given US states.
+	 * Already registered and no sales tax states are skipped, and a failure for one state does not stop the others.
+	 *
+	 * @param string[]         $us_states US state codes.
+	 * @param array            $locks Already existing tax registrations.
+	 * @param TaxRegistrations $tax_registrations Tax Registrations service.
+	 * @return void
+	 * @throws Exception If any registration could not be created.
+	 */
+	private function add_us_state_registrations_bulk( array $us_states, array $locks, TaxRegistrations $tax_registrations ): void {
+		$us_state_names = StripeTaxPluginHelper::get_allowed_tax_registration_us_states();
+		$no_sales_tax   = StripeTaxPluginHelper::get_tax_registration_no_sales_tax_us_states();
+		$registered     = $locks[ StripeTaxPluginHelper::LOCK_US_STATES ] ?? array();
+
+		$created = array();
+		$skipped = array();
+		$failed  = array();
+
+		foreach ( $us_states as $us_state ) {
+			$us_state_name = $us_state_names[ $us_state ] ?? $us_state;
+
+			if ( in_array( $us_state, $no_sales_tax, true ) || in_array( $us_state, $registered, true ) ) {
+				$skipped[] = $us_state_name;
+				continue;
+			}
+
+			try {
+				$tax_registrations->create_registration(
+					'US',
+					array(
+						'state' => $us_state,
+						'type'  => 'state_sales_tax',
+					)
+				);
+				$created[] = $us_state_name;
+			} catch ( \Throwable $e ) {
+				$failed[] = $us_state_name . ': ' . wp_strip_all_tags( $e->getMessage() );
+			}
+		}
+
+		if ( ! empty( $created ) ) {
+			/* translators: %s: comma separated list of US states */
+			\WC_Admin_Settings::add_message( sprintf( __( 'Added sales tax registrations for: %s', 'stripe-tax-for-woocommerce' ), implode( ', ', $created ) ) );
+		}
+
+		if ( ! empty( $skipped ) ) {
+			/* translators: %s: comma separated list of US states */
+			\WC_Admin_Settings::add_message( sprintf( __( 'Skipped (already registered or no sales tax): %s', 'stripe-tax-for-woocommerce' ), implode( ', ', $skipped ) ) );
+		}
+
+		if ( ! empty( $failed ) ) {
+			/* translators: %s: semicolon separated list of US states with error messages */
+			throw new Exception( esc_html( sprintf( __( 'Could not add registrations for: %s', 'stripe-tax-for-woocommerce' ), implode( '; ', $failed ) ) ) );
+		}
+	}
+
+	/**
+	 * Adds a state sales tax registration for a single US state.
+	 *
+	 * @param string           $us_state US state code.
+	 * @param array            $locks Already existing tax registrations.
+	 * @param TaxRegistrations $tax_registrations Tax Registrations service.
+	 * @return void
+	 * @throws Exception In case of API error or duplicate registration.
+	 */
+	private function add_us_state_registration( string $us_state, array $locks, TaxRegistrations $tax_registrations ): void {
+		$country = 'US';
+
+		if ( in_array( $us_state, StripeTaxPluginHelper::get_tax_registration_no_sales_tax_us_states(), true ) ) {
+			return;
+		}
+
+		if ( ! in_array( $us_state, $locks[ StripeTaxPluginHelper::LOCK_US_STATES ], true ) ) {
+			$tax_registrations->create_registration(
+				$country,
+				array(
+					'state' => $us_state,
+					'type'  => 'state_sales_tax',
+				)
+			);
+		} else {
+			$this->throw_duplicate_country_exception( $country, $us_state );
 		}
 	}
 
@@ -560,7 +530,9 @@ class StripeTax extends WC_Settings_Page {
 			return;
 		}
 
-		Options::update_option( Options::OPTION_TEST_MODE_SECRET_KEY, $test_sec );
+		if ( '' !== $test_sec ) {
+			Options::update_option( Options::OPTION_TEST_MODE_SECRET_KEY, $test_sec );
+		}
 
 		$valid_live_keys = null;
 		if ( Options::MODE_TEST === $mode_type ) {

@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv3 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: FunnelKit Payment Gateway for Stripe WooCommerce 1.17.0\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/71670d96-2867-4ba3-ab84-f791a8178967\n"
+"Project-Id-Version: FunnelKit Payment Gateway for Stripe WooCommerce 1.17.0.1\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/3411e9a8-96a4-4092-b161-1ecfb4ca0dab\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-20T11:57:19+00:00\n"
+"POT-Creation-Date: 2026-12-03T18:47:43+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: funnelkit-stripe-woo-payment-gateway\n"
@@ -1322,11 +1322,11 @@ msgstr ""
 #: gateways/ach.php:392
 #: gateways/bancontact.php:297
 #: gateways/cashapp.php:277
-#: gateways/creditcard.php:1721
+#: gateways/creditcard.php:1678
 #: gateways/eps.php:166
 #: gateways/localgateway.php:303
 #: gateways/multibanco.php:232
-#: gateways/p24.php:81
+#: gateways/p24.php:80
 #: gateways/sepa.php:442
 #: gateways/twint.php:146
 #: includes/abstract-payment-gateway.php:2858
@@ -1337,11 +1337,11 @@ msgstr ""
 #: gateways/ach.php:397
 #: gateways/bancontact.php:302
 #: gateways/cashapp.php:282
-#: gateways/creditcard.php:1726
+#: gateways/creditcard.php:1683
 #: gateways/eps.php:171
 #: gateways/localgateway.php:307
 #: gateways/multibanco.php:237
-#: gateways/p24.php:85
+#: gateways/p24.php:84
 #: gateways/twint.php:150
 #: includes/abstract-payment-gateway.php:2863
 #, php-format
@@ -1351,12 +1351,12 @@ msgstr ""
 #: gateways/ach.php:436
 #: gateways/bancontact.php:339
 #: gateways/cashapp.php:321
-#: gateways/creditcard.php:1811
+#: gateways/creditcard.php:1768
 #: gateways/eps.php:206
 #: gateways/klarna.php:80
 #: gateways/localgateway.php:343
 #: gateways/multibanco.php:276
-#: gateways/p24.php:141
+#: gateways/p24.php:140
 #: gateways/sepa.php:490
 #: gateways/twint.php:181
 #: includes/abstract-payment-gateway.php:2936
@@ -1368,11 +1368,11 @@ msgstr ""
 #: gateways/bancontact.php:346
 #: gateways/cashapp.php:337
 #: gateways/creditcard.php:660
-#: gateways/creditcard.php:1825
+#: gateways/creditcard.php:1782
 #: gateways/eps.php:222
 #: gateways/localgateway.php:357
 #: gateways/multibanco.php:291
-#: gateways/p24.php:155
+#: gateways/p24.php:154
 #: gateways/sepa.php:502
 #: gateways/twint.php:191
 #: includes/abstract-payment-gateway.php:2950
@@ -1385,11 +1385,11 @@ msgstr ""
 #: gateways/bancontact.php:346
 #: gateways/cashapp.php:337
 #: gateways/creditcard.php:660
-#: gateways/creditcard.php:1825
+#: gateways/creditcard.php:1782
 #: gateways/eps.php:222
 #: gateways/localgateway.php:357
 #: gateways/multibanco.php:291
-#: gateways/p24.php:155
+#: gateways/p24.php:154
 #: gateways/sepa.php:502
 #: gateways/twint.php:191
 #: includes/abstract-payment-gateway.php:2950
@@ -2067,7 +2067,7 @@ msgid "Payment processing failed. Please retry."
 msgstr ""
 
 #: gateways/creditcard.php:655
-#: gateways/creditcard.php:1802
+#: gateways/creditcard.php:1759
 msgid "Payment is still processing. Please try again or use an alternative payment method."
 msgstr ""
 
@@ -2102,7 +2102,7 @@ msgstr ""
 #. translators: transaction id
 #. translators: %s: Charge ID
 #: gateways/creditcard.php:976
-#: gateways/creditcard.php:1699
+#: gateways/creditcard.php:1656
 #, php-format
 msgid "Charge authorized (Charge ID: %s). Move this order to Processing or Completed to capture the payment, or use the eye icon next to Transaction Data to capture/void it manually."
 msgstr ""
@@ -2113,31 +2113,31 @@ msgstr ""
 msgid "%1$1s Test Mode Enabled:%2$2s Use demo card 4242424242424242 with any future date and CVV. Check more %3$3sdemo cards%4$4s"
 msgstr ""
 
-#: gateways/creditcard.php:1806
+#: gateways/creditcard.php:1763
 msgid "Payment failed: Unexpected \"processing\" status from Stripe for credit card payment."
 msgstr ""
 
-#: gateways/creditcard.php:1855
+#: gateways/creditcard.php:1812
 msgid "Button Shape"
 msgstr ""
 
-#: gateways/creditcard.php:1858
+#: gateways/creditcard.php:1815
 msgid "Pill"
 msgstr ""
 
-#: gateways/creditcard.php:1859
+#: gateways/creditcard.php:1816
 msgid "Rectangle"
 msgstr ""
 
-#: gateways/creditcard.php:1862
+#: gateways/creditcard.php:1819
 msgid "Applies to all express wallet buttons (Apple Pay, Google Pay, Link, Amazon Pay)."
 msgstr ""
 
-#: gateways/creditcard.php:1868
+#: gateways/creditcard.php:1825
 msgid "Button Height"
 msgstr ""
 
-#: gateways/creditcard.php:1870
+#: gateways/creditcard.php:1827
 msgid "Set the height of the express wallet buttons (Apple Pay, Google Pay, Link, Amazon Pay)."
 msgstr ""
 
@@ -2505,7 +2505,7 @@ msgstr ""
 msgid "Pay with Przelewy 24 (P24)"
 msgstr ""
 
-#: gateways/p24.php:94
+#: gateways/p24.php:93
 msgid "Payment intent not found."
 msgstr ""
 
@@ -2789,7 +2789,7 @@ msgstr ""
 
 #. translators: %s is the stripe charge Id
 #. translators: %s is the charge Id
-#: includes/abstract-payment-gateway.php:3240
+#: includes/abstract-payment-gateway.php:3297
 #: includes/traits/wc-pre-orders-trait.php:455
 #: includes/traits/wc-subscriptions-trait.php:526
 #: includes/traits/wc-subscriptions-trait.php:991
@@ -2797,18 +2797,18 @@ msgstr ""
 msgid "Stripe charge awaiting authentication by user: %s."
 msgstr ""
 
-#: includes/abstract-payment-gateway.php:3475
-#: includes/abstract-payment-gateway.php:3554
+#: includes/abstract-payment-gateway.php:3532
+#: includes/abstract-payment-gateway.php:3611
 msgid "View this in Stripe dashboard"
 msgstr ""
 
 #. translators: %s: raw Stripe decline code
-#: includes/abstract-payment-gateway.php:3526
+#: includes/abstract-payment-gateway.php:3583
 #, php-format
 msgid "Stripe decline code: %s"
 msgstr ""
 
-#: includes/abstract-payment-gateway.php:3571
+#: includes/abstract-payment-gateway.php:3628
 msgid "<strong>Recommendation:</strong> Use \"Charge\" for immediate payment (recommended for most stores) or \"Authorize\" to hold funds and manually capture later. Note: Authorized orders will be placed on hold until manually captured."
 msgstr ""
 
@@ -3200,6 +3200,10 @@ msgstr ""
 msgid "Upsell"
 msgstr ""
 
+#: includes/recover-stuck-orders.php:190
+msgid "Stripe confirmed this payment as successful, but the order was not updated at that time. The order is now processed."
+msgstr ""
+
 #. translators: last 4 digits of IBAN account
 #: includes/token.php:54
 #, php-format
@@ -3486,11 +3490,11 @@ msgstr ""
 msgid "Stripe charge authorized (Charge ID: %s). Process order to take payment, or cancel to remove the pre-authorization. Attempting to refund the order in part or in full will release the authorization and cancel the payment."
 msgstr ""
 
-#: plugin.php:428
+#: plugin.php:431
 msgid "<strong> Attention: </strong>WooCommerce is not installed or activated. Funnelkit Stripe Plugin is a WooCommerce Payment Gateway and would only work if WooCommerce is activated. Please install the WooCommerce Plugin first."
 msgstr ""
 
-#: plugin.php:439
+#: plugin.php:442
 msgid "<strong>FunnelKit Stripe:</strong> The Stripe PHP SDK is missing. This usually happens during a plugin update. Please deactivate and reactivate the FunnelKit Stripe plugin to complete the update."
 msgstr ""
 

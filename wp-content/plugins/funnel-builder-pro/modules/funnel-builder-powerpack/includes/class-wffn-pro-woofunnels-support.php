@@ -40,6 +40,22 @@ if ( ! class_exists( 'WFFN_Pro_WooFunnels_Support' ) ) {
 		// Use wrapper function to prevent "class not found" errors
 		add_filter( 'woofunnels_register_usage_collectors', array( $this, 'register_pro_usage_collector' ), 50, 1 );
 
+		/**
+		 * Payload-completeness override for Pro. Not a consent gate -- see the
+		 * method's docblock for the difference. Consent lives in WFFN_Pro_DB,
+		 * which writes the opt-in once and then leaves it to the site.
+		 *
+		 * Registered here rather than from a collector, because this class is
+		 * instantiated on plugins_loaded in every request context -- admin, REST,
+		 * WP-CLI and cron. The gate is read from cron, including from the
+		 * per-collector `fk_tracker_collect` events, and each of those runs in its
+		 * own request that instantiates only its own collector. A filter added in a
+		 * collector constructor is therefore absent in every event except that one
+		 * collector's, which is how the cutoff override came to be missing for the
+		 * WooCommerce and Bundles collectors.
+		 */
+		add_filter( 'woofunnels_should_collect_plugin_usage_data', array( $this, 'override_plugin_usage_data_check' ), 999 );
+
 	}
 
 		/**
@@ -51,6 +67,25 @@ if ( ! class_exists( 'WFFN_Pro_WooFunnels_Support' ) ) {
 			}
 
 			return self::$_instance;
+		}
+
+		/**
+		 * Pro collects plugin-specific usage data on every install, with no cutoff.
+		 *
+		 * WFFN_Usage_Collector::should_collect_plugin_usage_data() otherwise returns
+		 * false for any install whose fk_fb_active_date['lite'] is missing or falls on
+		 * or before the Lite cutoff date -- which is every install that was already
+		 * active before that option started being written. That silently drops the
+		 * funnel-builder, WooCommerce-advanced and Bundles blocks from the payload,
+		 * and a payload with no funnel-builder block is classified v1.0 by the
+		 * importer, which then stops updating the site's row altogether.
+		 *
+		 * @param bool $should_collect Whether the host plugin's rule allows collection.
+		 *
+		 * @return bool
+		 */
+		public function override_plugin_usage_data_check( $should_collect ) {
+			return defined( 'WFFN_PRO_VERSION' ) ? true : (bool) $should_collect;
 		}
 
 		/**

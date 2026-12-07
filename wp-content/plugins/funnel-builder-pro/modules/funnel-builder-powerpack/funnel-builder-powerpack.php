@@ -227,6 +227,7 @@ if ( ! class_exists( 'WFFN_Pro_Core' ) ) {
 		public function load_includes() {
 			require __DIR__ . '/includes/class-wffn-pro-public.php';
 			require __DIR__ . '/includes/class-wffn-pro-woofunnels-support.php';
+			require __DIR__ . '/includes/class-wffn-pro-db.php';
 			require __DIR__ . '/includes/class-wffn-conversion-data.php';
 			require __DIR__ . '/includes/class-wffn-visitor-tracking.php';
 			require __DIR__ . '/includes/class-wffn-journey.php';

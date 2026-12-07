@@ -404,6 +404,7 @@ class ComposerStaticInit4d2563b3dd01b9aff39ff814a2dbaae0
         'Automattic\\WooCommerce\\GoogleListingsAndAds\\API\\Site\\Controllers\\EmptySchemaPropertiesTrait' => __DIR__ . '/../..' . '/src/API/Site/Controllers/EmptySchemaPropertiesTrait.php',
         'Automattic\\WooCommerce\\GoogleListingsAndAds\\API\\Site\\Controllers\\GTINMigrationController' => __DIR__ . '/../..' . '/src/API/Site/Controllers/GTINMigrationController.php',
         'Automattic\\WooCommerce\\GoogleListingsAndAds\\API\\Site\\Controllers\\Google\\AccountController' => __DIR__ . '/../..' . '/src/API/Site/Controllers/Google/AccountController.php',
+        'Automattic\\WooCommerce\\GoogleListingsAndAds\\API\\Site\\Controllers\\InteractiveSessionTrait' => __DIR__ . '/../..' . '/src/API/Site/Controllers/InteractiveSessionTrait.php',
         'Automattic\\WooCommerce\\GoogleListingsAndAds\\API\\Site\\Controllers\\Jetpack\\AccountController' => __DIR__ . '/../..' . '/src/API/Site/Controllers/Jetpack/AccountController.php',
         'Automattic\\WooCommerce\\GoogleListingsAndAds\\API\\Site\\Controllers\\MerchantCenter\\AccountController' => __DIR__ . '/../..' . '/src/API/Site/Controllers/MerchantCenter/AccountController.php',
         'Automattic\\WooCommerce\\GoogleListingsAndAds\\API\\Site\\Controllers\\MerchantCenter\\AttributeMappingCategoriesController' => __DIR__ . '/../..' . '/src/API/Site/Controllers/MerchantCenter/AttributeMappingCategoriesController.php',

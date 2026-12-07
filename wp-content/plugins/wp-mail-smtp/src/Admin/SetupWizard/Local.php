@@ -841,9 +841,6 @@ class Local {
 			wp_send_json_error( esc_html__( 'Could not install the plugin. Missing file system permission.', 'wp-mail-smtp' ) );
 		}
 
-		// Do not allow WordPress to search/download translations, as this will break JS output.
-		remove_action( 'upgrader_process_complete', [ 'Language_Pack_Upgrader', 'async_upgrade' ], 20 );
-
 		// Import the plugin upgrader.
 		Helpers::include_plugin_upgrader();
 
@@ -1100,15 +1097,24 @@ class Local {
 			wp_send_json_error( esc_html__( 'Please enter a valid license key!', 'wp-mail-smtp' ) );
 		}
 
-		$url = Connect::generate_url(
-			$license_key,
-			'',
-			add_query_arg( 'upgrade-redirect', '1', self::get_base_url() ) . '#/step/license'
-		);
+		$upgrade_return = new UpgradeReturn();
+		$return_step    = $upgrade_return->get_valid_step( '/step/license' );
+
+		$pro_installed = Connect::get_pro_installed_response( true );
+
+		if ( ! empty( $pro_installed ) ) {
+			$upgrade_return->remember( $return_step, Launcher::VARIANT_LOCAL );
+
+			wp_send_json_success( $pro_installed );
+		}
+
+		$url = Connect::generate_url( $license_key, '', $upgrade_return->get_url( $return_step, Launcher::VARIANT_LOCAL ) );
 
 		if ( empty( $url ) ) {
 			wp_send_json_error( esc_html__( 'Upgrade functionality not available!', 'wp-mail-smtp' ) );
 		}
+
+		$upgrade_return->remember( $return_step, Launcher::VARIANT_LOCAL );
 
 		wp_send_json_success( [ 'redirect_url' => $url ] );
 	}

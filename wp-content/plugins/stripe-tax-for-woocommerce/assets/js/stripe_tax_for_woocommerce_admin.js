@@ -73,14 +73,6 @@ jQuery( document ).ready(
 		var $tax_registration_type_mb             = $( '#stripe_tax_for_woocommerce_id_tax_registration_type_mb' );
 		var $tax_registration_type_sk             = $( '#stripe_tax_for_woocommerce_id_tax_registration_type_sk' );
 		var $tax_registration_type_qc             = $( '#stripe_tax_for_woocommerce_id_tax_registration_type_qc' );
-		var $tax_registration_type_lease_tax      = $( '#stripe_tax_for_woocommerce_id_tax_registration_type_us_state_lease_tax' );
-		var $tax_registration_type_chicago        = $( '#stripe_tax_for_woocommerce_id_tax_registration_type_us_state_chicago' );
-		var $tax_registration_type_bloomington    = $( '#stripe_tax_for_woocommerce_id_tax_registration_type_us_state_bloomington' );
-		var $tax_registration_type_east_dundee    = $( '#stripe_tax_for_woocommerce_id_tax_registration_type_us_state_east_dundee' );
-		var $tax_registration_type_schiller_park  = $( '#stripe_tax_for_woocommerce_id_tax_registration_type_us_state_schiller_park' );
-		var $tax_registration_type_evanston       = $( '#stripe_tax_for_woocommerce_id_tax_registration_type_us_state_evanston' );
-		var $tax_registration_type_communications = $( '#stripe_tax_for_woocommerce_id_tax_registration_type_us_state_communications' );
-
 		function make_lock($object) {
 			$object.attr( 'disabled', 'disabled' );
 			$object.prop( 'checked', true );
@@ -89,13 +81,12 @@ jQuery( document ).ready(
 		function handle_tax_registration_country_or_us_state_change() {
 			var country               = $tax_registrations_country.val();
 			var country_selected_text = $( '#stripe_tax_for_woocommerce_id_tax_registration_country option:selected' ).text();
-			var state                 = $tax_registrations_us_state.val();
-			var state_selected_text   = $( '#stripe_tax_for_woocommerce_id_tax_registration_us_state option:selected' ).text();
+			var selected_states       = $tax_registrations_us_state.val() || [];
+			var state                 = selected_states.length === 1 ? selected_states[0] : null;
+			var state_selected_text   = state ? $tax_registrations_us_state.find( 'option:selected' ).data( 'state-name' ) : '';
 
 			$( '.tax_registrations_localize_domestic' ).text( stripe_tax_for_woocommerce.tax_registrations_localize_domestic.replace( '%s', country_selected_text ) );
 			$( '.tax_registrations_localize_domestic_description' ).text( stripe_tax_for_woocommerce.tax_registrations_localize_domestic_description.replace( '%s', country_selected_text ) );
-			$( '.tax_registrations_localize_local_communications' ).text( stripe_tax_for_woocommerce.tax_registrations_localize_local_communications.replace( '%s', state_selected_text ) );
-			$( '.tax_registrations_localize_local_communications_description' ).text( stripe_tax_for_woocommerce.tax_registrations_localize_local_communications_description.replace( '%s', state_selected_text ) );
 			$( '.tax_registrations_localize_no_sales_description' ).text( stripe_tax_for_woocommerce.tax_registrations_localize_no_sales_description.replace( '%s', state_selected_text ) );
 
 			$tax_registration_input_type.removeAttr( 'disabled' );
@@ -129,40 +120,9 @@ jQuery( document ).ready(
 				}
 			}
 
-			if (country === 'US') {
-				if (locks['local_communications'].includes( state )) {
-					make_lock( $tax_registration_type_communications );
-				}
-				if (locks['chicago_lease'].includes( state )) {
-					make_lock( $tax_registration_type_lease_tax );
-				}
-				if (locks['chicago_amusement'].includes( state )) {
-					make_lock( $tax_registration_type_chicago );
-				}
-				if (locks['bloomington'].includes( state )) {
-					make_lock( $tax_registration_type_bloomington );
-				}
-				if (locks['east_dundee'].includes( state )) {
-					make_lock( $tax_registration_type_east_dundee );
-				}
-				if (locks['evanston'].includes( state )) {
-					make_lock( $tax_registration_type_evanston );
-				}
-				if (locks['schiller_park'].includes( state )) {
-					make_lock( $tax_registration_type_schiller_park );
-				}
-
-			}
-
 			$tax_registration_rows.addClass( 'stripe_tax_for_woocommerce_hidden' );
 			if (country === 'US') {
 				$( '.stripe_tax_for_woocommerce_tax_registration_row_us_state' ).removeClass( 'stripe_tax_for_woocommerce_hidden' );
-				if (stripe_tax_for_woocommerce.tax_registrations_lease_and_amusement_tax_use_states.includes( state )) {
-					$( '.stripe_tax_for_woocommerce_tax_registration_row_lease_and_amusement' ).removeClass( 'stripe_tax_for_woocommerce_hidden' );
-				}
-				if (stripe_tax_for_woocommerce.tax_registrations_local_communications_tax_us_states.includes( state )) {
-					$( '.stripe_tax_for_woocommerce_tax_registration_row_communications' ).removeClass( 'stripe_tax_for_woocommerce_hidden' );
-				}
 				if (stripe_tax_for_woocommerce.tax_registrations_no_sales_tax_us_states.includes( state )) {
 					$( '.stripe_tax_for_woocommerce_tax_registration_row_no_sales_tax_us_states' ).removeClass( 'stripe_tax_for_woocommerce_hidden' );
 				}
@@ -174,6 +134,26 @@ jQuery( document ).ready(
 		}
 
 		$( '#stripe_tax_for_woocommerce_id_tax_registration_country, #stripe_tax_for_woocommerce_id_tax_registration_us_state' ).change( handle_tax_registration_country_or_us_state_change );
+
+		$( '.stripe_tax_for_woocommerce_tax_registration_us_state_select_all' ).click(
+			function (e) {
+				e.preventDefault();
+				$tax_registrations_us_state.find( 'option' ).each(
+					function () {
+						$( this ).prop( 'selected', String( $( this ).data( 'skip-bulk' ) ) !== '1' );
+					}
+				);
+				$tax_registrations_us_state.trigger( 'change' );
+			}
+		);
+
+		$( '.stripe_tax_for_woocommerce_tax_registration_us_state_clear' ).click(
+			function (e) {
+				e.preventDefault();
+				$tax_registrations_us_state.find( 'option' ).prop( 'selected', false );
+				$tax_registrations_us_state.trigger( 'change' );
+			}
+		);
 
 		$( document.body ).on(
 			'order-totals-recalculate-before',

@@ -20,12 +20,15 @@
         "squizlabs/php_codesniffer": "@stable",
         "szepeviktor/phpstan-wordpress": "^2.0",
         "woocommerce/woocommerce-sniffs": "^1.0",
+        "yoast/phpunit-polyfills": "^3.0",
         "wp-coding-standards/wpcs": "^3.0"
     },
     "autoload": {
-        "classmap": ["SDK/lib/", "Stripe/", "WooCommerce/", "WordPress/"],
+        "classmap": ["SDK/lib/", "Stripe/", "WooCommerce/", "WordPress/", "Utils/", "class-stripetax-options.php"],
         "exclude-from-classmap": [
-            "/tests/"
+            "/tests/",
+            "/Utils/class-readonly-object7.php",
+            "/Utils/class-readonly-object8.php"
         ]
     },
     "autoload-dev": {
@@ -39,6 +42,9 @@
     "scripts": {
         "test": [
             "./vendor/bin/phpunit --coverage-html build/coverage-report"
+        ],
+        "test:integration": [
+            "./vendor/bin/phpunit --configuration=phpunit.integration.xml.dist"
         ]
     },
     "extra": {

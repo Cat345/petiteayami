@@ -244,12 +244,12 @@ abstract class Str
         $strLength = mb_strwidth($string, static::$encoding);
         $omitLength = $length - mb_strwidth($omission, static::$encoding);
 
-        if ($omitLength <= 0) {
-            return '';
-        }
-
         if ($strLength <= $length) {
             return $string;
+        }
+
+        if ($omitLength <= 0) {
+            return '';
         }
 
         $trimmed = rtrim(
@@ -318,7 +318,7 @@ abstract class Str
                     $matches[1],
                     strlen($matches[0]),
                 );
-                $expanded = array_merge($expanded, static::expandBraces($expand));
+                $expanded = [...$expanded, ...static::expandBraces($expand)];
             }
         }
 

@@ -22,6 +22,8 @@ class BuilderController
             $file .= ".{$uri->getQueryParam('fm', 'jpg')}";
         }
 
+        $file = sanitize_file_name($file);
+
         $upload = $config('app.uploadDir');
 
         // file exists already?
@@ -38,17 +40,6 @@ class BuilderController
             );
         }
 
-        // set upload dir to base
-        add_filter('upload_dir', function ($upload) {
-            // Subdirectory if uploads use year/month folders option is on.
-            if ($upload['subdir']) {
-                $upload['url'] = $upload['baseurl'];
-                $upload['path'] = $upload['basedir'];
-            }
-
-            return $upload;
-        });
-
         // download file
         $tmp = download_url($src);
 
@@ -56,13 +47,28 @@ class BuilderController
             $request->abort(500, "{$file}: {$tmp->get_error_message()}");
         }
 
+        // set upload dir to base
+        $uploadDir = function ($upload) {
+            $upload['url'] = $upload['baseurl'];
+            $upload['path'] = $upload['basedir'];
+            $upload['subdir'] = '';
+
+            return $upload;
+        };
+
+        add_filter('upload_dir', $uploadDir);
+
         // import file to uploads dir
         $id = media_handle_sideload([
             'name' => $file,
             'tmp_name' => $tmp,
         ]);
 
+        remove_filter('upload_dir', $uploadDir);
+
         if (is_wp_error($id)) {
+            @unlink($tmp);
+
             $request->abort(500, "{$file}: {$id->get_error_message()}");
         }
 

@@ -2,7 +2,7 @@
 # This file is distributed under the same license as the Plugins - Google for WooCommerce - Stable (latest release) package.
 msgid ""
 msgstr ""
-"PO-Revision-Date: 2026-10-12 17:30:00+0000\n"
+"PO-Revision-Date: 2026-12-03 20:52:23+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -10,6 +10,83 @@ msgstr ""
 "X-Generator: GlotPress/4.1.0\n"
 "Language: en_GB\n"
 "Project-Id-Version: Plugins - Google for WooCommerce - Stable (latest release)\n"
+
+#: src/API/Site/Controllers/InteractiveSessionTrait.php:60
+msgid "Sorry, you cannot perform this action without an interactive admin session."
+msgstr "Sorry, you cannot perform this action without an interactive admin session."
+
+#. translators: %d: maximum number of characters allowed in the prompt.
+#: src/API/Site/Controllers/Ads/AssetGenerationController.php:244
+msgid "Prompt must be %d characters or fewer."
+msgstr "Prompt must be %d characters or fewer."
+
+#: src/API/Site/Controllers/Ads/AssetGenerationController.php:136
+msgid "The source image URL to use for recontext image generation"
+msgstr "The source image URL to use for recontext image generation"
+
+#: src/API/Site/Controllers/Ads/AssetGenerationController.php:186
+msgid "The prompt contains no valid text."
+msgstr "The prompt contains no valid text."
+
+#: src/API/Site/Controllers/Ads/AssetGenerationController.php:127
+msgid "The prompt to use for freeform or recontext image generation"
+msgstr "The prompt to use for freeform or recontext image generation"
+
+#: src/Ads/AdsAssetGenerationService.php:308
+msgid "Could not fetch the source image."
+msgstr "Could not fetch the source image."
+
+#: src/Ads/AdsAssetGenerationService.php:305
+msgid "Source image exceeds the maximum allowed size."
+msgstr "Source image exceeds the maximum allowed size."
+
+#: src/Notes/SetupCampaign.php:65
+msgid "Your products are ready for Google Ads! Finish connecting your account, create your campaign, pick your budget, and easily measure the impact of your ads. Get $500 USD or more in Google Ads credit. T&Cs apply."
+msgstr "Your products are ready for Google Ads! Finish connecting your account, create your campaign, pick your budget, and easily measure the impact of your ads. Get $500 USD or more in Google Ads credit. T&Cs apply."
+
+#: src/Notes/SetupCampaign.php:50
+msgid "Your products are ready for Google Ads! Get your products shown on Google exactly when shoppers are searching for the products you offer. Get $500 USD or more in Google Ads credit. T&Cs apply."
+msgstr "Your products are ready for Google Ads! Get your products shown on Google exactly when shoppers are searching for the products you offer. Get $500 USD or more in Google Ads credit. T&Cs apply."
+
+#: src/API/Site/Controllers/Ads/IncentivesController.php:255
+msgid "Whether an offer was already applied to the connected Google Ads account. Always false when no offers are returned."
+msgstr "Whether an offer was already applied to the connected Google Ads account. Always false when no offers are returned."
+
+#: src/API/Site/Controllers/MerchantCenter/MarketsController.php:415
+msgid "Merchant Center content language the code resolves to, or null when unsupported."
+msgstr "Merchant Centre content language the code resolves to, or null when unsupported."
+
+#: src/API/Site/Controllers/MerchantCenter/MarketsController.php:411
+msgid "Whether Google Merchant Center supports the language."
+msgstr "Whether Google Merchant Centre supports the language."
+
+#: src/API/Site/Controllers/MerchantCenter/SupportedProductsController.php:78
+msgid "Unable to save the supported products confirmation."
+msgstr "Unable to save the supported products confirmation."
+
+#: src/API/Site/Controllers/MerchantCenter/SettingsController.php:234
+msgid "The corner of the storefront in which to display the ratings and reviews badge widget."
+msgstr "The corner of the storefront in which to display the ratings and reviews badge widget."
+
+#: src/API/Site/Controllers/MerchantCenter/SettingsController.php:224
+msgid "Whether the Google-verified ratings and reviews badge widget is enabled on the store."
+msgstr "Whether the Google-verified ratings and reviews badge widget is enabled on the store."
+
+#: src/API/Site/Controllers/MerchantCenter/SettingsController.php:214
+msgid "Whether to inject the Google Customer Reviews opt-in prompt on the order-confirmation page."
+msgstr "Whether to inject the Google Customer Reviews opt-in prompt on the order-confirmation page."
+
+#: src/MerchantCenter/MerchantStatuses.php:1426
+msgid "This data source isn't set up to accept products from Google for WooCommerce; check your Merchant Center data sources"
+msgstr "This data source isn't set up to accept products from Google for WooCommerce; check your Merchant Centre data sources"
+
+#: src/MerchantCenter/MerchantStatuses.php:1423
+msgid "This data source isn't set up to sync online products; check your Merchant Center data sources"
+msgstr "This data source isn't set up to sync online products; check your Merchant Centre data sources"
+
+#: src/API/Site/Controllers/YouTube/AccountController.php:100
+msgid "A Merchant Center account must be connected before connecting YouTube."
+msgstr "A Merchant Centre account must be connected before connecting YouTube."
 
 #: src/API/Site/Controllers/ReferrerParamsTrait.php:34
 msgid "Indicates the ID of the referrer that initiated this connection, to preserve attribution across the OAuth redirect."
@@ -19,7 +96,7 @@ msgstr "Indicates the ID of the referrer that initiated this connection, to pres
 msgid "Indicates the type of referrer that initiated this connection, to preserve attribution across the OAuth redirect."
 msgstr "Indicates the type of referrer that initiated this connection, to preserve attribution across the OAuth redirect."
 
-#: src/API/Site/Controllers/MerchantCenter/MarketsController.php:484
+#: src/API/Site/Controllers/MerchantCenter/MarketsController.php:519
 msgid "Shipping configuration for this market: the global method types, and the flat values stored for the market's country. The flat values are reported whatever the types say, since rows are kept across mode switches."
 msgstr "Shipping configuration for this market: the global method types, and the flat values stored for the market's country. The flat values are reported whatever the types say, since rows are kept across mode switches."
 
@@ -65,57 +142,57 @@ msgstr "The main target country (the store base country if it is targeted, other
 msgid "The BCP 47 language code for the site locale."
 msgstr "The BCP 47 language code for the site locale."
 
-#: src/API/Site/Controllers/MerchantCenter/MarketsController.php:477
+#: src/API/Site/Controllers/MerchantCenter/MarketsController.php:512
 msgid "Shipping time configuration type."
 msgstr "Shipping time configuration type."
 
-#: src/API/Site/Controllers/MerchantCenter/MarketsController.php:470
+#: src/API/Site/Controllers/MerchantCenter/MarketsController.php:505
 msgid "Shipping rate configuration type."
 msgstr "Shipping rate configuration type."
 
-#: src/API/Site/Controllers/MerchantCenter/MarketsController.php:464
+#: src/API/Site/Controllers/MerchantCenter/MarketsController.php:499
 msgid "Fixed exchange rate applied to store prices for this market: units of market currency per unit of store currency. Lets a secondary market use a currency the site cannot otherwise produce. Ignored for the primary market."
 msgstr "Fixed exchange rate applied to store prices for this market: units of market currency per unit of store currency. Lets a secondary market use a currency the site cannot otherwise produce. Ignored for the primary market."
 
-#: src/API/Site/Controllers/MerchantCenter/MarketsController.php:457
+#: src/API/Site/Controllers/MerchantCenter/MarketsController.php:492
 msgid "Currency codes in ISO 4217 format."
 msgstr "Currency codes in ISO 4217 format."
 
-#: src/API/Site/Controllers/MerchantCenter/MarketsController.php:450
+#: src/API/Site/Controllers/MerchantCenter/MarketsController.php:485
 msgid "Language codes in ISO 639-1 format."
 msgstr "Language codes in ISO 639-1 format."
 
-#: src/API/Site/Controllers/MerchantCenter/MarketsController.php:440
+#: src/API/Site/Controllers/MerchantCenter/MarketsController.php:475
 msgid "Primary country code in ISO 3166-1 alpha-2 format. Null for the primary market."
 msgstr "Primary country code in ISO 3166-1 alpha-2 format. Null for the primary market."
 
-#: src/API/Site/Controllers/MerchantCenter/MarketsController.php:426
+#: src/API/Site/Controllers/MerchantCenter/MarketsController.php:461
 msgid "Human-readable market label."
 msgstr "Human-readable market label."
 
-#: src/API/Site/Controllers/MerchantCenter/MarketsController.php:419
+#: src/API/Site/Controllers/MerchantCenter/MarketsController.php:454
 msgid "Unique market identifier."
 msgstr "Unique market identifier."
 
-#: src/API/Site/Controllers/MerchantCenter/MarketsController.php:394
+#: src/API/Site/Controllers/MerchantCenter/MarketsController.php:429
 msgid "Active language codes the currency is enabled for."
 msgstr "Active language codes the currency is enabled for."
 
-#: src/API/Site/Controllers/MerchantCenter/MarketsController.php:286
+#: src/API/Site/Controllers/MerchantCenter/MarketsController.php:313
 msgid "The primary market cannot be deleted."
 msgstr "The primary market cannot be deleted."
 
-#: src/API/Site/Controllers/MerchantCenter/MarketsController.php:128
-#: src/API/Site/Controllers/MerchantCenter/MarketsController.php:255
-#: src/API/Site/Controllers/MerchantCenter/MarketsController.php:296
+#: src/API/Site/Controllers/MerchantCenter/MarketsController.php:129
+#: src/API/Site/Controllers/MerchantCenter/MarketsController.php:282
+#: src/API/Site/Controllers/MerchantCenter/MarketsController.php:323
 msgid "Market not found."
 msgstr "Market not found."
 
-#: src/API/Site/Controllers/MerchantCenter/MarketsController.php:199
+#: src/API/Site/Controllers/MerchantCenter/MarketsController.php:226
 msgid "A market with this ID already exists."
 msgstr "A market with this ID already exists."
 
-#: src/API/Site/Controllers/MerchantCenter/MarketsController.php:191
+#: src/API/Site/Controllers/MerchantCenter/MarketsController.php:218
 msgid "Cannot create a market with a reserved ID."
 msgstr "Cannot create a market with a reserved ID."
 
@@ -180,57 +257,43 @@ msgstr "Merchant Centre URL for the redirect action; absent for in-app actions."
 msgid "This review request must be completed in Merchant Center."
 msgstr "This review request must be completed in Merchant Centre."
 
-#: src/Admin/MerchantApiMigrationNotice.php:165
-msgid "Read Migration Details"
-msgstr "Read Migration Details"
-
-#: src/Admin/MerchantApiMigrationNotice.php:163
-msgid "Update Plugin Now"
-msgstr "Update Plugin Now"
-
-#. translators: 1: opening strong tag 2: closing strong tag 3: opening strong
-#. tag 4: closing strong tag
-#: src/Admin/MerchantApiMigrationNotice.php:152
-msgid "%1$sCritical Update:%2$s Your Google for WooCommerce connection will stop working after %3$sAugust 18, 2026%4$s due to mandatory Google API changes. Update your plugin today to keep your product sync and ads running smoothly."
-msgstr "%1$sCritical Update:%2$s Your Google for WooCommerce connection will stop working after %3$sAugust 18, 2026%4$s due to mandatory Google API changes. Update your plugin today to keep your product sync and ads running smoothly."
-
 #: src/API/Google/Middleware.php:428
 msgid "Error linking ads account"
 msgstr "Error linking ads account"
 
-#: src/API/Site/Controllers/Ads/IncentivesController.php:207
+#: src/API/Site/Controllers/Ads/IncentivesController.php:216
 msgid "The terms and conditions URL for this incentive."
 msgstr "The terms and conditions URL for this incentive."
 
-#: src/API/Site/Controllers/Ads/IncentivesController.php:203
+#: src/API/Site/Controllers/Ads/IncentivesController.php:212
 msgid "The offer level."
 msgstr "The offer level."
 
-#: src/API/Site/Controllers/Ads/IncentivesController.php:198
+#: src/API/Site/Controllers/Ads/IncentivesController.php:207
 msgid "The incentive type."
 msgstr "The incentive type."
 
-#: src/API/Site/Controllers/Ads/IncentivesController.php:194
+#: src/API/Site/Controllers/Ads/IncentivesController.php:203
 msgid "The incentive ID."
 msgstr "The incentive ID."
 
-#: src/API/Site/Controllers/Ads/IncentivesController.php:187
+#: src/API/Site/Controllers/Ads/IncentivesController.php:196
 msgid "The available incentive offers."
 msgstr "The available incentive offers."
 
-#: src/API/Site/Controllers/Ads/IncentivesController.php:182
+#: src/API/Site/Controllers/Ads/IncentivesController.php:191
 msgid "The consolidated terms and conditions URL."
 msgstr "The consolidated terms and conditions URL."
 
-#: src/API/Site/Controllers/Ads/IncentivesController.php:177
+#: src/API/Site/Controllers/Ads/IncentivesController.php:186
 msgid "The offer type."
 msgstr "The offer type."
 
-#: src/API/Site/Controllers/Ads/IncentivesController.php:160
+#: src/API/Site/Controllers/Ads/IncentivesController.php:169
 msgid "The incentive ID to apply."
 msgstr "The incentive ID to apply."
 
-#: src/API/Site/Controllers/Ads/CampaignController.php:459
+#: src/API/Site/Controllers/Ads/CampaignController.php:460
 msgid "Campaign start date in YYYY-MM-DD format."
 msgstr "Campaign start date in YYYY-MM-DD format."
 
@@ -239,7 +302,7 @@ msgid "Whether the merchant has an unclaimed incentive that can still be applied
 msgstr "Whether the merchant has an unclaimed incentive that can still be applied."
 
 #. translators: %s Error message
-#: src/API/Google/AdsIncentives.php:208
+#: src/API/Google/AdsIncentives.php:300
 msgid "Error applying incentive: %s"
 msgstr "Error applying incentive: %s"
 
@@ -252,12 +315,12 @@ msgid "Invalid response when retrieving MCA ID from WooCommerce Connect Server."
 msgstr "Invalid response when retrieving MCA ID from WooCommerce Connect Server."
 
 #. translators: %s Error message
-#: src/API/Google/AdsCampaign.php:491
+#: src/API/Google/AdsCampaign.php:507
 msgid "Error updating EU political advertising flag: %s"
 msgstr "Error updating EU political advertising flag: %s"
 
 #. translators: %s Error message
-#: src/API/Google/AdsCampaign.php:233
+#: src/API/Google/AdsCampaign.php:245
 msgid "Error retrieving campaigns missing EU political declaration: %s"
 msgstr "Error retrieving campaigns missing EU political declaration: %s"
 
@@ -292,49 +355,49 @@ msgstr "Invalid response when retrieving channels"
 msgid "Unable to connect YouTube account"
 msgstr "Unable to connect YouTube account"
 
-#: src/API/Site/Controllers/YouTube/AccountController.php:239
+#: src/API/Site/Controllers/YouTube/AccountController.php:241
 msgid "The URL for making a connection to YouTube."
 msgstr "The URL for making a connection to YouTube."
 
-#: src/API/Site/Controllers/YouTube/AccountController.php:219
+#: src/API/Site/Controllers/YouTube/AccountController.php:221
 #: src/API/YouTube/Connection.php:192 src/API/YouTube/Connection.php:199
 msgid "Unable to complete YouTube setup."
 msgstr "Unable to complete YouTube setup."
 
-#: src/API/Site/Controllers/YouTube/AccountController.php:213
+#: src/API/Site/Controllers/YouTube/AccountController.php:215
 msgid "Successfully completed YouTube setup."
 msgstr "Successfully completed YouTube setup."
 
-#: src/API/Site/Controllers/Ads/AssetGenerationController.php:211
+#: src/API/Site/Controllers/Ads/AssetGenerationController.php:287
 msgid "Generated assets"
 msgstr "Generated assets"
 
-#: src/API/Site/Controllers/Ads/AssetGenerationController.php:205
+#: src/API/Site/Controllers/Ads/AssetGenerationController.php:281
 msgid "The final URL used for generation"
 msgstr "The final URL used for generation"
 
-#: src/API/Site/Controllers/Ads/AssetGenerationController.php:89
-#: src/API/Site/Controllers/Ads/AssetGenerationController.php:119
+#: src/API/Site/Controllers/Ads/AssetGenerationController.php:97
+#: src/API/Site/Controllers/Ads/AssetGenerationController.php:143
 msgid "Asset types to generate"
 msgstr "Asset types to generate"
 
-#: src/API/Site/Controllers/Ads/AssetGenerationController.php:82
-#: src/API/Site/Controllers/Ads/AssetGenerationController.php:112
+#: src/API/Site/Controllers/Ads/AssetGenerationController.php:90
+#: src/API/Site/Controllers/Ads/AssetGenerationController.php:120
 msgid "The final URL for asset generation"
 msgstr "The final URL for asset generation"
 
 #. translators: %s Error message
-#: src/Ads/AdsAssetGenerationService.php:227
+#: src/Ads/AdsAssetGenerationService.php:239
 msgid "Unable to generate image assets: %s"
 msgstr "Unable to generate image assets: %s"
 
 #. translators: %s Error message
-#: src/Ads/AdsAssetGenerationService.php:158
+#: src/Ads/AdsAssetGenerationService.php:172
 msgid "Unable to generate text assets: %s"
 msgstr "Unable to generate text assets: %s"
 
-#: src/Ads/AdsAssetGenerationService.php:115
-#: src/Ads/AdsAssetGenerationService.php:181
+#: src/Ads/AdsAssetGenerationService.php:129
+#: src/Ads/AdsAssetGenerationService.php:197
 msgid "Ads account ID is required."
 msgstr "Ads account ID is required."
 
@@ -351,7 +414,7 @@ msgstr "Successfully onboarded service based merchant."
 msgid "Unable to create an account. The homepage URL \"%s\" is not valid."
 msgstr "Unable to create an account. The homepage URL \"%s\" is not valid."
 
-#: src/API/Site/Controllers/Ads/CampaignController.php:486
+#: src/API/Site/Controllers/Ads/CampaignController.php:487
 msgid "Whether the Campaign has political content as defined by Google's EU political content policy."
 msgstr "Whether the Campaign has political content as defined by Google's EU political content policy."
 
@@ -367,7 +430,7 @@ msgstr "Filter recommendations by campaign id"
 msgid "Filter recommendations by one or more types"
 msgstr "Filter recommendations by one or more types"
 
-#: src/Ads/AdsRecommendationsService.php:257 js/build/commons.js:41
+#: src/Ads/AdsRecommendationsService.php:257 js/build/commons.js:44
 msgid "Current"
 msgstr "Current"
 
@@ -509,13 +572,13 @@ msgid "Invalid response when fetching incentive credits."
 msgstr "Invalid response when fetching incentive credits."
 
 #: src/Ads/AdsRecommendationsService.php:261
-#: src/API/Google/BudgetRecommendations.php:171 js/build/commons.js:41
+#: src/API/Google/BudgetRecommendations.php:171 js/build/commons.js:44
 #: js/build/price-benchmark.js:1
 msgid "High"
 msgstr "High"
 
 #: src/Ads/AdsRecommendationsService.php:254
-#: src/API/Google/BudgetRecommendations.php:174 js/build/commons.js:41
+#: src/API/Google/BudgetRecommendations.php:174 js/build/commons.js:44
 #: js/build/price-benchmark.js:1
 msgid "Low"
 msgstr "Low"
@@ -685,11 +748,11 @@ msgstr "No GTIN were migrated."
 msgid "Reach more shoppers with Google Ads"
 msgstr "Reach more shoppers with Google Ads"
 
-#: src/API/Site/Controllers/GTINMigrationController.php:89
+#: src/API/Site/Controllers/GTINMigrationController.php:90
 msgid "GTIN Migration successfully started."
 msgstr "GTIN Migration successfully started."
 
-#: src/API/Site/Controllers/GTINMigrationController.php:79
+#: src/API/Site/Controllers/GTINMigrationController.php:80
 msgid "GTIN Migration cannot be scheduled."
 msgstr "GTIN Migration cannot be scheduled."
 
@@ -697,7 +760,7 @@ msgstr "GTIN Migration cannot be scheduled."
 msgid "The Global Trade Item Number (GTIN) for your item can now be entered on the \"Inventory\" tab"
 msgstr "The Global Trade Item Number (GTIN) for your item can now be entered on the \"Inventory\" tab"
 
-#: src/API/Site/Controllers/Ads/CampaignController.php:478
+#: src/API/Site/Controllers/Ads/CampaignController.php:479
 msgid "The name of the label to assign to the campaign."
 msgstr "The name of the label to assign to the campaign."
 
@@ -768,7 +831,7 @@ msgstr "Account must be accepted before completing setup."
 msgid "You got your first conversion on Google Ads! 🎉"
 msgstr "You got your first conversion on Google Ads! 🎉"
 
-#: src/MerchantCenter/MerchantStatuses.php:149
+#: src/MerchantCenter/MerchantStatuses.php:189
 msgid "The scheduled job has been paused due to a high failure rate."
 msgstr "The scheduled job has been paused due to a high failure rate."
 
@@ -801,7 +864,7 @@ msgstr "By using this extension, you may be storing personal data or sharing dat
 msgid "An unknown error occurred in the Shopping Content Service."
 msgstr "An unknown error occurred in the Shopping Content Service."
 
-#: src/API/Site/Controllers/Ads/AssetGroupController.php:232
+#: src/API/Site/Controllers/Ads/AssetGroupController.php:234
 msgid "Text that may appear appended to the url displayed in the ad."
 msgstr "Text that may appear appended to the URL displayed in the ad."
 
@@ -841,69 +904,69 @@ msgstr "The number of items to be return"
 msgid "Search for post title or term name"
 msgstr "Search for post title or term name"
 
-#: src/API/Site/Controllers/Ads/AssetGroupController.php:290
-#: src/API/Site/Controllers/Ads/CampaignController.php:554
+#: src/API/Site/Controllers/Ads/AssetGroupController.php:292
+#: src/API/Site/Controllers/Ads/CampaignController.php:556
 msgid "Asset field type"
 msgstr "Asset field type"
 
-#: src/API/Site/Controllers/Ads/AssetGroupController.php:286
-#: src/API/Site/Controllers/Ads/CampaignController.php:550
+#: src/API/Site/Controllers/Ads/AssetGroupController.php:288
+#: src/API/Site/Controllers/Ads/CampaignController.php:552
 msgid "Asset content"
 msgstr "Asset content"
 
-#: src/API/Site/Controllers/Ads/AssetGroupController.php:282
-#: src/API/Site/Controllers/Ads/CampaignController.php:546
+#: src/API/Site/Controllers/Ads/AssetGroupController.php:284
+#: src/API/Site/Controllers/Ads/CampaignController.php:548
 msgid "Asset ID"
 msgstr "Asset ID"
 
-#: src/API/Site/Controllers/Ads/AssetGroupController.php:237
-#: src/API/Site/Controllers/Ads/CampaignController.php:500
+#: src/API/Site/Controllers/Ads/AssetGroupController.php:239
+#: src/API/Site/Controllers/Ads/CampaignController.php:501
 msgid "Asset is a part of an ad which can be shared across multiple ads. It can be an image, headlines, descriptions, etc."
 msgstr "Asset is a part of an ad which can be shared across multiple ads. It can be an image, headlines, descriptions, etc."
 
-#: src/API/Site/Controllers/Ads/AssetGroupController.php:226
-#: src/API/Site/Controllers/Ads/CampaignController.php:494
+#: src/API/Site/Controllers/Ads/AssetGroupController.php:228
+#: src/API/Site/Controllers/Ads/CampaignController.php:495
 #: js/build/commons.js:1
 msgid "Final URL"
 msgstr "Final URL"
 
-#: src/API/Site/Controllers/Ads/AssetGroupController.php:221
+#: src/API/Site/Controllers/Ads/AssetGroupController.php:223
 msgid "Asset Group ID"
 msgstr "Asset Group ID"
 
-#: src/API/Site/Controllers/Ads/AssetGroupController.php:203
+#: src/API/Site/Controllers/Ads/AssetGroupController.php:205
 msgid "Successfully edited asset group."
 msgstr "Successfully edited asset group."
 
-#: src/API/Site/Controllers/Ads/AssetGroupController.php:197
+#: src/API/Site/Controllers/Ads/AssetGroupController.php:199
 msgid "No asset group fields to update."
 msgstr "No asset group fields to update."
 
-#: src/API/Site/Controllers/Ads/AssetGroupController.php:174
+#: src/API/Site/Controllers/Ads/AssetGroupController.php:176
 msgid "Successfully created asset group."
 msgstr "Successfully created asset group."
 
-#: src/API/Site/Controllers/Ads/AssetGroupController.php:131
+#: src/API/Site/Controllers/Ads/AssetGroupController.php:133
 msgid "Campaign ID."
 msgstr "Campaign ID."
 
-#: src/API/Site/Controllers/Ads/AssetGroupController.php:114
+#: src/API/Site/Controllers/Ads/AssetGroupController.php:115
 msgid "List of asset to be edited."
 msgstr "List of asset to be edited."
 
-#: src/API/Site/Controllers/Ads/AssetGroupController.php:108
+#: src/API/Site/Controllers/Ads/AssetGroupController.php:109
 msgid "Asset Group ID."
 msgstr "Asset Group ID."
 
-#: src/API/Site/Controllers/Ads/AssetGroupController.php:94
+#: src/API/Site/Controllers/Ads/AssetGroupController.php:95
 msgid "Asset Group path 2."
 msgstr "Asset Group path 2."
 
-#: src/API/Site/Controllers/Ads/AssetGroupController.php:90
+#: src/API/Site/Controllers/Ads/AssetGroupController.php:91
 msgid "Asset Group path 1."
 msgstr "Asset Group path 1."
 
-#: src/API/Site/Controllers/Ads/AssetGroupController.php:86
+#: src/API/Site/Controllers/Ads/AssetGroupController.php:87
 msgid "Final URL."
 msgstr "Final URL."
 
@@ -1122,7 +1185,7 @@ msgstr "The attribute key to get the sources."
 #: src/Ads/AdsRecommendationsService.php:259
 #: src/API/Google/BudgetRecommendations.php:168
 #: src/API/Site/Controllers/Ads/BudgetRecommendationController.php:200
-#: js/build/commons.js:11 js/build/commons.js:41
+#: js/build/commons.js:11 js/build/commons.js:44
 msgid "Recommended"
 msgstr "Recommended"
 
@@ -1191,7 +1254,7 @@ msgstr "Tall"
 msgid "Whether the campaign has been converted"
 msgstr "Whether the campaign has been converted"
 
-#: src/API/Site/Controllers/Ads/CampaignController.php:392
+#: src/API/Site/Controllers/Ads/CampaignController.php:393
 msgid "Exclude removed campaigns."
 msgstr "Exclude removed campaigns."
 
@@ -1219,7 +1282,7 @@ msgstr "Your account is not eligible for a new review request."
 msgid "Include continents data if set to true."
 msgstr "Include continents data if set to true."
 
-#: src/API/Site/Controllers/Google/AccountController.php:133
+#: src/API/Site/Controllers/Google/AccountController.php:135
 msgid "Indicates the next page name mapped to the redirect URL when back from Google authorization."
 msgstr "Indicates the next page name mapped to the redirect URL when back from Google authorisation."
 
@@ -1235,7 +1298,7 @@ msgstr "Please reconnect your Google account."
 msgid "Please reconnect your Jetpack account."
 msgstr "Please reconnect your Jetpack account."
 
-#: src/API/Site/Controllers/Ads/CampaignController.php:438
+#: src/API/Site/Controllers/Ads/CampaignController.php:439
 msgid "Campaign type."
 msgstr "Campaign type."
 
@@ -1285,11 +1348,11 @@ msgstr "Array of shipping rates to create."
 msgid "Country is not supported"
 msgstr "Country is not supported"
 
-#: src/API/Site/Controllers/Ads/CampaignController.php:466
+#: src/API/Site/Controllers/Ads/CampaignController.php:467
 msgid "The locations that an Ads campaign is targeting in ISO 3166-1 alpha-2 format."
 msgstr "The locations that an Ads campaign is targeting in ISO 3166-1 alpha-2 format."
 
-#: src/API/Site/Controllers/Ads/CampaignController.php:451
+#: src/API/Site/Controllers/Ads/CampaignController.php:452
 msgid "Country code of sale country in ISO 3166-1 alpha-2 format."
 msgstr "Country code of sale country in ISO 3166-1 alpha-2 format."
 
@@ -1307,7 +1370,7 @@ msgstr "No currency available for the Ads account."
 msgid "Unable to retrieve report data: %s"
 msgstr "Unable to retrieve report data: %s"
 
-#: src/API/Google/AdsCampaign.php:1169
+#: src/API/Google/AdsCampaign.php:1205
 msgid "Invalid geo target location ID"
 msgstr "Invalid geo target location ID"
 
@@ -1327,10 +1390,6 @@ msgstr "Your products are ready for Google Ads! Connect with the right shoppers 
 msgid "Complete Setup"
 msgstr "Complete Setup"
 
-#: src/Notes/SetupCampaign.php:65
-msgid "Your products are ready for Google Ads! Finish connecting your account, create your campaign, pick your budget, and easily measure the impact of your ads. Plus, Google will give you $500 USD in ad credit when you spend $500 for new accounts. T&Cs apply."
-msgstr "Your products are ready for Google Ads! Finish connecting your account, create your campaign, pick your budget, and easily measure the impact of your ads. Plus, Google will give you $500 USD in ad credit when you spend $500 for new accounts. T&Cs apply."
-
 #: src/Notes/SetupCampaign.php:63
 msgid "Finish connecting your Google Ads account"
 msgstr "Finish connecting your Google Ads account"
@@ -1339,10 +1398,6 @@ msgstr "Finish connecting your Google Ads account"
 #: js/build/google-ads-promo.js:1
 msgid "Set up Google Ads"
 msgstr "Set up Google Ads"
-
-#: src/Notes/SetupCampaign.php:50
-msgid "Your products are ready for Google Ads! Get your products shown on Google exactly when shoppers are searching for the products you offer. For new Google Ads accounts, get $500 in ad credit when you spend $500 within your first 60 days. T&Cs apply."
-msgstr "Your products are ready for Google Ads! Get your products shown on Google exactly when shoppers are searching for the products you offer. For new Google Ads accounts, get $500 in ad credit when you spend $500 within your first 60 days. T&Cs apply."
 
 #: src/Notes/SetupCampaign.php:48
 msgid "Launch ads to drive traffic and grow sales"
@@ -1392,7 +1447,7 @@ msgstr "The domain registered with the Merchant Centre Account."
 msgid "The Merchant Center Account name."
 msgstr "The Merchant Centre Account name."
 
-#: src/API/Site/Controllers/Google/AccountController.php:140
+#: src/API/Site/Controllers/Google/AccountController.php:142
 msgid "Indicate the Google account to suggest for authorization."
 msgstr "Indicate the Google account to suggest for authorisation."
 
@@ -1458,9 +1513,9 @@ msgstr "The phone number associated with the Merchant Centre account."
 msgid "The Merchant Center account ID."
 msgstr "The Merchant Centre account ID."
 
-#: src/Notes/SetupCampaign.php:81 js/build/commons.js:10 js/build/commons.js:14
-#: js/build/commons.js:17 js/build/commons.js:20 js/build/markets.js:1
-#: js/build/product-feed.js:1 js/build/settings.js:2
+#: src/Notes/SetupCampaign.php:81 js/build/commons.js:14 js/build/commons.js:17
+#: js/build/commons.js:23 js/build/markets.js:1 js/build/product-feed.js:1
+#: js/build/settings.js:2
 msgid "Learn more"
 msgstr "Learn more"
 
@@ -1476,11 +1531,11 @@ msgstr "Add contact information"
 msgid "Please add your contact information"
 msgstr "Please add your contact information"
 
-#: src/MerchantCenter/MerchantCenterService.php:325
+#: src/MerchantCenter/MerchantCenterService.php:372
 msgid "Add store contact information"
 msgstr "Add store contact information"
 
-#: src/MerchantCenter/MerchantCenterService.php:324
+#: src/MerchantCenter/MerchantCenterService.php:371
 msgid "No contact information."
 msgstr "No contact information."
 
@@ -1508,15 +1563,15 @@ msgstr "Street-level part of the address."
 msgid "The WooCommerce store address."
 msgstr "The WooCommerce store address."
 
-#: src/MerchantCenter/MerchantStatuses.php:281
+#: src/MerchantCenter/MerchantStatuses.php:322
 msgid "Merchant Center account is not set up."
 msgstr "Merchant Centre account is not set up."
 
-#: src/API/Site/Controllers/Jetpack/AccountController.php:156
+#: src/API/Site/Controllers/Jetpack/AccountController.php:161
 msgid "Indicates the next page name mapped to the redirect URL when back from Jetpack authorization."
 msgstr "Indicates the next page name mapped to the redirect URL when back from Jetpack authorisation."
 
-#: src/MerchantCenter/MerchantStatuses.php:278
+#: src/MerchantCenter/MerchantStatuses.php:319
 msgid "Google account is not connected."
 msgstr "Google account is not connected."
 
@@ -1528,7 +1583,7 @@ msgstr "Deactivate the Google Product Feed plugin from your store"
 msgid "The Google Product Feed plugin may cause conflicts or unexpected results."
 msgstr "The Google Product Feed plugin may cause conflicts or unexpected results."
 
-#: src/MerchantCenter/MerchantStatuses.php:744
+#: src/MerchantCenter/MerchantStatuses.php:787
 msgid "Update this attribute in your product data"
 msgstr "Update this attribute in your product data"
 
@@ -1632,7 +1687,7 @@ msgid "Color"
 msgstr "Colour"
 
 #. translators: 1: is a numeric account ID
-#: src/MerchantCenter/AccountService.php:430
+#: src/MerchantCenter/AccountService.php:432
 msgid "Merchant Center account already connected: %d"
 msgstr "Merchant Centre account already connected: %d"
 
@@ -1868,11 +1923,11 @@ msgid "Merchant Center Settings successfully updated."
 msgstr "Merchant Centre Settings successfully updated."
 
 #. translators: 1: is a website URL (without the protocol)
-#: src/MerchantCenter/AccountService.php:479
+#: src/MerchantCenter/AccountService.php:481
 msgid "This Merchant Center account already has a verified and claimed URL, %1$s"
 msgstr "This Merchant Centre account already has a verified and claimed URL, %1$s"
 
-#: src/MerchantCenter/AccountService.php:398
+#: src/MerchantCenter/AccountService.php:400
 msgid "Unable to claim website URL with this Merchant Center Account."
 msgstr "Unable to claim website URL with this Merchant Centre Account."
 
@@ -1968,15 +2023,15 @@ msgstr "Required job item \"%s\" not provided."
 msgid "Job item not found."
 msgstr "Job item not found."
 
-#: src/MerchantCenter/MerchantStatuses.php:527
+#: src/MerchantCenter/MerchantStatuses.php:570
 msgid "All products"
 msgstr "All products"
 
-#: src/API/Site/Controllers/Jetpack/AccountController.php:277
+#: src/API/Site/Controllers/Jetpack/AccountController.php:290
 msgid "The URL for making a connection to Jetpack (wordpress.com)."
 msgstr "The URL for making a connection to Jetpack (wordpress.com)."
 
-#: src/API/Site/Controllers/Google/AccountController.php:213
+#: src/API/Site/Controllers/Google/AccountController.php:215
 msgid "The URL for making a connection to Google."
 msgstr "The URL for making a connection to Google."
 
@@ -1984,32 +2039,32 @@ msgstr "The URL for making a connection to Google."
 msgid "Successfully marked Ads setup as completed."
 msgstr "Successfully marked Ads setup as completed."
 
-#: src/API/Site/Controllers/Ads/CampaignController.php:444
+#: src/API/Site/Controllers/Ads/CampaignController.php:445
 msgid "Daily budget amount in the local currency."
 msgstr "Daily budget amount in the local currency."
 
-#: src/API/Site/Controllers/Ads/CampaignController.php:423
+#: src/API/Site/Controllers/Ads/CampaignController.php:424
 msgid "Descriptive campaign name."
 msgstr "Descriptive campaign name."
 
-#: src/API/Site/Controllers/Ads/CampaignController.php:325
+#: src/API/Site/Controllers/Ads/CampaignController.php:326
 msgid "Successfully deleted campaign."
 msgstr "Successfully deleted campaign."
 
-#: src/API/Site/Controllers/Ads/CampaignController.php:287
+#: src/API/Site/Controllers/Ads/CampaignController.php:288
 msgid "Successfully edited campaign."
 msgstr "Successfully edited campaign."
 
-#: src/API/Site/Controllers/Ads/CampaignController.php:254
+#: src/API/Site/Controllers/Ads/CampaignController.php:255
 msgid "Invalid edit data."
 msgstr "Invalid edit data."
 
-#: src/API/Site/Controllers/Ads/CampaignController.php:227
+#: src/API/Site/Controllers/Ads/CampaignController.php:228
 msgid "Campaign is not available."
 msgstr "Campaign is not available."
 
 #. translators: %s: current date time.
-#: src/API/Site/Controllers/Ads/CampaignController.php:164
+#: src/API/Site/Controllers/Ads/CampaignController.php:165
 msgid "Campaign %s"
 msgstr "Campaign %s"
 
@@ -2025,7 +2080,7 @@ msgstr "Spend amount."
 msgid "Sales amount."
 msgstr "Sales amount."
 
-#: src/API/Site/Controllers/Ads/CampaignController.php:431
+#: src/API/Site/Controllers/Ads/CampaignController.php:432
 #: src/API/Site/Controllers/Ads/ReportsController.php:218
 msgid "Campaign status."
 msgstr "Campaign status."
@@ -2034,7 +2089,7 @@ msgstr "Campaign status."
 msgid "Campaign name."
 msgstr "Campaign name."
 
-#: src/API/Site/Controllers/Ads/CampaignController.php:417
+#: src/API/Site/Controllers/Ads/CampaignController.php:418
 #: src/API/Site/Controllers/Ads/ReportsController.php:207
 msgid "ID number."
 msgstr "ID number."
@@ -2044,7 +2099,7 @@ msgstr "ID number."
 msgid "Product name."
 msgstr "Product name."
 
-#: src/Ads/AccountService.php:356
+#: src/Ads/AccountService.php:358
 msgid "Billing setup must be completed."
 msgstr "Billing setup must be completed."
 
@@ -2067,9 +2122,9 @@ msgid "Google Ads Account ID."
 msgstr "Google Ads Account ID."
 
 #: src/API/Site/Controllers/Ads/AccountController.php:161
-#: src/API/Site/Controllers/Google/AccountController.php:158
-#: src/API/Site/Controllers/Jetpack/AccountController.php:178
-#: src/API/Site/Controllers/YouTube/AccountController.php:133
+#: src/API/Site/Controllers/Google/AccountController.php:160
+#: src/API/Site/Controllers/Jetpack/AccountController.php:183
+#: src/API/Site/Controllers/YouTube/AccountController.php:135
 msgid "Successfully disconnected."
 msgstr "Successfully disconnected."
 
@@ -2254,7 +2309,7 @@ msgid "Minimum price eligible for free shipping."
 msgstr "Minimum price eligible for free shipping."
 
 #. translators: 1: is a string representing an unknown step name
-#: src/MerchantCenter/AccountService.php:366
+#: src/MerchantCenter/AccountService.php:368
 msgid "Unknown merchant account creation step %1$s"
 msgstr "Unknown merchant account creation step %1$s"
 
@@ -2271,7 +2326,7 @@ msgid "Attempting invalid claim overwrite."
 msgstr "Attempting invalid claim overwrite."
 
 #: src/API/Site/Controllers/BatchSchemaTrait.php:33
-#: src/API/Site/Controllers/MerchantCenter/MarketsController.php:433
+#: src/API/Site/Controllers/MerchantCenter/MarketsController.php:468
 #: src/API/Site/Controllers/MerchantCenter/ShippingRateSuggestionsController.php:64
 #: src/API/Site/Controllers/MerchantCenter/TargetAudienceController.php:333
 msgid "Array of country codes in ISO 3166-1 alpha-2 format."
@@ -2281,7 +2336,7 @@ msgstr "Array of country codes in ISO 3166-1 alpha-2 format."
 msgid "Token to retrieve the next page."
 msgstr "Token to retrieve the next page."
 
-#: src/API/Site/Controllers/Ads/CampaignController.php:398
+#: src/API/Site/Controllers/Ads/CampaignController.php:399
 #: src/API/Site/Controllers/BaseReportsController.php:79
 #: src/API/Site/Controllers/MerchantCenter/IssuesController.php:208
 #: src/API/Site/Controllers/MerchantCenter/ProductFeedController.php:169
@@ -2365,40 +2420,40 @@ msgstr "Invalid response when retrieving status"
 msgid "Unable to connect Google account"
 msgstr "Unable to connect Google account"
 
-#: src/API/Google/AdsCampaign.php:934
+#: src/API/Google/AdsCampaign.php:951
 msgid "Invalid campaign ID"
 msgstr "Invalid campaign ID"
 
 #. translators: %s Error message
-#: src/API/Google/AdsCampaign.php:553
+#: src/API/Google/AdsCampaign.php:569
 msgid "Error deleting campaign: %s"
 msgstr "Error deleting campaign: %s"
 
-#: src/API/Google/AdsCampaign.php:556
+#: src/API/Google/AdsCampaign.php:572
 msgid "This campaign has already been deleted"
 msgstr "This campaign has already been deleted"
 
 #. translators: %s Error message
-#: src/API/Google/AdsCampaign.php:447
+#: src/API/Google/AdsCampaign.php:463
 msgid "Error editing campaign: %s"
 msgstr "Error editing campaign: %s"
 
 #. translators: %s Error message
-#: src/API/Google/AdsCampaign.php:279
+#: src/API/Google/AdsCampaign.php:291
 msgid "Error retrieving campaign: %s"
 msgstr "Error retrieving campaign: %s"
 
 #. translators: %s Error message
-#: src/API/Google/AdsCampaign.php:383
+#: src/API/Google/AdsCampaign.php:399
 msgid "Error creating campaign: %s"
 msgstr "Error creating campaign: %s"
 
-#: src/API/Google/AdsCampaign.php:386
+#: src/API/Google/AdsCampaign.php:402
 msgid "A campaign with this name already exists"
 msgstr "A campaign with this name already exists"
 
 #. translators: %s Error message
-#: src/API/Google/AdsCampaign.php:187
+#: src/API/Google/AdsCampaign.php:188 src/API/Google/AdsCampaign.php:199
 msgid "Error retrieving campaigns: %s"
 msgstr "Error retrieving campaigns: %s"
 
@@ -2452,7 +2507,7 @@ msgid "Invalid response when creating account"
 msgstr "Invalid response when creating account"
 
 #: src/API/Google/Middleware.php:99 src/API/Google/SiteVerification.php:60
-#: src/MerchantCenter/AccountService.php:452
+#: src/MerchantCenter/AccountService.php:454
 msgid "Invalid site URL."
 msgstr "Invalid site URL."
 

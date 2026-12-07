@@ -29,7 +29,7 @@ class LoadSourceTypes
         $source->objectType('GoogleMapsField', [Type\GoogleMapsFieldType::class, 'config']);
         $source->objectType('FileField', [Type\FileFieldType::class, 'config']);
 
-        foreach (['attachment', 'user'] as $type) {
+        foreach (['attachment', 'user', 'menu_item'] as $type) {
             static::configFields($source, $type, $type, '');
         }
 
@@ -72,7 +72,7 @@ class LoadSourceTypes
             fn() => Type\FieldsType::config(
                 $source,
                 $source->getType($type),
-                AcfHelper::fields(...array_merge($args, [['clone', 'flexible_content']])),
+                AcfHelper::fields(...[...$args, ['clone', 'flexible_content']]),
             ),
         );
     }

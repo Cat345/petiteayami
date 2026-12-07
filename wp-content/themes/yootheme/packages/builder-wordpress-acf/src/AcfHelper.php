@@ -87,6 +87,7 @@ class AcfHelper
                     ($type === 'attachment' &&
                         $rule['param'] === 'attachment' &&
                         $rule['operator'] === '==') ||
+                    ($type === 'menu_item' && $rule['param'] === 'nav_menu_item') ||
                     ($type === 'option' &&
                         $rule['param'] === 'options_page' &&
                         $rule['operator'] === '==')

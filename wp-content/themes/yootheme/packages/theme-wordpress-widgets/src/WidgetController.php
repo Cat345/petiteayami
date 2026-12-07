@@ -13,7 +13,11 @@ class WidgetController
         Response $response,
         Builder $builder
     ): Response {
-        $widget = static::getInstance($request->getQueryParam('id'));
+        $id = $request->getQueryParam('id');
+
+        $request->abortIf(!$id, 400);
+
+        $widget = static::getInstance($id);
         $widget['content'] = $builder->load($widget['content'] ?? '');
 
         return $response->withJson($widget);

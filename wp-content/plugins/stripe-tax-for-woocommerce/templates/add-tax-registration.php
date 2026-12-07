@@ -25,9 +25,7 @@ $stripe_tax_for_woocommerce_tax_registration_selected_us_state = 'AL';
 $stripe_tax_for_woocommerce_tax_registrations = new TaxRegistrations( $stripe_tax_for_woocommerce_key );
 $tax_registrations                            = $stripe_tax_for_woocommerce_tax_registrations->get_registrations();
 
-$stripe_tax_for_woocommerce_tax_maybe_hide_us_state            = '';
-$stripe_tax_for_woocommerce_tax_maybe_hide_lease_and_amusement = '';
-$stripe_tax_for_woocommerce_tax_maybe_hide_communications      = '';
+$stripe_tax_for_woocommerce_tax_maybe_hide_us_state = '';
 
 // @phpstan-ignore-next-line notIdentical.alwaysFalse
 if ( 'US' !== $stripe_tax_for_woocommerce_tax_registration_selected_country ) {
@@ -43,14 +41,6 @@ $stripe_tax_for_woocommerce_tax_maybe_hide_ca = '';
 // @phpstan-ignore-next-line notIdentical.alwaysFalse
 if ( 'CA' !== $stripe_tax_for_woocommerce_tax_registration_selected_country ) {
 	$stripe_tax_for_woocommerce_tax_maybe_hide_ca = 'stripe_tax_for_woocommerce_hidden';
-}
-
-if ( ! in_array( $stripe_tax_for_woocommerce_tax_registration_selected_us_state, StripeTaxPluginHelper::get_tax_registration_lease_and_amusement_tax_us_states(), true ) ) {
-	$stripe_tax_for_woocommerce_tax_maybe_hide_lease_and_amusement = 'stripe_tax_for_woocommerce_hidden';
-}
-
-if ( ! in_array( $stripe_tax_for_woocommerce_tax_registration_selected_us_state, StripeTaxPluginHelper::get_tax_registration_local_communications_tax_us_states(), true ) ) {
-	$stripe_tax_for_woocommerce_tax_maybe_hide_communications = 'stripe_tax_for_woocommerce_hidden';
 }
 
 $stripe_tax_for_woocommerce_allowed_countries = StripeTaxPluginHelper::get_allowed_tax_registration_countries();
@@ -100,41 +90,6 @@ if ( in_array( 'QC', $locks[ StripeTaxPluginHelper::LOCK_CA_PROVINCES ], true ) 
 	$disable_qc = 'disabled="disabled" checked="checked"';
 }
 
-$disable_local_communications = '';
-if ( in_array( $stripe_tax_for_woocommerce_tax_registration_selected_us_state, $locks[ StripeTaxPluginHelper::LOCK_LOCAL_COMMUNICATIONS ], true ) ) {
-	$disable_local_communications = 'disabled="disabled" checked="checked"';
-}
-
-$disable_chicago_lease = '';
-if ( in_array( $stripe_tax_for_woocommerce_tax_registration_selected_us_state, $locks[ StripeTaxPluginHelper::LOCK_CHICAGO_LEASE ], true ) ) {
-	$disable_chicago_lease = 'disabled="disabled" checked="checked"';
-}
-
-$disable_chicago_amusement = '';
-if ( in_array( $stripe_tax_for_woocommerce_tax_registration_selected_us_state, $locks[ StripeTaxPluginHelper::LOCK_CHICAGO_AMUSEMENT ], true ) ) {
-	$disable_chicago_amusement = 'disabled="disabled" checked="checked"';
-}
-
-$disable_bloomington = '';
-if ( in_array( $stripe_tax_for_woocommerce_tax_registration_selected_us_state, $locks[ StripeTaxPluginHelper::LOCK_BLOOMINGTON ], true ) ) {
-	$disable_bloomington = 'disabled="disabled" checked="checked"';
-}
-
-$disable_east_dundee = '';
-if ( in_array( $stripe_tax_for_woocommerce_tax_registration_selected_us_state, $locks[ StripeTaxPluginHelper::LOCK_EAST_DUNDEE ], true ) ) {
-	$disable_east_dundee = 'disabled="disabled" checked="checked"';
-}
-
-$disable_evanston = '';
-if ( in_array( $stripe_tax_for_woocommerce_tax_registration_selected_us_state, $locks[ StripeTaxPluginHelper::LOCK_EVANSTON ], true ) ) {
-	$disable_evanston = 'disabled="disabled" checked="checked"';
-}
-
-$disable_schiller_park = '';
-if ( in_array( $stripe_tax_for_woocommerce_tax_registration_selected_us_state, $locks[ StripeTaxPluginHelper::LOCK_SCHILLER_PARK ], true ) ) {
-	$disable_schiller_park = 'disabled="disabled" checked="checked"';
-}
-
 $html_list = StripeTaxPluginHelper::get_admin_allowed_html();
 
 ?>
@@ -174,15 +129,37 @@ echo wp_kses( $add_tax_registration_error, $html_list );
 				for="stripe_tax_for_woocommerce_id_tax_registration_us_state"><?php echo esc_html( __( 'State', 'stripe-tax-for-woocommerce' ) ); ?></label>
 			</th>
 			<td class="forminp forminp-select">
-				<?php
-				Options::stripe_tax_for_woocommerce_output_rendered_select(
-					StripeTaxPluginHelper::get_allowed_tax_registration_us_states(),
-					'stripe_tax_for_woocommerce_tax_registration_us_state',
-					$stripe_tax_for_woocommerce_tax_registration_selected_us_state,
-					'stripe_tax_for_woocommerce_id_tax_registration_us_state',
-					'stripe_tax_for_woocommerce_tax_registration_us_state'
-				);
-				?>
+				<select autocomplete="off" multiple="multiple"
+					name="stripe_tax_for_woocommerce_tax_registration_us_state[]"
+					id="stripe_tax_for_woocommerce_id_tax_registration_us_state"
+					class="wc-enhanced-select stripe_tax_for_woocommerce_tax_registration_us_state"
+					style="width: 400px;"
+					data-placeholder="<?php echo esc_attr( __( 'Select states', 'stripe-tax-for-woocommerce' ) ); ?>">
+					<?php
+					$stripe_tax_for_woocommerce_no_sales_tax_us_states = StripeTaxPluginHelper::get_tax_registration_no_sales_tax_us_states();
+					foreach ( $stripe_tax_for_woocommerce_allowed_us_states as $stripe_tax_for_woocommerce_us_state_code => $stripe_tax_for_woocommerce_us_state_name ) {
+						$stripe_tax_for_woocommerce_us_state_registered = in_array( $stripe_tax_for_woocommerce_us_state_code, $locks[ StripeTaxPluginHelper::LOCK_US_STATES ], true );
+						$stripe_tax_for_woocommerce_us_state_no_tax     = in_array( $stripe_tax_for_woocommerce_us_state_code, $stripe_tax_for_woocommerce_no_sales_tax_us_states, true );
+						$stripe_tax_for_woocommerce_us_state_label      = $stripe_tax_for_woocommerce_us_state_name;
+						if ( $stripe_tax_for_woocommerce_us_state_registered ) {
+							$stripe_tax_for_woocommerce_us_state_label .= ' ' . __( '(already registered)', 'stripe-tax-for-woocommerce' );
+						} elseif ( $stripe_tax_for_woocommerce_us_state_no_tax ) {
+							$stripe_tax_for_woocommerce_us_state_label .= ' ' . __( '(no sales tax)', 'stripe-tax-for-woocommerce' );
+						}
+						?>
+						<option value="<?php echo esc_attr( $stripe_tax_for_woocommerce_us_state_code ); ?>"
+							data-state-name="<?php echo esc_attr( $stripe_tax_for_woocommerce_us_state_name ); ?>"
+							data-skip-bulk="<?php echo ( $stripe_tax_for_woocommerce_us_state_registered || $stripe_tax_for_woocommerce_us_state_no_tax ) ? '1' : '0'; ?>"
+							<?php disabled( $stripe_tax_for_woocommerce_us_state_registered || $stripe_tax_for_woocommerce_us_state_no_tax ); ?>><?php echo esc_html( $stripe_tax_for_woocommerce_us_state_label ); ?></option>
+						<?php
+					}
+					?>
+				</select>
+				<p>
+					<button type="button" class="button stripe_tax_for_woocommerce_tax_registration_us_state_select_all"><?php echo esc_html( __( 'Select all', 'stripe-tax-for-woocommerce' ) ); ?></button>
+					<button type="button" class="button stripe_tax_for_woocommerce_tax_registration_us_state_clear"><?php echo esc_html( __( 'Clear', 'stripe-tax-for-woocommerce' ) ); ?></button>
+				</p>
+				<p class="description"><?php echo esc_html( __( '"Select all" skips states that are already registered or have no sales tax.', 'stripe-tax-for-woocommerce' ) ); ?></p>
 			</td>
 		</tr>
 		<tr class="stripe_tax_for_woocommerce_tax_registration_row stripe_tax_for_woocommerce_tax_registration_row_eu <?php echo esc_attr( $stripe_tax_for_woocommerce_tax_maybe_hide_eu ); ?>">
@@ -314,125 +291,7 @@ echo wp_kses( $add_tax_registration_error, $html_list );
 		</tr>
 
 
-		<tr class="stripe_tax_for_woocommerce_tax_registration_row stripe_tax_for_woocommerce_tax_registration_row_lease_and_amusement <?php echo esc_attr( $stripe_tax_for_woocommerce_tax_maybe_hide_lease_and_amusement ); ?>">
-			<th scope="row" class="titledesc"><label
-				for=""><?php echo wp_kses( __( 'Lease Taxes', 'stripe-tax-for-woocommerce' ), $html_list ); ?></label>
-			</th>
-			<td class="forminp forminp-checkbox">
-				<fieldset>
-					<legend class="screen-reader-text">
-						<span><?php echo wp_kses( __( 'Lease Taxes', 'stripe-tax-for-woocommerce' ), $html_list ); ?></span>
-					</legend>
-					<label for="stripe_tax_for_woocommerce_id_tax_registration_type_us_state_lease_tax">
-						<input autocomplete="off"
-							name="stripe_tax_for_woocommerce_tax_registration_type_us_state_lease_tax"
-							id="stripe_tax_for_woocommerce_id_tax_registration_type_us_state_lease_tax"
-							type="checkbox"
-							class="stripe_tax_for_woocommerce_tax_registration_input_type"
-							value="1"<?php echo esc_attr( $disable_chicago_lease ); ?>>
-						<?php echo wp_kses( __( 'Chicago Lease Tax', 'stripe-tax-for-woocommerce' ), $html_list ); ?>
-					</label>
-					<p class="description"><?php echo wp_kses( __( 'Personal Property Lease Transaction Tax - common for businesses selling $100,000 or over of software as a service or other leased products into Chicago.', 'stripe-tax-for-woocommerce' ), $html_list ); ?></p>
-				</fieldset>
-			</td>
-		</tr>
-
-		<tr class="stripe_tax_for_woocommerce_tax_registration_row stripe_tax_for_woocommerce_tax_registration_row_lease_and_amusement <?php echo esc_attr( $stripe_tax_for_woocommerce_tax_maybe_hide_lease_and_amusement ); ?>">
-			<th scope="row" class="titledesc"><label
-				for=""><?php echo wp_kses( __( 'Amusement Taxes', 'stripe-tax-for-woocommerce' ), $html_list ); ?></label>
-			</th>
-			<td class="forminp forminp-checkbox">
-				<fieldset>
-					<legend class="screen-reader-text">
-						<span><?php echo wp_kses( __( 'Select if you have any other Canada registrations:', 'stripe-tax-for-woocommerce' ), $html_list ); ?></span>
-					</legend>
-					<label for="stripe_tax_for_woocommerce_id_tax_registration_type_us_state_chicago">
-						<input autocomplete="off"
-							name="stripe_tax_for_woocommerce_tax_registration_type_us_state_chicago"
-							id="stripe_tax_for_woocommerce_id_tax_registration_type_us_state_chicago" type="checkbox"
-							class="stripe_tax_for_woocommerce_tax_registration_input_type"
-							value="1" <?php echo esc_attr( $disable_chicago_amusement ); ?>>
-						<?php echo wp_kses( __( 'Chicago Amusement Tax', 'stripe-tax-for-woocommerce' ), $html_list ); ?>
-					</label>
-					<p class="description"><?php echo wp_kses( __( 'Common for businesses selling $100,000 or more of digital entertainment into Chicago, including selling video or audio streaming and online gaming.', 'stripe-tax-for-woocommerce' ), $html_list ); ?></p>
-					<label for="stripe_tax_for_woocommerce_id_tax_registration_type_us_state_bloomington">
-						<input autocomplete="off"
-							name="stripe_tax_for_woocommerce_tax_registration_type_us_state_bloomington"
-							id="stripe_tax_for_woocommerce_id_tax_registration_type_us_state_bloomington"
-							type="checkbox"
-							class="stripe_tax_for_woocommerce_tax_registration_input_type"
-							value="1" <?php echo esc_attr( $disable_bloomington ); ?>>
-						<?php echo wp_kses( __( 'Bloomington Amusement Tax', 'stripe-tax-for-woocommerce' ), $html_list ); ?>
-					</label>
-					<p class="description"><?php echo wp_kses( __( 'Common for businesses selling video or audio streaming on a pay-per-use, rental, or subscription basis to customers in Bloomington.', 'stripe-tax-for-woocommerce' ), $html_list ); ?></p>
-					<label for="stripe_tax_for_woocommerce_id_tax_registration_type_us_state_east_dundee">
-						<input autocomplete="off"
-							name="stripe_tax_for_woocommerce_tax_registration_type_us_state_east_dundee"
-							id="stripe_tax_for_woocommerce_id_tax_registration_type_us_state_east_dundee"
-							type="checkbox"
-							class="stripe_tax_for_woocommerce_tax_registration_input_type"
-							value="1" <?php echo esc_attr( $disable_east_dundee ); ?>>
-						<?php echo wp_kses( __( 'East Dundee Amusement Tax', 'stripe-tax-for-woocommerce' ), $html_list ); ?>
-					</label>
-					<p class="description"><?php echo wp_kses( __( 'Common for businesses selling video or audio streaming, or remotely-accessed online games on a pay-per-use, rental, or subscription basis to customers in East Dundee.', 'stripe-tax-for-woocommerce' ), $html_list ); ?></p>
-					<label for="stripe_tax_for_woocommerce_id_tax_registration_type_us_state_evanston">
-						<input autocomplete="off"
-							name="stripe_tax_for_woocommerce_tax_registration_type_us_state_evanston"
-							id="stripe_tax_for_woocommerce_id_tax_registration_type_us_state_evanston"
-							type="checkbox"
-							class="stripe_tax_for_woocommerce_tax_registration_input_type"
-							value="1" <?php echo esc_attr( $disable_evanston ); ?>>
-						<?php echo wp_kses( __( 'Evanston Amusement Tax', 'stripe-tax-for-woocommerce' ), $html_list ); ?>
-					</label>
-					<p class="description"><?php echo wp_kses( __( 'Common for businesses selling video or audio streaming, or remotely-accessed online games on a pay-per-use, rental, or subscription basis to customers in Evanston.', 'stripe-tax-for-woocommerce' ), $html_list ); ?></p>
-					<label for="stripe_tax_for_woocommerce_id_tax_registration_type_us_state_schiller_park">
-						<input autocomplete="off"
-							name="stripe_tax_for_woocommerce_tax_registration_type_us_state_schiller_park"
-							id="stripe_tax_for_woocommerce_id_tax_registration_type_us_state_schiller_park"
-							type="checkbox" class="stripe_tax_for_woocommerce_tax_registration_input_type"
-							value="1" <?php echo esc_attr( $disable_schiller_park ); ?>>
-						<?php echo esc_html( __( 'Schiller Park Streaming Services Surcharge', 'stripe-tax-for-woocommerce' ) ); ?>
-					</label>
-					<p class="description"><?php echo esc_html( __( 'Streaming Services Surcharge - common for businesses selling video or audio streaming, or remotely-accessed online games on a pay-per-use, rental, or subscription basis that are delivered to customers in Schiller Park.', 'stripe-tax-for-woocommerce' ) ); ?></p>
-				</fieldset>
-			</td>
-		</tr>
-
-
-		<tr class="stripe_tax_for_woocommerce_tax_registration_row stripe_tax_for_woocommerce_tax_registration_row_communications <?php echo esc_attr( $stripe_tax_for_woocommerce_tax_maybe_hide_communications ); ?>">
-			<th scope="row" class="titledesc"><label
-				for=""><?php echo esc_html( __( 'Select any other registrations applicable to you:', 'stripe-tax-for-woocommerce' ) ); ?></label>
-			</th>
-			<td class="forminp forminp-checkbox">
-				<fieldset>
-					<legend class="screen-reader-text">
-						<span><?php echo esc_html( __( 'Select any other registrations applicable to you:', 'stripe-tax-for-woocommerce' ) ); ?></span>
-					</legend>
-					<label for="stripe_tax_for_woocommerce_id_tax_registration_type_us_state_communications">
-						<input autocomplete="off"
-							name="stripe_tax_for_woocommerce_tax_registration_type_us_state_communications"
-							id="stripe_tax_for_woocommerce_id_tax_registration_type_us_state_communications"
-							type="checkbox" class="stripe_tax_for_woocommerce_tax_registration_input_type"
-							value="1" <?php echo esc_attr( $disable_local_communications ); ?>>
-						<span class="tax_registrations_localize_local_communications">
-							<?php
-							// Translators: %s.
-							printf( esc_html( __( '%s State and Local Communications Tax', 'stripe-tax-for-woocommerce' ) ), esc_html( $stripe_tax_for_woocommerce_allowed_us_states[ $stripe_tax_for_woocommerce_tax_registration_selected_us_state ] ) );
-							?>
-						</span>
-					</label>
-					<p class="tax_registrations_localize_local_communications_description description">
-						<?php
-						// Translators: %s.
-						printf( esc_html( __( 'Common for businesses selling video or audio streaming to customers in %s. This includes the Communications Services Tax, Communications Services Gross Receipts Tax and Local Communications Services Tax.', 'stripe-tax-for-woocommerce' ) ), esc_html( $stripe_tax_for_woocommerce_allowed_us_states[ $stripe_tax_for_woocommerce_tax_registration_selected_us_state ] ) );
-						?>
-					</p>
-				</fieldset>
-			</td>
-		</tr>
-
-
-		<tr class="stripe_tax_for_woocommerce_tax_registration_row stripe_tax_for_woocommerce_tax_registration_row_no_sales_tax_us_states <?php echo esc_attr( $stripe_tax_for_woocommerce_tax_maybe_hide_communications ); ?>">
+		<tr class="stripe_tax_for_woocommerce_tax_registration_row stripe_tax_for_woocommerce_tax_registration_row_no_sales_tax_us_states stripe_tax_for_woocommerce_hidden">
 			<th scope="row" class="titledesc">
 			</th>
 			<td class="forminp">

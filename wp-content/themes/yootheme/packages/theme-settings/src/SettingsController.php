@@ -13,8 +13,7 @@ class SettingsController
         Response $response,
         Updater $updater,
         Application $app
-    ): Response
-    {
+    ): Response {
         $config = $request->getParam('config');
         $config = $updater->update($config, ['app' => $app, 'config' => $config]);
 

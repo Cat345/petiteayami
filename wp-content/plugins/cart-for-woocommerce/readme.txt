@@ -4,7 +4,7 @@ Tags: WooCommerce Cart, Side Cart, Modern Cart, Floating Cart, WooCommerce Check
 Requires at least: 5.0
 Tested up to: 7.1
 Requires PHP: 7.0
-Stable tag: 1.9.1.3
+Stable tag: 1.9.1.4
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -218,6 +218,11 @@ You can display coupon codes on the FunnelKit side cart or even auto-apply the c
 
 == Change log ==
 
+
+= 1.9.1.4 =
+* Security: Hardened the plugin security, thanks to Patchstack. (#1375)
+* Improved: A subscription plan picked in the slide cart must be one Sublium offers for that product. (#1373)
+* Fixed: Slide cart quantity updates now round to whole numbers for free gift products. (#1377)
 
 = 1.9.1.3 =
 * Added: Filters `fkcart_product_needs_options` and `fkcart_quick_view_product_id`, letting another plugin mark a non-variable product as needing options so the side cart offers "Select options" and opens the quick view for it. (#1312)

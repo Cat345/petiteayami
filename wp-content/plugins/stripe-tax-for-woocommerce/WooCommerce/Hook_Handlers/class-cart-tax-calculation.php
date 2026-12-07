@@ -15,6 +15,7 @@ use Stripe\StripeTaxForWooCommerce\WordPress\Options;
 use Stripe\StripeTaxForWooCommerce\Stripe\Tax_Calculation\Data;
 use Stripe\StripeTaxForWooCommerce\Stripe\Tax_Calculation\Cart_Controller;
 use Stripe\StripeTaxForWooCommerce\SDK\lib\Exception\InvalidRequestException;
+use Stripe\StripeTaxForWooCommerce\WooCommerce\StripeTaxTaxRateMemRepo;
 
 use WC_Cart;
 
@@ -81,7 +82,12 @@ abstract class Cart_Tax_Calculation extends Hook_Handlers {
 		$tax_totals        = $cart->get_tax_totals();
 		$cached_tax_totals = array();
 		foreach ( $tax_totals as $code => $tax ) {
+			$tax_rate_id = isset( $tax->tax_rate_id ) ? (int) $tax->tax_rate_id : 0;
+			$tax_rate    = $tax_rate_id ? StripeTaxTaxRateMemRepo::read( $tax_rate_id ) : null;
+
 			$cached_tax_totals[ $code ] = array(
+				'tax_rate_id'      => $tax_rate_id,
+				'tax_rate'         => $tax_rate ? $tax_rate->getArrayCopy() : null,
 				'label'            => $tax->label,
 				'amount'           => $tax->amount,
 				'formatted_amount' => $tax->formatted_amount,

@@ -44,6 +44,10 @@ class ImageController
 
         $cache = Path::join($this->cache, $file);
 
+        if (!Path::isBasePath($this->cache, $cache)) {
+            throw new Exception(400, 'Invalid image cache path');
+        }
+
         if (($params['cache'] ?? '') === 'false') {
             $this->cache = null;
         }

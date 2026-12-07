@@ -30,9 +30,19 @@ abstract class StripeClientFactory {
 	 */
 	public static function get_stripe_client() {
 		if ( ! static::$stripe_client ) {
-			$api_key = Options::get_current_mode_key();
+			$api_key  = Options::get_current_mode_key();
+			$api_base = getenv( 'STRIPE_API_BASE' );
 
-			static::$stripe_client = new StripeClient( $api_key );
+			if ( is_string( $api_base ) && '' !== trim( $api_base ) ) {
+				static::$stripe_client = new StripeClient(
+					array(
+						'api_key'  => $api_key,
+						'api_base' => trim( $api_base ),
+					)
+				);
+			} else {
+				static::$stripe_client = new StripeClient( $api_key );
+			}
 		}
 
 		return static::$stripe_client;

@@ -165,7 +165,7 @@ class StyleFontLoader
     public function parse(string $source): array
     {
         return preg_match(
-            '/@import\s+url\((https?:\/\/fonts\.googleapis\.com[^)]+)\)\s*;?/i',
+            '/@import\s+url\((https?:\/\/fonts\.googleapis\.com\/[^)]+)\)\s*;?/i',
             $source,
             $matches,
         )

@@ -82,6 +82,26 @@ if ( ! class_exists( 'WooFunnels_License_Controller' ) ) {
 				$parse_data['plugins'][ $hash ] = $plugins_to_send[ $hash ] = $data;
 			}
 
+			/**
+			 * Usage-reporting consent, carried on the licence call.
+			 *
+			 * A site that turns usage reporting off stops sending usage payloads --
+			 * that is the point of the toggle -- so the only channel still reaching
+			 * us from it is this one. Without these two fields such a site is
+			 * indistinguishable from one that silently broke, and we would keep
+			 * chasing a data gap that is actually a choice.
+			 *
+			 * Read together:
+			 *   optin=yes                 -- reporting, as shipped
+			 *   optin=no, optout_at set    -- the site turned it off, and when
+			 *   optin=no, optout_at empty  -- the migration has not run here yet
+			 *   neither field present      -- Pro too old to carry them
+			 */
+			if ( class_exists( 'WooFunnels_OptIn_Manager' ) ) {
+				$parse_data['usage_optin'] = ( 'yes' === WooFunnels_OptIn_Manager::get_optIn_state() ) ? 'yes' : 'no';
+			}
+			$parse_data['usage_optout_at'] = (string) get_option( 'wffn_usage_optout_at', '' );
+
 			$request = 'status_request_all';
 
 			$output = self::build_output( self::http()->post( self::get_software_endpoint( $request ), array_merge( [ 'body' => $parse_data ], self::$request_args ) ) );

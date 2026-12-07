@@ -2,9 +2,9 @@
 Contributors: amans2k, teamfunnelkit
 Tags: stripe, apple pay, google pay, WooCommerce Stripe
 Requires at least: 5.4.0
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.0
-Stable tag: 1.17.0
+Stable tag: 1.17.0.1
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -285,20 +285,23 @@ Yes, visit our complete documentation on [Stripe Payment Gateway for WooCommerce
 
 == Change log ==
 
+= 1.17.0.1 =
+* Improved: Credit Card: Improved handling of Webhook processing for successful 3DS payments for a few cases. (#1552)
+
 = 1.17.0 =
-* Added: Express Checkout: New style settings for button shape and height to make it look similar to other 3rd-party buttons. (#1533)
-* Improved: Wallets: Added a helper message while selecting the wallets as a gateway to pay using their respective button. (#1515)
-* Improved: Hardened code on how order notes are updated and displayed. (#1557)
+* Added: Express Checkout: New style settings for buttons shape and height to make it look similar to other 3rd party buttons. (#1533)
+* Improved: Wallets: Added helper message while selecting the wallets as gateway to pay using their respective button. (#1515)
+* Improved: Hardened: Order notes update on payment failures. (#1557)
 * Fixed: Express Checkout: The wallet's billing email is now kept on cart and side cart orders even when a checkout field editor has turned off the Billing Email field. (#1554)
-* Fixed: Payment Methods: A card already saved on the account is now recognised automatically at checkout, so it stays listed once and keeps its latest expiry. (#1522)
-* Fixed: Express Checkout: Wallet requests from cached pages and long-open tabs are now handled for expired nonce. (#1539)
+* Fixed: Payment Methods: A card already saved on the account is now recognized automatically at checkout, so it stays listed once and keeps its latest expiry. (#1522)
+* Fixed: Express Checkout: Wallet requests from cached pages and long-open tabs now handled for expired nonce. (#1539)
 
 
 = 1.16.0.1 =
 * Improved: Klarna: WooCommerce Subscriptions support, covering trials, renewals and upsells. (#1505)
 * Improved: Klarna: Puerto Rico now offered on US-based Stripe accounts. (#1505)
 * Improved: Express Checkout: Compatibility with WooCommerce Fraud Protection. (#1518)
-* Improved: Checkout: Card auto-retry logic improved to handle idempotency_key errors. (#1487)
+* Improved: Checkout: Card auto retry logic improved to handle idempotency_key errors. (#1487)
 * Improved: SEPA: Compatibility with WooCommerce subscription change payment method updated. (#1513)
 * Improved: Checkout: Better handling for delay webhook process in case of 3ds cards. (#1528)
 * Fixed: Refunds: Refunds over-reported when several partial refunds exist. (#1509)

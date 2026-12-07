@@ -1545,13 +1545,14 @@ if ( ! class_exists( 'WFOCU_Offers' ) ) {
 			}
 
 			if ( absint( $upsell_id ) > 0 ) {
-				if ( is_array( $steps_data ) && count( $steps_data ) > 0 ) {
-					array_push( $steps_data, $new_step );
-				} else {
-					$steps_data   = array();
-					$steps_data[] = $new_step;
-				}
-				update_post_meta( $upsell_id, '_funnel_steps', $steps_data );
+				$steps_data = WFOCU_Common::change_funnel_steps(
+					$upsell_id,
+					static function ( $steps ) use ( $new_step ) {
+						$steps[] = $new_step;
+
+						return $steps;
+					}
+				);
 				$new_funnel_upsell_downsells = WFOCU_Core()->funnels->prepare_upsell_downsells( $steps_data );
 				update_post_meta( $upsell_id, '_funnel_upsell_downsell', $new_funnel_upsell_downsells );
 			}

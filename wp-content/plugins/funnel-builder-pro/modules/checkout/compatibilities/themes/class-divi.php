@@ -232,7 +232,12 @@ if ( ! class_exists( 'WFACP_Compatibility_With_Divi' ) ) {
 		 * @return array Filtered assets list.
 		 */
 		public function remove_divi_woocommerce_css( $assets_list ) {
-			if ( ! WFACP_Common::get_id() ) {
+			/*
+			 * Not WFACP_Common::get_id(): it falls back to the WC session, which keeps the checkout id after the
+			 * shopper leaves the checkout, and Divi caches the stripped list for every visitor of that page.
+			 * Divi 5 builds the list on wp:999, after checkout detection on wp:5 (template loader and embed forms).
+			 */
+			if ( ! WFACP_Template_loader::$is_checkout && 0 === did_action( 'wfacp_after_checkout_page_found' ) ) {
 				return $assets_list;
 			}
 

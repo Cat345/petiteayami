@@ -134,9 +134,15 @@ class MatchTemplate
     protected function getSingleTermsFn(WP_Post $post): Closure
     {
         $postTaxonomies = get_object_taxonomies($post);
-        $postTermIds = array_column(wp_get_object_terms($post->ID, $postTaxonomies), 'term_id');
+        $postTermIds = null;
 
-        return function ($tmplTermIds, $query) use ($postTermIds, $postTaxonomies): bool {
+        return function ($tmplTermIds, $query) use ($post, &$postTermIds, $postTaxonomies): bool {
+            // Only query the post's terms once a template actually checks them
+            $postTermIds ??= array_column(
+                wp_get_object_terms($post->ID, $postTaxonomies),
+                'term_id',
+            );
+
             $includeChildren = array_any(
                 $postTaxonomies,
                 fn($taxonomy) => $query["{$taxonomy}_include_children"] ?? false,

@@ -436,45 +436,4 @@ class klarna extends LocalGateway {
 
 		return $countryCodes;
 	}
-
-	/**
-	 * @param \stdclass $intent
-	 * @param \WC_Order $order
-	 *
-	 * @return void
-	 */
-	public function handle_webhook_intent_succeeded( $intent, $order ) {
-
-		if ( false === wc_string_to_bool( $this->enabled ) ) {
-			return;
-		}
-
-		if ( ! $order instanceof \WC_Order || $order->get_payment_method() !== $this->id || $order->is_paid() || ! is_null( $order->get_date_paid() ) || $order->has_status( 'wfocu-pri-order' ) ) {
-			return;
-		}
-
-		$save_intent = $this->get_intent_from_order( $order );
-		if ( empty( $save_intent ) ) {
-			Helper::log( 'Could not find intent in the order handle_webhook_intent_succeeded ' . $order->get_id() );
-
-			return;
-		}
-
-		if ( class_exists( '\WFOCU_Core' ) ) {
-			Helper::log( $order->get_id() . ' :: Saving meta data during webhook to later process this order' );
-
-			$order->update_meta_data( '_fkwcs_webhook_paid', 'yes' );
-			$order->save_meta_data();
-		} else {
-
-			try {
-				Helper::log( $order->get_id() . ' :: Processing order during webhook' );
-
-				$this->handle_intent_success( $intent, $order );
-
-			} catch ( \Exception $e ) {
-
-			}
-		}
-	}
 }

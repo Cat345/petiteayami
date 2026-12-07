@@ -171,7 +171,7 @@ class Element implements HtmlElement
      */
     public function append(...$children)
     {
-        return $this->withChildren(array_merge($this->children, $children));
+        return $this->withChildren([...$this->children, ...$children]);
     }
 
     /**
@@ -179,7 +179,7 @@ class Element implements HtmlElement
      */
     public function prepend(...$children)
     {
-        return $this->withChildren(array_merge($children, $this->children));
+        return $this->withChildren([...$children, ...$this->children]);
     }
 
     /**

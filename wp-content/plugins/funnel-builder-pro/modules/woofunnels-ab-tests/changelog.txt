@@ -2,6 +2,7 @@
 
 == Change log ==
 = 1.7.1 =
+* Fixed: Starting an A/B test with an invalid traffic split now says which rule failed (a variant with no traffic, or a total that is not 100%) instead of a bare "Invalid traffic".
 * Improved: Landing page revenue now reports the full checkout + bump + upsell breakdown for A/B test variants.
 * Deprecated: `bwfabt_conversion_revenue_column` filter no longer affects landing-type experiments (still active for optin-type experiments).
 

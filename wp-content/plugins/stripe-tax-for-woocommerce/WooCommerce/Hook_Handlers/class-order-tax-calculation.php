@@ -29,11 +29,14 @@ use WC_Order_Item_Fee;
  * Class for handling hooks used in order tax calculations
  */
 abstract class Order_Tax_Calculation extends Hook_Handlers {
+	const STRIPE_TAX_RATE_META_KEY = '_stripe_tax_rate';
+
 	const ACTIONS = array(
 		'checkout_create_order_line_item',
 		'checkout_create_order_fee_item',
 		'checkout_create_order_shipping_item',
 		'checkout_create_order_tax_item',
+		'before_order_item_object_save',
 		'order_before_calculate_taxes',
 		'order_after_calculate_totals',
 		'order_item_after_calculate_taxes',
@@ -180,6 +183,8 @@ abstract class Order_Tax_Calculation extends Hook_Handlers {
 			$tax_order_item->set_rate_percent( $stripe_rate['rate'] );
 		}
 
+		$tax_order_item->update_meta_data( self::STRIPE_TAX_RATE_META_KEY, 'yes' );
+
 		if ( method_exists( $tax_order_item, 'set_compound' ) ) {
 			$tax_order_item->set_compound( ! empty( $stripe_rate['compound'] ) );
 		}
@@ -269,6 +274,53 @@ abstract class Order_Tax_Calculation extends Hook_Handlers {
 	 */
 	public static function order_after_calculate_totals( $and_taxes, $order ) {
 		Order_Controller::sync_order_totals( $order );
+	}
+
+	/**
+	 * Preserve the Stripe rate when WooCommerce saves an order tax item.
+	 *
+	 * @param object $order_item Order item being saved.
+	 */
+	public static function before_order_item_object_save( $order_item ) {
+		if ( ! $order_item instanceof \WC_Order_Item_Tax ) {
+			return;
+		}
+
+		$rate_id     = $order_item->get_rate_id( 'edit' );
+		$rate_code   = $order_item->get_rate_code( 'edit' );
+		$stripe_rate = is_numeric( $rate_id ) ? StripeTaxTaxRateMemRepo::read( (int) $rate_id ) : null;
+		$stripe_rate = $stripe_rate ?? StripeTaxTaxRateMemRepo::read_by_code( $rate_code );
+
+		if ( $stripe_rate ) {
+			$order_item->set_rate_percent( (float) $stripe_rate['rate'] );
+			$order_item->update_meta_data( self::STRIPE_TAX_RATE_META_KEY, 'yes' );
+			return;
+		}
+
+		if (
+			! $order_item->get_id() ||
+			(int) $rate_id < StripeTaxTaxRateMemRepo::MIN_ID ||
+			'yes' !== $order_item->get_meta( self::STRIPE_TAX_RATE_META_KEY, true, 'edit' )
+		) {
+			return;
+		}
+
+		// get_data() contains the stored values before WooCommerce applies the pending changes.
+		$stored_rate = $order_item->get_data();
+		$stored_code = $stored_rate['rate_code'];
+
+		// Stripe virtual rate codes end in a four-decimal percentage. WooCommerce codes end in an integer priority.
+		if (
+			(int) $stored_rate['rate_id'] !== (int) $rate_id ||
+			( '' !== $rate_code && $stored_code !== $rate_code ) ||
+			0.0 !== (float) $order_item->get_rate_percent( 'edit' ) ||
+			! preg_match( '/-([0-9]+\.[0-9]{4})$/D', $stored_code, $matches )
+		) {
+			return;
+		}
+
+		$order_item->set_rate_code( $stored_code );
+		$order_item->set_rate_percent( (float) $matches[1] );
 	}
 
 	/**

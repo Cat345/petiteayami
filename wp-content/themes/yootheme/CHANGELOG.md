@@ -1,5 +1,43 @@
 # Changelog
 
+## 5.0.57 (December 7, 2026)
+
+### Fixed
+
+- Fix untranslated default unit labels in Countdown element
+- Fix Single Contact template preview ignoring the category filter when child categories are excluded (Joomla)
+- Fix clicking a service label in consent settings toggling the whole category if the service has the same name as its category
+
+## 5.0.56 (November 16, 2026)
+
+### Fixed
+
+- Fix double-escaped HTML entities in dynamic filter tags in Grid and Gallery elements
+- Fix regression preventing editing the live search template in the builder
+- Fix builder module losing its layout on Save as Copy (Joomla)
+
+## 5.0.55 (November 10, 2026)
+
+### Fixed
+
+- Fix regression preventing switching between Visual and Code editors
+
+## 5.0.54 (November 9, 2026)
+
+### Added
+
+- Add description field to menu item source (WordPress)
+- Add ACF custom fields support to menu item source (WordPress)
+
+### Fixed
+
+- Fix incorrect SVG image dimensions when a stroke-width attribute is present
+- Fix missing accessible names for desktop and mobile header navigation
+- Fix untranslated accessible name for search suggestions (Joomla)
+- Fix missing CSP nonces on style and script elements rendered by the HTML helper (Joomla)
+- Fix Swiss German frontend translations falling back to English (Joomla)
+- Fix regression loading Toolset repeatable field groups through dynamic content (WordPress)
+
 ## 5.0.53 (October 21, 2026)
 
 ### Security

@@ -79,6 +79,9 @@ class Stripe {
 		add_action( 'init', array( $this, 'maybe_schedule_webhook_health_check' ) );
 		add_action( self::WEBHOOK_HEALTH_CHECK_HOOK, array( $this, 'run_webhook_health_check' ) );
 
+		// One-time recovery of the credit card orders the removed P24 sweep left unpaid (#1552); runs after the one-click upsells sweeps at 10 and 20
+		add_action( 'fk_fb_every_4_minute', 'FKWCS\\Gateway\\Stripe\\Recover_Stuck_Orders::recover', 21 );
+
 		$this->admin();
 
 		include plugin_dir_path( FKWCS_FILE ) . '/includes/ajax.php';

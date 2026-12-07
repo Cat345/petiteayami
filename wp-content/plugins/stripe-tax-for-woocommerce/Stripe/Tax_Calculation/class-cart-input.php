@@ -208,7 +208,10 @@ class Cart_Input extends Input {
 	protected static function get_shipping_cost_amount_by_taxability( $cart, $is_taxable ) {
 		$shipping_cost_amount = 0;
 
-		$shipping_methods = $cart->calculate_shipping();
+		// Recalculating here loses the recurring cart context maintained by Subscriptions.
+		$shipping_methods = is_callable( array( $cart, 'get_shipping_methods' ) )
+			? $cart->get_shipping_methods()
+			: $cart->shipping_methods;
 
 		if ( ! $shipping_methods ) {
 			return $shipping_cost_amount;

@@ -1,15 +1,15 @@
-# Translation of Plugins - Rank Math SEO – AI SEO Tools to Dominate SEO Rankings - Stable (latest release) in German
-# This file is distributed under the same license as the Plugins - Rank Math SEO – AI SEO Tools to Dominate SEO Rankings - Stable (latest release) package.
+# Translation of Plugins - Rank Math SEO – Advanced Schema &amp; AI SEO Tools to Dominate SEO Rankings - Stable (latest release) in German
+# This file is distributed under the same license as the Plugins - Rank Math SEO – Advanced Schema &amp; AI SEO Tools to Dominate SEO Rankings - Stable (latest release) package.
 msgid ""
 msgstr ""
-"PO-Revision-Date: 2026-10-15 17:05:18+0000\n"
+"PO-Revision-Date: 2026-12-04 23:07:52+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Generator: GlotPress/4.1.0\n"
 "Language: de\n"
-"Project-Id-Version: Plugins - Rank Math SEO – AI SEO Tools to Dominate SEO Rankings - Stable (latest release)\n"
+"Project-Id-Version: Plugins - Rank Math SEO – Advanced Schema &amp; AI SEO Tools to Dominate SEO Rankings - Stable (latest release)\n"
 
 #. translators: 1: platforms allowed on the current plan, 2: supported platform
 #. IDs.
@@ -53,7 +53,7 @@ msgstr "Die gewählte Analysehäufigkeit ist in deinem Tarif nicht verfügbar. Z
 msgid "Rank Math AI Plan"
 msgstr "Rank Math AI-Tarif"
 
-#: includes/module/class-manager.php:566 assets/admin/js/components.js:1
+#: includes/module/class-manager.php:596 assets/admin/js/components.js:1
 #: assets/admin/js/modules.js:1 assets/admin/js/post-list.js:1
 #: assets/admin/js/rank-math-app.js:1
 #: includes/modules/content-ai/assets/js/content-ai-media.js:1
@@ -274,39 +274,39 @@ msgid "Set website identity"
 msgstr "Website-Identität festlegen"
 
 #. translators: taxonomy slug
-#: includes/abilities/settings/class-set-sitemap-settings.php:138
+#: includes/abilities/settings/class-set-sitemap-settings.php:139
 msgid "Unknown or inaccessible taxonomy: %s"
 msgstr "Unbekannte oder nicht zugängliche Taxonomie: %s"
 
-#: includes/abilities/settings/class-set-sitemap-settings.php:90
+#: includes/abilities/settings/class-set-sitemap-settings.php:91
 msgid "Map of taxonomy slug to whether it should be included in the XML sitemap."
 msgstr "Zuordnung von Taxonomie-Kennung und Einschluss in die XML-Sitemap."
 
-#: includes/abilities/settings/class-set-sitemap-settings.php:89
+#: includes/abilities/settings/class-set-sitemap-settings.php:90
 msgid "Taxonomies"
 msgstr "Taxonomien"
 
-#: includes/abilities/settings/class-set-sitemap-settings.php:84
+#: includes/abilities/settings/class-set-sitemap-settings.php:85
 msgid "Map of post type slug to whether it should be included in the XML sitemap. Call get-settings first to see registered post type sitemap status."
 msgstr "Zuordnung von Beitragstyp-Kennung und Einschluss in die XML-Sitemap. Rufe zuerst get-settings auf, um den Sitemap-Status der registrierten Beitragstypen zu prüfen."
 
-#: includes/abilities/settings/class-set-sitemap-settings.php:78
+#: includes/abilities/settings/class-set-sitemap-settings.php:79
 msgid "Include Authors in Sitemap"
 msgstr "Autoren in Sitemap aufnehmen"
 
-#: includes/abilities/settings/class-set-sitemap-settings.php:74
+#: includes/abilities/settings/class-set-sitemap-settings.php:75
 msgid "Comma-separated term IDs to exclude from the sitemap. Applies to all taxonomies."
 msgstr "Kommagetrennte Begriffs-IDs, die von der Sitemap ausgeschlossen werden sollen. Gilt für alle Taxonomien."
 
-#: includes/abilities/settings/class-set-sitemap-settings.php:69
+#: includes/abilities/settings/class-set-sitemap-settings.php:70
 msgid "Comma-separated post IDs to exclude from the sitemap. Applies to all post types."
 msgstr "Kommagetrennte Beitrags-IDs, die von der Sitemap ausgeschlossen werden sollen. Gilt für alle Beitragstypen."
 
-#: includes/abilities/settings/class-set-sitemap-settings.php:64
+#: includes/abilities/settings/class-set-sitemap-settings.php:65
 msgid "Include the Featured Image too, even if it does not appear directly in the post content. Only takes effect when include_images is also enabled."
 msgstr "Auch das Beitragsbild einschließen, selbst wenn es nicht direkt im Beitragsinhalt erscheint. Wirkt nur bei aktiviertem include_images."
 
-#: includes/abilities/settings/class-set-sitemap-settings.php:59
+#: includes/abilities/settings/class-set-sitemap-settings.php:60
 msgid "Include reference to images from the post content in sitemaps."
 msgstr "Verweise auf Bilder aus dem Beitragsinhalt in Sitemaps aufnehmen."
 
@@ -328,7 +328,7 @@ msgstr "robots darf nur diese Werte enthalten: index, noindex, nofollow, noarchi
 
 #. translators: post type slug
 #: includes/abilities/settings/class-set-post-type-seo-settings.php:139
-#: includes/abilities/settings/class-set-sitemap-settings.php:120
+#: includes/abilities/settings/class-set-sitemap-settings.php:121
 msgid "Unknown or inaccessible post type: %s"
 msgstr "Unbekannter oder nicht zugänglicher Beitragstyp: %s"
 
@@ -381,7 +381,7 @@ msgid "Map of post type slug to its SEO settings. Call get-settings first to see
 msgstr "Zuordnung von Beitragstyp-Kennung zu SEO-Einstellungen. Rufe zuerst get-settings auf, um die registrierten Beitragstyp-Kennungen zu sehen."
 
 #: includes/abilities/settings/class-set-post-type-seo-settings.php:52
-#: includes/abilities/settings/class-set-sitemap-settings.php:83
+#: includes/abilities/settings/class-set-sitemap-settings.php:84
 msgid "Post Types"
 msgstr "Beitragstypen"
 
@@ -624,10 +624,6 @@ msgstr "Aktualisiert die Breadcrumb-Einstellungen: Aktivierung, Trennzeichen, St
 msgid "Set breadcrumb settings"
 msgstr "Breadcrumb-Einstellungen festlegen"
 
-#: includes/abilities/settings/class-get-system-status.php:46
-msgid "Returns a structured system health snapshot identical to Status & Tools → System Status in the admin: Rank Math version, plan, DB table health, Google token status, WordPress core info, server environment, and active plugins. Call this alongside get-settings at the start of any AI configuration flow to detect environment issues before making changes."
-msgstr "Gibt eine strukturierte Systemstatusübersicht wie unter Status & Tools → System Status zurück: Rank Math-Version, Tarif, Datenbanktabellenstatus, Google-Token-Status, WordPress-Version, Serverumgebung und aktive Plugins. Rufe dies zusammen mit get-settings vor KI-Konfigurationsänderungen auf."
-
 #: includes/abilities/settings/class-get-system-status.php:45
 msgid "Get system status"
 msgstr "Systemstatus abrufen"
@@ -640,6 +636,10 @@ msgstr "Nur diese übergeordneten Bereiche zurückgeben. Ohne Angabe wird die ge
 msgid "Returns the full normalized Rank Math settings snapshot: all four sections (general, titles, sitemap, instant_indexing), active module status, and auto-update state. Call this first in any AI configuration flow to understand what is already configured before making changes."
 msgstr "Gibt die vollständige normalisierte Rank Math-Einstellungsübersicht zurück: alle vier Bereiche (general, titles, sitemap, instant_indexing), Modulstatus und automatische Updates. Rufe dies vor KI-Konfigurationsänderungen zuerst auf."
 
+#: includes/abilities/settings/class-get-system-status.php:46
+msgid "Returns a structured system health snapshot identical to Status & Tools → System Status in the admin: Rank Math version, plan, DB table health, Google token status, WordPress core info, server environment, and active plugins. Call this alongside get-settings at the start of any AI configuration flow to detect environment issues before making changes."
+msgstr "Gibt eine strukturierte Systemstatusübersicht wie unter Status & Tools → System Status zurück: Rank Math-Version, Tarif, Datenbanktabellenstatus, Google-Token-Status, WordPress-Version, Serverumgebung und aktive Plugins. Rufe dies zusammen mit get-settings vor KI-Konfigurationsänderungen auf."
+
 #: includes/abilities/settings/class-get-settings.php:54
 msgid "Get settings"
 msgstr "Einstellungen abrufen"
@@ -648,12 +648,12 @@ msgstr "Einstellungen abrufen"
 msgid "This post is password protected."
 msgstr "Dieser Beitrag ist passwortgeschützt."
 
-#: includes/admin/class-admin-menu.php:281 rank-math.php:482
+#: includes/admin/class-admin-menu.php:320 rank-math.php:479
 msgid "Unlock PRO"
 msgstr "PRO freischalten"
 
 #: includes/abilities/link-genius/class-subscriber.php:66
-#: includes/module/class-manager.php:165
+#: includes/module/class-manager.php:189
 #: includes/modules/links/Admin/class-admin.php:51
 #: includes/modules/links/Admin/class-admin.php:55
 #: includes/modules/links/assets/js/links-page.js:1
@@ -786,6 +786,18 @@ msgstr "Gibt die Schlüsselwörter mit der besten Leistung (nach Klicks) aus der
 msgid "Get top keywords"
 msgstr "Die besten Schlüsselwörter abrufen"
 
+#: includes/modules/agent/Traits/class-connect-cta.php:38
+#: includes/modules/ai-visibility/assets/js/ai-visibility.js:1
+#: includes/modules/ai-visibility/assets/src/Connect/index.js:31
+msgid "Account Connection Required"
+msgstr "Kontoverknüpfung erforderlich"
+
+#: includes/modules/agent/Traits/class-connect-cta.php:55
+#: includes/modules/ai-visibility/assets/js/ai-visibility.js:1
+#: includes/modules/ai-visibility/assets/src/Connect/index.js:58
+msgid "Takes less than 30 seconds to get started"
+msgstr "Der Start dauert weniger als 30 Sekunden"
+
 #: includes/modules/ai-visibility/Api/class-trial-controller.php:125
 msgid "We could not activate your trial. Please try again."
 msgstr "Deine Testversion konnte nicht aktiviert werden. Bitte versuche es erneut."
@@ -848,7 +860,7 @@ msgstr "Die AI Visibility API hat eine ungültige Antwort zurückgegeben."
 msgid "AI Visibility API returned an unexpected status: %d"
 msgstr "Die AI Visibility API hat einen unerwarteten Status zurückgegeben: %d"
 
-#: includes/module/class-manager.php:237
+#: includes/module/class-manager.php:261
 msgid "Track your brand's AI search visibility. Monitor brand mentions, citations, & sentiment, and discover opportunities to grow your AI visibility."
 msgstr "Verfolge die Sichtbarkeit deiner Marke in der KI-Suche. Beobachte Markenerwähnungen, Zitate und Stimmung und entdecke Wachstumspotenziale."
 
@@ -857,7 +869,7 @@ msgid "Abilities to retrieve AI brand visibility data tracked by Rank Math."
 msgstr "Funktionen zum Abrufen der von Rank Math verfolgten Daten zur KI-Markensichtbarkeit."
 
 #: includes/abilities/ai-visibility/class-subscriber.php:68
-#: includes/module/class-manager.php:236
+#: includes/module/class-manager.php:260
 #: includes/modules/ai-visibility/Admin/class-admin.php:63
 #: includes/modules/ai-visibility/Admin/class-admin.php:186
 #: includes/modules/ai-visibility/assets/js/ai-visibility.js:1
@@ -956,6 +968,10 @@ msgstr "Wenn true (Standard), werden die in dieser Installation verfügbaren Sch
 msgid "The ID of the post to retrieve schema markup for."
 msgstr "ID des Beitrags, dessen Schema-Markup abgerufen werden soll."
 
+#: includes/abilities/schema/class-get-post-schema.php:61
+msgid "Returns the schema markup attached to a post and the schema types available on this install. Use this after rank-math/get-post-seo-meta to check what schema is already set and what types are supported before making a recommendation. If the schema type you want to recommend is not in available_types.types and upgrade_message is present, show upgrade_message verbatim to the user and do not suggest adding the schema type directly."
+msgstr "Gibt das Schema-Markup eines Beitrags und die verfügbaren Schema-Typen zurück. Verwende dies nach rank-math/get-post-seo-meta, um vorhandene und unterstützte Schemas zu prüfen. Ist der empfohlene Typ nicht in available_types.types enthalten und gibt es upgrade_message, zeige diese Meldung unverändert an und empfehle nicht, den Typ hinzuzufügen."
+
 #: includes/abilities/schema/class-get-post-schema.php:60
 msgid "Get post schema"
 msgstr "Beitragsschema abrufen"
@@ -963,10 +979,6 @@ msgstr "Beitragsschema abrufen"
 #: includes/abilities/post-seo/class-subscriber.php:66
 msgid "Abilities to read and manage per-post SEO metadata."
 msgstr "Funktionen zum Lesen und Verwalten der SEO-Metadaten einzelner Beiträge."
-
-#: includes/abilities/schema/class-get-post-schema.php:61
-msgid "Returns the schema markup attached to a post and the schema types available on this install. Use this after rank-math/get-post-seo-meta to check what schema is already set and what types are supported before making a recommendation. If the schema type you want to recommend is not in available_types.types and upgrade_message is present, show upgrade_message verbatim to the user and do not suggest adding the schema type directly."
-msgstr "Gibt das Schema-Markup eines Beitrags und die verfügbaren Schema-Typen zurück. Verwende dies nach rank-math/get-post-seo-meta, um vorhandene und unterstützte Schemas zu prüfen. Ist der empfohlene Typ nicht in available_types.types enthalten und gibt es upgrade_message, zeige diese Meldung unverändert an und empfehle nicht, den Typ hinzuzufügen."
 
 #: includes/abilities/post-seo/class-subscriber.php:65
 msgid "Post SEO"
@@ -1148,12 +1160,12 @@ msgstr "Fokus-Schlüsselwörter für %1$d Beiträge festgelegt (aus Beitragstite
 msgid "All published posts already have a focus keyword set."
 msgstr "Für alle veröffentlichten Beiträge ist bereits ein Fokus-Schlüsselwort festgelegt."
 
-#: includes/modules/content-ai/class-rest.php:125
+#: includes/modules/content-ai/class-rest.php:126
 msgid "Per-tool usage data returned by the API."
 msgstr "Nutzungsdaten pro Tool, bereitgestellt durch die API."
 
 #. Translators: placeholder is the number of modified posts.
-#: includes/modules/content-ai/class-bulk-image-alt.php:174
+#: includes/modules/content-ai/class-bulk-image-alt.php:181
 msgid "Image alt attributes successfully updated in %d posts. The process was stopped as you have reached the monthly limit for this feature."
 msgstr "Alt-Attribute für Bilder wurden in %d Beiträgen erfolgreich aktualisiert. Der Vorgang wurde gestoppt, da du das monatliche Limit für diese Funktion erreicht hast."
 
@@ -1221,7 +1233,7 @@ msgstr "Elemente pro Seite."
 msgid "You do not have permission to access this resource."
 msgstr "Du hast keine Berechtigung, auf diese Ressource zuzugreifen."
 
-#: includes/module/class-manager.php:166
+#: includes/module/class-manager.php:190
 msgid "An advanced internal linking tool that analyzes your posts, tracks link data, highlights opportunities, and offers detailed report."
 msgstr "Ein fortschrittliches Tool zur internen Verlinkung, das deine Beiträge analysiert, Linkdaten verfolgt, Optimierungspotenziale aufzeigt und detaillierte Berichte erstellt."
 
@@ -1242,16 +1254,16 @@ msgstr "Wir freuen uns über dein Feedback! Es ist für unsere Weiterentwicklung
 msgid "Rank Math SEO: Getting error \"%1$s\" while creating table <code>%2$s</code>. Please contact your server administrator to fix this issue."
 msgstr "Rank Math SEO: Beim Erstellen der Tabelle <code>%2$s</code> tritt der Fehler „%1$s“ auf. Bitte wende dich an deinen Serveradministrator, um dieses Problem zu beheben."
 
-#: includes/class-installer.php:257
+#: includes/class-installer.php:261
 msgid "The format of the tables array has changed. Please update your code accordingly."
 msgstr "Das Format des Tabellen-Arrays hat sich geändert. Bitte aktualisiere deinen Code entsprechend."
 
-#: includes/admin/class-admin-menu.php:251
+#: includes/admin/class-admin-menu.php:290
 msgid "Halloween Sale"
 msgstr "Halloween-Angebot"
 
 #. Translators: 1: opening anchor tag, 2: closing anchor tag.
-#: includes/admin/class-notices.php:73
+#: includes/admin/class-notices.php:176
 msgid "The React Settings UI is currently disabled, and the classic settings interface is active. Note: The PHP-based settings interface will be removed in an upcoming release. %1$sEnable the React Settings UI%2$s to switch back."
 msgstr "Die React-Einstellungsoberfläche ist derzeit deaktiviert, die klassische Einstellungsoberfläche ist aktiv. Hinweis: Die PHP-basierte Einstellungsoberfläche wird in einer zukünftigen Version entfernt. %1$sAktiviere die React-Einstellungsoberfläche%2$s, um zurück zu wechseln."
 
@@ -1284,7 +1296,7 @@ msgstr "Teile anonyme Nutzungsdaten, um uns bei der Verbesserung von Rank Math z
 msgid "Sorry, you don't have the required permissions to access this page."
 msgstr "Du verfügst leider nicht über die erforderlichen Berechtigungen, um auf diese Seite zuzugreifen."
 
-#: includes/admin/class-sanitize-settings.php:262
+#: includes/admin/class-sanitize-settings.php:276
 msgid "A Custom Watermark item could not be saved because the name field is empty."
 msgstr "Ein benutzerdefiniertes Wasserzeichen konnte nicht gespeichert werden, da das Namensfeld leer ist."
 
@@ -1317,7 +1329,7 @@ msgstr "Beitragstypen auswählen"
 msgid "%s The URLs will be submitted to Bing and Yandex only, and not to Google."
 msgstr "%s Die URLs werden nur an Bing und Yandex übermittelt, nicht an Google."
 
-#: includes/module/class-manager.php:201
+#: includes/module/class-manager.php:225
 msgid "LLMS Txt"
 msgstr "LLMS-Text"
 
@@ -1346,17 +1358,17 @@ msgstr "Wähle die Beitragstypen aus, die in die llms.txt-Datei aufgenommen werd
 msgid "Your <code>llms.txt</code> file is available at <a href=\"%1$s\" target=\"_blank\">%2$s</a>."
 msgstr "Deine <code>llms.txt</code>-Datei ist unter <a href=\"%1$s\" target=\"_blank\">%2$s</a> verfügbar."
 
-#: includes/modules/llms/class-llms-txt.php:66
+#: includes/modules/llms/class-llms-txt.php:73
 #: assets/admin/js/generalSettings.js:1
 msgid "Configure your llms.txt file for custom crawling/indexing rules."
 msgstr "Konfiguriere deine llms.txt-Datei für benutzerdefinierte Crawling-/Indexierungsregeln."
 
-#: includes/modules/llms/class-llms-txt.php:65
+#: includes/modules/llms/class-llms-txt.php:72
 #: assets/admin/js/generalSettings.js:1
 msgid "Edit llms.txt"
 msgstr "Bearbeite die llms.txt"
 
-#: includes/module/class-manager.php:202
+#: includes/module/class-manager.php:226
 msgid "Serve a custom llms.txt file to guide AI models with posts, terms, and most important content on your website."
 msgstr "Stelle eine benutzerdefinierte llms.txt-Datei bereit, um KI-Modelle mit Beiträgen, Begriffen und den wichtigsten Inhalten deiner Website zu versorgen."
 
@@ -1376,7 +1388,7 @@ msgstr "Beim Planen einer für Analytics erforderlichen Einzelaktion ist ein Pro
 msgid "There was an issue scheduling the async action required for Analytics; if the problem persists, please contact our support team."
 msgstr "Beim Planen der für Analytics erforderlichen asynchronen Aktion ist ein Problem aufgetreten. Sollte das Problem weiterhin bestehen, wende Dich bitte an unser Support-Team."
 
-#: includes/helpers/class-wordpress.php:792
+#: includes/helpers/class-wordpress.php:818
 msgid "No file selected for upload."
 msgstr "Keine Datei zum Hochladen ausgewählt."
 
@@ -1436,15 +1448,15 @@ msgstr "Ungültige Aktion ausgewählt."
 msgid "Sorry, you are not authorized to Import/Export the settings."
 msgstr "Entschuldigung, Du bist nicht berechtigt, die Einstellungen zu importieren/exportieren."
 
-#: includes/rest/class-shared.php:283
+#: includes/rest/class-shared.php:285
 msgid "Redirection URL"
 msgstr "Umleitungs-URL"
 
-#: includes/rest/class-shared.php:278
+#: includes/rest/class-shared.php:280
 msgid "Redirection ID"
 msgstr "Umleitungs-ID"
 
-#: includes/rest/class-shared.php:273
+#: includes/rest/class-shared.php:275
 msgid "Whether the object has a redirect or not"
 msgstr "Ob das Objekt eine Weiterleitung hat oder nicht"
 
@@ -1480,56 +1492,56 @@ msgstr "Protokoll nach Typ löschen."
 msgid "The list of urls to submit to the Instant Indexing API."
 msgstr "Die Liste der URLs, die an die Instant Indexing API übermittelt werden sollen."
 
-#: includes/modules/content-ai/class-rest.php:421
+#: includes/modules/content-ai/class-rest.php:425
 msgid "If true, forces a fresh research request."
 msgstr "Wenn dies zutrifft, wird eine neue Forschungsanfrage erzwungen."
 
-#: includes/modules/content-ai/class-rest.php:416
+#: includes/modules/content-ai/class-rest.php:420
 msgid "The ID of the post initiating the keyword research request."
 msgstr "Die ID des Beitrags, der die Schlüsselwort-Rechercheanfrage initiiert."
 
-#: includes/modules/content-ai/class-rest.php:411
+#: includes/modules/content-ai/class-rest.php:415
 msgid "The country for which the keyword should be researched."
 msgstr "Das Land, für das das Schlüsselwort recherchiert werden soll."
 
-#: includes/modules/content-ai/class-rest.php:406
+#: includes/modules/content-ai/class-rest.php:410
 msgid "The keyword to be researched."
 msgstr "Das zu recherchierende Schlüsselwort."
 
-#: includes/modules/content-ai/class-rest.php:237
+#: includes/modules/content-ai/class-rest.php:238
 msgid "List of attachment IDs for which to generate alt text."
 msgstr "Liste der Anhangs-IDs, für die Alternativtext generiert werden soll."
 
-#: includes/modules/content-ai/class-rest.php:220
+#: includes/modules/content-ai/class-rest.php:221
 msgid "Content AI reset date to update in the Database"
 msgstr "Datum für das Zurücksetzen der Inhalt-KI zur Aktualisierung in der Datenbank"
 
-#: includes/modules/content-ai/class-rest.php:198
+#: includes/modules/content-ai/class-rest.php:199
 msgid "A list of prompts received from the API to be saved in the database."
 msgstr "Eine Liste der von der API empfangenen Eingabeaufforderungen, die in der Datenbank gespeichert werden sollen."
 
-#: includes/modules/content-ai/class-rest.php:181
+#: includes/modules/content-ai/class-rest.php:182
 msgid "The prompt data to be saved in the database."
 msgstr "Die Eingabeaufforderungsdaten, die in der Datenbank gespeichert werden sollen."
 
-#: includes/modules/content-ai/class-rest.php:164
+#: includes/modules/content-ai/class-rest.php:165
 msgid "The selected prompt to be updated in the recent prompts."
 msgstr "Die ausgewählte Eingabeaufforderung soll in den letzten Eingabeaufforderungen aktualisiert werden."
 
-#: includes/modules/content-ai/class-rest.php:147
+#: includes/modules/content-ai/class-rest.php:148
 msgid "The output index to delete, applicable only to the Chat endpoint."
 msgstr "Der zu löschende Ausgabeindex, gilt nur für den Chat-Endpunkt."
 
-#: includes/modules/content-ai/class-rest.php:142
+#: includes/modules/content-ai/class-rest.php:143
 msgid "Indicates if the request to delete the output was for the Chat endpoint."
 msgstr "Gibt an, ob die Anforderung zum Löschen der Ausgabe für den Chat-Endpunkt war."
 
-#: includes/modules/content-ai/class-rest.php:120
-#: includes/modules/content-ai/class-rest.php:254
+#: includes/modules/content-ai/class-rest.php:121
+#: includes/modules/content-ai/class-rest.php:255
 msgid "Credit usage details returned by the API."
 msgstr "Von der API zurückgegebene Details zur Kreditnutzung."
 
-#: includes/modules/content-ai/class-rest.php:115
+#: includes/modules/content-ai/class-rest.php:116
 msgid "The parameters used to generate the AI output."
 msgstr "Die Parameter, die zum Generieren der KI-Ausgabe verwendet werden."
 
@@ -1545,23 +1557,23 @@ msgstr "Beitrags-ID."
 msgid "Determine Search Intent"
 msgstr "Suchabsicht ermitteln"
 
-#: includes/modules/content-ai/class-rest.php:110
+#: includes/modules/content-ai/class-rest.php:111
 msgid "Indicates if the request was for the Chat endpoint."
 msgstr "Gibt an, ob die Anforderung für den Chat-Endpunkt war."
 
-#: includes/modules/content-ai/class-rest.php:105
+#: includes/modules/content-ai/class-rest.php:106
 msgid "The API endpoint for which the output was generated."
 msgstr "Der API-Endpunkt, für den die Ausgabe generiert wurde."
 
-#: includes/modules/content-ai/class-rest.php:100
+#: includes/modules/content-ai/class-rest.php:101
 msgid "An array of AI-generated and existing outputs to be saved."
 msgstr "Eine Reihe von KI-generierten und vorhandenen Ausgaben, die gespeichert werden sollen."
 
-#: includes/modules/content-ai/class-rest.php:83
+#: includes/modules/content-ai/class-rest.php:84
 msgid "The title of the new post."
 msgstr "Der Titel des neuen Beitrags."
 
-#: includes/modules/content-ai/class-rest.php:78
+#: includes/modules/content-ai/class-rest.php:79
 msgid "The content of the new post."
 msgstr "Der Inhalt des neuen Beitrags."
 
@@ -1626,7 +1638,7 @@ msgstr "Filter das Protokoll nach Typ."
 msgid "Your current plugin version does not support this feature. Please update Rank Math PRO to version 3.0.83 or later to unlock full functionality."
 msgstr "Deine aktuelle Plugin-Version unterstützt diese Funktion nicht. Bitte aktualisiere Rank Math PRO auf Version 3.0.83 oder höher, um die volle Funktionalität freizuschalten."
 
-#: includes/modules/content-ai/class-rest.php:215
+#: includes/modules/content-ai/class-rest.php:216
 msgid "Rank Math AI plan to update in the Database."
 msgstr "In der Datenbank zu aktualisierender Rank Math AI-Tarif."
 
@@ -1782,18 +1794,18 @@ msgstr "Arabisch"
 msgid "Turkish"
 msgstr "Türkisch"
 
-#: includes/modules/content-ai/class-bulk-image-alt.php:54
+#: includes/modules/content-ai/class-bulk-image-alt.php:61
 msgid "Bulk image alt generation started. It might take few minutes to complete the process."
 msgstr "Die Massengenerierung von Bild-Alt-Texten hat begonnen. Es kann einige Minuten dauern, bis der Vorgang abgeschlossen ist."
 
 #. Translators: placeholder is the number of modified posts.
-#: includes/modules/content-ai/class-bulk-image-alt.php:109
+#: includes/modules/content-ai/class-bulk-image-alt.php:116
 msgid "Image alt attributes successfully updated in %d post."
 msgid_plural "Image alt attributes successfully updated in %d posts."
 msgstr[0] "Bild-Alt-Attribute in %d Beitrag erfolgreich aktualisiert."
 msgstr[1] "Bild-Alt-Attribute in %d Beiträgen erfolgreich aktualisiert."
 
-#: includes/modules/content-ai/class-bulk-image-alt.php:139
+#: includes/modules/content-ai/class-bulk-image-alt.php:146
 msgid "Bulk image alt generation failed."
 msgstr "Die Massengenerierung von Alt-Texten ist fehlgeschlagen."
 
@@ -1895,20 +1907,20 @@ msgstr "Erhalte Zugriff auf über 40 fortschrittliche KI-Werkzeuge."
 msgid "Rank Math SEO is the Best WordPress SEO plugin with the features of many SEO and AI SEO tools in a single package to help multiply your SEO traffic."
 msgstr "Rank Math SEO ist das beste WordPress-SEO-Plugin mit den Funktionen vieler SEO- und KI-SEO-Tools in einem einzigen Paket, um deinen SEO-Traffic zu vervielfachen."
 
-#: includes/modules/content-ai/class-bulk-actions.php:261
+#: includes/modules/content-ai/class-bulk-actions.php:275
 msgid "Bulk Editing Process Successfully Cancelled"
 msgstr "Massenbearbeitungsprozess erfolgreich abgebrochen"
 
-#: includes/modules/content-ai/class-bulk-actions.php:242
+#: includes/modules/content-ai/class-bulk-actions.php:256
 msgid "Cancel Content AI Bulk Editing Process"
 msgstr "Abbrechen der Massenbearbeitung von Inhalt-KI"
 
-#: includes/modules/content-ai/class-bulk-actions.php:249
+#: includes/modules/content-ai/class-bulk-actions.php:263
 msgid "Terminate"
 msgstr "Beenden"
 
 #. Translators: placeholders are the number of posts that were processed.
-#: includes/modules/content-ai/class-bulk-actions.php:245
+#: includes/modules/content-ai/class-bulk-actions.php:259
 msgid "Terminate the ongoing Content AI Bulk Editing Process to halt any pending modifications and revert to the previous state. The bulk metadata has been generated for %1$d out of %1$d posts so far."
 msgstr "Beende den laufenden Inhalt-KI Massenbearbeitungsprozess, um alle anstehenden Änderungen zu stoppen und zum vorherigen Zustand zurückzukehren. Die Massenmetadaten wurden bisher für %1$d von %1$d Beiträgen generiert."
 
@@ -1954,23 +1966,23 @@ msgstr "Setzen auf noindex"
 msgid "&#8595; Rank Math"
 msgstr "&#8595; Rank Math"
 
-#: includes/admin/class-admin-menu.php:266
+#: includes/admin/class-admin-menu.php:305
 msgid "Cyber Monday Sale"
 msgstr "Cyber ​​Monday Sale"
 
-#: includes/admin/class-admin-menu.php:261
+#: includes/admin/class-admin-menu.php:300
 msgid "Black Friday Sale"
 msgstr "Black Friday Sale"
 
-#: includes/admin/class-admin-menu.php:256
+#: includes/admin/class-admin-menu.php:295
 msgid "Anniversary Sale"
 msgstr "Jubiläums Sale"
 
-#: includes/admin/class-admin-menu.php:276
+#: includes/admin/class-admin-menu.php:315
 msgid "New Year Sale"
 msgstr "Neujahrs Sale"
 
-#: includes/admin/class-admin-menu.php:271
+#: includes/admin/class-admin-menu.php:310
 msgid "Christmas Sale"
 msgstr "Weihnachts Sale"
 
@@ -2056,7 +2068,7 @@ msgctxt "block keyword"
 msgid "content"
 msgstr "inhalt"
 
-#: includes/module/class-manager.php:573 assets/admin/js/modules.js:1
+#: includes/module/class-manager.php:603 assets/admin/js/modules.js:1
 msgid "Buy Now"
 msgstr "Jetzt kaufen"
 
@@ -2096,12 +2108,12 @@ msgstr "Hoppla! Zu viele Anfragen in kurzer Zeit. Bitte versuche es nach einiger
 msgid "Please update the Rank Math SEO plugin to the latest version to use this feature."
 msgstr "Bitte aktualisiere das Rank Math SEO-Plugin auf die neueste Version, um diese Funktion nutzen zu können."
 
-#: includes/modules/content-ai/class-content-ai-page.php:127
+#: includes/modules/content-ai/class-content-ai-page.php:141
 #: includes/modules/content-ai/assets/js/content-ai.js:1
 msgid "AI Tools"
 msgstr "KI-Werkzeuge"
 
-#: includes/modules/content-ai/class-bulk-actions.php:129
+#: includes/modules/content-ai/class-bulk-actions.php:140
 msgid "Another bulk editing process is already running. Please try again later after the existing process is complete."
 msgstr "Ein weiterer Massenbearbeitungsprozess läuft bereits. Bitte versuche es später noch einmal, nachdem der bestehende Vorgang abgeschlossen ist."
 
@@ -2180,7 +2192,7 @@ msgstr "Mit dieser Funktion kannst du den standardmäßigen Grundton oder Schrei
 msgid "Default Tone"
 msgstr "Standard-Ton"
 
-#: includes/modules/content-ai/class-content-ai-page.php:139
+#: includes/modules/content-ai/class-content-ai-page.php:153
 #: includes/modules/content-ai/assets/js/content-ai.js:1
 msgid "Chat"
 msgstr "Chat"
@@ -2620,19 +2632,19 @@ msgstr "Verfasser"
 msgid "Content AI tailors keyword research to the target country for highly relevant suggestions. You can override this in individual posts/pages/CPTs."
 msgstr "Inhalt-KI schneidet die Schlüsselwort-Recherche auf das Zielland zu und liefert hochrelevante Vorschläge. Du kannst dies in einzelnen Beiträgen/Seiten/CPTs außer Kraft setzen."
 
-#: includes/modules/content-ai/class-content-ai-page.php:147
+#: includes/modules/content-ai/class-content-ai-page.php:161
 msgid "Content AI History"
 msgstr "Inhalt-KI Historie"
 
-#: includes/modules/content-ai/class-content-ai-page.php:141
+#: includes/modules/content-ai/class-content-ai-page.php:155
 msgid "Content AI Chat"
 msgstr "Inhalt-KI Chat"
 
-#: includes/modules/content-ai/class-content-ai-page.php:135
+#: includes/modules/content-ai/class-content-ai-page.php:149
 msgid "Content AI Editor"
 msgstr "Inhalt-KI Editor"
 
-#: includes/modules/content-ai/class-content-ai-page.php:129
+#: includes/modules/content-ai/class-content-ai-page.php:143
 msgid "Content AI Tools"
 msgstr "Inhalt-KI Werkzeuge"
 
@@ -2677,7 +2689,7 @@ msgstr "Wähle die Art von Beiträgen/Seiten/CPTs, für die du Inhalt-KI verwend
 msgid "This option lets you set the default language for content generated using Content AI. You can override this in individual tools."
 msgstr "Mit dieser Option kannst du die Standardsprache für mit Inhalt-KI erstellte Inhalte festlegen. Du kannst dies in den einzelnen Werkzeugen außer Kraft setzen."
 
-#: includes/modules/content-ai/class-content-ai-page.php:133
+#: includes/modules/content-ai/class-content-ai-page.php:147
 #: includes/modules/content-ai/assets/js/content-ai.js:1
 msgid "Content Editor"
 msgstr "Inhalt Editor"
@@ -2702,12 +2714,12 @@ msgstr "Gib deine benutzerdefinierten Webmaster-Tags ein. Es sind nur %s-Tags zu
 msgid "Selected roles will be excluded from the XML &amp; HTML sitemaps."
 msgstr "Ausgewählte Rollen werden von den XML &amp; HTML-Sitemaps ausgeschlossen."
 
-#: includes/modules/content-ai/class-rest.php:679
+#: includes/modules/content-ai/class-rest.php:683
 msgid "Please update"
 msgstr "Bitte aktualisieren"
 
 #. Translators: link to the update page.
-#: includes/modules/content-ai/class-rest.php:678
+#: includes/modules/content-ai/class-rest.php:682
 msgid "There is a new version of Rank Math AI available! %s the Rank Math SEO plugin to use this feature."
 msgstr "Eine neue Version von Rank Math AI ist verfügbar! %s das Rank Math SEO-Plugin, um diese Funktion zu nutzen."
 
@@ -2788,7 +2800,7 @@ msgid "(No Title)"
 msgstr "(Kein Titel)"
 
 #. Translators: placeholder is the new Rank Math label.
-#: includes/module/class-manager.php:277
+#: includes/module/class-manager.php:301
 #: includes/modules/seo-analysis/class-admin.php:85
 #: includes/modules/seo-analysis/class-seo-analysis.php:59
 #: includes/modules/seo-analysis/class-seo-analysis.php:72
@@ -3042,7 +3054,7 @@ msgstr "Diese Registerkarte enthält Einstellungen für die HTML-Sitemap."
 msgid "HTML Sitemap"
 msgstr "HTML-Sitemap"
 
-#: includes/abilities/settings/class-set-sitemap-settings.php:79
+#: includes/abilities/settings/class-set-sitemap-settings.php:80
 #: includes/modules/sitemap/settings/authors.php:28
 #: assets/admin/js/sitemapSettings.js:1
 msgid "Include author archives in the XML sitemap."
@@ -3127,40 +3139,40 @@ msgstr "Dieses Tool berechnet das SEO-Ergebniss für alle Beiträge/Seiten neu, 
 msgid "<strong>Min Size: 112Χ112px</strong>.<br /> A squared image is preferred by the search engines."
 msgstr "<strong>Mindestgröße: 112Χ112px</strong>.<br /> Ein quadratisches Bild wird von den Suchmaschinen bevorzugt."
 
-#: includes/module/class-manager.php:465 assets/admin/js/modules.js:1
+#: includes/module/class-manager.php:495 assets/admin/js/modules.js:1
 msgid "PRO options are enabled."
 msgstr "PRO-Optionen sind aktiviert."
 
-#: includes/module/class-manager.php:460 assets/admin/js/modules.js:1
+#: includes/module/class-manager.php:490 assets/admin/js/modules.js:1
 msgid "More powerful options are available in the PRO version."
 msgstr "Leistungsfähigere Optionen sind in der PRO-Version verfügbar."
 
-#: includes/module/class-manager.php:227
+#: includes/module/class-manager.php:251
 msgid "Podcast"
 msgstr "Podcast"
 
-#: includes/module/class-manager.php:218
+#: includes/module/class-manager.php:242
 msgid "Video Sitemap"
 msgstr "Video Sitemap"
 
-#: includes/module/class-manager.php:170 includes/module/class-manager.php:214
-#: includes/module/class-manager.php:223 includes/module/class-manager.php:232
+#: includes/module/class-manager.php:194 includes/module/class-manager.php:238
+#: includes/module/class-manager.php:247 includes/module/class-manager.php:256
 msgid "This module is available in the PRO version."
 msgstr "Dieses Modul ist in der PRO-Version verfügbar."
 
-#: includes/module/class-manager.php:209
+#: includes/module/class-manager.php:233
 msgid "News Sitemap"
 msgstr "News Sitemap"
 
-#: includes/module/class-manager.php:228
+#: includes/module/class-manager.php:252
 msgid "Make your podcasts discoverable via Google Podcasts, Apple Podcasts, and similar services with Podcast RSS feed and Schema Markup generated by Rank Math."
 msgstr "Mache deine Podcasts über Google Podcasts, Apple Podcasts und ähnliche Dienste mit dem Podcast-RSS-Feed und dem von Rank Math generierten Schema-Markup auffindbar."
 
-#: includes/module/class-manager.php:219
+#: includes/module/class-manager.php:243
 msgid "For your video content, a Video Sitemap is a recommended step for better rankings and inclusion in the Video search."
 msgstr "Für deine Videoinhalte ist eine Video-Sitemap ein empfohlener Schritt für bessere Rankings und die Aufnahme in die Videosuche."
 
-#: includes/module/class-manager.php:210
+#: includes/module/class-manager.php:234
 msgid "Create a News Sitemap for your news-related content. You only need a News sitemap if you plan on posting news-related content on your website."
 msgstr "Erstelle eine News-Sitemap für deine nachrichtenbezogenen Inhalte. Eine News-Sitemap benötigst du nur, wenn du auf deiner Webseite nachrichtenbezogene Inhalte veröffentlichen möchtest."
 
@@ -3476,7 +3488,7 @@ msgstr "Ungültige URLs angegeben."
 msgid "No URLs provided."
 msgstr "Keine URLs angegeben."
 
-#: includes/modules/content-ai/class-content-ai-page.php:145
+#: includes/modules/content-ai/class-content-ai-page.php:159
 #: includes/modules/instant-indexing/class-instant-indexing.php:229
 #: assets/admin/js/instantIndexingSettings.js:1
 #: includes/modules/content-ai/assets/js/content-ai.js:1
@@ -3610,34 +3622,34 @@ msgid "Invalid API key."
 msgstr "Ungültiger API-Schlüssel."
 
 #. Translators: placeholder is "IndexNow API".
-#: includes/module/class-manager.php:185
+#: includes/module/class-manager.php:209
 msgid "IndexNow API"
 msgstr "IndexNow API"
 
 #. Translators: placeholder is "IndexNow API".
-#: includes/module/class-manager.php:185
+#: includes/module/class-manager.php:209
 msgid "Directly notify search engines like Bing & Yandex using the %s when pages are added, updated and removed, or submit URLs manually."
 msgstr "Benachrichtige Suchmaschinen wie Bing und Yandex direkt mit dem %s, wenn Seiten hinzugefügt, aktualisiert und entfernt werden, oder melde URLs manuell an."
 
-#: includes/module/class-manager.php:567 assets/admin/js/modules.js:1
+#: includes/module/class-manager.php:597 assets/admin/js/modules.js:1
 msgid "Track 500 Keywords"
 msgstr "500 Schlüsselwörter verfolgen"
 
-#: includes/module/class-manager.php:565 assets/admin/js/modules.js:1
+#: includes/module/class-manager.php:595 assets/admin/js/modules.js:1
 msgid "Unlimited personal websites"
 msgstr "Unbegrenzte persönliche Websites"
 
-#: includes/module/class-manager.php:569 assets/admin/js/modules.js:1
+#: includes/module/class-manager.php:599 assets/admin/js/modules.js:1
 msgid "24/7 Support"
 msgstr "24/7-Support"
 
 #: includes/admin/class-pro-notice.php:220
 #: includes/admin/class-pro-notice.php:239
-#: includes/module/class-manager.php:568 assets/admin/js/modules.js:1
+#: includes/module/class-manager.php:598 assets/admin/js/modules.js:1
 msgid "Powerful Schema Generator"
 msgstr "Leistungsstarker Schema-Generator"
 
-#: includes/module/class-manager.php:563 assets/admin/js/modules.js:1
+#: includes/module/class-manager.php:593 assets/admin/js/modules.js:1
 msgid "Take SEO to the Next Level!"
 msgstr "Bring SEO auf die nächste Stufe!"
 
@@ -3739,15 +3751,15 @@ msgstr "Beitragstyp auswählen"
 msgid "Default Country"
 msgstr "Standard Land"
 
-#: includes/modules/content-ai/class-rest.php:658
+#: includes/modules/content-ai/class-rest.php:662
 msgid "No data found for the researched keyword."
 msgstr "Für das recherchierte Schlüsselwort wurden keine Daten gefunden."
 
-#: includes/modules/content-ai/class-rest.php:287
+#: includes/modules/content-ai/class-rest.php:291
 msgid "Sorry, only authenticated users can research the keyword."
 msgstr "Leider können nur authentifizierte Benutzer das Schlüsselwort recherchieren."
 
-#: includes/module/class-manager.php:451 assets/admin/js/modules.js:1
+#: includes/module/class-manager.php:481 assets/admin/js/modules.js:1
 msgid "NEW!"
 msgstr "NEU!"
 
@@ -3903,20 +3915,20 @@ msgstr "Armenien"
 msgid "Algeria"
 msgstr "Algerien"
 
-#: includes/modules/content-ai/class-rest.php:707
+#: includes/modules/content-ai/class-rest.php:711
 msgid "This feature is not available on the localhost."
 msgstr "Diese Funktion ist auf dem localhost nicht verfügbar."
 
-#: includes/modules/content-ai/class-rest.php:334
+#: includes/modules/content-ai/class-rest.php:338
 msgid "Content AI is not enabled on this Post type."
 msgstr "Inhalt-KI ist für diesen Beitragstyp nicht aktiviert."
 
-#: includes/module/class-manager.php:192
+#: includes/module/class-manager.php:216
 #: includes/modules/content-ai/class-admin.php:87
 #: includes/modules/content-ai/class-admin.php:119
 #: includes/modules/content-ai/class-content-ai-page.php:75
 #: includes/modules/content-ai/class-content-ai-page.php:79
-#: includes/modules/content-ai/class-content-ai-page.php:119
+#: includes/modules/content-ai/class-content-ai-page.php:133
 #: includes/modules/role-manager/class-capability-manager.php:70
 #: assets/admin/js/components.js:1 assets/admin/js/generalSettings.js:1
 #: includes/modules/content-ai/assets/js/content-ai.js:1
@@ -3935,15 +3947,15 @@ msgstr "Belarus"
 msgid "Russian Federation"
 msgstr "Russland"
 
-#: includes/modules/content-ai/class-rest.php:713
+#: includes/modules/content-ai/class-rest.php:717
 msgid "You have used all the free credits which are allowed to this domain."
 msgstr "Du hast für diese Domäne das kostenlose Guthaben aufgebraucht."
 
-#: includes/module/class-manager.php:413
+#: includes/module/class-manager.php:443
 msgid "You cant access this page."
 msgstr "Du kannst diese Seite nicht aufrufen."
 
-#: includes/module/class-manager.php:193
+#: includes/module/class-manager.php:217
 msgid "Get sophisticated AI suggestions for related Keywords, Questions & Links to include in the SEO meta & Content Area. Supports 80+ Countries."
 msgstr "Erhalte ausgefeilte KI-Vorschläge für verwandte Schlüsselwörter, Fragen und Links, die du in den SEO-Meta- und Inhaltsbereich aufnehmen kannst. Unterstützt 80+ Länder."
 
@@ -4045,11 +4057,11 @@ msgstr "Nein, ich will es nicht"
 msgid "Yes, I want to learn more"
 msgstr "Ja, ich möchte mehr erfahren"
 
-#: rank-math.php:510
+#: rank-math.php:507
 msgid "This action is IRREVERSIBLE."
 msgstr "Diese Aktion ist NICHT UMKEHRBAR."
 
-#: rank-math.php:509
+#: rank-math.php:506
 msgid "CAUTION:"
 msgstr "VORSICHT:"
 
@@ -4155,17 +4167,17 @@ msgstr "Erhalte regelmäßig Analytics-Berichte per E-Mail."
 msgid "This option cannot be changed since your theme has added the support for Rank Math Breadcrumbs using: %s"
 msgstr "Diese Option kann nicht geändert werden, da dein Theme die Unterstützung für Rank Math Breadcrumbs hinzugefügt hat mit: %s"
 
-#: includes/admin/class-notices.php:312
+#: includes/admin/class-notices.php:419
 msgid "<b>Rank Math Warning:</b> Changing the permalinks on a live, indexed site may result in serious loss of traffic if done incorrectly. Consider adding a new redirection from the old URL format to the new one."
 msgstr "<b>Rank Math Warnung:</b> Das Ändern der Permalinks auf einer lebenden, indizierten Website kann zu ernsthaften Traffic-Verlusten führen, wenn es falsch gemacht wird. Ziehe in Erwägung, eine neue Umleitung vom alten URL-Format zum neuen hinzuzufügen."
 
 #. Translators: placeholder is the post type names separated with commas.
-#: includes/admin/class-notices.php:158
+#: includes/admin/class-notices.php:265
 msgid "Rank Math has detected new post types: %1$s. You may want to check the settings of the <a href=\"%2$s\">Titles &amp; Meta page</a>."
 msgstr "Rank Math hat neue Beitragstypen erkannt: %1$s. Du solltest die Einstellungen der <a href=\"%2$s\">Titel &amp; Meta-Seite</a> überprüfen."
 
 #. Translators: placeholder is the post type name.
-#: includes/admin/class-notices.php:154
+#: includes/admin/class-notices.php:261
 msgid "Rank Math has detected a new post type: %1$s. You may want to check the settings of the <a href=\"%2$s\">Titles &amp; Meta page</a>."
 msgstr "Rank Math hat einen neuen Beitragstyp erkannt: %1$s. Du solltest die Einstellungen der <a href=\"%2$s\">Titel &amp; Meta-Seite</a> überprüfen."
 
@@ -4353,7 +4365,7 @@ msgstr "Abrufen abbrechen"
 msgid "Table re-creation started. It might take a couple of minutes."
 msgstr "Die Neuerstellung der Tabelle wurde gestartet. Das kann ein paar Minuten dauern."
 
-#: includes/module/class-manager.php:183
+#: includes/module/class-manager.php:207
 #: includes/modules/instant-indexing/class-instant-indexing.php:251
 #: includes/modules/instant-indexing/class-instant-indexing.php:252
 #: assets/admin/js/components.js:1
@@ -4431,7 +4443,7 @@ msgstr "Token vorhanden"
 msgid "No token"
 msgstr "Kein Token"
 
-#: includes/module/class-manager.php:445
+#: includes/module/class-manager.php:475
 #: includes/modules/status/class-system-status.php:63
 #: assets/admin/js/modules.js:1
 #: includes/modules/content-ai/assets/js/content-ai.js:1
@@ -4675,7 +4687,7 @@ msgstr "Angemeldete Benutzer ausschließen"
 #: includes/admin/wizard/views/search-console-ui.php:284
 #: includes/admin/wizard/views/search-console-ui.php:309
 #: includes/admin/wizard/views/search-console-ui.php:365
-#: includes/module/class-manager.php:453
+#: includes/module/class-manager.php:483
 #: includes/modules/analytics/views/options.php:149
 #: assets/admin/js/components.js:1 assets/admin/js/generalSettings.js:1
 #: assets/admin/js/modules.js:1 assets/admin/js/wizard.js:1
@@ -5158,7 +5170,7 @@ msgstr "Veröffentlichungsdatum"
 msgid "Email:"
 msgstr "E-Mail:"
 
-#: includes/rest/class-shared.php:419
+#: includes/rest/class-shared.php:421
 msgid "schemas to add or update data."
 msgstr "Schemas für neue oder aktualisierte Daten."
 
@@ -5254,17 +5266,28 @@ msgstr "Nicht verfügbar"
 msgid "SEO Score: Ok"
 msgstr "SEO Score: In Ordnung"
 
-#: includes/module/class-manager.php:385
+#: includes/module/class-manager.php:415
 msgid "Google Web Stories"
 msgstr "Google Web Stories"
 
-#: includes/module/class-manager.php:390
+#: includes/module/class-manager.php:420
 msgid "Please activate Web Stories plugin to use this module."
 msgstr "Bitte aktiviere das Plugin Web Stories, um dieses Modul zu verwenden."
 
-#: includes/module/class-manager.php:386
+#: includes/module/class-manager.php:416
 msgid "Make any Story created with the Web Stories WordPress plugin SEO-Ready with automatic support for Schema and Meta tags."
 msgstr "Mach jede Story, die mit dem WordPress-Plugin Web Stories erstellt wurde, mit automatischer Unterstützung für Schema und Meta-Tags SEO-ready."
+
+#: includes/modules/agent/Traits/class-connect-cta.php:52
+#: assets/admin/js/components.js:1 assets/admin/js/modules.js:1
+#: assets/admin/js/post-list.js:1 assets/admin/js/rank-math-app.js:1
+#: includes/modules/content-ai/assets/js/content-ai-media.js:1
+#: includes/modules/content-ai/assets/js/content-ai.js:1
+#: includes/modules/content-ai/blocks/command/assets/js/index.js:1
+#: includes/modules/content-ai/blocks/command/assets/src/edit.js:30
+#: includes/modules/links/assets/js/links-page.js:1
+msgid "Connect Now"
+msgstr "Jetzt verbinden"
 
 #: includes/admin/wizard/views/google-connect.php:17
 #: assets/admin/js/generalSettings.js:1 assets/admin/js/modules.js:1
@@ -5279,7 +5302,15 @@ msgstr "Konto trennen"
 msgid "Account"
 msgstr "Konto"
 
-#: includes/admin/class-notices.php:222
+#: includes/modules/agent/Traits/class-connect-cta.php:41
+#: assets/admin/js/components.js:1 assets/admin/js/generalSettings.js:1
+#: assets/admin/js/modules.js:1 assets/admin/js/wizard.js:1
+#: includes/modules/ai-visibility/assets/js/ai-visibility.js:1
+#: includes/modules/ai-visibility/assets/src/Connect/index.js:22
+msgid "Not Connected"
+msgstr "Nicht verbunden"
+
+#: includes/admin/class-notices.php:329
 msgid "Please activate the WPML String Translation plugin to convert Rank Math Setting values in different languages."
 msgstr "Aktiviere bitte das Modul WPML String Translation, um Einstellungen von Rank Math in verschiedene Sprachen zu konvertieren."
 
@@ -5365,7 +5396,7 @@ msgstr "Das Fehler-Log kann nicht abgerufen werden: die Fehler-Log-Datei ist zu 
 msgid "The error log cannot be retrieved."
 msgstr "Das Fehler-Log kann nicht abgerufen werden."
 
-#: includes/module/class-manager.php:174
+#: includes/module/class-manager.php:198
 msgid "Image SEO"
 msgstr "Bilder-SEO"
 
@@ -5408,36 +5439,36 @@ msgstr "Hier kannst du die Breadcrumbs-Funktion einrichten. %s"
 msgid "Change how some of the links open and operate on your website. %s."
 msgstr "Lege fest, wie einige der Links auf deiner Website sich öffnen und verhalten. %s."
 
-#: includes/module/class-manager.php:366
+#: includes/module/class-manager.php:396
 msgid "Optimize WooCommerce Pages for Search Engines by adding required metadata and Product Schema which will make your site stand out in the SERPs."
 msgstr "Optimiere WooCommerce-Seiten für Suchmaschinen, indem du die nötigen Metadaten und Product Schema hinzufügst, damit deine Seite in den Suchergebnissen auffällt."
 
 #. translators: Link to AMP plugin
-#: includes/module/class-manager.php:338
+#: includes/module/class-manager.php:368
 msgid "Install %s to make Rank Math work with Accelerated Mobile Pages. Rank Math automatically adds required meta tags in all the AMP pages."
 msgstr "Installiere %s, damit Rank Math mit AMP-Seiten funktioniert. Rank Math fügt automatisch die nötigen Meta-Tags in alle AMP-Seiten ein."
 
-#: includes/module/class-manager.php:259 assets/admin/js/wizard.js:1
+#: includes/module/class-manager.php:283 assets/admin/js/wizard.js:1
 msgid "The Role Manager allows you to use WordPress roles to control which of your site users can have edit or view access to Rank Math's settings."
 msgstr "Mit dem Rollen-Manager kannst du über die Benutzerrollen von WordPress festlegen, welche Nutzer deiner Seite die Einstellungen von Rank Math sehen oder bearbeiten können."
 
-#: includes/module/class-manager.php:175
+#: includes/module/class-manager.php:199
 msgid "Advanced Image SEO options to supercharge your website. Automate the task of adding the ALT and Title tags to your images on the fly."
 msgstr "Fortgeschrittene Bilder-SEO-Einstellungen als Turbolader für deine Website. Automatisiere das direkte Hinzufügen von ALT- und Titel-Tags zu deinen Bildern."
 
-#: includes/module/class-manager.php:159
+#: includes/module/class-manager.php:183
 msgid "Counts the total number of internal, external links, to and from links inside your posts. You can also see the same count in the Posts List Page."
 msgstr "Zählt sämtliche internen und externen, ein- und ausgehenden Links in deinen Beiträgen. Den gleichen Zähler findest du auch in der Beitragsübersicht."
 
-#: includes/module/class-manager.php:151
+#: includes/module/class-manager.php:175
 msgid "Enable Rank Math's sitemap feature, which helps search engines intelligently crawl your website's content. It also supports hreflang tag."
 msgstr "Schalte die Sitemap-Funktion von Rank Math ein, mit der Suchmaschinen die Inhalte deiner Website intelligent durchforsten können. Unterstützt auch das hreflang-Tag."
 
-#: includes/module/class-manager.php:133
+#: includes/module/class-manager.php:157
 msgid "Redirect non-existent content easily with 301 and 302 status code. This can help improve your site ranking. Also supports many other response codes."
 msgstr "Leite nicht vorhandene Inhalte einfach über die Statuscodes 301 und 302 um. Dies kann das Ranking deiner Site verbessern. Unterstützt noch viele weitere Response Codes."
 
-#: includes/module/class-manager.php:124
+#: includes/module/class-manager.php:148
 msgid "Dominate the search results for the local audiences by optimizing your website for Local SEO and it also helps you to acquire the Knowledge Graph."
 msgstr "Dominiere die Suchergebnisse für das lokale Publikum, indem du deine Website für Lokales SEO optimierst und es hilft dir auch, den Knowledge Graph zu erwerben."
 
@@ -5690,7 +5721,7 @@ msgstr "Konvertiere den mit AIOSEO erstellten TOC-Block. Mit dieser Option kanns
 msgid "Yoast Block Converter"
 msgstr "Yoast-Block-Konverter"
 
-#: includes/module/class-manager.php:311
+#: includes/module/class-manager.php:335
 #: includes/modules/status/assets/js/status.js:1
 msgid "Database Tools"
 msgstr "Datenbank-Tools"
@@ -5707,7 +5738,7 @@ msgstr "Plugin-Rollback erfolgreich."
 msgid "Rollback Plugin"
 msgstr "Rollback Plugin"
 
-#: includes/module/class-manager.php:305 assets/admin/js/components.js:1
+#: includes/module/class-manager.php:329 assets/admin/js/components.js:1
 #: assets/admin/js/modules.js:1 includes/modules/status/assets/js/status.js:1
 msgid "Version Control"
 msgstr "Versionsverwaltung"
@@ -5737,7 +5768,7 @@ msgstr "Schemas importieren"
 msgid "On-Page Schema Settings"
 msgstr "On-Page Schema Einstellungen"
 
-#: includes/module/class-manager.php:141
+#: includes/module/class-manager.php:165
 msgid "Schema (Structured Data)"
 msgstr "Schema (Strukturierte Daten)"
 
@@ -5767,7 +5798,7 @@ msgid "Custom or Generated SEO Title of the current post/page"
 msgstr "Individueller oder generierter SEO-Titel des aktuellen Beitrags/der aktuellen Seite"
 
 #. translators: 1. Bold text 2. Bold text
-#: rank-math.php:508
+#: rank-math.php:505
 msgid "%1$s A filter to remove the Rank Math data from the database is present. Deactivating & Deleting this plugin will remove everything related to the Rank Math plugin. %2$s"
 msgstr "%1$s In deinem Theme ist ein Filter zum Entfernen der Rank Math Daten aus der Datenbank vorhanden. Das Deaktivieren dieses Plugins entfernt alles, was mit dem Rank Math-Plugin zusammenhängt. %2$s"
 
@@ -5775,7 +5806,7 @@ msgstr "%1$s In deinem Theme ist ein Filter zum Entfernen der Rank Math Daten au
 msgid "Review (Unsupported)"
 msgstr "Rezension (Nicht unterstützt)"
 
-#: includes/rest/class-shared.php:336
+#: includes/rest/class-shared.php:338
 msgid "Meta to add or update data."
 msgstr "Meta zum Hinzufügen oder Aktualisieren von Daten."
 
@@ -5791,8 +5822,8 @@ msgstr "Verbindung mit Rank Math nicht möglich."
 msgid "Redirection updated successfully."
 msgstr "Umleitung erfolgreich aktualisiert."
 
-#: includes/rest/class-shared.php:266 includes/rest/class-shared.php:316
-#: includes/rest/class-shared.php:408
+#: includes/rest/class-shared.php:268 includes/rest/class-shared.php:318
+#: includes/rest/class-shared.php:410
 msgid "Object Type i.e. post, term, user"
 msgstr "Objekttyp d.h. Stelle, Begriff, Benutzer"
 
@@ -5802,8 +5833,8 @@ msgstr "Objekttyp d.h. Stelle, Begriff, Benutzer"
 msgid "Read more"
 msgstr "Weiterlesen"
 
-#: includes/rest/class-shared.php:259 includes/rest/class-shared.php:322
-#: includes/rest/class-shared.php:414
+#: includes/rest/class-shared.php:261 includes/rest/class-shared.php:324
+#: includes/rest/class-shared.php:416
 msgid "Object unique id"
 msgstr "Eindeutige Objekt-ID"
 
@@ -5825,7 +5856,7 @@ msgstr "Schema-Markup aus Shop-Archiven entfernen"
 msgid "Can't update redirection."
 msgstr "Ich kann die Umleitung nicht aktualisieren."
 
-#: includes/module/class-manager.php:357
+#: includes/module/class-manager.php:387
 msgid "Enable the BuddyPress module for Rank Math SEO to make your BuddyPress forum SEO friendly by adding proper meta tags to all forum pages."
 msgstr "Aktiviere das BuddyPress-Modul für Rank Math SEO, um dein BuddyPress-Forum SEO-freundlich zu gestalten, indem du die richtigen Meta-Tags auf allen Forenseiten hinzufügst."
 
@@ -5980,7 +6011,7 @@ msgstr "Du hast noch keinen Untertitel eingegeben. Es ist eine gute Idee, einen 
 msgid "Advanced Robots Meta"
 msgstr "Erweiterte Robots-Meta"
 
-#: includes/module/class-manager.php:376
+#: includes/module/class-manager.php:406
 msgid "ACF"
 msgstr "ACF"
 
@@ -6043,11 +6074,11 @@ msgstr "Möchtest du wirklich alle Umleitungsregeln löschen? Diese Aktion kann 
 msgid "Are you sure you want to delete Internal Links Data? This action is irreversible."
 msgstr "Möchtest du die internen Links wirklich löschen? Diese Aktion kann nicht rückgängig gemacht werden."
 
-#: includes/module/class-manager.php:381
+#: includes/module/class-manager.php:411
 msgid "Please activate ACF plugin to use this module."
 msgstr "Bitte aktiviere ACF Plugin für dieses Modul."
 
-#: includes/module/class-manager.php:377
+#: includes/module/class-manager.php:407
 msgid "ACF support helps Rank Math SEO read and analyze content written in the Advanced Custom Fields. If your theme uses ACF, you should enable this option."
 msgstr "Der ACF-Support hilft Rank Math SEO, Inhalte zu lesen und zu analysieren, die in den erweiterten individuellen Feldern geschrieben wurden. Wenn dein Design ACF verwendet, solltest du diese Option aktivieren."
 
@@ -6124,15 +6155,15 @@ msgstr "<strong>Warnung:</strong> Die Sichtbarkeit deiner Website in der Suchmas
 msgid "Select custom robots meta for Group archive pages. Otherwise the default meta will be used, as set in the Global Meta tab."
 msgstr "Wähle individuelle Roboter-Metas für Gruppenarchivseiten. Andernfalls wird die Standard-Meta verwendet, wie auf der Registerkarte Globale Meta eingestellt."
 
-#: includes/module/class-manager.php:361
+#: includes/module/class-manager.php:391
 msgid "Please activate BuddyPress plugin to use this module."
 msgstr "Bitte aktiviere das BuddyPress-Plugin, um dieses Modul zu nutzen."
 
-#: includes/module/class-manager.php:356
+#: includes/module/class-manager.php:386
 msgid "BuddyPress"
 msgstr "BuddyPress"
 
-#: includes/module/class-manager.php:299
+#: includes/module/class-manager.php:323
 msgid "Robots Txt"
 msgstr "Robots Txt"
 
@@ -6141,6 +6172,7 @@ msgstr "Robots Txt"
 #: includes/modules/ai-visibility/assets/js/ai-visibility.js:1
 #: includes/modules/ai-visibility/assets/src/shared/Modals/AddBrandModal.js:491
 #: includes/modules/status/assets/js/status.js:1
+#: includes/modules/status/assets/js/versionControl.js:1
 msgid "Save Changes"
 msgstr "Änderungen speichern"
 
@@ -6254,7 +6286,7 @@ msgstr "Inhaltstyp der SEO-Wertung"
 msgid "Shortcode"
 msgstr "Shortcode"
 
-#: includes/module/class-manager.php:346
+#: includes/module/class-manager.php:376
 msgid "bbPress"
 msgstr "bbPress"
 
@@ -6386,25 +6418,25 @@ msgstr "Ändere das Styling für das Frontend-SEO-Wertungs Abzeichen."
 msgid "Select custom robots meta for author page, such as <code>nofollow</code>, <code>noarchive</code>, etc. Otherwise the default meta will be used, as set in the Global Meta tab."
 msgstr "Wähle individuelle Roboter-Metas für die Autorenseite, wie z.B. <code>nofollow</code>, <code>noarchive</code>, etc. Andernfalls wird die Standard-Meta verwendet, wie auf der Registerkarte Globale Meta eingestellt."
 
-#: includes/module/class-manager.php:351
+#: includes/module/class-manager.php:381
 msgid "Please activate bbPress plugin to use this module."
 msgstr "Bitte aktiviere das bbPress-Plugin, um dieses Modul zu verwenden."
 
-#: includes/module/class-manager.php:347
+#: includes/module/class-manager.php:377
 msgid "Add proper Meta tags to your bbPress forum posts, categories, profiles, etc. Get more options to take control of what search engines see and how they see it."
 msgstr "Füge deinen bbPress-Forumseinträgen, Kategorien, Profilen usw. passende Meta-Tags hinzu. Erhalte mehr Optionen, um die Kontrolle darüber zu übernehmen, was Suchmaschinen sehen und wie sie es sehen."
 
-#: includes/3rdparty/divi/class-divi.php:159
+#: includes/3rdparty/divi/class-divi.php:169
 #: includes/admin/class-assets.php:107
 msgid "Please enter a valid URL."
 msgstr "Bitte gib eine gültige URL ein."
 
-#: includes/3rdparty/divi/class-divi.php:158
+#: includes/3rdparty/divi/class-divi.php:168
 #: includes/admin/class-assets.php:106
 msgid "Please enter a valid email address."
 msgstr "Bitte gib eine gültige E-Mail-Adresse ein."
 
-#: includes/3rdparty/divi/class-divi.php:156
+#: includes/3rdparty/divi/class-divi.php:166
 #: includes/admin/class-assets.php:104
 msgid "Please use the correct format."
 msgstr "Bitte nutze das korrekte Format."
@@ -6523,7 +6555,7 @@ msgid "Rewrite Titles"
 msgstr "Titel umschreiben"
 
 #: includes/rest/class-rest-helper.php:306
-#: includes/rest/class-rest-helper.php:336 includes/rest/class-shared.php:327
+#: includes/rest/class-rest-helper.php:336 includes/rest/class-shared.php:329
 msgid "Sorry, field is empty which is not allowed."
 msgstr "Leider ist das Feld leer, was nicht erlaubt ist."
 
@@ -7144,31 +7176,31 @@ msgstr "Leere Begriffe einbeziehen"
 msgid "Include in Sitemap"
 msgstr "In die Sitemap aufnehmen"
 
-#: includes/abilities/settings/class-set-sitemap-settings.php:73
-#: includes/modules/sitemap/settings/general.php:73
+#: includes/abilities/settings/class-set-sitemap-settings.php:74
+#: includes/modules/sitemap/settings/general.php:76
 #: assets/admin/js/sitemapSettings.js:1
 msgid "Exclude Terms"
 msgstr "Begriffe ausschließen"
 
-#: includes/abilities/settings/class-set-sitemap-settings.php:68
-#: includes/modules/sitemap/settings/general.php:63
+#: includes/abilities/settings/class-set-sitemap-settings.php:69
+#: includes/modules/sitemap/settings/general.php:66
 #: assets/admin/js/sitemapSettings.js:1
 msgid "Exclude Posts"
 msgstr "Beiträge ausschließen"
 
-#: includes/abilities/settings/class-set-sitemap-settings.php:58
-#: includes/modules/sitemap/settings/general.php:42
+#: includes/abilities/settings/class-set-sitemap-settings.php:59
+#: includes/modules/sitemap/settings/general.php:45
 #: assets/admin/js/sitemapSettings.js:1
 msgid "Images in Sitemaps"
 msgstr "Bilder in Sitemaps"
 
-#: includes/abilities/settings/class-set-sitemap-settings.php:54
+#: includes/abilities/settings/class-set-sitemap-settings.php:55
 #: includes/modules/sitemap/settings/general.php:31
 #: assets/admin/js/sitemapSettings.js:1
 msgid "Max number of links on each sitemap page."
 msgstr "Maximale Anzahl von Links auf jeder Sitemap-Seite."
 
-#: includes/abilities/settings/class-set-sitemap-settings.php:53
+#: includes/abilities/settings/class-set-sitemap-settings.php:54
 #: includes/modules/sitemap/settings/general.php:30
 #: assets/admin/js/sitemapSettings.js:1
 msgid "Links Per Sitemap"
@@ -7277,8 +7309,8 @@ msgstr ".htaccess Datei bearbeiten"
 msgid "+%d More..."
 msgstr "+%d Mehr..."
 
-#: includes/abilities/settings/class-set-sitemap-settings.php:63
-#: includes/modules/sitemap/settings/general.php:52
+#: includes/abilities/settings/class-set-sitemap-settings.php:64
+#: includes/modules/sitemap/settings/general.php:55
 #: assets/admin/js/sitemapSettings.js:1
 msgid "Include Featured Images"
 msgstr "Ausgewählte Bilder einbinden"
@@ -7462,7 +7494,7 @@ msgstr "Wiederherstellen"
 msgid "Export"
 msgstr "Exportieren"
 
-#: rank-math.php:528 assets/admin/js/wizard.js:1
+#: rank-math.php:525 assets/admin/js/wizard.js:1
 msgid "Getting Started"
 msgstr "Erste Schritte"
 
@@ -7498,6 +7530,7 @@ msgstr "Suche"
 #: includes/admin/class-option-center.php:319
 #: includes/admin/class-option-center.php:320
 #: includes/modules/404-monitor/class-admin.php:199
+#: includes/modules/agent/Traits/class-connect-cta.php:98
 #: includes/modules/analytics/class-analytics.php:576
 #: includes/modules/content-ai/class-admin.php:89
 #: includes/modules/image-seo/class-admin.php:47
@@ -7576,11 +7609,11 @@ msgid "Unable to perform action this time."
 msgstr "Diesmal kann keine Aktion ausgeführt werden."
 
 #: includes/admin/class-option-center.php:159
-#: includes/module/class-manager.php:123 assets/admin/js/titleSettings.js:1
+#: includes/module/class-manager.php:147 assets/admin/js/titleSettings.js:1
 msgid "Local SEO"
 msgstr "Lokales SEO"
 
-#: includes/module/class-manager.php:335
+#: includes/module/class-manager.php:365
 msgid "AMP"
 msgstr "AMP"
 
@@ -7935,7 +7968,7 @@ msgstr "Deaktivieren"
 msgid "Activate"
 msgstr "Aktivieren"
 
-#: includes/module/class-manager.php:317 assets/admin/js/components.js:1
+#: includes/module/class-manager.php:341 assets/admin/js/components.js:1
 #: includes/modules/ai-visibility/assets/js/ai-visibility.js:1
 #: includes/modules/ai-visibility/assets/src/BrandDetail/QueriesTable.js:155
 #: includes/modules/analytics/assets/js/stats.js:1
@@ -8348,11 +8381,6 @@ msgstr "Breiten- und Längengrade getrennt durch ein Komma."
 msgid "Geo Coordinates"
 msgstr "Geo-Koordinaten"
 
-#: includes/modules/local-seo/views/titles-options.php:318
-#: assets/admin/js/titleSettings.js:1
-msgid "Google Maps API Key"
-msgstr "Google Maps API-Schlüssel"
-
 #: includes/modules/local-seo/views/titles-options.php:308
 #: assets/admin/js/titleSettings.js:1
 msgid "Contact Page"
@@ -8565,7 +8593,7 @@ msgstr "Aktuelle Laufzeit"
 msgid "Post Title"
 msgstr "Beitragstitel"
 
-#: rank-math.php:529
+#: rank-math.php:526
 msgid "Documentation"
 msgstr "Dokumentation"
 
@@ -8589,7 +8617,7 @@ msgstr "Aktiv"
 #: includes/module/class-module.php:105
 #: includes/modules/404-monitor/class-admin.php:222
 #: includes/modules/instant-indexing/class-instant-indexing.php:222
-#: includes/modules/redirections/class-admin.php:319 rank-math.php:465
+#: includes/modules/redirections/class-admin.php:319 rank-math.php:462
 #: assets/admin/js/instantIndexingSettings.js:1 assets/admin/js/modules.js:1
 #: assets/admin/js/rank-math-app.js:1
 #: includes/modules/schema/blocks/schema/assets/js/index.js:1
@@ -8607,7 +8635,7 @@ msgid "SEO Settings for %s"
 msgstr "SEO-Einstellungen für %s"
 
 #: includes/abilities/sitemap/class-subscriber.php:65
-#: includes/module/class-manager.php:150
+#: includes/module/class-manager.php:174
 #: includes/modules/sitemap/sitemap-xsl.php:259 assets/admin/js/wizard.js:1
 msgid "Sitemap"
 msgstr "Sitemap"
@@ -8805,19 +8833,19 @@ msgstr "Beitragstitel der übergeordneten Seite"
 msgid "Title of the current post/page"
 msgstr "Titel des aktuellen Beitrags/Seite"
 
-#: includes/module/class-manager.php:365
+#: includes/module/class-manager.php:395
 #: includes/modules/woocommerce/class-admin.php:75
 #: assets/admin/js/generalSettings.js:1
 msgid "WooCommerce"
 msgstr "WooCommerce"
 
-#: includes/module/class-manager.php:339
+#: includes/module/class-manager.php:369
 msgid "AMP plugin"
 msgstr "AMP Plugin"
 
 #. translators: Search query term
 #. translators: placeholder
-#: includes/class-installer.php:389
+#: includes/class-installer.php:393
 #: includes/settings/general/breadcrumbs.php:110
 #: assets/admin/js/generalSettings.js:1
 msgid "Results for %s"
@@ -8825,7 +8853,7 @@ msgstr "Ergebnisse für %s"
 
 #. translators: Archive title
 #. translators: placeholder
-#: includes/class-installer.php:387
+#: includes/class-installer.php:391
 #: includes/settings/general/breadcrumbs.php:98
 #: assets/admin/js/generalSettings.js:1
 msgid "Archives for %s"
@@ -9092,7 +9120,7 @@ msgstr "Veröffentlichungsdatum des aktuellen Beitrags/der aktuellen Seite <stro
 msgid "Date Published"
 msgstr "Veröffentlichungsdatum"
 
-#: includes/module/class-manager.php:158
+#: includes/module/class-manager.php:182
 msgid "Link Counter"
 msgstr "Linkzähler"
 
@@ -9462,7 +9490,7 @@ msgstr "URL"
 msgid "Rank Math Dashboard"
 msgstr "Rank Math Dashboard"
 
-#: includes/module/class-manager.php:258
+#: includes/module/class-manager.php:282
 #: includes/modules/role-manager/class-capability-manager.php:62
 #: includes/modules/role-manager/class-role-manager.php:60
 #: assets/admin/js/components.js:1 assets/admin/js/wizard.js:1
@@ -9622,7 +9650,7 @@ msgstr "Endgültig löschen"
 
 #: includes/abilities/analytics/class-subscriber.php:65
 #: includes/admin/wizard/views/search-console-ui.php:192
-#: includes/module/class-manager.php:267
+#: includes/module/class-manager.php:291
 #: includes/modules/analytics/class-analytics-common.php:75
 #: includes/modules/analytics/class-analytics-common.php:146
 #: includes/modules/analytics/class-analytics.php:76
@@ -9667,7 +9695,7 @@ msgstr "%s-Archiv"
 msgid "Address"
 msgstr "Adresse"
 
-#: includes/class-installer.php:385
+#: includes/class-installer.php:389
 #: includes/settings/general/breadcrumbs.php:65
 #: assets/admin/js/generalSettings.js:1
 msgid "Home"
@@ -9816,10 +9844,6 @@ msgstr "Füge Inhalte nach jedem Beitrag in deinen Seitenfeeds hinzu."
 msgid "Add content before each post in your site feeds."
 msgstr "Füge Inhalte vor jedem Beitrag in deinen Seitenfeeds hinzu."
 
-#: includes/settings/general/links.php:110 assets/admin/js/generalSettings.js:1
-msgid "Automatically add <code>target=\"_blank\"</code> attribute for external links appearing in your posts, pages, and other post types to make them open in a new browser tab or window. The attribute is dynamically applied when the content is displayed, and the stored content is not changed."
-msgstr "Füge automatisch das Attribut <code>target=\"_blank\"</code> für externe Links hinzu, die in deinen Beiträgen, Seiten und anderen Beitragstypen erscheinen, damit sie in einem neuen Browser-Tab oder Fenster geöffnet werden. Das Attribut wird dynamisch angewendet, wenn der Inhalt angezeigt wird, und der gespeicherte Inhalt wird nicht geändert."
-
 #: includes/settings/general/links.php:96 assets/admin/js/generalSettings.js:1
 msgid "The <code>nofollow</code> attribute <strong>will not be added</strong> for the link if target domain is in this list. Add one per line."
 msgstr "Das Attribut <code>nofollow</code> <strong> wird für den Link nicht hinzugefügt </strong>, wenn sich die Zieldomain in dieser Liste befindet. Füge einen pro Zeile hinzu."
@@ -9831,6 +9855,10 @@ msgstr "Füge nur dann ein <code>nofollow</code>-Attribut für den Link hinzu, w
 #: includes/settings/general/links.php:49 assets/admin/js/generalSettings.js:1
 msgid "Redirect attachments without a parent post to this URL. Leave empty for no redirection."
 msgstr "Leiten die Anhänge ohne übergeordneten Beitrag an diese URL weiter. Lass das Feld leer, um keine Umleitung vorzunehmen."
+
+#: includes/settings/general/links.php:110 assets/admin/js/generalSettings.js:1
+msgid "Automatically add <code>target=\"_blank\"</code> attribute for external links appearing in your posts, pages, and other post types to make them open in a new browser tab or window. The attribute is dynamically applied when the content is displayed, and the stored content is not changed."
+msgstr "Füge automatisch das Attribut <code>target=\"_blank\"</code> für externe Links hinzu, die in deinen Beiträgen, Seiten und anderen Beitragstypen erscheinen, damit sie in einem neuen Browser-Tab oder Fenster geöffnet werden. Das Attribut wird dynamisch angewendet, wenn der Inhalt angezeigt wird, und der gespeicherte Inhalt wird nicht geändert."
 
 #. translators: Link to kb article
 #: includes/settings/general/links.php:38 assets/admin/js/generalSettings.js:1
@@ -9891,22 +9919,22 @@ msgstr "Füge Archivseiten von Begriffen ein, denen keine Beiträge zugeordnet s
 msgid "Insert custom field (post meta) names which contain image URLs to include them in the sitemaps. Add one per line."
 msgstr "Füge individuelle Feldnamen (Post-Meta-Namen) ein, die Bild-URLs enthalten, um sie in die Sitemaps aufzunehmen. Füge einen pro Zeile hinzu."
 
-#: includes/modules/sitemap/settings/general.php:74
+#: includes/modules/sitemap/settings/general.php:77
 #: assets/admin/js/sitemapSettings.js:1
 msgid "Add term IDs, separated by comma. This option is applied for all taxonomies."
 msgstr "Füge Term-IDs hinzu, die durch Komma getrennt sind. Diese Option wird für alle Taxonomien angewendet."
 
-#: includes/modules/sitemap/settings/general.php:64
+#: includes/modules/sitemap/settings/general.php:67
 #: assets/admin/js/sitemapSettings.js:1
 msgid "Enter post IDs of posts you want to exclude from the sitemap, separated by commas. This option **applies** to all posts types including posts, pages, and custom post types."
 msgstr "Gebe die Post-IDs der Beiträge ein, die du von der Sitemap ausschließen möchtest, getrennt durch Komma. Diese Option **gilt** für alle Beiträge, einschließlich Beiträge, Seiten und individuelle Beiträge."
 
-#: includes/modules/sitemap/settings/general.php:53
+#: includes/modules/sitemap/settings/general.php:56
 #: assets/admin/js/sitemapSettings.js:1
 msgid "Include the Featured Image too, even if it does not appear directly in the post content."
 msgstr "Schließe auch das vorgestellte Bild ein, auch wenn es nicht direkt im Inhalt des Beitrags angezeigt wird."
 
-#: includes/modules/sitemap/settings/general.php:43
+#: includes/modules/sitemap/settings/general.php:46
 #: assets/admin/js/sitemapSettings.js:1
 msgid "Include reference to images from the post content in sitemaps. This helps search engines index the important images on your pages."
 msgstr "Aufnahme von Verweisen auf Bilder aus dem Post-Inhalt in Sitemaps. Dies hilft Suchmaschinen, die wichtigen Bilder auf deinen Seiten zu indizieren."
@@ -9972,10 +10000,6 @@ msgstr "Dein Seiten Untertitel ist auf den Standardwert <em>Nur eine weitere Wor
 msgid "If you don't have an XML sitemap, the best option is to install a plugin that creates sitemaps for you. That way you'll know the sitemap will always be up-to-date. Plugins can also automatically ping the search engines when the XML file is updated. The Rank Math WordPress plugin gives you complete control over your site's XML sitemaps. You can control the settings for each page as you write or edit it, and Rank Math will ping Google as soon as you submit your edits. This results in fast crawls and indexing."
 msgstr "Wenn du keine XML-Sitemap hast, ist die beste Option, ein Plugin zu installieren, das Sitemaps für dich erstellt. Auf diese Weise weisst du, dass die Sitemap immer aktuell ist. Plugins können auch automatisch die Suchmaschinen pingen, wenn die XML-Datei aktualisiert wird. Das Rank Math WordPress Plugin gibt dir die volle Kontrolle über die XML-Sitemaps deiner Website. Du kannst die Einstellungen für jede Seite steuern, während du sie schreibst oder bearbeitest, und Rank Math wird Google an pingen, sobald deine Änderungen übermittelt sind. Dies führt zu schnellen Crawls und Indexierungen."
 
-#: includes/modules/seo-analysis/seo-analysis-tests.php:134
-msgid "XML sitemaps are a special type of text file that tells search engines about the structure of your site. They're a list of all the resources (pages and files) you would like the search engine to index. You can assign different priorities, so certain pages will be crawled first. Before XML sitemaps, search engines were limited to indexing the content they could find by following links. That's still an important feature for search engine spiders, but XML sitemaps have made it easier for content creators and search engines to collaborate."
-msgstr "XML-Sitemaps sind eine spezielle Art von Textdatei, die Suchmaschinen über die Struktur deiner Website informiert. Es handelt sich um eine Liste aller Ressourcen (Seiten und Dateien), die die Suchmaschine indizieren soll. du kannst verschiedene Prioritäten vergeben, so dass bestimmte Seiten zuerst durchsucht werden. Vor XML-Sitemaps beschränkten sich Suchmaschinen auf die Indizierung von Inhalten, die sie über folgende Links finden konnten. Das ist immer noch ein wichtiges Feature für Suchmaschinen-Spider, aber XML-Sitemaps haben es für Inhaltsersteller und Suchmaschinen einfacher gemacht, zusammenzuarbeiten."
-
 #. translators: Link to Search Console KB article
 #: includes/modules/seo-analysis/seo-analysis-tests.php:125
 msgid "Read <a href=\"%1$s\" target=\"_blank\">this article</a> for detailed instructions on setting up your Google Webmaster account and getting Rank Math to work with the Google Search Console."
@@ -9994,6 +10018,10 @@ msgstr "Die Suchkonsole von Google ist eine wichtige Informationsquelle für dei
 #: includes/modules/seo-analysis/seo-analysis-tests.php:117
 msgid "Register at Google Search Console and verificate your site by adding the code to <a href=\"%1$s\">Settings &gt; Verificate Tools</a>, then navigate to <a href=\"%2$s\">Settings &gt; Search Console</a> to authenticate and link your site."
 msgstr "Registriere dich bei Google Search Console und überprüfe deine Website, indem du den Code zu <a href=\"%1$s\">Einstellungen &gt; Überprüfungswerkzeuge</a> navigiere dann zu <a href=\"%2$s\">Einstellungen &gt; Search Console</a> hinzufügen, um deine Website zu authentifizieren und zu verknüpfen."
+
+#: includes/modules/seo-analysis/seo-analysis-tests.php:134
+msgid "XML sitemaps are a special type of text file that tells search engines about the structure of your site. They're a list of all the resources (pages and files) you would like the search engine to index. You can assign different priorities, so certain pages will be crawled first. Before XML sitemaps, search engines were limited to indexing the content they could find by following links. That's still an important feature for search engine spiders, but XML sitemaps have made it easier for content creators and search engines to collaborate."
+msgstr "XML-Sitemaps sind eine spezielle Art von Textdatei, die Suchmaschinen über die Struktur deiner Website informiert. Es handelt sich um eine Liste aller Ressourcen (Seiten und Dateien), die die Suchmaschine indizieren soll. du kannst verschiedene Prioritäten vergeben, so dass bestimmte Seiten zuerst durchsucht werden. Vor XML-Sitemaps beschränkten sich Suchmaschinen auf die Indizierung von Inhalten, die sie über folgende Links finden konnten. Das ist immer noch ein wichtiges Feature für Suchmaschinen-Spider, aber XML-Sitemaps haben es für Inhaltsersteller und Suchmaschinen einfacher gemacht, zusammenzuarbeiten."
 
 #: includes/modules/seo-analysis/seo-analysis-tests.php:88
 msgid "Fixing the issue is simple - just edit the post/page and add the focus keyword(s) to the title."
@@ -10144,7 +10172,7 @@ msgid "Please add at least one valid source URL."
 msgstr "Bitte füge mindestens eine gültige Quell-URL hinzu."
 
 #: includes/modules/redirections/views/options.php:51
-#: includes/rest/class-shared.php:298 assets/admin/js/generalSettings.js:1
+#: includes/rest/class-shared.php:300 assets/admin/js/generalSettings.js:1
 #: assets/admin/js/rank-math-app.js:1
 #: includes/modules/redirections/assets/js/redirections.js:1
 msgid "Redirection Type"
@@ -10303,27 +10331,27 @@ msgstr "Veröffentliche das Datum mit einem individuellen Formatierungsmuster."
 msgid "Site Description"
 msgstr "Seitenbeschreibung"
 
-#: includes/module/class-manager.php:371
+#: includes/module/class-manager.php:401
 msgid "Please activate WooCommerce plugin to use this module."
 msgstr "Bitte aktiviere das WooCommerce Plugin, um dieses Modul zu nutzen."
 
-#: includes/module/class-manager.php:278
+#: includes/module/class-manager.php:302
 msgid "Let Rank Math analyze your website and your website's content using 28+ different tests to provide tailor-made SEO Analysis to you."
 msgstr "Lasse Rank Math deine Website und den Inhalt deiner Website anhand von 28+ verschiedenen Tests analysieren, um dir eine maßgeschneiderte SEO-Analyse bereitzustellen."
 
-#: includes/module/class-manager.php:268
+#: includes/module/class-manager.php:292
 msgid "Connect Rank Math with Google Search Console to see the most important information from Google directly in your WordPress dashboard."
 msgstr "Verbinde Rank Math mit der Google Search Console, um die wichtigsten Informationen von Google direkt in deinem WordPress-Dashboard anzuzeigen."
 
-#: includes/module/class-manager.php:142
+#: includes/module/class-manager.php:166
 msgid "Enable support for the structured data, which adds Schema code in your website, resulting in rich search results, better CTR and more traffic."
 msgstr "Aktiviere die Unterstützung für die strukturierten Daten, mit denen Metadaten zu deiner Website hinzugefügt werden, was zu besseren Suchergebnissen und mehr Traffic führt."
 
-#: includes/module/class-manager.php:115
+#: includes/module/class-manager.php:139
 msgid "Records the URLs on which visitors & search engines run into 404 Errors. You can also turn on Redirections to redirect the error causing URLs to other URLs."
 msgstr "Zeichnet die URLs auf, unter denen Besucher und Suchmaschinen auf 404-Fehler stoßen. Du kannst auch Umleitungen aktivieren, um die fehlerhaften URLs auf andere URLs umzuleiten."
 
-#: includes/class-installer.php:390
+#: includes/class-installer.php:394
 #: includes/settings/general/breadcrumbs.php:121
 #: assets/admin/js/generalSettings.js:1
 msgid "404 Error: page not found"
@@ -10398,7 +10426,7 @@ msgid "None (Click here to set one)"
 msgstr "Keiner (Klicke hier, um einen einzustellen)"
 
 #: includes/abilities/redirections/class-subscriber.php:65
-#: includes/module/class-manager.php:132
+#: includes/module/class-manager.php:156
 #: includes/modules/redirections/class-admin.php:155
 #: includes/modules/redirections/class-admin.php:220
 #: includes/modules/redirections/class-redirections.php:67
@@ -10410,7 +10438,7 @@ msgid "Redirections"
 msgstr "Weiterleitungen"
 
 #: includes/abilities/monitor-404/class-subscriber.php:65
-#: includes/module/class-manager.php:114
+#: includes/module/class-manager.php:138
 #: includes/modules/404-monitor/class-admin.php:143
 #: includes/modules/404-monitor/class-admin.php:197
 #: includes/modules/404-monitor/class-monitor.php:91
@@ -10440,6 +10468,11 @@ msgstr "Fügt automatisch das Attribut <code>rel=\"nofollow\"</code> zu externen
 #: assets/admin/js/wizard.js:1
 msgid "Noindex Empty Category and Tag Archives"
 msgstr "Noindex für leere Kategorie- und Schlagwort-Archive"
+
+#: includes/modules/local-seo/views/titles-options.php:318
+#: assets/admin/js/titleSettings.js:1
+msgid "Google Maps API Key"
+msgstr "Google-Maps-API-Schlüssel"
 
 #: includes/admin/metabox/class-taxonomy-screen.php:140
 #: includes/modules/local-seo/views/titles-options.php:64
@@ -10522,7 +10555,7 @@ msgstr "Dashboard"
 
 #: includes/admin/class-admin-dashboard-nav.php:111
 #: includes/admin/class-setup-wizard.php:68
-#: includes/admin/class-setup-wizard.php:69 rank-math.php:466 rank-math.php:471
+#: includes/admin/class-setup-wizard.php:69 rank-math.php:463 rank-math.php:468
 #: assets/admin/js/modules.js:1
 msgid "Setup Wizard"
 msgstr "Einrichtungsassistent"
@@ -10562,7 +10595,7 @@ msgstr "Allgemeine Einstellungen"
 msgid "Title"
 msgstr "Titel"
 
-#: includes/3rdparty/divi/class-divi.php:157
+#: includes/3rdparty/divi/class-divi.php:167
 #: includes/admin/class-assets.php:105
 msgid "This field is required."
 msgstr "Dieses Feld ist erforderlich."
@@ -10601,6 +10634,8 @@ msgstr "Linkvorschläge"
 #: includes/admin/metabox/class-metabox.php:163
 #: includes/admin/metabox/class-metabox.php:203
 #: includes/admin/metabox/class-metabox.php:383
+#: includes/3rdparty/divi/assets/js/add-builder-bar-button.js:1
+#: includes/3rdparty/divi/assets/js/bundle.js:1
 msgid "Rank Math SEO"
 msgstr "Rank Math SEO"
 
@@ -10705,10 +10740,6 @@ msgstr "Die Bereinigung der %s-Daten wurde erfolgreich durchgeführt."
 #: includes/admin/class-assets.php:197
 msgid "Insert/edit link"
 msgstr "Link einfügen/bearbeiten"
-
-#: includes/admin/class-admin-menu.php:148
-msgid "Help &amp; Support"
-msgstr "Hilfe und Support"
 
 #: includes/admin/class-admin.php:114
 msgid "Twitter username (without @)"

@@ -549,6 +549,8 @@ if ( ! class_exists( 'WFOCU_Orders' ) ) {
 								 * If the order is already paid, we should not process it again
 								 */
 								if ( ! is_null( $order->get_date_paid() ) ) {
+									unset( $get_orders[ $i ] );
+									++$i;
 									continue;
 								}
 
@@ -558,12 +560,16 @@ if ( ! class_exists( 'WFOCU_Orders' ) ) {
 								$gateway = WC()->payment_gateways()->payment_gateways()[ $order->get_payment_method() ];
 
 								if ( ! $gateway instanceof WC_Payment_Gateway ) {
+									unset( $get_orders[ $i ] );
+									++$i;
 									continue;
 								}
 								$intent = $gateway->get_intent_from_order( $order );
 								if ( false === $intent ) {
 									FKWCS\Gateway\Stripe\Helper::log( ' Intent Not Found  - ' . $order->get_id() );
 
+									unset( $get_orders[ $i ] );
+									++$i;
 									continue;
 								}
 								if ( method_exists( $gateway, 'handle_intent_success' ) ) {

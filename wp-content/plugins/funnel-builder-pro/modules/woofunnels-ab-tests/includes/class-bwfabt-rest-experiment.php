@@ -772,6 +772,7 @@ if ( ! class_exists( 'BWFABT_REST_Experiment' ) ) {
 				$resp['readiness_state']  = 2;
 			}
 			$traffic_total = 0;
+			$zero_traffic  = array();
 
 			if ( false === $get_controller->is_variant_active( $experiment->get_control() ) ) {
 				$inactive_variants        = true;
@@ -801,6 +802,9 @@ if ( ! class_exists( 'BWFABT_REST_Experiment' ) ) {
 				if ( floatval( 0 ) === floatval( $variant['traffic'] ) ) {
 					$resp['invalid_traffic'] = true;
 					$resp['readiness_state'] = 2;
+
+					$zero_title     = html_entity_decode( $get_controller->get_variant_title( $variant_id ), ENT_QUOTES | ENT_HTML401 );
+					$zero_traffic[] = '' !== $zero_title ? $zero_title . ' (#' . $variant_id . ')' : '#' . $variant_id;
 				}
 
 				$traffic_total = round( floatval( $traffic_total ) + floatval( $variant['traffic'] ), 2 );
@@ -858,8 +862,7 @@ if ( ! class_exists( 'BWFABT_REST_Experiment' ) ) {
 				} else {
 					$resp['invalid_traffic'] = true;
 					$resp['readiness_state'] = 2;
-					$resp['message']         = __( 'Invalid traffic', 'woofunnels-ab-tests' );
-
+					$resp['message']         = $this->get_invalid_traffic_message( $zero_traffic, $traffic_total );
 				}
 
 				return rest_ensure_response( $resp );
@@ -891,6 +894,37 @@ if ( ! class_exists( 'BWFABT_REST_Experiment' ) ) {
 			BWFABT_Core()->admin->log( "Experiment not started $experiment_id, Response: " . print_r( $resp, true ) ); //phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_print_r
 
 			return rest_ensure_response( $resp );
+		}
+
+		/**
+		 * Say which traffic rule blocked the start: every active variant needs a share above 0, and the shares must add up to 100.
+		 *
+		 * @param string[] $zero_traffic  Titles and ids of the active variants that have no traffic.
+		 * @param float    $traffic_total Sum of the active variants' traffic.
+		 *
+		 * @return string
+		 */
+		protected function get_invalid_traffic_message( $zero_traffic, $traffic_total ) {
+			$reasons = array();
+
+			if ( ! empty( $zero_traffic ) ) {
+				/* translators: %s: comma separated variant titles */
+				$reasons[] = sprintf( __( 'every active variant needs more than 0%% traffic, but none is set for: %s', 'woofunnels-ab-tests' ), implode( ', ', $zero_traffic ) );
+			}
+
+			$is_hundred = ( floatval( 100 ) === floatval( ceil( $traffic_total ) ) || floatval( 100 ) === floatval( floor( $traffic_total ) ) );
+
+			if ( ! $is_hundred ) {
+				/* translators: %s: current traffic total */
+				$reasons[] = sprintf( __( 'traffic across the active variants must add up to 100%%, but it adds up to %s%%', 'woofunnels-ab-tests' ), rtrim( rtrim( number_format( $traffic_total, 2, '.', '' ), '0' ), '.' ) );
+			}
+
+			if ( empty( $reasons ) ) {
+				return __( 'Invalid traffic', 'woofunnels-ab-tests' );
+			}
+
+			/* translators: %s: reasons the traffic split is invalid */
+			return sprintf( __( 'Invalid traffic: %s.', 'woofunnels-ab-tests' ), implode( '; ', $reasons ) );
 		}
 
 		/**

@@ -314,7 +314,7 @@ class BuildClientSchema
     }
 
     /**
-     * @param array<string, string> $scalar
+     * @param array<string, string|null> $scalar
      *
      * @throws InvariantViolation
      */
@@ -323,6 +323,7 @@ class BuildClientSchema
         return new CustomScalarType([
             'name' => $scalar['name'],
             'description' => $scalar['description'],
+            'specifiedByURL' => $scalar['specifiedByURL'] ?? null,
             'serialize' => static fn ($value) => $value,
         ]);
     }
@@ -451,6 +452,7 @@ class BuildClientSchema
             'name' => $inputObject['name'],
             'description' => $inputObject['description'],
             'fields' => fn (): array => $this->buildInputValueDefMap($inputObject['inputFields']),
+            'isOneOf' => $inputObject['isOneOf'] ?? false,
         ]);
     }
 
@@ -521,6 +523,7 @@ class BuildClientSchema
 
         $inputValue = [
             'description' => $inputValueIntrospection['description'],
+            'deprecationReason' => $inputValueIntrospection['deprecationReason'] ?? null,
             'type' => $type,
         ];
 

@@ -27,5 +27,5 @@ function transChoice(
 ): string {
     $app = Application::getInstance();
 
-    return $app(Translator::class)->trans($id, $number, $parameters, $locale);
+    return $app(Translator::class)->transChoice($id, $number, $parameters, $locale);
 }

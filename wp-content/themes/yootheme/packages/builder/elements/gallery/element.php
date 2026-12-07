@@ -73,8 +73,8 @@ return [
                     $child->tags = [];
 
                     foreach (explode(',', $child->props['tags'] ?? '') as $tag) {
-                        // Strip tags as precaution if tags are mapped dynamically
-                        $tag = strip_tags($tag);
+                        // Strip tags and decode entities if tags are mapped dynamically
+                        $tag = html_entity_decode(strip_tags($tag), ENT_QUOTES, 'UTF-8');
 
                         if ($key = str_replace(' ', '-', trim($tag))) {
                             $child->tags[$key] = trim($tag);

@@ -19,9 +19,9 @@ if ( ! class_exists( 'WFFN_Usage_Collector_Pro' ) && class_exists( 'WooFunnels_U
 	class WFFN_Usage_Collector_Pro extends WooFunnels_Usage_Collector_Abstract {
 
 		/**
-		 * Static cutoff date: installations after this date collect plugin-specific usage data
-		 * Format: YYYY-MM-DD
-		 * Note: Same as Lite collector for consistency
+		 * Retained only for get_cutoff_date() callers. Pro applies no cutoff: should_collect()
+		 * returns true before this is ever consulted, and the Lite cutoff is overridden in
+		 * WFFN_Pro_WooFunnels_Support. It is NOT the same date as the Lite collector's.
 		 *
 		 * @var string
 		 */
@@ -75,10 +75,13 @@ if ( ! class_exists( 'WFFN_Usage_Collector_Pro' ) && class_exists( 'WooFunnels_U
 			// Call parent constructor to register with registry (Pro overrides Lite)
 			parent::__construct();
 
-			// Override Lite's cutoff date check for WooCommerce usage data collection
-			// Pro always collects WooCommerce data, regardless of Lite's cutoff date
-			// This ensures rich WooCommerce tracking data is available when Pro is active
-			add_filter( 'woofunnels_should_collect_plugin_usage_data', array( $this, 'override_woocommerce_collection_check' ), 999 );
+			/**
+			 * The 'woofunnels_should_collect_plugin_usage_data' override is registered by
+			 * WFFN_Pro_WooFunnels_Support, not here. This constructor only runs when the
+			 * registry instantiates this collector, so a filter added here was missing from
+			 * every other collector's own `fk_tracker_collect` event -- which silently
+			 * reimposed Lite's activation-date cutoff on the WooCommerce and Bundles blocks.
+			 */
 
 			// Initialize Pro collectors (lazy-loaded, only when this class is instantiated)
 			// Ensure classes are loaded before instantiating
@@ -199,7 +202,15 @@ if ( ! class_exists( 'WFFN_Usage_Collector_Pro' ) && class_exists( 'WooFunnels_U
 
 				// Try to load Lite classes only if they don't exist (minimal loading)
 				// class_exists() will trigger autoload if available, otherwise we require manually
-				$lite_usage_dir = WP_PLUGIN_DIR . '/funnel-builder/includes/usage';
+				/**
+				 * WFFN_PLUGIN_DIR is defined by the free plugin itself, so it is correct
+				 * whatever its folder is called. The literal below is only a last resort:
+				 * it is wrong on any install whose free plugin directory was renamed, and
+				 * when it is wrong none of the three Lite classes load -- leaving
+				 * feature_performance without the conversion keys the importer uses to
+				 * recognise a v2.0 payload.
+				 */
+				$lite_usage_dir = defined( 'WFFN_PLUGIN_DIR' ) ? WFFN_PLUGIN_DIR . '/includes/usage' : WP_PLUGIN_DIR . '/funnel-builder/includes/usage';
 
 				if ( ! class_exists( 'WFFN_Installation_Config' ) ) {
 					$file = $lite_usage_dir . '/class-wffn-installation-config.php';
@@ -271,19 +282,6 @@ if ( ! class_exists( 'WFFN_Usage_Collector_Pro' ) && class_exists( 'WooFunnels_U
 				// Return empty array if collection fails
 				return array();
 			}
-		}
-
-		/**
-		 * Override Lite's cutoff date check for WooCommerce usage data collection
-		 * Pro always collects WooCommerce data, regardless of Lite's cutoff date
-		 * This ensures rich WooCommerce tracking data is available when Pro is active
-		 *
-		 * @param bool $should_collect Whether to collect plugin usage data
-		 * @return bool Always returns true when Pro is active
-		 */
-		public function override_woocommerce_collection_check( $should_collect ) {
-			// Pro always collects WooCommerce usage data (no cutoff date restrictions)
-			return true;
 		}
 
 		/**

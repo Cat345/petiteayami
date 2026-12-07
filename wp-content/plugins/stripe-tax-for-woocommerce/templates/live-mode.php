@@ -124,19 +124,20 @@ $stfwc_mode_label                 = Options::MODE_TEST === $stfwc_mode_type ? $s
 
 	<?php
 	// Display diagnostics banner whenever health checks detect issues.
-	$health_report = TaxHealthCheck::run( true );
-	if ( ! $health_report['is_healthy'] && isset( $health_report['status'] ) && 'connected_with_issues' === $health_report['status'] ) {
+	$health_report             = TaxHealthCheck::run( true );
+	$has_started_configuration = TaxHealthCheck::has_started_configuration();
+	if ( $has_started_configuration && ! $health_report['is_healthy'] && isset( $health_report['status'] ) && 'connected_with_issues' === $health_report['status'] ) {
 		// Show the simple banner.
 		include STRIPE_TAX_FOR_WOOCOMMERCE_TEMPLATES_DIR . 'tax-diagnostics-notice.php';
 	}
 
 	echo '<div id="stripe_tax_for_woocommerce_diagnostics_details_container">';
-	if ( ! $health_report['is_healthy'] && isset( $health_report['status'] ) && 'disconnected' === $health_report['status'] && ! TaxHealthCheck::has_only_missing_restricted_key_issue( $health_report ) ) {
+	if ( $has_started_configuration && ! $health_report['is_healthy'] && isset( $health_report['status'] ) && 'disconnected' === $health_report['status'] && ! TaxHealthCheck::has_only_missing_restricted_key_issue( $health_report ) ) {
 		include STRIPE_TAX_FOR_WOOCOMMERCE_TEMPLATES_DIR . 'tax-diagnostics-details.php';
 	}
 	// Fallback for non-JS behavior.
 	$stfwc_run_diagnostics_nonce = isset( $_GET['nonce'] ) ? sanitize_text_field( wp_unslash( $_GET['nonce'] ) ) : '';
-	if ( '' !== $stfwc_run_diagnostics_nonce && wp_verify_nonce( $stfwc_run_diagnostics_nonce, 'stripe_tax_run_diagnostics' ) && ! TaxHealthCheck::has_only_missing_restricted_key_issue( $health_report ) ) {
+	if ( $has_started_configuration && ! empty( $health_report['issues'] ) && '' !== $stfwc_run_diagnostics_nonce && wp_verify_nonce( $stfwc_run_diagnostics_nonce, 'stripe_tax_run_diagnostics' ) && ! TaxHealthCheck::has_only_missing_restricted_key_issue( $health_report ) ) {
 		include STRIPE_TAX_FOR_WOOCOMMERCE_TEMPLATES_DIR . 'tax-diagnostics-details.php';
 	}
 	echo '</div>';

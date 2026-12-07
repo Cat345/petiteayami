@@ -2,7 +2,7 @@
 # This file is distributed under the same license as the Plugins - LiteSpeed Cache - Stable (latest release) package.
 msgid ""
 msgstr ""
-"PO-Revision-Date: 2026-10-20 20:08:09+0000\n"
+"PO-Revision-Date: 2026-11-29 23:26:57+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -10,6 +10,38 @@ msgstr ""
 "X-Generator: GlotPress/4.1.0\n"
 "Language: en_GB\n"
 "Project-Id-Version: Plugins - LiteSpeed Cache - Stable (latest release)\n"
+
+#: tpl/esi_widget_edit.php:81
+msgid "Otherwise, minimum value is 30."
+msgstr "Otherwise, minimum value is 30."
+
+#: tpl/dash/usage_v4.tpl.php:149
+msgid "%s requests"
+msgstr "%s requests"
+
+#: tpl/dash/usage_v4.tpl.php:126
+msgid "Overage"
+msgstr "Overage"
+
+#: tpl/dash/usage_v4.tpl.php:45
+msgid "Resets on %s"
+msgstr "Resets on %s"
+
+#: tpl/dash/usage_v4.tpl.php:40
+msgid "Plan"
+msgstr "Plan"
+
+#: tpl/cache/settings-purge.tpl.php:86
+msgid "If ON, this works similarly to stale-while-revalidate: while one request regenerates the page, other visitors receive the stale copy. Reduces the server load for following visits. If OFF, the page will be dynamically generated while visitors wait."
+msgstr "If ON, this works similarly to stale-while-revalidate: while one request regenerates the page, other visitors receive the stale copy. Reduces the server load for following visits. If OFF, the page will be dynamically generated while visitors wait."
+
+#: tpl/crawler/summary.tpl.php:81
+msgid "On OpenLiteSpeed the cache key includes the port, so pages crawled on port 80 may not be served to HTTPS visitors."
+msgstr "On OpenLiteSpeed the cache key includes the port, so pages crawled on port 80 may not be served to HTTPS visitors."
+
+#: tpl/crawler/summary.tpl.php:79
+msgid "The crawler is using plain HTTP on port 80 because the HTTPS (443) test on the Server IP failed."
+msgstr "The crawler is using plain HTTP on port 80 because the HTTPS (443) test on the Server IP failed."
 
 #. translators: %s: Legacy preset backup directory.
 #: tpl/presets/standard.tpl.php:101
@@ -56,19 +88,19 @@ msgstr "Role vary groups separate shared page variants by role. Per-user content
 msgid "This action requires network administrator permission."
 msgstr "This action requires network administrator permission."
 
-#: src/purge.cls.php:630
+#: src/purge.cls.php:652
 msgid "Could not purge the object cache."
 msgstr "Could not purge the object cache."
 
-#: src/purge.cls.php:264
+#: src/purge.cls.php:280
 msgid "Purged site caches successfully. Shared object cache and OPcache were not purged."
 msgstr "Purged site caches successfully. Shared object cache and OPcache were not purged."
 
-#: src/object-cache.cls.php:389
+#: src/object-cache.cls.php:404
 msgid "Could not write the object cache drop-in."
 msgstr "Could not write the object cache drop-in."
 
-#: src/media.cls.php:497
+#: src/media.cls.php:516
 msgid "Could not move the image file."
 msgstr "Could not move the image file."
 
@@ -76,28 +108,46 @@ msgstr "Could not move the image file."
 msgid "Network-managed shared settings (object cache, Guest Mode, login cookie, HTTPS vary) were left unchanged; a network administrator can change them in the primary site or network settings."
 msgstr "Network-managed shared settings (object cache, Guest Mode, login cookie, HTTPS vary) were left unchanged; a network administrator can change them in the primary site or network settings."
 
+#: src/img-optm-send.trait.php:70 src/img-optm-send.trait.php:268
+#: src/img-optm-send.trait.php:667
+msgid "Could not save image optimization data."
+msgstr "Could not save image optimisation data."
+
+#: src/img-optm-manage.trait.php:962
+msgid "Failed to remove the image optimization queue records; see the debug log and try again."
+msgstr "Failed to remove the image optimisation queue records; see the debug log and try again."
+
 #. translators: %d: number of images that could not be switched.
 #: src/img-optm-manage.trait.php:698
 msgid "%d images could not be switched; see debug log."
 msgstr "%d images could not be switched; see debug log."
+
+#. translators: %d: number of images that could not be restored.
+#: src/img-optm-manage.trait.php:205
+msgid "%d images could not be fully restored, so their optimization data was kept; see the debug log and run Destroy again."
+msgstr "%d images could not be fully restored, so their optimisation data was kept; see the debug log and run Destroy again."
 
 #: src/img-optm-manage.trait.php:92
 msgid "Could not delete unfinished image data."
 msgstr "Could not delete unfinished image data."
 
 #. translators: %s: Setting title.
-#: src/htaccess.cls.php:679
+#: src/htaccess.cls.php:684
 msgid "Some entries in %s cannot be written to .htaccess and were omitted. Review this setting; omitted exclusions do not prevent caching."
 msgstr "Some entries in %s cannot be written to .htaccess and were omitted. Review this setting; omitted exclusions do not prevent caching."
 
 #. translators: %s: .htaccess file path
-#: src/htaccess.cls.php:336
+#: src/htaccess.cls.php:341
 msgid "LiteSpeed Cache no longer manages %s because it is outside the WordPress directory. Please remove its LiteSpeed Cache blocks (between the \"# BEGIN LSCACHE\" / \"# END LSCACHE\" and \"# BEGIN NON_LSCACHE\" / \"# END NON_LSCACHE\" lines) manually."
 msgstr "LiteSpeed Cache no longer manages %s because it is outside the WordPress directory. Please remove its LiteSpeed Cache blocks (between the \"# BEGIN LSCACHE\" / \"# END LSCACHE\" and \"# BEGIN NON_LSCACHE\" / \"# END NON_LSCACHE\" lines) manually."
 
 #: src/debug2.cls.php:342
 msgid "Rejected an update package URL that is not on the trusted publisher list."
 msgstr "Rejected an update package URL that is not on the trusted publisher list."
+
+#: src/db-optm.cls.php:589
+msgid "Database cleanup failed."
+msgstr "Database clean-up failed."
 
 #: src/db-optm.cls.php:539
 msgid "Could not read the autoload summary."
@@ -156,23 +206,23 @@ msgstr "These CDN mapping URLs are ignored because they are not valid https:// U
 msgid "(invalid value)"
 msgstr "(invalid value)"
 
-#: src/activation.cls.php:753
+#: src/activation.cls.php:754
 msgid "Sorry, you are not allowed to install plugins on this site."
 msgstr "Sorry, you are not allowed to install plugins on this site."
 
-#: src/activation.cls.php:652
+#: src/activation.cls.php:653
 msgid "Sorry, you are not allowed to update plugins for this site."
 msgstr "Sorry, you are not allowed to update plugins for this site."
 
-#: src/activation.cls.php:526
+#: src/activation.cls.php:527
 msgid "LiteSpeed Cache could not encode its runtime configuration. Please check the settings for invalid text."
 msgstr "LiteSpeed Cache could not encode its runtime configuration. Please check the settings for invalid text."
 
-#: src/activation.cls.php:443
+#: src/activation.cls.php:444
 msgid "LiteSpeed Cache could not refresh wp-content/object-cache.php; the legacy runtime configuration file is kept until then."
 msgstr "LiteSpeed Cache could not refresh wp-content/object-cache.php; the legacy runtime configuration file is kept until then."
 
-#: src/activation.cls.php:410
+#: src/activation.cls.php:411
 msgid "LiteSpeed Cache could not write its runtime configuration file in wp-content. Please check the directory permissions."
 msgstr "LiteSpeed Cache could not write its runtime configuration file in wp-content. Please check the directory permissions."
 
@@ -188,23 +238,23 @@ msgstr "Blog purge sent to the web server."
 msgid "Purge all sent to the web server."
 msgstr "Purge all sent to the web server."
 
-#: src/img-optm-send.trait.php:125
+#: src/img-optm-send.trait.php:126
 msgid "Please enable Optimize Original Images or WebP/AVIF before sending an optimization request."
 msgstr "Please enable Optimise Original Images or WebP/AVIF before sending an optimisation request."
 
-#: src/img-optm-pull.trait.php:428
+#: src/img-optm-pull.trait.php:434
 msgid "Failed to save the pulled optimized image."
 msgstr "Failed to save the pulled optimised image."
 
-#: src/img-optm-pull.trait.php:426
+#: src/img-optm-pull.trait.php:432
 msgid "The optimized image server is temporarily unavailable. Image pulling will retry later."
 msgstr "The optimised image server is temporarily unavailable. Image pulling will retry later."
 
-#: src/img-optm-pull.trait.php:424
+#: src/img-optm-pull.trait.php:430
 msgid "Failed to download the optimized image. Image pulling will retry later."
 msgstr "Failed to download the optimised image. Image pulling will retry later."
 
-#: src/img-optm-pull.trait.php:353
+#: src/img-optm-pull.trait.php:359
 msgid "A pulled image did not match its verified image data."
 msgstr "A pulled image did not match its verified image data."
 
@@ -230,33 +280,33 @@ msgstr "Prefer not to answer"
 msgid "If you are using a %1$s socket, %2$s should be set to %3$s. Absolute paths must be used."
 msgstr "If you are using a %1$s socket, %2$s should be set to %3$s. Absolute paths must be used."
 
-#: thirdparty/wcml.cls.php:197
+#: thirdparty/wcml.cls.php:361
 msgid "Note: applies to guest crawls only. Role-simulated crawls use the role vary cookie, which overrides the per-currency value."
 msgstr "Note: applies to guest crawls only. Role-simulated crawls use the role vary cookie, which overrides the per-currency value."
 
-#: thirdparty/wcml.cls.php:195
+#: thirdparty/wcml.cls.php:359
 msgid "Pick currencies to crawl. The matching _lscache_vary cookie is appended to the crawler cookie list automatically; crawler hits are reverse-mapped back to the selected currency at request time."
 msgstr "Pick currencies to crawl. The matching _lscache_vary cookie is appended to the crawler cookie list automatically; crawler hits are reverse-mapped back to the selected currency at request time."
 
-#: thirdparty/wcml.cls.php:193
+#: thirdparty/wcml.cls.php:357
 msgid "WCML Multi-currency Crawl"
 msgstr "WCML Multi-currency Crawl"
 
-#: src/purge.cls.php:368
+#: src/purge.cls.php:384
 msgid "Cleaned all Optimax files."
 msgstr "Cleaned all Optimax files."
 
 #. translators: %s: full path to the .htaccess file LiteSpeed Cache failed to
 #. create.
-#: src/file.cls.php:127
+#: src/file.cls.php:128
 msgid "LiteSpeed Cache could not create %s. Sensitive files (configuration backups, debug logs) under this folder may be publicly accessible. Fix the directory permissions to restore protection."
 msgstr "LiteSpeed Cache could not create %s. Sensitive files (configuration backups, debug logs) under this folder may be publicly accessible. Fix the directory permissions to restore protection."
 
-#: src/crawler.cls.php:1463
+#: src/crawler.cls.php:1468
 msgid "Failed %s time(s), still retrying"
 msgstr "Failed %s time(s), still retrying"
 
-#: src/crawler.cls.php:1462
+#: src/crawler.cls.php:1467
 msgid "Failed %1$s time(s) (HTTP %2$s), still retrying"
 msgstr "Failed %1$s time(s) (HTTP %2$s), still retrying"
 
@@ -264,7 +314,7 @@ msgstr "Failed %1$s time(s) (HTTP %2$s), still retrying"
 msgid "Object Cache: Invalid host. Use an IP address, a hostname or an absolute UNIX socket path. Old value was restored."
 msgstr "Object Cache: Invalid host. Use an IP address, a hostname or an absolute UNIX socket path. Old value was restored."
 
-#: src/admin-display.cls.php:465
+#: src/admin-display.cls.php:472
 msgid "Learn more about file types"
 msgstr "Learn more about file types"
 
@@ -276,7 +326,7 @@ msgstr "Download"
 msgid "Click to download"
 msgstr "Click to download"
 
-#: src/media.cls.php:300
+#: src/media.cls.php:312
 msgid "Batch rescale completed."
 msgstr "Batch rescale completed."
 
@@ -305,7 +355,7 @@ msgstr "Syncing"
 msgid "Guest Mode IP/UA sync status"
 msgstr "Guest Mode IP/UA sync status"
 
-#: src/task.cls.php:330
+#: src/task.cls.php:334
 msgid "Every 15 Minutes"
 msgstr "Every 15 Minutes"
 
@@ -321,7 +371,7 @@ msgstr "Guest Mode lists synced successfully."
 msgid "This will delete all generated Viewport Images"
 msgstr "This will delete all generated Viewport Images"
 
-#: src/purge.cls.php:449
+#: src/purge.cls.php:465
 msgid "Cleaned all VPI data."
 msgstr "Cleaned all VPI data."
 
@@ -350,11 +400,11 @@ msgstr "Choose which image sizes to optimise."
 msgid "No sizes found."
 msgstr "No sizes found."
 
-#: src/lang.cls.php:232
+#: src/lang.cls.php:231
 msgid "Optimize Image Sizes"
 msgstr "Optimise Image Sizes"
 
-#: src/admin-display.cls.php:250 src/lang.cls.php:290
+#: src/admin-display.cls.php:250 src/lang.cls.php:289
 msgid "OptimaX"
 msgstr "OptimaX"
 
@@ -370,7 +420,7 @@ msgstr "Remove `Disable All Feature` Flag Now"
 msgid "Disable All Features for 24 Hours"
 msgstr "Disable All Features for 24 Hours"
 
-#: tpl/toolbox/beta_test.tpl.php:49
+#: tpl/toolbox/beta_test.tpl.php:51
 msgid "LiteSpeed Cache is disabled. This functionality will not work."
 msgstr "LiteSpeed Cache is disabled. This functionality will not work."
 
@@ -386,7 +436,7 @@ msgstr "Scaled size threshold"
 msgid "Automatically replace large images with scaled versions."
 msgstr "Automatically replace large images with scaled versions."
 
-#: src/lang.cls.php:225
+#: src/lang.cls.php:224
 msgid "Auto Rescale Original Images"
 msgstr "Auto Rescale Original Images"
 
@@ -406,19 +456,19 @@ msgstr "Not enough parameters. Please check if the QUIC.cloud connection is set 
 msgid "No fields"
 msgstr "No fields"
 
-#: src/admin-display.cls.php:1312
+#: src/admin-display.cls.php:1303
 msgid "Value from filter applied"
 msgstr "Value from filter applied"
 
-#: src/admin-display.cls.php:1283 src/admin-display.cls.php:1296
+#: src/admin-display.cls.php:1274 src/admin-display.cls.php:1287
 msgid "This value is overwritten by the filter."
 msgstr "This value is overwritten by the filter."
 
-#: src/admin-display.cls.php:1279
+#: src/admin-display.cls.php:1270
 msgid "This value is overwritten by the %s variable."
 msgstr "This value is overwritten by the %s variable."
 
-#: tpl/dash/dashboard.tpl.php:426 tpl/dash/dashboard.tpl.php:844
+#: tpl/dash/dashboard.tpl.php:431 tpl/dash/dashboard.tpl.php:849
 msgid "QUIC.cloud CDN"
 msgstr "QUIC.cloud CDN"
 
@@ -518,7 +568,7 @@ msgstr "Autoload entries"
 msgid "Autoload size"
 msgstr "Autoload size"
 
-#: tpl/dash/network_dash.tpl.php:109
+#: tpl/dash/network_dash.tpl.php:114
 msgid "This Month Usage: %s"
 msgstr "This Month Usage: %s"
 
@@ -526,69 +576,69 @@ msgstr "This Month Usage: %s"
 msgid "Usage Statistics: %s"
 msgstr "Usage Statistics: %s"
 
-#: tpl/dash/dashboard.tpl.php:870
+#: tpl/dash/dashboard.tpl.php:875
 msgid "more"
 msgstr "more"
 
-#: tpl/dash/dashboard.tpl.php:869
+#: tpl/dash/dashboard.tpl.php:874
 msgid "Globally fast TTFB, easy setup, and %s!"
 msgstr "Globally fast TTFB, easy setup, and %s!"
 
-#: tpl/dash/dashboard.tpl.php:657 tpl/dash/dashboard.tpl.php:701
-#: tpl/dash/dashboard.tpl.php:745 tpl/dash/dashboard.tpl.php:789
+#: tpl/dash/dashboard.tpl.php:662 tpl/dash/dashboard.tpl.php:706
+#: tpl/dash/dashboard.tpl.php:750 tpl/dash/dashboard.tpl.php:794
 msgid "Last requested: %s"
 msgstr "Last requested: %s"
 
-#: tpl/dash/dashboard.tpl.php:631 tpl/dash/dashboard.tpl.php:675
-#: tpl/dash/dashboard.tpl.php:719 tpl/dash/dashboard.tpl.php:763
+#: tpl/dash/dashboard.tpl.php:636 tpl/dash/dashboard.tpl.php:680
+#: tpl/dash/dashboard.tpl.php:724 tpl/dash/dashboard.tpl.php:768
 msgid "Last generated: %s"
 msgstr "Last generated: %s"
 
-#: tpl/dash/dashboard.tpl.php:438 tpl/dash/dashboard.tpl.php:503
+#: tpl/dash/dashboard.tpl.php:443 tpl/dash/dashboard.tpl.php:508
 msgid "Requested: %s ago"
 msgstr "Requested: %s ago"
 
-#: tpl/dash/dashboard.tpl.php:424
+#: tpl/dash/dashboard.tpl.php:429
 msgid "LiteSpeed Web ADC"
 msgstr "LiteSpeed Web ADC"
 
-#: tpl/dash/dashboard.tpl.php:422
+#: tpl/dash/dashboard.tpl.php:427
 msgid "OpenLiteSpeed Web Server"
 msgstr "OpenLiteSpeed Web Server"
 
-#: tpl/dash/dashboard.tpl.php:420
+#: tpl/dash/dashboard.tpl.php:425
 msgid "LiteSpeed Web Server"
 msgstr "LiteSpeed Web Server"
 
-#: tpl/dash/dashboard.tpl.php:272
+#: tpl/dash/dashboard.tpl.php:277 tpl/dash/usage_v4.tpl.php:118
 msgid "PAYG used this month: %s. PAYG balance and usage not included in above quota calculation."
 msgstr "PAYG used this month: %s. PAYG balance and usage not included in above quota calculation."
 
-#: tpl/dash/dashboard.tpl.php:112 tpl/dash/dashboard.tpl.php:832
+#: tpl/dash/dashboard.tpl.php:112 tpl/dash/dashboard.tpl.php:837
 msgid "Last crawled:"
 msgstr "Last crawled:"
 
-#: tpl/dash/dashboard.tpl.php:111 tpl/dash/dashboard.tpl.php:831
+#: tpl/dash/dashboard.tpl.php:111 tpl/dash/dashboard.tpl.php:836
 msgid "%1$s %2$d item(s)"
 msgstr "%1$s %2$d item(s)"
 
-#: tpl/crawler/summary.tpl.php:288
+#: tpl/crawler/summary.tpl.php:300
 msgid "Start watching..."
 msgstr "Start watching..."
 
-#: tpl/crawler/summary.tpl.php:254
+#: tpl/crawler/summary.tpl.php:266
 msgid "Crawlers cannot run concurrently. If both the cron and a manual run start at similar times, the first to be started will take precedence."
 msgstr "Crawlers cannot run concurrently. If both the cron and a manual run start at similar times, the first to be started will take precedence."
 
-#: tpl/crawler/summary.tpl.php:230
+#: tpl/crawler/summary.tpl.php:242
 msgid "Position: "
 msgstr "Position: "
 
-#: tpl/crawler/summary.tpl.php:133
+#: tpl/crawler/summary.tpl.php:145
 msgid "%d item(s)"
 msgstr "%d item(s)"
 
-#: tpl/crawler/summary.tpl.php:130
+#: tpl/crawler/summary.tpl.php:142
 msgid "Last crawled"
 msgstr "Last crawled"
 
@@ -608,19 +658,19 @@ msgstr "%1$sLearn More%2$s"
 msgid "Get it from %s."
 msgstr "Get it from %s."
 
-#: src/purge.cls.php:573
+#: src/purge.cls.php:595
 msgid "Reset the OPcache failed."
 msgstr "Reset the OPcache failed."
 
-#: src/purge.cls.php:560
+#: src/purge.cls.php:582
 msgid "OPcache is restricted by %s setting."
 msgstr "OPcache is restricted by %s setting."
 
-#: src/purge.cls.php:547
+#: src/purge.cls.php:563
 msgid "OPcache is not enabled."
 msgstr "OPcache is not enabled."
 
-#: src/gui.cls.php:853
+#: src/gui.cls.php:856
 msgid "Enable All Features"
 msgstr "Enable All Features"
 
@@ -652,7 +702,7 @@ msgstr "SYNTAX: alphanumeric and \"_\". No spaces and case sensitive. MUST BE UN
 msgid "Submit a ticket"
 msgstr "Submit a ticket"
 
-#: src/lang.cls.php:268
+#: src/lang.cls.php:267
 msgid "Clear Cloudflare cache"
 msgstr "Clear Cloudflare cache"
 
@@ -676,14 +726,14 @@ msgstr "List the CSS selectors whose styles should always be included in CCSS."
 msgid "List the CSS selectors whose styles should always be included in UCSS."
 msgstr "List the CSS selectors whose styles should always be included in UCSS."
 
-#: tpl/img_optm/summary.tpl.php:77 tpl/optimax/settings.tpl.php:83
+#: tpl/img_optm/summary.tpl.php:76 tpl/optimax/settings.tpl.php:83
 #: tpl/page_optm/settings_css.tpl.php:156
 #: tpl/page_optm/settings_css.tpl.php:293
 #: tpl/page_optm/settings_vpi.tpl.php:101
 msgid "Available after %d second(s)"
 msgstr "Available after %d second(s)"
 
-#: tpl/dash/dashboard.tpl.php:347
+#: tpl/dash/dashboard.tpl.php:352
 msgid "Enable QUIC.cloud Services"
 msgstr "Enable QUIC.cloud Services"
 
@@ -707,7 +757,7 @@ msgstr "Cloudflare Settings"
 msgid "Failed to detect IP"
 msgstr "Failed to detect IP"
 
-#: src/lang.cls.php:192
+#: src/lang.cls.php:191
 msgid "CCSS Selector Allowlist"
 msgstr "CCSS Selector Allowlist"
 
@@ -731,11 +781,11 @@ msgstr "Last Report Number"
 msgid "Regenerate and Send a New Report"
 msgstr "Regenerate and Send a New Report"
 
-#: tpl/img_optm/summary.tpl.php:372
+#: tpl/img_optm/summary.tpl.php:371
 msgid "This will reset the %1$s. If you changed WebP/AVIF settings and want to generate %2$s for the previously optimized images, use this action."
 msgstr "This will reset the %1$s. If you changed WebP/AVIF settings and want to generate %2$s for the previously optimised images, use this action."
 
-#: tpl/img_optm/settings.media_webp.tpl.php:34 tpl/img_optm/summary.tpl.php:368
+#: tpl/img_optm/settings.media_webp.tpl.php:34 tpl/img_optm/summary.tpl.php:367
 msgid "Soft Reset Optimization Counter"
 msgstr "Soft Reset Optimisation Counter"
 
@@ -871,15 +921,15 @@ msgstr "Online Services"
 msgid "Autoload"
 msgstr "Autoload"
 
-#: tpl/dash/dashboard.tpl.php:887
+#: tpl/dash/dashboard.tpl.php:892
 msgid "Refresh QUIC.cloud status"
 msgstr "Refresh QUIC.cloud status"
 
-#: tpl/dash/dashboard.tpl.php:446 tpl/dash/dashboard.tpl.php:511
+#: tpl/dash/dashboard.tpl.php:451 tpl/dash/dashboard.tpl.php:516
 msgid "Refresh"
 msgstr "Refresh"
 
-#: tpl/dash/dashboard.tpl.php:419
+#: tpl/dash/dashboard.tpl.php:424
 msgid "You must be using one of the following products in order to measure Page Load Time:"
 msgstr "You must be using one of the following products in order to measure Page Load Time:"
 
@@ -887,7 +937,7 @@ msgstr "You must be using one of the following products in order to measure Page
 msgid "Refresh Usage"
 msgstr "Refresh Usage"
 
-#: tpl/dash/dashboard.tpl.php:128 tpl/dash/dashboard.tpl.php:908
+#: tpl/dash/dashboard.tpl.php:128 tpl/dash/dashboard.tpl.php:913
 msgid "News"
 msgstr "News"
 
@@ -899,7 +949,7 @@ msgstr "You need to set the %s in Settings first before using the crawler"
 msgid "You must set %1$s to %2$s before using this feature."
 msgstr "You must set %1$s to %2$s before using this feature."
 
-#: tpl/crawler/settings.tpl.php:116 tpl/crawler/summary.tpl.php:211
+#: tpl/crawler/settings.tpl.php:116 tpl/crawler/summary.tpl.php:223
 msgid "You must set %s before using this feature."
 msgstr "You must set %s before using this feature."
 
@@ -940,7 +990,7 @@ msgstr "no matter where they live."
 msgid "Content Delivery Network Service"
 msgstr "Content Delivery Network Service"
 
-#: tpl/cdn/qc.tpl.php:62 tpl/dash/dashboard.tpl.php:857
+#: tpl/cdn/qc.tpl.php:62 tpl/dash/dashboard.tpl.php:862
 msgid "Enable QUIC.cloud CDN"
 msgstr "Enable QUIC.cloud CDN"
 
@@ -991,7 +1041,7 @@ msgstr "Check the status of your most important settings and the health of your 
 msgid "QUIC.cloud CDN Status Overview"
 msgstr "QUIC.cloud CDN Status Overview"
 
-#: tpl/cdn/qc.tpl.php:24 tpl/dash/dashboard.tpl.php:886
+#: tpl/cdn/qc.tpl.php:24 tpl/dash/dashboard.tpl.php:891
 msgid "Refresh Status"
 msgstr "Refresh Status"
 
@@ -1012,31 +1062,31 @@ msgstr "Send to Twitter to get %s bonus"
 msgid "Spread the love and earn %s credits to use in our QUIC.cloud online services."
 msgstr "Spread the love and earn %s credits to use in our QUIC.cloud online services."
 
-#: src/media.cls.php:680
+#: src/media.cls.php:699
 msgid "No backup of unoptimized AVIF file exists."
 msgstr "No backup of unoptimised AVIF file exists."
 
-#: src/media.cls.php:664
+#: src/media.cls.php:683
 msgid "AVIF saved %s"
 msgstr "AVIF saved %s"
 
-#: src/media.cls.php:655
+#: src/media.cls.php:674
 msgid "AVIF file reduced by %1$s (%2$s)"
 msgstr "AVIF file reduced by %1$s (%2$s)"
 
-#: src/media.cls.php:645
+#: src/media.cls.php:664
 msgid "Currently using original (unoptimized) version of AVIF file."
 msgstr "Currently using original (unoptimised) version of AVIF file."
 
-#: src/media.cls.php:638
+#: src/media.cls.php:657
 msgid "Currently using optimized version of AVIF file."
 msgstr "Currently using optimised version of AVIF file."
 
-#: src/lang.cls.php:235
+#: src/lang.cls.php:234
 msgid "WebP/AVIF For Extra srcset"
 msgstr "WebP/AVIF For Extra srcset"
 
-#: src/lang.cls.php:230
+#: src/lang.cls.php:229
 msgid "Next-Gen Image Format"
 msgstr "Next-Gen Image Format"
 
@@ -1052,7 +1102,7 @@ msgstr "Disabled AVIF file successfully."
 msgid "Reset image optimization counter successfully."
 msgstr "Reset image optimisation counter successfully."
 
-#: src/file.cls.php:309
+#: src/file.cls.php:315
 msgid "Filename is empty!"
 msgstr "Filename is empty!"
 
@@ -1060,23 +1110,23 @@ msgstr "Filename is empty!"
 msgid "You will need to finish %s setup to use the online services."
 msgstr "You will need to finish %s setup to use the online services."
 
-#: src/cloud.cls.php:330
+#: src/cloud.cls.php:328
 msgid "Sync QUIC.cloud status successfully."
 msgstr "Sync QUIC.cloud status successfully."
 
-#: src/cloud-misc.trait.php:445
+#: src/cloud-misc.trait.php:473
 msgid "Linked to QUIC.cloud preview environment, for testing purpose only."
 msgstr "Linked to QUIC.cloud preview environment, for testing purpose only."
 
-#: src/cloud-auth-callback.trait.php:626
+#: src/cloud-auth-callback.trait.php:627
 msgid "Click here to proceed."
 msgstr "Click here to proceed."
 
-#: src/cloud-auth-callback.trait.php:625
+#: src/cloud-auth-callback.trait.php:626
 msgid "Site not recognized. QUIC.cloud deactivated automatically. Please reactivate your QUIC.cloud account."
 msgstr "Site not recognised. QUIC.cloud deactivated automatically. Please reactivate your QUIC.cloud account."
 
-#: src/cloud-auth.trait.php:347
+#: src/cloud-auth.trait.php:348
 msgid "Reset %s activation successfully."
 msgstr "Reset %s activation successfully."
 
@@ -1163,7 +1213,7 @@ msgstr "Clean all orphaned post meta records"
 msgid "Orphaned Post Meta"
 msgstr "Orphaned Post Meta"
 
-#: tpl/dash/dashboard.tpl.php:864
+#: tpl/dash/dashboard.tpl.php:869
 msgid "Best available WordPress performance"
 msgstr "Best available WordPress performance"
 
@@ -1171,7 +1221,7 @@ msgstr "Best available WordPress performance"
 msgid "Clean orphaned post meta successfully."
 msgstr "Clean orphaned post meta successfully."
 
-#: tpl/img_optm/summary.tpl.php:325
+#: tpl/img_optm/summary.tpl.php:324
 msgid "Last Pulled"
 msgstr "Last Pulled"
 
@@ -1179,7 +1229,7 @@ msgstr "Last Pulled"
 msgid "You can list the 3rd party vary cookies here."
 msgstr "You can list the 3rd party vary cookies here."
 
-#: src/lang.cls.php:248
+#: src/lang.cls.php:247
 msgid "Vary Cookies"
 msgstr "Vary Cookies"
 
@@ -1199,7 +1249,7 @@ msgstr "Generate a separate vary cache copy for the mini basket when the basket 
 msgid "Vary for Mini Cart"
 msgstr "Vary for Mini Basket"
 
-#: src/lang.cls.php:182
+#: src/lang.cls.php:181
 msgid "DNS Preconnect"
 msgstr "DNS Preconnect"
 
@@ -1211,7 +1261,7 @@ msgstr "This setting is %1$s for certain qualifying requests due to %2$s!"
 msgid "URL Search"
 msgstr "URL Search"
 
-#: src/lang.cls.php:184
+#: src/lang.cls.php:183
 msgid "JS Delayed Includes"
 msgstr "JS Delayed Includes"
 
@@ -1223,7 +1273,7 @@ msgstr "Your domain_key has been temporarily blocklisted to prevent abuse. You m
 msgid "Cloud server refused the current request due to unpulled images. Please pull the images first."
 msgstr "Cloud server refused the current request due to unpulled images. Please pull the images first."
 
-#: tpl/crawler/summary.tpl.php:110
+#: tpl/crawler/summary.tpl.php:122
 msgid "Current server load"
 msgstr "Current server load"
 
@@ -1243,11 +1293,11 @@ msgstr "Saving option failed. IPv4 only for %s."
 msgid "Cloud server refused the current request due to rate limiting. Please try again later."
 msgstr "Cloud server refused the current request due to rate limiting. Please try again later."
 
-#: tpl/img_optm/summary.tpl.php:298
+#: tpl/img_optm/summary.tpl.php:297
 msgid "Maximum image post id"
 msgstr "Maximum image post ID"
 
-#: tpl/img_optm/summary.tpl.php:297 tpl/img_optm/summary.tpl.php:372
+#: tpl/img_optm/summary.tpl.php:296 tpl/img_optm/summary.tpl.php:371
 msgid "Current image post id position"
 msgstr "Current image post id position"
 
@@ -1255,8 +1305,8 @@ msgstr "Current image post id position"
 msgid "Images ready to request"
 msgstr "Images ready to request"
 
-#: tpl/dash/dashboard.tpl.php:385 tpl/general/online.tpl.php:31
-#: tpl/img_optm/summary.tpl.php:54 tpl/img_optm/summary.tpl.php:56
+#: tpl/dash/dashboard.tpl.php:390 tpl/general/online.tpl.php:31
+#: tpl/img_optm/summary.tpl.php:53 tpl/img_optm/summary.tpl.php:55
 #: tpl/optimax/settings.tpl.php:43 tpl/page_optm/settings_css.tpl.php:111
 #: tpl/page_optm/settings_css.tpl.php:248
 #: tpl/page_optm/settings_media.tpl.php:194
@@ -1282,7 +1332,7 @@ msgstr "Cache key must be integer or non-empty string, %s given."
 msgid "Cache key must not be an empty string."
 msgstr "Cache key must not be an empty string."
 
-#: src/lang.cls.php:193
+#: src/lang.cls.php:192
 msgid "JS Deferred / Delayed Excludes"
 msgstr "JS Deferred / Delayed Excludes"
 
@@ -1498,7 +1548,7 @@ msgstr "UCSS Selector Allowlist"
 msgid "Presets"
 msgstr "Presets"
 
-#: tpl/dash/dashboard.tpl.php:311
+#: tpl/dash/dashboard.tpl.php:316
 msgid "Partner Benefits Provided by"
 msgstr "Partner Benefits Provided by"
 
@@ -1555,7 +1605,7 @@ msgstr "VPI"
 msgid "%s must be turned ON for this setting to work."
 msgstr "%s must be turned ON for this setting to work."
 
-#: tpl/dash/dashboard.tpl.php:756
+#: tpl/dash/dashboard.tpl.php:761
 msgid "Viewport Image"
 msgstr "Viewport Image"
 
@@ -1588,15 +1638,15 @@ msgstr "Disable Image Lazyload"
 msgid "Disable Cache"
 msgstr "Disable Cache"
 
-#: src/lang.cls.php:285
+#: src/lang.cls.php:284
 msgid "Debug String Excludes"
 msgstr "Debug String Excludes"
 
-#: src/lang.cls.php:224
+#: src/lang.cls.php:223
 msgid "Viewport Images Cron"
 msgstr "Viewport Images Cron"
 
-#: src/lang.cls.php:223 src/metabox.cls.php:42 src/metabox.cls.php:43
+#: src/lang.cls.php:222 src/metabox.cls.php:42 src/metabox.cls.php:43
 #: tpl/page_optm/settings_vpi.tpl.php:23
 msgid "Viewport Images"
 msgstr "Viewport Images"
@@ -1666,7 +1716,7 @@ msgstr "Not blacklisted"
 msgid "Learn more about when this is needed"
 msgstr "Learn more about when this is needed"
 
-#: src/purge.cls.php:490
+#: src/purge.cls.php:506
 msgid "Cleaned all localized resource entries."
 msgstr "Cleaned all localised resource entries."
 
@@ -1698,19 +1748,19 @@ msgstr "Please read all warnings before enabling this option."
 msgid "This will delete all generated unique CSS files"
 msgstr "This will delete all generated unique CSS files"
 
-#: tpl/toolbox/beta_test.tpl.php:91
+#: tpl/toolbox/beta_test.tpl.php:93
 msgid "In order to avoid an upgrade error, you must be using %1$s or later before you can upgrade to %2$s versions."
 msgstr "In order to avoid an upgrade error, you must be using %1$s or later before you can upgrade to %2$s versions."
 
-#: tpl/toolbox/beta_test.tpl.php:84
+#: tpl/toolbox/beta_test.tpl.php:86
 msgid "Use latest GitHub Dev/Master commit"
 msgstr "Use latest GitHub Dev/Master commit"
 
-#: tpl/toolbox/beta_test.tpl.php:84
+#: tpl/toolbox/beta_test.tpl.php:86
 msgid "Press the %s button to use the most recent GitHub commit. Master is for release candidate & Dev is for experimental testing."
 msgstr "Press the %s button to use the most recent GitHub commit. Master is for release candidate & Dev is for experimental testing."
 
-#: tpl/toolbox/beta_test.tpl.php:79
+#: tpl/toolbox/beta_test.tpl.php:81
 msgid "Downgrade not recommended. May cause fatal error due to refactored code."
 msgstr "Downgrade not recommended. May cause fatal error due to refactored code."
 
@@ -1858,22 +1908,22 @@ msgid "This option enables maximum optimization for Guest Mode visitors."
 msgstr "This option enables maximum optimisation for Guest Mode visitors."
 
 #: tpl/dash/dashboard.tpl.php:54 tpl/dash/dashboard.tpl.php:81
-#: tpl/dash/dashboard.tpl.php:521 tpl/dash/dashboard.tpl.php:598
-#: tpl/dash/dashboard.tpl.php:625 tpl/dash/dashboard.tpl.php:669
-#: tpl/dash/dashboard.tpl.php:713 tpl/dash/dashboard.tpl.php:757
-#: tpl/dash/dashboard.tpl.php:801 tpl/dash/dashboard.tpl.php:848
+#: tpl/dash/dashboard.tpl.php:526 tpl/dash/dashboard.tpl.php:603
+#: tpl/dash/dashboard.tpl.php:630 tpl/dash/dashboard.tpl.php:674
+#: tpl/dash/dashboard.tpl.php:718 tpl/dash/dashboard.tpl.php:762
+#: tpl/dash/dashboard.tpl.php:806 tpl/dash/dashboard.tpl.php:853
 msgid "More"
 msgstr "More"
 
-#: tpl/dash/dashboard.tpl.php:301
+#: tpl/dash/dashboard.tpl.php:306
 msgid "Remaining Daily Quota"
 msgstr "Remaining Daily Quota"
 
-#: tpl/crawler/summary.tpl.php:246
+#: tpl/crawler/summary.tpl.php:258
 msgid "Successfully Crawled"
 msgstr "Successfully Crawled"
 
-#: tpl/crawler/summary.tpl.php:245
+#: tpl/crawler/summary.tpl.php:257
 msgid "Already Cached"
 msgstr "Already Cached"
 
@@ -1913,19 +1963,19 @@ msgstr "Serve a separate cache copy for mobile visitors."
 msgid "By default, the My Account, Checkout, and Cart pages are automatically excluded from caching. Misconfiguration of page associations in WooCommerce settings may cause some pages to be erroneously excluded."
 msgstr "By default, the My Account, Checkout, and Basket pages are automatically excluded from caching. Misconfiguration of page associations in WooCommerce settings may cause some pages to be erroneously excluded."
 
-#: src/purge.cls.php:346
+#: src/purge.cls.php:362
 msgid "Cleaned all Unique CSS files."
 msgstr "Cleaned all Unique CSS files."
 
-#: src/lang.cls.php:222
+#: src/lang.cls.php:221
 msgid "Add Missing Sizes"
 msgstr "Add Missing Sizes"
 
-#: src/lang.cls.php:198
+#: src/lang.cls.php:197
 msgid "Optimize for Guests Only"
 msgstr "Optimise for Guests Only"
 
-#: src/lang.cls.php:194
+#: src/lang.cls.php:193
 msgid "Guest Mode JS Excludes"
 msgstr "Guest Mode JS Excludes"
 
@@ -1987,7 +2037,7 @@ msgstr "Redetected node"
 msgid "No available Cloud Node after checked server load."
 msgstr "No available Cloud Node after checked server load."
 
-#: src/lang.cls.php:179
+#: src/lang.cls.php:178
 msgid "Localization Files"
 msgstr "Localisation Files"
 
@@ -1995,11 +2045,11 @@ msgstr "Localisation Files"
 msgid "Resources listed here will be copied and replaced with local URLs."
 msgstr "Resources listed here will be copied and replaced with local URLs."
 
-#: tpl/toolbox/beta_test.tpl.php:67
+#: tpl/toolbox/beta_test.tpl.php:69
 msgid "Use latest GitHub Master commit"
 msgstr "Use latest GitHub Master commit"
 
-#: tpl/toolbox/beta_test.tpl.php:63
+#: tpl/toolbox/beta_test.tpl.php:65
 msgid "Use latest GitHub Dev commit"
 msgstr "Use latest GitHub Dev commit"
 
@@ -2029,6 +2079,10 @@ msgstr "Predefined list will also be combined w/ the above settings"
 msgid "Localization"
 msgstr "Localisation"
 
+#: tpl/dash/usage_v4.tpl.php:16
+msgid "Optimization"
+msgstr "Optimisation"
+
 #: tpl/page_optm/settings_js.tpl.php:66
 msgid "Include external JS and inline JS in combined file when %1$s is also enabled. This option helps maintain the priorities of JS execution, which should minimize potential errors caused by JS Combine."
 msgstr "Include external JS and inline JS in combined file when %1$s is also enabled. This option helps maintain the priorities of JS execution, which should minimise potential errors caused by JS Combine."
@@ -2045,7 +2099,7 @@ msgstr "Listed JS files or inline JS code will not be deferred or delayed."
 msgid "JS Combine External and Inline"
 msgstr "JS Combine External and Inline"
 
-#: src/admin-display.cls.php:778 tpl/banner/new_version.php:114
+#: src/admin-display.cls.php:785 tpl/banner/new_version.php:114
 #: tpl/banner/score.php:142 tpl/banner/slack.php:49
 msgid "Dismiss"
 msgstr "Dismiss"
@@ -2074,11 +2128,11 @@ msgstr "Listed JS files or inline JS code will not be minified or combined."
 msgid "Listed CSS files or inline CSS code will not be minified or combined."
 msgstr "Listed CSS files or inline CSS code will not be minified or combined."
 
-#: src/admin-display.cls.php:1292
+#: src/admin-display.cls.php:1283
 msgid "This value is overwritten by the Network setting."
 msgstr "This value is overwritten by the Network setting."
 
-#: src/lang.cls.php:212
+#: src/lang.cls.php:211
 msgid "LQIP Excludes"
 msgstr "LQIP Excludes"
 
@@ -2098,7 +2152,7 @@ msgstr "This option will remove all %s tags from HTML."
 msgid "Are you sure you want to clear all cloud nodes?"
 msgstr "Are you sure you want to clear all cloud nodes?"
 
-#: src/lang.cls.php:196 tpl/presets/standard.tpl.php:52
+#: src/lang.cls.php:195 tpl/presets/standard.tpl.php:52
 msgid "Remove Noscript Tags"
 msgstr "Remove Noscript Tags"
 
@@ -2107,11 +2161,11 @@ msgid "The site is not registered on QUIC.cloud."
 msgstr "The site is not registered on QUIC.cloud."
 
 #: src/error.cls.php:73 tpl/crawler/settings.tpl.php:123
-#: tpl/crawler/settings.tpl.php:144 tpl/crawler/summary.tpl.php:218
+#: tpl/crawler/settings.tpl.php:144 tpl/crawler/summary.tpl.php:230
 msgid "Click here to set."
 msgstr "Click here to set."
 
-#: src/lang.cls.php:178
+#: src/lang.cls.php:177
 msgid "Localize Resources"
 msgstr "Localise Resources"
 
@@ -2123,7 +2177,7 @@ msgstr "Setting Up Custom Headers"
 msgid "This will delete all localized resources"
 msgstr "This will delete all localised resources"
 
-#: src/gui.cls.php:780 src/gui.cls.php:999 tpl/toolbox/purge.tpl.php:91
+#: src/gui.cls.php:783 src/gui.cls.php:1002 tpl/toolbox/purge.tpl.php:91
 msgid "Localized Resources"
 msgstr "Localised Resources"
 
@@ -2151,7 +2205,7 @@ msgstr "Use QUIC.cloud online service to generate unique CSS."
 msgid "Generate UCSS"
 msgstr "Generate UCSS"
 
-#: tpl/dash/dashboard.tpl.php:668 tpl/toolbox/purge.tpl.php:82
+#: tpl/dash/dashboard.tpl.php:673 tpl/toolbox/purge.tpl.php:82
 msgid "Unique CSS"
 msgstr "Unique CSS"
 
@@ -2163,7 +2217,7 @@ msgstr "Purge the cache entries created by this plugin except for Critical CSS &
 msgid "LiteSpeed Report"
 msgstr "LiteSpeed Report"
 
-#: tpl/img_optm/summary.tpl.php:224
+#: tpl/img_optm/summary.tpl.php:223
 msgid "Image Thumbnail Group Sizes"
 msgstr "Image Thumbnail Group Sizes"
 
@@ -2184,11 +2238,11 @@ msgstr "By design, this option may serve stale content. Do not enable this optio
 msgid "Serve Stale"
 msgstr "Serve Stale"
 
-#: src/admin-display.cls.php:1290
+#: src/admin-display.cls.php:1281
 msgid "This value is overwritten by the primary site setting."
 msgstr "This value is overwritten by the primary site setting."
 
-#: src/img-optm-pull.trait.php:348
+#: src/img-optm-pull.trait.php:354
 msgid "Some optimized image file(s) has expired and was cleared."
 msgstr "Some optimised image file(s) have expired and were cleared."
 
@@ -2208,7 +2262,7 @@ msgstr "There is proceeding queue not pulled yet. Queue info: %s."
 msgid "Specify how long, in seconds, Gravatar files are cached."
 msgstr "Specify how long, in seconds, Gravatar files are cached."
 
-#: src/img-optm-send.trait.php:542
+#: src/img-optm-send.trait.php:545
 msgid "Cleared %1$s invalid images."
 msgstr "Cleared %1$s invalid images."
 
@@ -2236,19 +2290,19 @@ msgstr "Specify the maximum size of the log file."
 msgid "To prevent filling up the disk, this setting should be OFF when everything is working."
 msgstr "To prevent filling up the disk, this setting should be OFF when everything is working."
 
-#: tpl/toolbox/beta_test.tpl.php:87
+#: tpl/toolbox/beta_test.tpl.php:89
 msgid "Press the %s button to stop beta testing and go back to the current release from the WordPress Plugin Directory."
 msgstr "Press the %s button to stop beta testing and go back to the current release from the WordPress Plugin Directory."
 
-#: tpl/toolbox/beta_test.tpl.php:71 tpl/toolbox/beta_test.tpl.php:87
+#: tpl/toolbox/beta_test.tpl.php:73 tpl/toolbox/beta_test.tpl.php:89
 msgid "Use latest WordPress release version"
 msgstr "Use latest WordPress release version"
 
-#: tpl/toolbox/beta_test.tpl.php:71
+#: tpl/toolbox/beta_test.tpl.php:73
 msgid "OR"
 msgstr "OR"
 
-#: tpl/toolbox/beta_test.tpl.php:54
+#: tpl/toolbox/beta_test.tpl.php:56
 msgid "Use this section to switch plugin versions. To beta test a GitHub commit, enter the commit URL in the field below."
 msgstr "Use this section to switch plugin versions. To beta test a GitHub commit, enter the commit URL in the field below."
 
@@ -2415,29 +2469,29 @@ msgstr "Cache Miss"
 msgid "Cache Hit"
 msgstr "Cache Hit"
 
-#: tpl/crawler/summary.tpl.php:244
+#: tpl/crawler/summary.tpl.php:256
 msgid "Waiting to be Crawled"
 msgstr "Waiting to be Crawled"
 
 #: tpl/crawler/blacklist.tpl.php:89 tpl/crawler/map.tpl.php:64
-#: tpl/crawler/map.tpl.php:104 tpl/crawler/summary.tpl.php:199
-#: tpl/crawler/summary.tpl.php:247
+#: tpl/crawler/map.tpl.php:104 tpl/crawler/summary.tpl.php:211
+#: tpl/crawler/summary.tpl.php:259
 msgid "Blocklisted"
 msgstr "Blocklisted"
 
-#: tpl/crawler/summary.tpl.php:194
+#: tpl/crawler/summary.tpl.php:206
 msgid "Miss"
 msgstr "Miss"
 
-#: tpl/crawler/summary.tpl.php:189
+#: tpl/crawler/summary.tpl.php:201
 msgid "Hit"
 msgstr "Hit"
 
-#: tpl/crawler/summary.tpl.php:184
+#: tpl/crawler/summary.tpl.php:196
 msgid "Waiting"
 msgstr "Waiting"
 
-#: tpl/crawler/summary.tpl.php:155
+#: tpl/crawler/summary.tpl.php:167
 msgid "Running"
 msgstr "Running"
 
@@ -2445,11 +2499,11 @@ msgstr "Running"
 msgid "Use %1$s in %2$s to indicate this cookie has not been set."
 msgstr "Use %1$s in %2$s to indicate this cookie has not been set."
 
-#: src/admin-display.cls.php:437
+#: src/admin-display.cls.php:444
 msgid "Add new cookie to simulate"
 msgstr "Add new cookie to simulate"
 
-#: src/admin-display.cls.php:436
+#: src/admin-display.cls.php:443
 msgid "Remove cookie simulation"
 msgstr "Remove cookie simulation"
 
@@ -2521,15 +2575,11 @@ msgstr "Specify how long, in seconds, the front page is cached."
 msgid "TTL"
 msgstr "TTL"
 
-#: tpl/cache/settings-purge.tpl.php:86
-msgid "If ON, the stale copy of a cached page will be shown to visitors until a new cache copy is available. Reduces the server load for following visits. If OFF, the page will be dynamically generated while visitors wait."
-msgstr "If ON, the stale copy of a cached page will be shown to visitors until a new cache copy is available. Reduces the server load for following visits. If OFF, the page will be dynamically generated while visitors wait."
-
-#: tpl/page_optm/settings_css.tpl.php:341
+#: tpl/page_optm/settings_css.tpl.php:328
 msgid "Swap"
 msgstr "Swap"
 
-#: tpl/page_optm/settings_css.tpl.php:340
+#: tpl/page_optm/settings_css.tpl.php:327
 msgid "Set this to append %1$s to all %2$s rules before caching CSS to specify how fonts should be displayed while being downloaded."
 msgstr "Set this to append %1$s to all %2$s rules before caching CSS to specify how fonts should be displayed while being downloaded."
 
@@ -2625,7 +2675,7 @@ msgstr "Media Excludes"
 msgid "CSS Settings"
 msgstr "CSS Settings"
 
-#: tpl/page_optm/settings_css.tpl.php:341
+#: tpl/page_optm/settings_css.tpl.php:328
 msgid "%s is recommended."
 msgstr "%s is recommended."
 
@@ -2633,7 +2683,7 @@ msgstr "%s is recommended."
 msgid "Deferred"
 msgstr "Deferred"
 
-#: tpl/page_optm/settings_css.tpl.php:338
+#: tpl/page_optm/settings_css.tpl.php:325
 msgid "Default"
 msgstr "Default"
 
@@ -2684,71 +2734,71 @@ msgstr "The image compression quality setting of WordPress out of 100."
 msgid "Image Optimization Settings"
 msgstr "Image Optimisation Settings"
 
-#: tpl/img_optm/summary.tpl.php:377
+#: tpl/img_optm/summary.tpl.php:376
 msgid "Are you sure to destroy all optimized images?"
 msgstr "Are you sure to destroy all optimised images?"
 
-#: tpl/img_optm/summary.tpl.php:360
+#: tpl/img_optm/summary.tpl.php:359
 msgid "Use Optimized Files"
 msgstr "Use Optimised Files"
 
-#: tpl/img_optm/summary.tpl.php:359
+#: tpl/img_optm/summary.tpl.php:358
 msgid "Switch back to using optimized images on your site"
 msgstr "Switch back to using optimised images on your site"
 
-#: tpl/img_optm/summary.tpl.php:356
+#: tpl/img_optm/summary.tpl.php:355
 msgid "Use Original Files"
 msgstr "Use Original Files"
 
-#: tpl/img_optm/summary.tpl.php:355
+#: tpl/img_optm/summary.tpl.php:354
 msgid "Use original images (unoptimized) on your site"
 msgstr "Use original images (unoptimised) on your site"
 
-#: tpl/img_optm/summary.tpl.php:350
+#: tpl/img_optm/summary.tpl.php:349
 msgid "You can quickly switch between using original (unoptimized versions) and optimized image files. It will affect all images on your website, both regular and webp versions if available."
 msgstr "You can quickly switch between using original (unoptimised versions) and optimised image files. It will affect all images on your website, both regular and webp versions if available."
 
-#: tpl/img_optm/summary.tpl.php:347
+#: tpl/img_optm/summary.tpl.php:346
 msgid "Optimization Tools"
 msgstr "Optimisation Tools"
 
-#: tpl/img_optm/summary.tpl.php:305
+#: tpl/img_optm/summary.tpl.php:304
 msgid "Rescan New Thumbnails"
 msgstr "Rescan New Thumbnails"
 
-#: tpl/img_optm/summary.tpl.php:289
+#: tpl/img_optm/summary.tpl.php:288
 msgid "Congratulations, all gathered!"
 msgstr "Congratulations, all gathered!"
 
-#: tpl/img_optm/summary.tpl.php:293
+#: tpl/img_optm/summary.tpl.php:292
 msgid "What is an image group?"
 msgstr "What is an image group?"
 
-#: tpl/img_optm/summary.tpl.php:241
+#: tpl/img_optm/summary.tpl.php:240
 msgid "Delete all backups of the original images"
 msgstr "Delete all backups of the original images"
 
-#: tpl/img_optm/summary.tpl.php:217
+#: tpl/img_optm/summary.tpl.php:216
 msgid "Calculate Backups Disk Space"
 msgstr "Calculate Backups Disk Space"
 
-#: tpl/img_optm/summary.tpl.php:108
+#: tpl/img_optm/summary.tpl.php:107
 msgid "Optimization Status"
 msgstr "Optimisation Status"
 
-#: tpl/img_optm/summary.tpl.php:69
+#: tpl/img_optm/summary.tpl.php:68
 msgid "Current limit is"
 msgstr "Current limit is"
 
-#: tpl/img_optm/summary.tpl.php:68
+#: tpl/img_optm/summary.tpl.php:67
 msgid "To make sure our server can communicate with your server without any issues and everything works fine, for the few first requests the number of image groups allowed in a single request is limited."
 msgstr "To make sure our server can communicate with your server without any issues and everything works fine, for the few first requests the number of image groups allowed in a single request is limited."
 
-#: tpl/img_optm/summary.tpl.php:63
+#: tpl/img_optm/summary.tpl.php:62
 msgid "You can request a maximum of %s images at once."
 msgstr "You can request a maximum of %s images at once."
 
-#: tpl/img_optm/summary.tpl.php:58
+#: tpl/img_optm/summary.tpl.php:57
 msgid "Optimize images with our QUIC.cloud server"
 msgstr "Optimise images with our QUIC.cloud server"
 
@@ -2808,59 +2858,59 @@ msgstr "Database Table Engine Converter"
 msgid "Clean revisions older than %1$s day(s), excluding %2$s latest revisions"
 msgstr "Clean revisions older than %1$s day(s), excluding %2$s latest revisions"
 
-#: tpl/dash/dashboard.tpl.php:87 tpl/dash/dashboard.tpl.php:807
+#: tpl/dash/dashboard.tpl.php:87 tpl/dash/dashboard.tpl.php:812
 msgid "Currently active crawler"
 msgstr "Currently active crawler"
 
-#: tpl/dash/dashboard.tpl.php:84 tpl/dash/dashboard.tpl.php:804
+#: tpl/dash/dashboard.tpl.php:84 tpl/dash/dashboard.tpl.php:809
 msgid "Crawler(s)"
 msgstr "Crawler(s)"
 
 #: tpl/crawler/map.tpl.php:77 tpl/dash/dashboard.tpl.php:80
-#: tpl/dash/dashboard.tpl.php:800
+#: tpl/dash/dashboard.tpl.php:805
 msgid "Crawler Status"
 msgstr "Crawler Status"
 
-#: tpl/dash/dashboard.tpl.php:649 tpl/dash/dashboard.tpl.php:693
-#: tpl/dash/dashboard.tpl.php:737 tpl/dash/dashboard.tpl.php:781
+#: tpl/dash/dashboard.tpl.php:654 tpl/dash/dashboard.tpl.php:698
+#: tpl/dash/dashboard.tpl.php:742 tpl/dash/dashboard.tpl.php:786
 msgid "Force cron"
 msgstr "Force cron"
 
-#: tpl/dash/dashboard.tpl.php:646 tpl/dash/dashboard.tpl.php:690
-#: tpl/dash/dashboard.tpl.php:734 tpl/dash/dashboard.tpl.php:778
+#: tpl/dash/dashboard.tpl.php:651 tpl/dash/dashboard.tpl.php:695
+#: tpl/dash/dashboard.tpl.php:739 tpl/dash/dashboard.tpl.php:783
 msgid "Requests in queue"
 msgstr "Requests in queue"
 
-#: tpl/dash/dashboard.tpl.php:639 tpl/dash/dashboard.tpl.php:683
-#: tpl/dash/dashboard.tpl.php:727 tpl/dash/dashboard.tpl.php:771
+#: tpl/dash/dashboard.tpl.php:644 tpl/dash/dashboard.tpl.php:688
+#: tpl/dash/dashboard.tpl.php:732 tpl/dash/dashboard.tpl.php:776
 msgid "Time to execute previous request: %s"
 msgstr "Time to execute previous request: %s"
 
-#: tpl/dash/dashboard.tpl.php:59 tpl/dash/dashboard.tpl.php:603
+#: tpl/dash/dashboard.tpl.php:59 tpl/dash/dashboard.tpl.php:608
 msgid "Private Cache"
 msgstr "Private Cache"
 
-#: tpl/dash/dashboard.tpl.php:58 tpl/dash/dashboard.tpl.php:602
+#: tpl/dash/dashboard.tpl.php:58 tpl/dash/dashboard.tpl.php:607
 msgid "Public Cache"
 msgstr "Public Cache"
 
-#: tpl/dash/dashboard.tpl.php:53 tpl/dash/dashboard.tpl.php:597
+#: tpl/dash/dashboard.tpl.php:53 tpl/dash/dashboard.tpl.php:602
 msgid "Cache Status"
 msgstr "Cache Status"
 
-#: tpl/dash/dashboard.tpl.php:572
+#: tpl/dash/dashboard.tpl.php:577
 msgid "Last Pull"
 msgstr "Last Pull"
 
-#: tpl/dash/dashboard.tpl.php:520 tpl/img_optm/entry.tpl.php:16
+#: tpl/dash/dashboard.tpl.php:525 tpl/img_optm/entry.tpl.php:16
 msgid "Image Optimization Summary"
 msgstr "Image Optimisation Summary"
 
-#: tpl/dash/dashboard.tpl.php:512
+#: tpl/dash/dashboard.tpl.php:517
 msgid "Refresh page score"
 msgstr "Refresh page score"
 
-#: tpl/dash/dashboard.tpl.php:383 tpl/img_optm/summary.tpl.php:54
+#: tpl/dash/dashboard.tpl.php:388 tpl/img_optm/summary.tpl.php:53
 #: tpl/optimax/settings.tpl.php:43 tpl/page_optm/settings_css.tpl.php:111
 #: tpl/page_optm/settings_css.tpl.php:248
 #: tpl/page_optm/settings_media.tpl.php:194
@@ -2868,7 +2918,7 @@ msgstr "Refresh page score"
 msgid "Are you sure you want to redetect the closest cloud server for this service?"
 msgstr "Are you sure you want to redetect the closest cloud server for this service?"
 
-#: tpl/dash/dashboard.tpl.php:382 tpl/img_optm/summary.tpl.php:54
+#: tpl/dash/dashboard.tpl.php:387 tpl/img_optm/summary.tpl.php:53
 #: tpl/optimax/settings.tpl.php:43 tpl/page_optm/settings_css.tpl.php:111
 #: tpl/page_optm/settings_css.tpl.php:248
 #: tpl/page_optm/settings_media.tpl.php:194
@@ -2876,15 +2926,15 @@ msgstr "Are you sure you want to redetect the closest cloud server for this serv
 msgid "Current closest Cloud server is %s. Click to redetect."
 msgstr "Current closest Cloud server is %s. Click to redetect."
 
-#: tpl/dash/dashboard.tpl.php:447
+#: tpl/dash/dashboard.tpl.php:452
 msgid "Refresh page load time"
 msgstr "Refresh page load time"
 
-#: tpl/dash/dashboard.tpl.php:354 tpl/general/online.tpl.php:128
+#: tpl/dash/dashboard.tpl.php:359 tpl/general/online.tpl.php:128
 msgid "Go to QUIC.cloud dashboard"
 msgstr "Go to QUIC.cloud dashboard"
 
-#: tpl/dash/dashboard.tpl.php:207 tpl/dash/dashboard.tpl.php:712
+#: tpl/dash/dashboard.tpl.php:207 tpl/dash/dashboard.tpl.php:717
 #: tpl/dash/network_dash.tpl.php:39
 msgid "Low Quality Image Placeholder"
 msgstr "Low Quality Image Placeholder"
@@ -2897,35 +2947,39 @@ msgstr "Sync data from Cloud"
 msgid "QUIC.cloud Service Usage Statistics"
 msgstr "QUIC.cloud Service Usage Statistics"
 
-#: tpl/dash/dashboard.tpl.php:293 tpl/dash/network_dash.tpl.php:119
+#: tpl/dash/dashboard.tpl.php:298 tpl/dash/network_dash.tpl.php:124
 msgid "Total images optimized in this month"
 msgstr "Total images optimised in this month"
 
-#: tpl/dash/dashboard.tpl.php:292 tpl/dash/network_dash.tpl.php:118
+#: tpl/dash/dashboard.tpl.php:297 tpl/dash/network_dash.tpl.php:123
 msgid "Total Usage"
 msgstr "Total Usage"
 
-#: tpl/dash/dashboard.tpl.php:274 tpl/dash/network_dash.tpl.php:111
+#: tpl/dash/dashboard.tpl.php:279 tpl/dash/network_dash.tpl.php:116
+#: tpl/dash/usage_v4.tpl.php:120
 msgid "Pay as You Go Usage Statistics"
 msgstr "Pay as You Go Usage Statistics"
 
-#: tpl/dash/dashboard.tpl.php:271 tpl/dash/network_dash.tpl.php:108
+#: tpl/dash/dashboard.tpl.php:276 tpl/dash/network_dash.tpl.php:113
+#: tpl/dash/usage_v4.tpl.php:117
 msgid "PAYG Balance"
 msgstr "PAYG Balance"
 
-#: tpl/dash/network_dash.tpl.php:107
+#: tpl/dash/network_dash.tpl.php:112
 msgid "Pay as You Go"
 msgstr "Pay as You Go"
 
-#: tpl/dash/dashboard.tpl.php:259 tpl/dash/network_dash.tpl.php:95
+#: tpl/dash/dashboard.tpl.php:264 tpl/dash/network_dash.tpl.php:100
+#: tpl/dash/usage_v4.tpl.php:105
 msgid "Usage"
 msgstr "Usage"
 
-#: tpl/dash/dashboard.tpl.php:259 tpl/dash/network_dash.tpl.php:95
+#: tpl/dash/dashboard.tpl.php:264 tpl/dash/network_dash.tpl.php:100
 msgid "Fast Queue Usage"
 msgstr "Fast Queue Usage"
 
 #: tpl/dash/dashboard.tpl.php:206 tpl/dash/network_dash.tpl.php:38
+#: tpl/dash/usage_v4.tpl.php:17
 msgid "CDN Bandwidth"
 msgstr "CDN Bandwidth"
 
@@ -2949,7 +3003,7 @@ msgstr "Click to clear all nodes for further redetection."
 msgid "Current Cloud Nodes in Service"
 msgstr "Current Cloud Nodes in Service"
 
-#: tpl/cdn/qc.tpl.php:127 tpl/cdn/qc.tpl.php:134 tpl/dash/dashboard.tpl.php:360
+#: tpl/cdn/qc.tpl.php:127 tpl/cdn/qc.tpl.php:134 tpl/dash/dashboard.tpl.php:365
 #: tpl/general/online.tpl.php:153
 msgid "Link to QUIC.cloud"
 msgstr "Link to QUIC.cloud"
@@ -2963,11 +3017,11 @@ msgstr "General Settings"
 msgid "Specify which HTML element attributes will be replaced with CDN Mapping."
 msgstr "Specify which HTML element attributes will be replaced with CDN Mapping."
 
-#: src/admin-display.cls.php:463
+#: src/admin-display.cls.php:470
 msgid "Add new CDN URL"
 msgstr "Add new CDN URL"
 
-#: src/admin-display.cls.php:462
+#: src/admin-display.cls.php:469
 msgid "Remove CDN URL"
 msgstr "Remove CDN URL"
 
@@ -2983,7 +3037,7 @@ msgstr "QUIC.cloud"
 msgid "WooCommerce Settings"
 msgstr "WooCommerce Settings"
 
-#: src/gui.cls.php:792 src/gui.cls.php:1011
+#: src/gui.cls.php:795 src/gui.cls.php:1014
 #: tpl/page_optm/settings_media.tpl.php:141 tpl/toolbox/purge.tpl.php:100
 msgid "LQIP Cache"
 msgstr "LQIP Cache"
@@ -3016,43 +3070,44 @@ msgstr "Destroyed all optimisation data successfully."
 msgid "Cleaned up unfinished data successfully."
 msgstr "Cleaned up unfinished data successfully."
 
-#: src/img-optm-pull.trait.php:230
+#: src/img-optm-pull.trait.php:236
 msgid "Pull Cron is running"
 msgstr "Pull Cron is running"
 
-#: src/img-optm-send.trait.php:651
+#: src/img-optm-send.trait.php:658
 msgid "No valid image found by Cloud server in the current request."
 msgstr "No valid image found by Cloud server in the current request."
 
-#: src/img-optm-send.trait.php:617
+#: src/img-optm-send.trait.php:570 src/img-optm-send.trait.php:624
+#: src/img-optm.cls.php:234
 msgid "No valid image found in the current request."
 msgstr "No valid image found in the current request."
 
-#: src/img-optm-send.trait.php:282
+#: src/img-optm-send.trait.php:285
 msgid "Pushed %1$s to Cloud server, accepted %2$s."
 msgstr "Pushed %1$s to Cloud server, accepted %2$s."
 
-#: src/lang.cls.php:288
+#: src/lang.cls.php:287
 msgid "Revisions Max Age"
 msgstr "Revisions Max Age"
 
-#: src/lang.cls.php:287
+#: src/lang.cls.php:286
 msgid "Revisions Max Number"
 msgstr "Revisions Max Number"
 
-#: src/lang.cls.php:284
+#: src/lang.cls.php:283
 msgid "Debug URI Excludes"
 msgstr "Debug URI Excludes"
 
-#: src/lang.cls.php:283
+#: src/lang.cls.php:282
 msgid "Debug URI Includes"
 msgstr "Debug URI Includes"
 
-#: src/lang.cls.php:263
+#: src/lang.cls.php:262
 msgid "HTML Attribute To Replace"
 msgstr "HTML Attribute To Replace"
 
-#: src/lang.cls.php:257
+#: src/lang.cls.php:256
 msgid "Use CDN Mapping"
 msgstr "Use CDN Mapping"
 
@@ -3060,27 +3115,27 @@ msgstr "Use CDN Mapping"
 msgid "QUIC.cloud CDN:"
 msgstr "QUIC.cloud CDN:"
 
-#: src/lang.cls.php:255
+#: src/lang.cls.php:254
 msgid "Editor Heartbeat TTL"
 msgstr "Editor Heartbeat TTL"
 
-#: src/lang.cls.php:254
+#: src/lang.cls.php:253
 msgid "Editor Heartbeat"
 msgstr "Editor Heartbeat"
 
-#: src/lang.cls.php:253
+#: src/lang.cls.php:252
 msgid "Backend Heartbeat TTL"
 msgstr "Backend Heartbeat TTL"
 
-#: src/lang.cls.php:252
+#: src/lang.cls.php:251
 msgid "Backend Heartbeat Control"
 msgstr "Backend Heartbeat Control"
 
-#: src/lang.cls.php:251
+#: src/lang.cls.php:250
 msgid "Frontend Heartbeat TTL"
 msgstr "Frontend Heartbeat TTL"
 
-#: src/lang.cls.php:250
+#: src/lang.cls.php:249
 msgid "Frontend Heartbeat Control"
 msgstr "Frontend Heartbeat Control"
 
@@ -3092,80 +3147,80 @@ msgstr "Backend .htaccess Path"
 msgid "Frontend .htaccess Path"
 msgstr "Frontend .htaccess Path"
 
-#: src/lang.cls.php:240
+#: src/lang.cls.php:239
 msgid "ESI Nonces"
 msgstr "ESI Nonces"
 
-#: src/lang.cls.php:236
+#: src/lang.cls.php:235
 msgid "WordPress Image Quality Control"
 msgstr "WordPress Image Quality Control"
 
-#: src/lang.cls.php:227
+#: src/lang.cls.php:226
 msgid "Auto Request Cron"
 msgstr "Auto Request Cron"
 
-#: src/lang.cls.php:220
+#: src/lang.cls.php:219
 msgid "Generate LQIP In Background"
 msgstr "Generate LQIP In Background"
 
-#: src/lang.cls.php:219
+#: src/lang.cls.php:218
 msgid "LQIP Minimum Dimensions"
 msgstr "LQIP Minimum Dimensions"
 
-#: src/lang.cls.php:218
+#: src/lang.cls.php:217
 msgid "LQIP Quality"
 msgstr "LQIP Quality"
 
-#: src/lang.cls.php:217
+#: src/lang.cls.php:216
 msgid "LQIP Cloud Generator"
 msgstr "LQIP Cloud Generator"
 
-#: src/lang.cls.php:216
+#: src/lang.cls.php:215
 msgid "Responsive Placeholder SVG"
 msgstr "Responsive Placeholder SVG"
 
-#: src/lang.cls.php:215
+#: src/lang.cls.php:214
 msgid "Responsive Placeholder Color"
 msgstr "Responsive Placeholder Colour"
 
-#: src/lang.cls.php:213
+#: src/lang.cls.php:212
 msgid "Basic Image Placeholder"
 msgstr "Basic Image Placeholder"
 
-#: src/lang.cls.php:211
+#: src/lang.cls.php:210
 msgid "Lazy Load URI Excludes"
 msgstr "Lazy Load URI Excludes"
 
-#: src/lang.cls.php:210
+#: src/lang.cls.php:209
 msgid "Lazy Load Iframe Parent Class Name Excludes"
 msgstr "Lazy Load Iframe Parent Class Name Excludes"
 
-#: src/lang.cls.php:209
+#: src/lang.cls.php:208
 msgid "Lazy Load Iframe Class Name Excludes"
 msgstr "Lazy Load Iframe Class Name Excludes"
 
-#: src/lang.cls.php:208
+#: src/lang.cls.php:207
 msgid "Lazy Load Image Parent Class Name Excludes"
 msgstr "Lazy Load Image Parent Class Name Excludes"
 
-#: src/lang.cls.php:203
+#: src/lang.cls.php:202
 msgid "Gravatar Cache TTL"
 msgstr "Gravatar Cache TTL"
 
-#: src/lang.cls.php:202
+#: src/lang.cls.php:201
 msgid "Gravatar Cache Cron"
 msgstr "Gravatar Cache Cron"
 
-#: src/gui.cls.php:816 src/gui.cls.php:1035 src/lang.cls.php:201
+#: src/gui.cls.php:819 src/gui.cls.php:1038 src/lang.cls.php:200
 #: tpl/presets/standard.tpl.php:49 tpl/toolbox/purge.tpl.php:118
 msgid "Gravatar Cache"
 msgstr "Gravatar Cache"
 
-#: src/lang.cls.php:181
+#: src/lang.cls.php:180
 msgid "DNS Prefetch Control"
 msgstr "DNS Prefetch Control"
 
-#: src/lang.cls.php:176 tpl/presets/standard.tpl.php:46
+#: src/lang.cls.php:175 tpl/presets/standard.tpl.php:46
 msgid "Font Display Optimization"
 msgstr "Font Display Optimisation"
 
@@ -3198,11 +3253,11 @@ msgstr "Server IP"
 msgid "Images not requested"
 msgstr "Images not requested"
 
-#: src/cloud.cls.php:337
+#: src/cloud.cls.php:335
 msgid "Sync credit allowance with Cloud Server successfully."
 msgstr "Sync credit allowance with Cloud Server successfully."
 
-#: src/cloud-request.trait.php:570
+#: src/cloud-request.trait.php:589
 msgid "Failed to communicate with QUIC.cloud server"
 msgstr "Failed to communicate with QUIC.cloud server"
 
@@ -3228,100 +3283,100 @@ msgstr "No available Cloud Node."
 msgid "Cloud Error"
 msgstr "Cloud Error"
 
-#: src/media.cls.php:695
+#: src/media.cls.php:714
 msgid "Restore from backup"
 msgstr "Restore from backup"
 
-#: src/media.cls.php:680
+#: src/media.cls.php:699
 msgid "No backup of unoptimized WebP file exists."
 msgstr "No backup of unoptimised WebP file exists."
 
-#: src/media.cls.php:655
+#: src/media.cls.php:674
 msgid "WebP file reduced by %1$s (%2$s)"
 msgstr "WebP file reduced by %1$s (%2$s)"
 
-#: src/media.cls.php:646
+#: src/media.cls.php:665
 msgid "Currently using original (unoptimized) version of WebP file."
 msgstr "Currently using original (unoptimised) version of WebP file."
 
-#: src/media.cls.php:639
+#: src/media.cls.php:658
 msgid "Currently using optimized version of WebP file."
 msgstr "Currently using optimised version of WebP file."
 
-#: src/media.cls.php:617
+#: src/media.cls.php:636
 msgid "Orig"
 msgstr "Orig"
 
-#: src/media.cls.php:614
+#: src/media.cls.php:633
 msgid "(no savings)"
 msgstr "(no savings)"
 
-#: src/media.cls.php:613
+#: src/media.cls.php:632
 msgid "Orig %s"
 msgstr "Orig %s"
 
-#: src/media.cls.php:611
+#: src/media.cls.php:630
 msgid "Congratulation! Your file was already optimized"
 msgstr "Congratulation! Your file was already optimised"
 
-#: src/media.cls.php:606
+#: src/media.cls.php:625
 msgid "No backup of original file exists."
 msgstr "No backup of original file exists."
 
-#: src/media.cls.php:606 src/media.cls.php:679
+#: src/media.cls.php:625 src/media.cls.php:698
 msgid "Using optimized version of file. "
 msgstr "Using optimised version of file. "
 
-#: src/media.cls.php:591
+#: src/media.cls.php:610
 msgid "Orig saved %s"
 msgstr "Orig saved %s"
 
-#: src/media.cls.php:581
+#: src/media.cls.php:600
 msgid "Original file reduced by %1$s (%2$s)"
 msgstr "Original file reduced by %1$s (%2$s)"
 
-#: src/media.cls.php:573 src/media.cls.php:647
+#: src/media.cls.php:592 src/media.cls.php:666
 msgid "Click to switch to optimized version."
 msgstr "Click to switch to optimised version."
 
-#: src/media.cls.php:573
+#: src/media.cls.php:592
 msgid "Currently using original (unoptimized) version of file."
 msgstr "Currently using original (unoptimised) version of file."
 
-#: src/media.cls.php:572 src/media.cls.php:643
+#: src/media.cls.php:591 src/media.cls.php:662
 msgid "(non-optm)"
 msgstr "(non-optm)"
 
-#: src/media.cls.php:569 src/media.cls.php:640
+#: src/media.cls.php:588 src/media.cls.php:659
 msgid "Click to switch to original (unoptimized) version."
 msgstr "Click to switch to original (unoptimised) version."
 
-#: src/media.cls.php:569
+#: src/media.cls.php:588
 msgid "Currently using optimized version of file."
 msgstr "Currently using optimised version of file."
 
-#: src/media.cls.php:568 src/media.cls.php:607 src/media.cls.php:636
-#: src/media.cls.php:681
+#: src/media.cls.php:587 src/media.cls.php:626 src/media.cls.php:655
+#: src/media.cls.php:700
 msgid "(optm)"
 msgstr "(optm)"
 
-#: src/placeholder.cls.php:233
+#: src/placeholder.cls.php:256
 msgid "LQIP image preview for size %s"
 msgstr "LQIP image preview for size %s"
 
-#: src/placeholder.cls.php:162
+#: src/placeholder.cls.php:185
 msgid "LQIP"
 msgstr "LQIP"
 
-#: src/crawler.cls.php:1456
+#: src/crawler.cls.php:1461
 msgid "Previously existed in blocklist"
 msgstr "Previously existed in blocklist"
 
-#: src/crawler.cls.php:1453
+#: src/crawler.cls.php:1458
 msgid "Manually added to blocklist"
 msgstr "Manually added to blocklist"
 
-#: src/htaccess.cls.php:499
+#: src/htaccess.cls.php:504
 msgid "Mobile Agent Rules"
 msgstr "Mobile Agent Rules"
 
@@ -3333,47 +3388,47 @@ msgstr "Sitemap created successfully: %d items"
 msgid "Sitemap cleaned successfully"
 msgstr "Sitemap cleaned successfully"
 
-#: src/admin-display.cls.php:1493
+#: src/admin-display.cls.php:1484
 msgid "Invalid IP"
 msgstr "Invalid IP"
 
-#: src/admin-display.cls.php:1465
+#: src/admin-display.cls.php:1456
 msgid "Value range"
 msgstr "Value range"
 
-#: src/admin-display.cls.php:1462
+#: src/admin-display.cls.php:1453
 msgid "Smaller than"
 msgstr "Smaller than"
 
-#: src/admin-display.cls.php:1460
+#: src/admin-display.cls.php:1451
 msgid "Larger than"
 msgstr "Larger than"
 
-#: src/admin-display.cls.php:1454
+#: src/admin-display.cls.php:1445
 msgid "Zero, or"
 msgstr "Zero, or"
 
-#: src/admin-display.cls.php:1442
+#: src/admin-display.cls.php:1433
 msgid "Maximum value"
 msgstr "Maximum value"
 
-#: src/admin-display.cls.php:1439
+#: src/admin-display.cls.php:1430
 msgid "Minimum value"
 msgstr "Minimum value"
 
-#: src/admin-display.cls.php:1419
+#: src/admin-display.cls.php:1410
 msgid "Path must end with %s"
 msgstr "Path must end with %s"
 
-#: src/admin-display.cls.php:1399
+#: src/admin-display.cls.php:1390
 msgid "Invalid rewrite rule"
 msgstr "Invalid rewrite rule"
 
-#: src/admin-display.cls.php:1299
+#: src/admin-display.cls.php:1290
 msgid "Currently set to %s"
 msgstr "Currently set to %s"
 
-#: src/admin-display.cls.php:1286
+#: src/admin-display.cls.php:1277
 msgid "This value is overwritten by the PHP constant %s."
 msgstr "This value is overwritten by the PHP constant %s."
 
@@ -3399,11 +3454,11 @@ msgstr "Dashboard"
 msgid "Converted to InnoDB successfully."
 msgstr "Converted to InnoDB successfully."
 
-#: src/purge.cls.php:470
+#: src/purge.cls.php:486
 msgid "Cleaned all Gravatar files."
 msgstr "Cleaned all Gravatar files."
 
-#: src/purge.cls.php:415
+#: src/purge.cls.php:431
 msgid "Cleaned all LQIP files."
 msgstr "Cleaned all LQIP files."
 
@@ -3463,7 +3518,7 @@ msgstr "There is proceeding queue not pulled yet."
 msgid "The image list is empty."
 msgstr "The image list is empty."
 
-#: src/task.cls.php:351
+#: src/task.cls.php:355
 msgid "LiteSpeed Crawler Cron"
 msgstr "LiteSpeed Crawler Cron"
 
@@ -3496,26 +3551,26 @@ msgstr "Install"
 msgid "These options are only available with LiteSpeed Enterprise Web Server or QUIC.cloud CDN."
 msgstr "These options are only available with LiteSpeed Enterprise Web Server or QUIC.cloud CDN."
 
-#: tpl/banner/score.php:74 tpl/dash/dashboard.tpl.php:456
+#: tpl/banner/score.php:74 tpl/dash/dashboard.tpl.php:461
 msgid "PageSpeed Score"
 msgstr "PageSpeed Score"
 
 #: tpl/banner/score.php:62 tpl/banner/score.php:96
-#: tpl/dash/dashboard.tpl.php:411 tpl/dash/dashboard.tpl.php:487
+#: tpl/dash/dashboard.tpl.php:416 tpl/dash/dashboard.tpl.php:492
 msgid "Improved by"
 msgstr "Improved by"
 
 #: tpl/banner/score.php:53 tpl/banner/score.php:87
-#: tpl/dash/dashboard.tpl.php:403 tpl/dash/dashboard.tpl.php:479
+#: tpl/dash/dashboard.tpl.php:408 tpl/dash/dashboard.tpl.php:484
 msgid "After"
 msgstr "After"
 
 #: tpl/banner/score.php:45 tpl/banner/score.php:79
-#: tpl/dash/dashboard.tpl.php:395 tpl/dash/dashboard.tpl.php:471
+#: tpl/dash/dashboard.tpl.php:400 tpl/dash/dashboard.tpl.php:476
 msgid "Before"
 msgstr "Before"
 
-#: tpl/banner/score.php:40 tpl/dash/dashboard.tpl.php:375
+#: tpl/banner/score.php:40 tpl/dash/dashboard.tpl.php:380
 msgid "Page Load Time"
 msgstr "Page Load Time"
 
@@ -3523,11 +3578,11 @@ msgstr "Page Load Time"
 msgid "To use the caching functions you must have a LiteSpeed web server or be using QUIC.cloud CDN."
 msgstr "To use the caching functions you must have a LiteSpeed web server or be using QUIC.cloud CDN."
 
-#: src/lang.cls.php:233
+#: src/lang.cls.php:232
 msgid "Preserve EXIF/XMP data"
 msgstr "Preserve EXIF/XMP data"
 
-#: tpl/toolbox/beta_test.tpl.php:42
+#: tpl/toolbox/beta_test.tpl.php:44
 msgid "Try GitHub Version"
 msgstr "Try GitHub Version"
 
@@ -3539,7 +3594,7 @@ msgstr "Both full and partial strings can be used."
 msgid "Images containing these class names will not be lazy loaded."
 msgstr "Images containing these class names will not be lazy loaded."
 
-#: src/lang.cls.php:207
+#: src/lang.cls.php:206
 msgid "Lazy Load Image Class Name Excludes"
 msgstr "Lazy Load Image Class Name Excludes"
 
@@ -3560,7 +3615,7 @@ msgid "Turn On Auto Upgrade"
 msgstr "Turn on auto upgrade"
 
 #: tpl/banner/new_version.php:77 tpl/banner/new_version_dev.tpl.php:41
-#: tpl/toolbox/beta_test.tpl.php:94
+#: tpl/toolbox/beta_test.tpl.php:96
 msgid "Upgrade"
 msgstr "Upgrade"
 
@@ -3584,11 +3639,11 @@ msgstr "Sure I'd love to review!"
 msgid "Thank You for Using the LiteSpeed Cache Plugin!"
 msgstr "Thank you for using the LiteSpeed Cache plugin!"
 
-#: src/activation.cls.php:687
+#: src/activation.cls.php:688
 msgid "Upgraded successfully."
 msgstr "Upgraded successfully."
 
-#: src/activation.cls.php:678 src/activation.cls.php:683
+#: src/activation.cls.php:679 src/activation.cls.php:684
 msgid "Failed to upgrade."
 msgstr "Failed to upgrade."
 
@@ -3624,15 +3679,15 @@ msgstr "Google reCAPTCHA will be bypassed automatically."
 msgid "To crawl for a particular cookie, enter the cookie name, and the values you wish to crawl for. Values should be one per line. There will be one crawler created per cookie value, per simulated role."
 msgstr "To crawl for a particular cookie, enter the cookie name, and the values you wish to crawl for. Values should be one per line. There will be one crawler created per cookie value, per simulated role."
 
-#: src/admin-display.cls.php:434 tpl/crawler/settings.tpl.php:182
+#: src/admin-display.cls.php:441 tpl/crawler/settings.tpl.php:182
 msgid "Cookie Values"
 msgstr "Cookie Values"
 
-#: src/admin-display.cls.php:433
+#: src/admin-display.cls.php:440
 msgid "Cookie Name"
 msgstr "Cookie Name"
 
-#: src/lang.cls.php:274
+#: src/lang.cls.php:273
 msgid "Cookie Simulation"
 msgstr "Cookie Simulation"
 
@@ -3668,7 +3723,7 @@ msgstr "Reset All Settings"
 msgid "Separate critical CSS files will be generated for paths containing these strings."
 msgstr "Separate critical CSS files will be generated for paths containing these strings."
 
-#: src/lang.cls.php:191
+#: src/lang.cls.php:190
 msgid "Separate CCSS Cache URIs"
 msgstr "Separate CCSS Cache URIs"
 
@@ -3680,7 +3735,7 @@ msgstr "For example, if every Page on the site has different formatting, enter %
 msgid "List post types where each item of that type should have its own CCSS generated."
 msgstr "List post types where each item of that type should have its own CCSS generated."
 
-#: src/lang.cls.php:190
+#: src/lang.cls.php:189
 msgid "Separate CCSS Cache Post Types"
 msgstr "Separate CCSS Cache Post Types"
 
@@ -3704,7 +3759,7 @@ msgstr "This will generate the placeholder with same dimensions as the image if 
 msgid "Responsive image placeholders can help to reduce layout reshuffle when images are loaded."
 msgstr "Responsive image placeholders can help to reduce layout reshuffle when images are loaded."
 
-#: src/lang.cls.php:214
+#: src/lang.cls.php:213
 msgid "Responsive Placeholder"
 msgstr "Responsive Placeholder"
 
@@ -3734,22 +3789,22 @@ msgid "Reset the optimized data successfully."
 msgstr "Reset the optimised data successfully."
 
 #. translators: %s: plugin title
-#: src/gui.cls.php:1126
+#: src/gui.cls.php:1129
 msgid "Update %s now"
 msgstr "Update %s now"
 
 #. translators: 1: plugin title, 2: version
-#: src/gui.cls.php:1113
+#: src/gui.cls.php:1116
 msgid "View %1$s version %2$s details"
 msgstr "View %1$s version %2$s details"
 
 #. translators: 1: details URL, 2: class/aria, 3: version, 4: update URL, 5:
 #. class/aria
-#: src/gui.cls.php:1106
+#: src/gui.cls.php:1109
 msgid "<a href=\"%1$s\" %2$s>View version %3$s details</a> or <a href=\"%4$s\" %5$s target=\"_blank\">update now</a>."
 msgstr "<a href=\"%1$s\" %2$s>View version %3$s details</a> or <a href=\"%4$s\" %5$s target=\"_blank\">update now</a>."
 
-#: src/gui.cls.php:1082
+#: src/gui.cls.php:1085
 msgid "Install %s"
 msgstr "Install %s"
 
@@ -3769,7 +3824,7 @@ msgstr "We are working hard to improve your online service experience. The servi
 msgid "Automatically remove the original image backups after fetching optimized images."
 msgstr "Automatically remove the original image backups after fetching optimised images."
 
-#: src/lang.cls.php:229
+#: src/lang.cls.php:228
 msgid "Remove Original Backups"
 msgstr "Remove Original Backups"
 
@@ -3777,7 +3832,7 @@ msgstr "Remove Original Backups"
 msgid "Automatically request optimization via cron job."
 msgstr "Automatically request optimisation via cron job."
 
-#: tpl/img_optm/summary.tpl.php:188
+#: tpl/img_optm/summary.tpl.php:187
 msgid "A backup of each image is saved before it is optimized."
 msgstr "A backup of each image is saved before it is optimised."
 
@@ -3793,7 +3848,7 @@ msgstr "This can improve quality but may result in larger images than lossy comp
 msgid "Optimize images using lossless compression."
 msgstr "Optimise images using lossless compression."
 
-#: src/lang.cls.php:231
+#: src/lang.cls.php:230
 msgid "Optimize Losslessly"
 msgstr "Optimise Losslessly"
 
@@ -3805,7 +3860,7 @@ msgstr "Request WebP/AVIF versions of original images when doing optimisation."
 msgid "Optimize images and save backups of the originals in the same folder."
 msgstr "Optimise images and save backups of the originals in the same folder."
 
-#: src/lang.cls.php:228
+#: src/lang.cls.php:227
 msgid "Optimize Original Images"
 msgstr "Optimise Original Images"
 
@@ -3813,17 +3868,9 @@ msgstr "Optimise Original Images"
 msgid "When this option is turned %s, it will also load Google Fonts asynchronously."
 msgstr "When this option is turned %s, it will also load Google Fonts asynchronously."
 
-#: src/purge.cls.php:325
+#: src/purge.cls.php:341
 msgid "Cleaned all Critical CSS files."
 msgstr "Cleaned all Critical CSS files."
-
-#: tpl/page_optm/settings_css.tpl.php:327
-msgid "This will inline the asynchronous CSS library to avoid render blocking."
-msgstr "This will inline the asynchronous CSS library to avoid render blocking."
-
-#: src/lang.cls.php:175
-msgid "Inline CSS Async Lib"
-msgstr "Inline CSS Async Lib"
 
 #: tpl/page_optm/settings_localization.tpl.php:82
 #: tpl/page_optm/settings_media.tpl.php:218
@@ -3863,7 +3910,7 @@ msgstr "Optimise CSS delivery."
 msgid "This will delete all generated critical CSS files"
 msgstr "This will delete all generated critical CSS files"
 
-#: tpl/dash/dashboard.tpl.php:624 tpl/toolbox/purge.tpl.php:73
+#: tpl/dash/dashboard.tpl.php:629 tpl/toolbox/purge.tpl.php:73
 msgid "Critical CSS"
 msgstr "Critical CSS"
 
@@ -3875,57 +3922,57 @@ msgstr "This site utilises caching in order to facilitate a faster response time
 msgid "Disabling this may cause WordPress tasks triggered by AJAX to stop working."
 msgstr "Disabling this may cause WordPress tasks triggered by Ajax to stop working."
 
-#: src/utility.cls.php:455
+#: src/utility.cls.php:488
 msgid "right now"
 msgstr "right now"
 
-#: src/utility.cls.php:455
+#: src/utility.cls.php:488
 msgid "just now"
 msgstr "just now"
 
-#: tpl/img_optm/summary.tpl.php:259
+#: tpl/img_optm/summary.tpl.php:258
 msgid "Saved"
 msgstr "Saved"
 
-#: tpl/img_optm/summary.tpl.php:253
+#: tpl/img_optm/summary.tpl.php:252
 #: tpl/page_optm/settings_localization.tpl.php:71
 msgid "Last ran"
 msgstr "Last ran"
 
-#: tpl/img_optm/settings.tpl.php:66 tpl/img_optm/summary.tpl.php:245
+#: tpl/img_optm/settings.tpl.php:66 tpl/img_optm/summary.tpl.php:244
 msgid "You will be unable to Revert Optimization once the backups are deleted!"
 msgstr "You will be unable to Revert Optimisation once the backups are deleted!"
 
-#: tpl/img_optm/settings.tpl.php:65 tpl/img_optm/summary.tpl.php:244
+#: tpl/img_optm/settings.tpl.php:65 tpl/img_optm/summary.tpl.php:243
 #: tpl/page_optm/settings_media.tpl.php:308
 msgid "This is irreversible."
 msgstr "This is irreversible."
 
-#: tpl/img_optm/summary.tpl.php:265
+#: tpl/img_optm/summary.tpl.php:264
 msgid "Remove Original Image Backups"
 msgstr "Remove Original Image Backups"
 
-#: tpl/img_optm/summary.tpl.php:264
+#: tpl/img_optm/summary.tpl.php:263
 msgid "Are you sure you want to remove all image backups?"
 msgstr "Are you sure you want to remove all image backups?"
 
-#: tpl/crawler/blacklist.tpl.php:32 tpl/img_optm/summary.tpl.php:201
+#: tpl/crawler/blacklist.tpl.php:32 tpl/img_optm/summary.tpl.php:200
 msgid "Total"
 msgstr "Total"
 
-#: tpl/img_optm/summary.tpl.php:198 tpl/img_optm/summary.tpl.php:256
+#: tpl/img_optm/summary.tpl.php:197 tpl/img_optm/summary.tpl.php:255
 msgid "Files"
 msgstr "Files"
 
-#: tpl/img_optm/summary.tpl.php:194
+#: tpl/img_optm/summary.tpl.php:193
 msgid "Last calculated"
 msgstr "Last calculated"
 
-#: tpl/img_optm/summary.tpl.php:208
+#: tpl/img_optm/summary.tpl.php:207
 msgid "Calculate Original Image Storage"
 msgstr "Calculate Original Image Storage"
 
-#: tpl/img_optm/summary.tpl.php:184
+#: tpl/img_optm/summary.tpl.php:183
 msgid "Storage Optimization"
 msgstr "Storage Optimisation"
 
@@ -3945,7 +3992,7 @@ msgstr "Only attributes listed here will be replaced."
 msgid "Specify which element attributes will be replaced with WebP/AVIF."
 msgstr "Specify which element attributes will be replaced with WebP/AVIF."
 
-#: src/lang.cls.php:234
+#: src/lang.cls.php:233
 msgid "WebP/AVIF Attribute To Replace"
 msgstr "WebP/AVIF Attribute To Replace"
 
@@ -3953,7 +4000,7 @@ msgstr "WebP/AVIF Attribute To Replace"
 msgid "Only files within these directories will be pointed to the CDN."
 msgstr "Only files within these directories will be pointed to the CDN."
 
-#: src/lang.cls.php:265
+#: src/lang.cls.php:264
 msgid "Included Directories"
 msgstr "Included Directories"
 
@@ -3961,19 +4008,19 @@ msgstr "Included Directories"
 msgid "A Purge All will be executed when WordPress runs these hooks."
 msgstr "A Purge All will be executed when WordPress runs these hooks."
 
-#: src/lang.cls.php:242
+#: src/lang.cls.php:241
 msgid "Purge All Hooks"
 msgstr "Purge All Hooks"
 
-#: src/purge.cls.php:264
+#: src/purge.cls.php:280
 msgid "Purged all caches successfully."
 msgstr "Purged all caches successfully."
 
-#: src/gui.cls.php:700 src/gui.cls.php:864 src/gui.cls.php:919
+#: src/gui.cls.php:703 src/gui.cls.php:867 src/gui.cls.php:922
 msgid "LSCache"
 msgstr "LSCache"
 
-#: src/gui.cls.php:632
+#: src/gui.cls.php:635
 msgid "Forced cacheable"
 msgstr "Forced cacheable"
 
@@ -3994,23 +4041,23 @@ msgstr "Exclude Settings"
 msgid "This will disable LSCache and all optimization features for debug purpose."
 msgstr "This will disable LSCache and all optimisation features for debug purpose."
 
-#: src/lang.cls.php:277
+#: src/lang.cls.php:276
 msgid "Disable All Features"
 msgstr "Disable All Features"
 
-#: src/gui.cls.php:745 src/gui.cls.php:964 tpl/toolbox/purge.tpl.php:64
+#: src/gui.cls.php:748 src/gui.cls.php:967 tpl/toolbox/purge.tpl.php:64
 msgid "Opcode Cache"
 msgstr "Opcode Cache"
 
-#: src/gui.cls.php:710 src/gui.cls.php:929 tpl/toolbox/purge.tpl.php:47
+#: src/gui.cls.php:713 src/gui.cls.php:932 tpl/toolbox/purge.tpl.php:47
 msgid "CSS/JS Cache"
 msgstr "CSS/JS Cache"
 
-#: src/gui.cls.php:1058 tpl/img_optm/summary.tpl.php:176
+#: src/gui.cls.php:1061 tpl/img_optm/summary.tpl.php:175
 msgid "Remove all previous unfinished image optimization requests."
 msgstr "Remove all previous unfinished image optimisation requests."
 
-#: src/gui.cls.php:1059 tpl/img_optm/summary.tpl.php:178
+#: src/gui.cls.php:1062 tpl/img_optm/summary.tpl.php:177
 msgid "Clean Up Unfinished Data"
 msgstr "Clean Up Unfinished Data"
 
@@ -4051,31 +4098,31 @@ msgstr "Join LiteSpeed Slack community"
 msgid "Visit LSCWP support forum"
 msgstr "Visit LSCWP support forum"
 
-#: src/lang.cls.php:33 tpl/dash/dashboard.tpl.php:561
+#: src/lang.cls.php:33 tpl/dash/dashboard.tpl.php:566
 msgid "Images notified to pull"
 msgstr "Images notified to pull"
 
-#: tpl/img_optm/summary.tpl.php:291
+#: tpl/img_optm/summary.tpl.php:290
 msgid "What is a group?"
 msgstr "What is a group?"
 
-#: src/admin-display.cls.php:1572
+#: src/admin-display.cls.php:1563
 msgid "%s image"
 msgstr "%s image"
 
-#: src/admin-display.cls.php:1569
+#: src/admin-display.cls.php:1560
 msgid "%s group"
 msgstr "%s group"
 
-#: src/admin-display.cls.php:1560
+#: src/admin-display.cls.php:1551
 msgid "%s images"
 msgstr "%s images"
 
-#: src/admin-display.cls.php:1557
+#: src/admin-display.cls.php:1548
 msgid "%s groups"
 msgstr "%s groups"
 
-#: src/crawler.cls.php:1265
+#: src/crawler.cls.php:1270
 msgid "Guest"
 msgstr "Guest"
 
@@ -4083,11 +4130,11 @@ msgstr "Guest"
 msgid "To crawl the site as a logged-in user, enter the user ids to be simulated."
 msgstr "To crawl the site as a logged-in user, enter the user ids to be simulated."
 
-#: src/lang.cls.php:273
+#: src/lang.cls.php:272
 msgid "Role Simulation"
 msgstr "Role Simulation"
 
-#: tpl/crawler/summary.tpl.php:232
+#: tpl/crawler/summary.tpl.php:244
 msgid "running"
 msgstr "running"
 
@@ -4095,34 +4142,34 @@ msgstr "running"
 msgid "Size"
 msgstr "Size"
 
-#: tpl/crawler/summary.tpl.php:123 tpl/dash/dashboard.tpl.php:103
-#: tpl/dash/dashboard.tpl.php:823
+#: tpl/crawler/summary.tpl.php:135 tpl/dash/dashboard.tpl.php:103
+#: tpl/dash/dashboard.tpl.php:828
 msgid "Ended reason"
 msgstr "Ended reason"
 
-#: tpl/crawler/summary.tpl.php:116 tpl/dash/dashboard.tpl.php:97
-#: tpl/dash/dashboard.tpl.php:817
+#: tpl/crawler/summary.tpl.php:128 tpl/dash/dashboard.tpl.php:97
+#: tpl/dash/dashboard.tpl.php:822
 msgid "Last interval"
 msgstr "Last interval"
 
-#: tpl/crawler/summary.tpl.php:104 tpl/dash/dashboard.tpl.php:91
-#: tpl/dash/dashboard.tpl.php:811
+#: tpl/crawler/summary.tpl.php:116 tpl/dash/dashboard.tpl.php:91
+#: tpl/dash/dashboard.tpl.php:816
 msgid "Current crawler started at"
 msgstr "Current crawler started at"
 
-#: tpl/crawler/summary.tpl.php:97
+#: tpl/crawler/summary.tpl.php:109
 msgid "Run time for previous crawler"
 msgstr "Run time for previous crawler"
 
-#: tpl/crawler/summary.tpl.php:91 tpl/crawler/summary.tpl.php:98
+#: tpl/crawler/summary.tpl.php:103 tpl/crawler/summary.tpl.php:110
 msgid "%d seconds"
 msgstr "%d seconds"
 
-#: tpl/crawler/summary.tpl.php:90
+#: tpl/crawler/summary.tpl.php:102
 msgid "Last complete run time for all crawlers"
 msgstr "Last complete run time for all crawlers"
 
-#: tpl/crawler/summary.tpl.php:77
+#: tpl/crawler/summary.tpl.php:89
 msgid "Current sitemap crawl started at"
 msgstr "Current sitemap crawl started at"
 
@@ -4148,11 +4195,11 @@ msgid "NOTE"
 msgstr "NOTE"
 
 #. translators: %s: list of server variables in <code> tags
-#: src/admin-display.cls.php:1516
+#: src/admin-display.cls.php:1507
 msgid "Server variable(s) %s available to override this setting."
 msgstr "Server variable(s) %s available to override this setting."
 
-#: src/admin-display.cls.php:1513 tpl/cache/settings-esi.tpl.php:104
+#: src/admin-display.cls.php:1504 tpl/cache/settings-esi.tpl.php:104
 #: tpl/page_optm/settings_css.tpl.php:87 tpl/page_optm/settings_css.tpl.php:223
 #: tpl/page_optm/settings_html.tpl.php:131
 #: tpl/page_optm/settings_media.tpl.php:258
@@ -4169,7 +4216,7 @@ msgstr "Server variable(s) %s available to override this setting."
 msgid "API"
 msgstr "API"
 
-#: src/purge.cls.php:587
+#: src/purge.cls.php:609
 msgid "Reset the entire OPcache successfully."
 msgstr "Reset the entire OPcache successfully."
 
@@ -4193,7 +4240,7 @@ msgstr "This will generate extra requests to the server, which will increase ser
 msgid "When a visitor hovers over a page link, preload that page. This will speed up the visit to that link."
 msgstr "When a visitor hovers over a page link, preload that page. This will speed up the visit to that link."
 
-#: src/lang.cls.php:244
+#: src/lang.cls.php:243
 msgid "Instant Click"
 msgstr "Instant Click"
 
@@ -4275,11 +4322,11 @@ msgstr "Your %s Hostname or IP address."
 msgid "Method"
 msgstr "Method"
 
-#: src/purge.cls.php:637
+#: src/purge.cls.php:659
 msgid "Purge all object caches successfully."
 msgstr "Purge all object caches successfully."
 
-#: src/purge.cls.php:619
+#: src/purge.cls.php:641
 msgid "Object cache is not enabled."
 msgstr "Object cache is not enabled."
 
@@ -4318,7 +4365,7 @@ msgid "%s Extension"
 msgstr "%s Extension"
 
 #: tpl/cache/settings_inc.object.tpl.php:54 tpl/crawler/blacklist.tpl.php:42
-#: tpl/crawler/summary.tpl.php:153
+#: tpl/crawler/summary.tpl.php:165
 msgid "Status"
 msgstr "Status"
 
@@ -4334,8 +4381,8 @@ msgstr "Port"
 msgid "Host"
 msgstr "Host"
 
-#: src/gui.cls.php:733 src/gui.cls.php:952 src/lang.cls.php:135
-#: tpl/dash/dashboard.tpl.php:60 tpl/dash/dashboard.tpl.php:604
+#: src/gui.cls.php:736 src/gui.cls.php:955 src/lang.cls.php:135
+#: tpl/dash/dashboard.tpl.php:60 tpl/dash/dashboard.tpl.php:609
 #: tpl/toolbox/purge.tpl.php:55
 msgid "Object Cache"
 msgstr "Object Cache"
@@ -4392,7 +4439,7 @@ msgstr "You can just type part of the domain."
 msgid "Domain"
 msgstr "Domain"
 
-#: src/lang.cls.php:267
+#: src/lang.cls.php:266
 msgid "Cloudflare API"
 msgstr "Cloudflare API"
 
@@ -4448,7 +4495,7 @@ msgstr "Cloudflare Zone"
 msgid "Cloudflare Domain"
 msgstr "Cloudflare Domain"
 
-#: src/gui.cls.php:721 src/gui.cls.php:940 tpl/cdn/cf.tpl.php:96
+#: src/gui.cls.php:724 src/gui.cls.php:943 tpl/cdn/cf.tpl.php:96
 #: tpl/cdn/entry.tpl.php:15
 msgid "Cloudflare"
 msgstr "Cloudflare"
@@ -4462,7 +4509,7 @@ msgstr "For example"
 msgid "Prefetching DNS can reduce latency for visitors."
 msgstr "Prefetching DNS can reduce latency for visitors."
 
-#: src/lang.cls.php:180
+#: src/lang.cls.php:179
 msgid "DNS Prefetch"
 msgstr "DNS Prefetch"
 
@@ -4470,7 +4517,7 @@ msgstr "DNS Prefetch"
 msgid "Adding Style to Your Lazy-Loaded Images"
 msgstr "Adding Style to Your Lazy-Loaded Images"
 
-#: src/admin-display.cls.php:1352 src/admin-display.cls.php:1371
+#: src/admin-display.cls.php:1343 src/admin-display.cls.php:1362
 #: tpl/cdn/other.tpl.php:111
 msgid "Default value"
 msgstr "Default value"
@@ -4492,19 +4539,19 @@ msgstr "Drop Query String"
 msgid "Enable this option if you are using both HTTP and HTTPS in the same domain and are noticing cache irregularities."
 msgstr "Enable this option if you are using both HTTP and HTTPS in the same domain and are noticing cache irregularities."
 
-#: src/lang.cls.php:243
+#: src/lang.cls.php:242
 msgid "Improve HTTP/HTTPS Compatibility"
 msgstr "Improve HTTP/HTTPS Compatibility"
 
-#: tpl/img_optm/summary.tpl.php:382
+#: tpl/img_optm/summary.tpl.php:381
 msgid "Remove all previous image optimization requests/results, revert completed optimizations, and delete all optimization files."
 msgstr "Remove all previous image optimisation requests/results, revert completed optimisations, and delete all optimisation files."
 
-#: tpl/img_optm/settings.media_webp.tpl.php:34 tpl/img_optm/summary.tpl.php:378
+#: tpl/img_optm/settings.media_webp.tpl.php:34 tpl/img_optm/summary.tpl.php:377
 msgid "Destroy All Optimization Data"
 msgstr "Destroy All Optimisation Data"
 
-#: tpl/img_optm/summary.tpl.php:304
+#: tpl/img_optm/summary.tpl.php:303
 msgid "Scan for any new unoptimized image thumbnail sizes and resend necessary image optimization requests."
 msgstr "Scan for any new unoptimised image thumbnail sizes and resend necessary image optimisation requests."
 
@@ -4520,11 +4567,11 @@ msgstr "Preserve EXIF data (copyright, GPS, comments, keywords, etc) when optimi
 msgid "Clear Logs"
 msgstr "Clear Logs"
 
-#: src/utility.cls.php:458
+#: src/utility.cls.php:491
 msgid " %s ago"
 msgstr " %s ago"
 
-#: src/media.cls.php:664
+#: src/media.cls.php:683
 msgid "WebP saved %s"
 msgstr "WebP saved %s"
 
@@ -4532,31 +4579,31 @@ msgstr "WebP saved %s"
 msgid "If you run into any issues, please refer to the report number in your support message."
 msgstr "If you run into any issues, please refer to the report number in your support message."
 
-#: tpl/img_optm/summary.tpl.php:156
+#: tpl/img_optm/summary.tpl.php:155
 msgid "Last pull initiated by cron at %s."
 msgstr "Last pull initiated by cron at %s."
 
-#: tpl/img_optm/summary.tpl.php:93
+#: tpl/img_optm/summary.tpl.php:92
 msgid "Images will be pulled automatically if the cron job is running."
 msgstr "Images will be pulled automatically if the cron job is running."
 
-#: tpl/img_optm/summary.tpl.php:93
+#: tpl/img_optm/summary.tpl.php:92
 msgid "Only press the button if the pull cron job is disabled."
 msgstr "Only press the button if the pull cron job is disabled."
 
-#: tpl/img_optm/summary.tpl.php:102
+#: tpl/img_optm/summary.tpl.php:101
 msgid "Pull Images"
 msgstr "Pull Images"
 
-#: tpl/img_optm/summary.tpl.php:142
+#: tpl/img_optm/summary.tpl.php:141
 msgid "This process is automatic."
 msgstr "This process is automatic."
 
-#: tpl/dash/dashboard.tpl.php:569 tpl/img_optm/summary.tpl.php:322
+#: tpl/dash/dashboard.tpl.php:574 tpl/img_optm/summary.tpl.php:321
 msgid "Last Request"
 msgstr "Last Request"
 
-#: tpl/dash/dashboard.tpl.php:546 tpl/img_optm/summary.tpl.php:319
+#: tpl/dash/dashboard.tpl.php:551 tpl/img_optm/summary.tpl.php:318
 msgid "Images Pulled"
 msgstr "Images Pulled"
 
@@ -4572,11 +4619,11 @@ msgstr "Send this report to LiteSpeed. Refer to this report number when posting 
 msgid "Send to LiteSpeed"
 msgstr "Send to LiteSpeed"
 
-#: src/media.cls.php:513
+#: src/media.cls.php:532
 msgid "LiteSpeed Optimization"
 msgstr "LiteSpeed Optimisation"
 
-#: src/lang.cls.php:187
+#: src/lang.cls.php:186
 msgid "Load Google Fonts Asynchronously"
 msgstr "Load Google Fonts Asynchronously"
 
@@ -4585,19 +4632,19 @@ msgid "Browser Cache TTL"
 msgstr "Browser Cache TTL"
 
 #. translators: %s: Link tags
-#: tpl/img_optm/summary.tpl.php:337
+#: tpl/img_optm/summary.tpl.php:336
 msgid "Results can be checked in %sMedia Library%s."
 msgstr "Results can be checked in %sMedia Library%s."
 
 #: src/doc.cls.php:101 tpl/dash/dashboard.tpl.php:187
-#: tpl/dash/dashboard.tpl.php:846 tpl/general/online.tpl.php:81
+#: tpl/dash/dashboard.tpl.php:851 tpl/general/online.tpl.php:81
 #: tpl/general/online.tpl.php:93 tpl/general/online.tpl.php:109
-#: tpl/general/online.tpl.php:114 tpl/img_optm/summary.tpl.php:59
+#: tpl/general/online.tpl.php:114 tpl/img_optm/summary.tpl.php:58
 #: tpl/inc/check_cache_disabled.php:46 tpl/page_optm/settings_media.tpl.php:301
 msgid "Learn More"
 msgstr "Learn More"
 
-#: tpl/img_optm/summary.tpl.php:285
+#: tpl/img_optm/summary.tpl.php:284
 msgid "Image groups total"
 msgstr "Image groups total"
 
@@ -4605,7 +4652,7 @@ msgstr "Image groups total"
 msgid "Images optimized and pulled"
 msgstr "Images optimised and pulled"
 
-#: src/lang.cls.php:32 tpl/dash/dashboard.tpl.php:552
+#: src/lang.cls.php:32 tpl/dash/dashboard.tpl.php:557
 msgid "Images requested"
 msgstr "Images requested"
 
@@ -4641,7 +4688,7 @@ msgstr "Tuning"
 msgid "Selected roles will be excluded from all optimizations."
 msgstr "Selected roles will be excluded from all optimisations."
 
-#: src/lang.cls.php:199
+#: src/lang.cls.php:198
 msgid "Role Excludes"
 msgstr "Role Excludes"
 
@@ -4657,24 +4704,24 @@ msgstr "If the tag slug is not found, the tag will be removed from the list on s
 msgid "If the category name is not found, the category will be removed from the list on save."
 msgstr "If the category name is not found, the category will be removed from the list on save."
 
-#: tpl/img_optm/summary.tpl.php:141
+#: tpl/img_optm/summary.tpl.php:140
 msgid "After the QUIC.cloud Image Optimization server finishes optimization, it will notify your site to pull the optimized images."
 msgstr "After the QUIC.cloud Image Optimisation server finishes optimisation, it will notify your site to pull the optimised images."
 
-#: tpl/dash/dashboard.tpl.php:537 tpl/img_optm/summary.tpl.php:76
-#: tpl/img_optm/summary.tpl.php:89
+#: tpl/dash/dashboard.tpl.php:542 tpl/img_optm/summary.tpl.php:75
+#: tpl/img_optm/summary.tpl.php:88
 msgid "Send Optimization Request"
 msgstr "Send Optimisation Request"
 
-#: tpl/img_optm/summary.tpl.php:276
+#: tpl/img_optm/summary.tpl.php:275
 msgid "Image Information"
 msgstr "Image Information"
 
-#: tpl/dash/dashboard.tpl.php:543 tpl/img_optm/summary.tpl.php:316
+#: tpl/dash/dashboard.tpl.php:548 tpl/img_optm/summary.tpl.php:315
 msgid "Total Reduction"
 msgstr "Total Reduction"
 
-#: tpl/img_optm/summary.tpl.php:313
+#: tpl/img_optm/summary.tpl.php:312
 msgid "Optimization Summary"
 msgstr "Optimisation Summary"
 
@@ -4682,10 +4729,11 @@ msgstr "Optimisation Summary"
 msgid "LiteSpeed Cache Image Optimization"
 msgstr "LiteSpeed Cache Image Optimisation"
 
-#: src/admin-display.cls.php:255 src/gui.cls.php:898
+#: src/admin-display.cls.php:255 src/gui.cls.php:901
 #: tpl/dash/dashboard.tpl.php:204 tpl/dash/network_dash.tpl.php:36
-#: tpl/general/online.tpl.php:75 tpl/general/online.tpl.php:134
-#: tpl/general/online.tpl.php:149 tpl/presets/standard.tpl.php:32
+#: tpl/dash/usage_v4.tpl.php:20 tpl/general/online.tpl.php:75
+#: tpl/general/online.tpl.php:134 tpl/general/online.tpl.php:149
+#: tpl/presets/standard.tpl.php:32
 msgid "Image Optimization"
 msgstr "Image Optimisation"
 
@@ -4728,11 +4776,11 @@ msgstr "Filter %s is supported."
 msgid "Listed images will not be lazy loaded."
 msgstr "Listed images will not be lazy loaded."
 
-#: src/lang.cls.php:206
+#: src/lang.cls.php:205
 msgid "Lazy Load Image Excludes"
 msgstr "Lazy Load Image Excludes"
 
-#: src/gui.cls.php:671
+#: src/gui.cls.php:674
 msgid "No optimization"
 msgstr "No optimisation"
 
@@ -4740,7 +4788,7 @@ msgstr "No optimisation"
 msgid "Prevent any optimization of listed pages."
 msgstr "Prevent any optimisation of listed pages."
 
-#: src/lang.cls.php:197
+#: src/lang.cls.php:196
 msgid "URI Excludes"
 msgstr "URI Excludes"
 
@@ -4756,7 +4804,7 @@ msgstr "Both full URLs and partial strings can be used."
 msgid "Load iframes only when they enter the viewport."
 msgstr "Load iframes only when they enter the viewport."
 
-#: src/lang.cls.php:221
+#: src/lang.cls.php:220
 msgid "Lazy Load Iframes"
 msgstr "Lazy Load Iframes"
 
@@ -4769,7 +4817,7 @@ msgstr "This can improve page loading time by reducing initial HTTP requests."
 msgid "Load images only when they enter the viewport."
 msgstr "Load images only when they enter the viewport."
 
-#: src/lang.cls.php:205
+#: src/lang.cls.php:204
 msgid "Lazy Load Images"
 msgstr "Lazy Load Images"
 
@@ -4787,12 +4835,12 @@ msgid "Wildcard %1$s supported (match zero or more characters). For example, to 
 msgstr "Wildcard %1$s supported (match zero or more characters). For example, to match %2$s and %3$s, use %4$s."
 
 #. translators: %s: caret symbol
-#: src/admin-display.cls.php:1537
+#: src/admin-display.cls.php:1528
 msgid "To match the beginning, add %s to the beginning of the item."
 msgstr "To match the beginning, add %s to the beginning of the item."
 
 #. translators: 1: example URL, 2: pattern example
-#: src/admin-display.cls.php:1534
+#: src/admin-display.cls.php:1525
 msgid "For example, for %1$s, %2$s can be used here."
 msgstr "For example, for %1$s, %2$s can be used here."
 
@@ -4808,31 +4856,31 @@ msgstr "I've already left a review"
 msgid "Welcome to LiteSpeed"
 msgstr "Welcome to LiteSpeed"
 
-#: src/lang.cls.php:195 tpl/presets/standard.tpl.php:51
+#: src/lang.cls.php:194 tpl/presets/standard.tpl.php:51
 msgid "Remove WordPress Emoji"
 msgstr "Remove WordPress Emoji"
 
-#: src/gui.cls.php:681
+#: src/gui.cls.php:684
 msgid "More settings"
 msgstr "More settings"
 
-#: src/gui.cls.php:658
+#: src/gui.cls.php:661
 msgid "Private cache"
 msgstr "Private cache"
 
-#: src/gui.cls.php:645
+#: src/gui.cls.php:648
 msgid "Non cacheable"
 msgstr "Non cacheable"
 
-#: src/gui.cls.php:616
+#: src/gui.cls.php:619
 msgid "Mark this page as "
 msgstr "Mark this page as "
 
-#: src/gui.cls.php:588 src/gui.cls.php:605
+#: src/gui.cls.php:591 src/gui.cls.php:608
 msgid "Purge this page"
 msgstr "Purge this page"
 
-#: src/lang.cls.php:177
+#: src/lang.cls.php:176
 msgid "Load JS Deferred"
 msgstr "Load JS Deferred"
 
@@ -4840,7 +4888,7 @@ msgstr "Load JS Deferred"
 msgid "Specify critical CSS rules for above-the-fold content when enabling %s."
 msgstr "Specify critical CSS rules for above-the-fold content when enabling %s."
 
-#: src/lang.cls.php:189
+#: src/lang.cls.php:188
 msgid "Critical CSS Rules"
 msgstr "Critical CSS Rules"
 
@@ -4852,7 +4900,7 @@ msgstr "Load CSS Asynchronously"
 msgid "Prevent Google Fonts from loading on all pages."
 msgstr "Prevent Google Fonts from loading on all pages."
 
-#: src/lang.cls.php:188
+#: src/lang.cls.php:187
 msgid "Remove Google Fonts"
 msgstr "Remove Google Fonts"
 
@@ -4865,7 +4913,7 @@ msgstr "This can improve your speed score in services like Pingdom, GTmetrix and
 msgid "Remove query strings from internal static resources."
 msgstr "Remove query strings from internal static resources."
 
-#: src/lang.cls.php:186
+#: src/lang.cls.php:185
 msgid "Remove Query Strings"
 msgstr "Remove Query Strings"
 
@@ -4887,7 +4935,7 @@ msgid "Browser caching stores static files locally in the user's browser. Turn o
 msgstr "Browser caching stores static files locally in the user's browser. Turn on this setting to reduce repeated requests for static files."
 
 #: src/lang.cls.php:113 tpl/dash/dashboard.tpl.php:61
-#: tpl/dash/dashboard.tpl.php:605 tpl/presets/standard.tpl.php:21
+#: tpl/dash/dashboard.tpl.php:610 tpl/presets/standard.tpl.php:21
 msgid "Browser Cache"
 msgstr "Browser Cache"
 
@@ -4936,7 +4984,7 @@ msgstr "Paths containing these strings will not be cached."
 msgid "Do Not Cache URIs"
 msgstr "Do Not Cache URIs"
 
-#: src/admin-display.cls.php:1540 src/doc.cls.php:128
+#: src/admin-display.cls.php:1531 src/doc.cls.php:128
 msgid "One per line."
 msgstr "One per line."
 
@@ -4952,11 +5000,11 @@ msgstr "Private Cached URIs"
 msgid "Paths containing these strings will not be served from the CDN."
 msgstr "Paths containing these strings will not be served from the CDN."
 
-#: src/lang.cls.php:266
+#: src/lang.cls.php:265
 msgid "Exclude Path"
 msgstr "Exclude Path"
 
-#: src/lang.cls.php:262
+#: src/lang.cls.php:261
 msgid "Include File Types"
 msgstr "Include File Types"
 
@@ -4964,7 +5012,7 @@ msgstr "Include File Types"
 msgid "Serve all JavaScript files through the CDN. This will affect all enqueued WP JavaScript files."
 msgstr "Serve all JavaScript files through the CDN. This will affect all enqueued WP JavaScript files."
 
-#: src/lang.cls.php:261
+#: src/lang.cls.php:260
 msgid "Include JS"
 msgstr "Include JS"
 
@@ -4972,7 +5020,7 @@ msgstr "Include JS"
 msgid "Serve all CSS files through the CDN. This will affect all enqueued WP CSS files."
 msgstr "Serve all CSS files through the CDN. This will affect all enqueued WP CSS files."
 
-#: src/lang.cls.php:260
+#: src/lang.cls.php:259
 msgid "Include CSS"
 msgstr "Include CSS"
 
@@ -4980,15 +5028,15 @@ msgstr "Include CSS"
 msgid "Serve all image files through the CDN. This will affect all attachments, HTML %1$s tags, and CSS %2$s attributes."
 msgstr "Serve all image files through the CDN. This will affect all attachments, HTML %1$s tags, and CSS %2$s attributes."
 
-#: src/lang.cls.php:259
+#: src/lang.cls.php:258
 msgid "Include Images"
 msgstr "Include Images"
 
-#: src/admin-display.cls.php:460
+#: src/admin-display.cls.php:467
 msgid "CDN URL to be used. For example, %s"
 msgstr "CDN URL to be used. For example, %s"
 
-#: src/lang.cls.php:258
+#: src/lang.cls.php:257
 msgid "CDN URL"
 msgstr "CDN URL"
 
@@ -4996,7 +5044,7 @@ msgstr "CDN URL"
 msgid "Site URL to be served through the CDN. Beginning with %1$s. For example, %2$s."
 msgstr "Site URL to be served through the CDN. Beginning with %1$s. For example, %2$s."
 
-#: src/lang.cls.php:264
+#: src/lang.cls.php:263
 msgid "Original URLs"
 msgstr "Original URLs"
 
@@ -5008,11 +5056,11 @@ msgstr "CDN Settings"
 msgid "CDN"
 msgstr "CDN"
 
-#: src/admin-display.cls.php:467 src/admin-display.cls.php:1141
-#: src/admin-display.cls.php:1170 src/admin-display.cls.php:1265
+#: src/admin-display.cls.php:474 src/admin-display.cls.php:1132
+#: src/admin-display.cls.php:1161 src/admin-display.cls.php:1256
 #: tpl/cache/settings-cache.tpl.php:28 tpl/cdn/other.tpl.php:53
-#: tpl/dash/dashboard.tpl.php:69 tpl/dash/dashboard.tpl.php:462
-#: tpl/dash/dashboard.tpl.php:584 tpl/dash/dashboard.tpl.php:613
+#: tpl/dash/dashboard.tpl.php:69 tpl/dash/dashboard.tpl.php:467
+#: tpl/dash/dashboard.tpl.php:589 tpl/dash/dashboard.tpl.php:618
 #: tpl/img_optm/settings.media_webp.tpl.php:22
 #: tpl/page_optm/settings_css.tpl.php:93 tpl/page_optm/settings_js.tpl.php:77
 #: tpl/page_optm/settings_media.tpl.php:180
@@ -5020,19 +5068,19 @@ msgstr "CDN"
 msgid "OFF"
 msgstr "OFF"
 
-#: src/admin-display.cls.php:466 src/admin-display.cls.php:1140
-#: src/admin-display.cls.php:1170 src/admin-display.cls.php:1265
+#: src/admin-display.cls.php:473 src/admin-display.cls.php:1131
+#: src/admin-display.cls.php:1161 src/admin-display.cls.php:1256
 #: src/doc.cls.php:41 tpl/cache/settings-cache.tpl.php:28
 #: tpl/cache/settings_inc.cache_mobile.tpl.php:92 tpl/cdn/other.tpl.php:45
 #: tpl/crawler/settings.tpl.php:138 tpl/dash/dashboard.tpl.php:67
-#: tpl/dash/dashboard.tpl.php:460 tpl/dash/dashboard.tpl.php:582
-#: tpl/dash/dashboard.tpl.php:611 tpl/page_optm/settings_css.tpl.php:220
+#: tpl/dash/dashboard.tpl.php:465 tpl/dash/dashboard.tpl.php:587
+#: tpl/dash/dashboard.tpl.php:616 tpl/page_optm/settings_css.tpl.php:220
 #: tpl/page_optm/settings_media.tpl.php:176
 #: tpl/toolbox/settings-debug.tpl.php:80
 msgid "ON"
 msgstr "ON"
 
-#: src/purge.cls.php:527
+#: src/purge.cls.php:543
 msgid "Notified LiteSpeed Web Server to purge CSS/JS entries."
 msgstr "Notified LiteSpeed Web Server to purge CSS/JS entries."
 
@@ -5044,7 +5092,7 @@ msgstr "Minify HTML content."
 msgid "HTML Minify"
 msgstr "HTML Minify"
 
-#: src/lang.cls.php:185
+#: src/lang.cls.php:184
 msgid "JS Excludes"
 msgstr "JS Excludes"
 
@@ -5056,7 +5104,7 @@ msgstr "JS Combine"
 msgid "JS Minify"
 msgstr "JS Minify"
 
-#: src/lang.cls.php:183
+#: src/lang.cls.php:182
 msgid "CSS Excludes"
 msgstr "CSS Excludes"
 
@@ -5071,6 +5119,10 @@ msgstr "CSS Minify"
 #: tpl/page_optm/entry.tpl.php:43
 msgid "Please test thoroughly when enabling any option in this list. After changing Minify/Combine settings, please do a Purge All action."
 msgstr "Please test thoroughly when enabling any option in this list. After changing Minify/Combine settings, please do a Purge All action."
+
+#: src/media.cls.php:721
+msgid "Optimize"
+msgstr "Optimise"
 
 #: tpl/toolbox/purge.tpl.php:48
 msgid "This will purge all minified/combined CSS/JS entries only"
@@ -5204,7 +5256,7 @@ msgstr "Default Private Cache TTL"
 msgid "If your site contains public content that certain user roles can see but other roles cannot, you can specify a Vary Group for those user roles. For example, specifying an administrator vary group allows there to be a separate publicly-cached page tailored to administrators (with “edit” links, etc), while all other user roles see the default public page."
 msgstr "If your site contains public content that certain user roles can see but other roles cannot, you can specify a Vary Group for those user roles. For example, specifying an administrator vary group allows there to be a separate publicly-cached page tailored to administrators (with “edit” links, etc), while all other user roles see the default public page."
 
-#: src/lang.cls.php:241 tpl/optimax/settings.tpl.php:67
+#: src/lang.cls.php:240 tpl/optimax/settings.tpl.php:67
 #: tpl/page_optm/settings_css.tpl.php:140
 #: tpl/page_optm/settings_css.tpl.php:277 tpl/page_optm/settings_vpi.tpl.php:88
 msgid "Vary Group"
@@ -5214,7 +5266,7 @@ msgstr "Vary Group"
 msgid "Cache the built-in Comment Form ESI block."
 msgstr "Cache the built-in Comment Form ESI block."
 
-#: src/lang.cls.php:239
+#: src/lang.cls.php:238
 msgid "Cache Comment Form"
 msgstr "Cache Comment Form"
 
@@ -5222,7 +5274,7 @@ msgstr "Cache Comment Form"
 msgid "Cache the built-in Admin Bar ESI block."
 msgstr "Cache the built-in Admin Bar ESI block."
 
-#: src/lang.cls.php:238
+#: src/lang.cls.php:237
 msgid "Cache Admin Bar"
 msgstr "Cache Admin Bar"
 
@@ -5238,11 +5290,11 @@ msgstr "ESI allows you to designate parts of your dynamic page as separate fragm
 msgid "With ESI (Edge Side Includes), pages may be served from cache for logged-in users."
 msgstr "With ESI (Edge Side Includes), pages may be served from cache for logged-in users."
 
-#: tpl/esi_widget_edit.php:53
+#: tpl/esi_widget_edit.php:51
 msgid "Private"
 msgstr "Private"
 
-#: tpl/esi_widget_edit.php:52
+#: tpl/esi_widget_edit.php:50
 msgid "Public"
 msgstr "Public"
 
@@ -5358,12 +5410,12 @@ msgstr "Heartbeat"
 msgid "MB"
 msgstr "MB"
 
-#: src/lang.cls.php:281
+#: src/lang.cls.php:280
 msgid "Log File Size Limit"
 msgstr "Log File Size Limit"
 
 #. translators: 1: file path, 2: code block
-#: src/htaccess.cls.php:1079
+#: src/htaccess.cls.php:1084
 msgid "<p>Please add/replace the following codes into the beginning of %1$s:</p> %2$s"
 msgstr "<p>Please add/replace the following codes into the beginning of %1$s:</p> %2$s"
 
@@ -5375,7 +5427,7 @@ msgstr "%s file not writable."
 msgid "%s file not readable."
 msgstr "%s file not readable."
 
-#: src/lang.cls.php:282
+#: src/lang.cls.php:281
 msgid "Collapse Query Strings"
 msgstr "Collapse Query Strings"
 
@@ -5383,19 +5435,19 @@ msgstr "Collapse Query Strings"
 msgid "ESI Settings"
 msgstr "ESI Settings"
 
-#: tpl/esi_widget_edit.php:82
+#: tpl/esi_widget_edit.php:80
 msgid "A TTL of 0 indicates do not cache."
 msgstr "A TTL of 0 indicates do not cache."
 
-#: tpl/esi_widget_edit.php:81
+#: tpl/esi_widget_edit.php:79
 msgid "Recommended value: 28800 seconds (8 hours)."
 msgstr "Recommended value: 28800 seconds (8 hours)."
 
-#: tpl/esi_widget_edit.php:71
+#: tpl/esi_widget_edit.php:69
 msgid "Widget Cache TTL"
 msgstr "Widget Cache TTL"
 
-#: src/lang.cls.php:237 tpl/esi_widget_edit.php:43
+#: src/lang.cls.php:236 tpl/esi_widget_edit.php:41
 msgid "Enable ESI"
 msgstr "Enable ESI"
 
@@ -5404,7 +5456,7 @@ msgstr "Enable ESI"
 msgid "See %sIntroduction for Enabling the Crawler%s for detailed information."
 msgstr "See %sIntroduction for Enabling the Crawler%s for detailed information."
 
-#: src/lang.cls.php:275
+#: src/lang.cls.php:274
 msgid "Custom Sitemap"
 msgstr "Custom Sitemap"
 
@@ -5417,34 +5469,35 @@ msgid "The crawler feature is not enabled on the LiteSpeed server. Please consul
 msgstr "The crawler feature is not enabled on the LiteSpeed server. Please consult your server admin or hosting provider."
 
 #: tpl/cache/settings-esi.tpl.php:46 tpl/cdn/cf.tpl.php:100
-#: tpl/crawler/summary.tpl.php:60 tpl/inc/check_cache_disabled.php:38
+#: tpl/crawler/summary.tpl.php:60 tpl/crawler/summary.tpl.php:77
+#: tpl/inc/check_cache_disabled.php:38
 #: tpl/inc/check_if_network_disable_all.php:28
 #: tpl/page_optm/settings_css.tpl.php:77 tpl/page_optm/settings_css.tpl.php:211
 #: tpl/page_optm/settings_localization.tpl.php:22
 msgid "WARNING"
 msgstr "WARNING"
 
-#: tpl/crawler/summary.tpl.php:82
+#: tpl/crawler/summary.tpl.php:94
 msgid "The next complete sitemap crawl will start at"
 msgstr "The next complete sitemap crawl will start at"
 
-#: src/file.cls.php:359
+#: src/file.cls.php:365
 msgid "Failed to write to %s."
 msgstr "Failed to write to %s."
 
-#: src/file.cls.php:338
+#: src/file.cls.php:344
 msgid "Folder is not writable: %s."
 msgstr "Folder is not writable: %s."
 
-#: src/file.cls.php:326
+#: src/file.cls.php:332
 msgid "Can not create folder: %1$s. Error: %2$s"
 msgstr "Can not create folder: %1$s. Error: %2$s"
 
-#: src/file.cls.php:318
+#: src/file.cls.php:324
 msgid "Folder does not exist: %s"
 msgstr "Folder does not exist: %s"
 
-#: src/core.cls.php:364
+#: src/core.cls.php:373
 msgid "Notified LiteSpeed Web Server to purge the list."
 msgstr "Notified LiteSpeed Web Server to purge the list."
 
@@ -5457,7 +5510,7 @@ msgstr "Please visit the %sInformation%s page on how to test the cache."
 msgid "Allows listed IPs (one per line) to perform certain actions from their browsers."
 msgstr "Allows listed IPs (one per line) to perform certain actions from their browsers."
 
-#: src/lang.cls.php:272
+#: src/lang.cls.php:271
 msgid "Server Load Limit"
 msgstr "Server Load Limit"
 
@@ -5465,7 +5518,7 @@ msgstr "Server Load Limit"
 msgid "Specify how long in seconds before the crawler should initiate crawling the entire sitemap again."
 msgstr "Specify how long in seconds before the crawler should initiate crawling the entire sitemap again."
 
-#: src/lang.cls.php:271
+#: src/lang.cls.php:270
 msgid "Crawl Interval"
 msgstr "Crawl Interval"
 
@@ -5486,40 +5539,40 @@ msgstr "Select below for \"Purge by\" options."
 msgid "LiteSpeed Cache CDN"
 msgstr "LiteSpeed Cache CDN"
 
-#: tpl/crawler/summary.tpl.php:293
+#: tpl/crawler/summary.tpl.php:305
 msgid "No crawler meta file generated yet"
 msgstr "No crawler meta file generated yet"
 
-#: tpl/crawler/summary.tpl.php:278
+#: tpl/crawler/summary.tpl.php:290
 msgid "Show crawler status"
 msgstr "Show crawler status"
 
-#: tpl/crawler/summary.tpl.php:272
+#: tpl/crawler/summary.tpl.php:284
 msgid "Watch Crawler Status"
 msgstr "Watch Crawler Status"
 
 #. translators: %s: Link tags
-#: tpl/crawler/summary.tpl.php:261
+#: tpl/crawler/summary.tpl.php:273
 msgid "Please see %sHooking WP-Cron Into the System Task Scheduler%s to learn how to create the system cron task."
 msgstr "Please see %sHooking WP-Cron Into the System Task Scheduler%s to learn how to create the system cron task."
 
-#: tpl/crawler/summary.tpl.php:251
+#: tpl/crawler/summary.tpl.php:263
 msgid "Run frequency is set by the Interval Between Runs setting."
 msgstr "Run frequency is set by the Interval Between Runs setting."
 
-#: tpl/crawler/summary.tpl.php:142
+#: tpl/crawler/summary.tpl.php:154
 msgid "Manually run"
 msgstr "Manually run"
 
-#: tpl/crawler/summary.tpl.php:141
+#: tpl/crawler/summary.tpl.php:153
 msgid "Reset position"
 msgstr "Reset position"
 
-#: tpl/crawler/summary.tpl.php:152
+#: tpl/crawler/summary.tpl.php:164
 msgid "Run Frequency"
 msgstr "Run Frequency"
 
-#: tpl/crawler/summary.tpl.php:151
+#: tpl/crawler/summary.tpl.php:163
 msgid "Cron Name"
 msgstr "Cron Name"
 
@@ -5556,7 +5609,7 @@ msgstr "LiteSpeed Cache Crawler"
 msgid "If there are any questions, the team is always happy to answer any questions on the %ssupport forum%s."
 msgstr "If there are any questions, the team is always happy to answer any questions on the %ssupport forum%s."
 
-#: src/admin-display.cls.php:258 src/lang.cls.php:270
+#: src/admin-display.cls.php:258 src/lang.cls.php:269
 msgid "Crawler"
 msgstr "Crawler"
 
@@ -5565,7 +5618,7 @@ msgstr "Crawler"
 msgid "https://www.litespeedtech.com/products/cache-plugins/wordpress-acceleration"
 msgstr "https://www.litespeedtech.com/products/cache-plugins/wordpress-acceleration"
 
-#: src/purge.cls.php:870
+#: src/purge.cls.php:906
 msgid "Notified LiteSpeed Web Server to purge all pages."
 msgstr "Notified LiteSpeed Web Server to purge all pages."
 
@@ -5593,7 +5646,7 @@ msgstr "Cancel"
 msgid "Deactivate"
 msgstr "Deactivate"
 
-#: tpl/crawler/summary.tpl.php:154
+#: tpl/crawler/summary.tpl.php:166
 msgid "Activate"
 msgstr "Activate"
 
@@ -5601,7 +5654,7 @@ msgstr "Activate"
 msgid "Email Address"
 msgstr "Email Address"
 
-#: src/gui.cls.php:1083
+#: src/gui.cls.php:1086
 msgid "Install Now"
 msgstr "Install Now"
 
@@ -5609,7 +5662,7 @@ msgstr "Install Now"
 msgid "Purged the URL!"
 msgstr "Purged the URL!"
 
-#: src/purge.cls.php:893
+#: src/purge.cls.php:929
 msgid "Notified LiteSpeed Web Server to purge error pages."
 msgstr "Notified LiteSpeed Web Server to purge error pages."
 
@@ -5673,7 +5726,7 @@ msgstr "Purge pages by category name - e.g. %2$s should be used for the URL %1$s
 msgid "If only the WordPress site should be purged, use Purge All."
 msgstr "If only the WordPress site should be purged, use Purge All."
 
-#: src/core.cls.php:359
+#: src/core.cls.php:368
 msgid "Notified LiteSpeed Web Server to purge everything."
 msgstr "Notified LiteSpeed Web Server to purge everything."
 
@@ -5689,7 +5742,7 @@ msgstr "This will disable the settings page on all subsites."
 msgid "Check this option to use the primary site's configuration for all subsites."
 msgstr "Check this option to use the primary site's configuration for all subsites."
 
-#: src/admin-display.cls.php:971 src/admin-display.cls.php:976
+#: src/admin-display.cls.php:962 src/admin-display.cls.php:967
 msgid "Save Changes"
 msgstr "Save Changes"
 
@@ -5721,7 +5774,7 @@ msgstr "This may cause heavy load on the server."
 msgid "This will clear EVERYTHING inside the cache."
 msgstr "This will clear EVERYTHING inside the cache."
 
-#: src/gui.cls.php:864
+#: src/gui.cls.php:867
 msgid "LiteSpeed Cache Purge All"
 msgstr "LiteSpeed Cache Purge All"
 
@@ -5753,7 +5806,7 @@ msgstr "This message indicates that the plugin was installed by the server admin
 msgid "LiteSpeed Cache plugin is installed!"
 msgstr "LiteSpeed Cache plugin is installed!"
 
-#: src/lang.cls.php:278 tpl/toolbox/log_viewer.tpl.php:18
+#: src/lang.cls.php:277 tpl/toolbox/log_viewer.tpl.php:18
 msgid "Debug Log"
 msgstr "Debug Log"
 
@@ -5895,7 +5948,7 @@ msgstr "This setting is useful for those that have multiple web applications for
 msgid "The default login cookie is %s."
 msgstr "The default login cookie is %s."
 
-#: src/lang.cls.php:247
+#: src/lang.cls.php:246
 msgid "Login Cookie"
 msgstr "Login Cookie"
 
@@ -5950,15 +6003,15 @@ msgstr "Category"
 msgid "NOTICE: Database login cookie did not match your login cookie."
 msgstr "NOTICE: Database login cookie did not match your login cookie."
 
-#: src/purge.cls.php:997
+#: src/purge.cls.php:1033
 msgid "Purge url %s"
 msgstr "Purge URL %s"
 
-#: src/purge.cls.php:955
+#: src/purge.cls.php:991
 msgid "Purge tag %s"
 msgstr "Purge tag %s"
 
-#: src/purge.cls.php:924
+#: src/purge.cls.php:960
 msgid "Purge category %s"
 msgstr "Purge category %s"
 
@@ -5967,7 +6020,7 @@ msgid "When disabling the cache, all cached entries for this site will be purged
 msgstr "When disabling the cache, all cached entries for this site will be purged."
 
 #: tpl/cache/settings-cache.tpl.php:42 tpl/crawler/settings.tpl.php:113
-#: tpl/crawler/settings.tpl.php:133 tpl/crawler/summary.tpl.php:208
+#: tpl/crawler/settings.tpl.php:133 tpl/crawler/summary.tpl.php:220
 #: tpl/page_optm/entry.tpl.php:42 tpl/toolbox/settings-debug.tpl.php:47
 msgid "NOTICE"
 msgstr "NOTICE"
@@ -5984,11 +6037,11 @@ msgstr "LiteSpeed Cache View .htaccess"
 msgid "Failed to back up %s file, aborted changes."
 msgstr "Failed to back up %s file, aborted changes."
 
-#: src/lang.cls.php:245
+#: src/lang.cls.php:244
 msgid "Do Not Cache Cookies"
 msgstr "Do Not Cache Cookies"
 
-#: src/lang.cls.php:246
+#: src/lang.cls.php:245
 msgid "Do Not Cache User Agents"
 msgstr "Do Not Cache User Agents"
 
@@ -6002,7 +6055,7 @@ msgstr "Network Enable Cache"
 
 #: thirdparty/woocommerce.content.tpl.php:24
 #: tpl/cache/settings-advanced.tpl.php:21
-#: tpl/cache/settings_inc.browser.tpl.php:23 tpl/toolbox/beta_test.tpl.php:48
+#: tpl/cache/settings_inc.browser.tpl.php:23 tpl/toolbox/beta_test.tpl.php:50
 #: tpl/toolbox/heartbeat.tpl.php:24 tpl/toolbox/report.tpl.php:46
 msgid "NOTICE:"
 msgstr "NOTICE:"
@@ -6019,7 +6072,7 @@ msgstr "Select \"All\" if there are dynamic widgets linked to posts on pages oth
 msgid "List of Mobile User Agents"
 msgstr "List of Mobile User Agents"
 
-#: src/file.cls.php:344 src/file.cls.php:349
+#: src/file.cls.php:350 src/file.cls.php:355
 msgid "File %s is not writable."
 msgstr "File %s is not writable."
 
@@ -6027,7 +6080,7 @@ msgstr "File %s is not writable."
 msgid "JS Settings"
 msgstr "JS Settings"
 
-#: src/gui.cls.php:877 tpl/db_optm/entry.tpl.php:13
+#: src/gui.cls.php:880 tpl/db_optm/entry.tpl.php:13
 msgid "Manage"
 msgstr "Manage"
 
@@ -6035,7 +6088,7 @@ msgstr "Manage"
 msgid "Default Front Page TTL"
 msgstr "Default Front Page TTL"
 
-#: src/purge.cls.php:854
+#: src/purge.cls.php:890
 msgid "Notified LiteSpeed Web Server to purge the front page."
 msgstr "Notified LiteSpeed Web Server to purge the front page."
 
@@ -6044,7 +6097,7 @@ msgid "Purge Front Page"
 msgstr "Purge Front Page"
 
 #: tpl/page_optm/settings_localization.tpl.php:147
-#: tpl/toolbox/beta_test.tpl.php:57
+#: tpl/toolbox/beta_test.tpl.php:59
 msgid "Example"
 msgstr "Example"
 
@@ -6057,11 +6110,11 @@ msgid "All categories are cached by default."
 msgstr "All categories are cached by default."
 
 #. translators: %s: dollar symbol
-#: src/admin-display.cls.php:1539
+#: src/admin-display.cls.php:1530
 msgid "To do an exact match, add %s to the end of the URL."
 msgstr "To do an exact match, add %s to the end of the URL."
 
-#: src/admin-display.cls.php:1532
+#: src/admin-display.cls.php:1523
 msgid "The URLs will be compared to the REQUEST_URI server variable."
 msgstr "The URLs will be compared to the REQUEST_URI server variable."
 
@@ -6077,7 +6130,7 @@ msgstr "Notes"
 msgid "Use Network Admin Setting"
 msgstr "Use Network Admin Setting"
 
-#: tpl/esi_widget_edit.php:54
+#: tpl/esi_widget_edit.php:52
 msgid "Disable"
 msgstr "Disable"
 
@@ -6110,11 +6163,11 @@ msgstr "LiteSpeed Technologies"
 #. Plugin Name of the plugin
 #: litespeed-cache.php tpl/banner/new_version.php:57
 #: tpl/banner/new_version_dev.tpl.php:21 tpl/cache/more_settings_tip.tpl.php:28
-#: tpl/esi_widget_edit.php:41 tpl/inc/admin_footer.php:17
+#: tpl/esi_widget_edit.php:39 tpl/inc/admin_footer.php:17
 msgid "LiteSpeed Cache"
 msgstr "LiteSpeed Cache"
 
-#: src/lang.cls.php:280
+#: src/lang.cls.php:279
 msgid "Debug Level"
 msgstr "Debug Level"
 
@@ -6173,12 +6226,12 @@ msgstr "Auto Purge Rules For Publish/Update"
 msgid "Default Public Cache TTL"
 msgstr "Default Public Cache TTL"
 
-#: src/admin-display.cls.php:1326 tpl/crawler/settings.tpl.php:43
-#: tpl/esi_widget_edit.php:78
+#: src/admin-display.cls.php:1317 tpl/crawler/settings.tpl.php:43
+#: tpl/esi_widget_edit.php:76
 msgid "seconds"
 msgstr "seconds"
 
-#: src/lang.cls.php:279
+#: src/lang.cls.php:278
 msgid "Admin IPs"
 msgstr "Admin IPs"
 
@@ -6190,18 +6243,18 @@ msgstr "General"
 msgid "LiteSpeed Cache Settings"
 msgstr "LiteSpeed Cache Settings"
 
-#: src/purge.cls.php:304
+#: src/purge.cls.php:320
 msgid "Notified LiteSpeed Web Server to purge all LSCache entries."
 msgstr "Notified LiteSpeed Web Server to purge all LSCache entries."
 
-#: src/gui.cls.php:690 src/gui.cls.php:700 src/gui.cls.php:710
-#: src/gui.cls.php:721 src/gui.cls.php:733 src/gui.cls.php:745
-#: src/gui.cls.php:757 src/gui.cls.php:769 src/gui.cls.php:780
-#: src/gui.cls.php:792 src/gui.cls.php:804 src/gui.cls.php:816
-#: src/gui.cls.php:909 src/gui.cls.php:919 src/gui.cls.php:929
-#: src/gui.cls.php:940 src/gui.cls.php:952 src/gui.cls.php:964
-#: src/gui.cls.php:976 src/gui.cls.php:988 src/gui.cls.php:999
-#: src/gui.cls.php:1011 src/gui.cls.php:1023 src/gui.cls.php:1035
+#: src/gui.cls.php:693 src/gui.cls.php:703 src/gui.cls.php:713
+#: src/gui.cls.php:724 src/gui.cls.php:736 src/gui.cls.php:748
+#: src/gui.cls.php:760 src/gui.cls.php:772 src/gui.cls.php:783
+#: src/gui.cls.php:795 src/gui.cls.php:807 src/gui.cls.php:819
+#: src/gui.cls.php:912 src/gui.cls.php:922 src/gui.cls.php:932
+#: src/gui.cls.php:943 src/gui.cls.php:955 src/gui.cls.php:967
+#: src/gui.cls.php:979 src/gui.cls.php:991 src/gui.cls.php:1002
+#: src/gui.cls.php:1014 src/gui.cls.php:1026 src/gui.cls.php:1038
 #: tpl/page_optm/settings_media.tpl.php:141 tpl/toolbox/purge.tpl.php:40
 #: tpl/toolbox/purge.tpl.php:47 tpl/toolbox/purge.tpl.php:55
 #: tpl/toolbox/purge.tpl.php:64 tpl/toolbox/purge.tpl.php:73
@@ -6211,7 +6264,7 @@ msgstr "Notified LiteSpeed Web Server to purge all LSCache entries."
 msgid "Purge All"
 msgstr "Purge All"
 
-#: src/admin-display.cls.php:513 src/gui.cls.php:887
+#: src/admin-display.cls.php:520 src/gui.cls.php:890
 #: tpl/crawler/entry.tpl.php:17
 msgid "Settings"
 msgstr "Settings"

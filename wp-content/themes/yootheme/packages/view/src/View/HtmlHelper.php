@@ -2,6 +2,7 @@
 
 namespace YOOtheme\View;
 
+use YOOtheme\Arr;
 use YOOtheme\View;
 
 class HtmlHelper implements HtmlHelperInterface
@@ -78,10 +79,7 @@ class HtmlHelper implements HtmlHelperInterface
         return HtmlElement::tag(
             'form',
             $attrs,
-            array_map(
-                fn($tag) => HtmlElement::tag($tag['tag'], array_diff_key($tag, ['tag' => null])),
-                $tags,
-            ),
+            array_map(fn($tag) => HtmlElement::tag($tag['tag'], Arr::omit($tag, 'tag')), $tags),
         );
     }
 

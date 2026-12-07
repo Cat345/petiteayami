@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv3 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: FunnelKit Cart for WooCommerce 1.9.1.3\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/87a2b178-9f33-4861-883b-04d985e6f2a6\n"
+"Project-Id-Version: FunnelKit Cart for WooCommerce 1.9.1.4\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/5c98d188-e463-4dff-b831-8613ae6fb9d2\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-18T08:39:30+00:00\n"
+"POT-Creation-Date: 2026-11-30T15:29:52+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: cart-for-woocommerce\n"
@@ -229,64 +229,86 @@ msgstr ""
 msgid "Preferences Updated"
 msgstr ""
 
-#: includes/ajax.php:133
-#: includes/ajax.php:208
-#: includes/ajax.php:261
-#: includes/ajax.php:360
-#: includes/ajax.php:396
-#: includes/ajax.php:430
+#: includes/ajax.php:140
+#: includes/ajax.php:302
+#: includes/ajax.php:402
+#: includes/ajax.php:525
+#: includes/ajax.php:561
+#: includes/ajax.php:595
 msgid "Cart not defined"
 msgstr ""
 
 #. translators: %s: product name
-#: includes/ajax.php:167
+#: includes/ajax.php:181
 #, php-format
 msgid "\"%s\" has been added to the cart."
 msgstr ""
 
 #. translators: %s: product name
-#: includes/ajax.php:176
+#: includes/ajax.php:190
 #, php-format
 msgid "Unable to add \"%s\" to the cart"
 msgstr ""
 
-#: includes/ajax.php:179
+#: includes/ajax.php:193
 msgid "Unable to add this product to the cart"
 msgstr ""
 
-#: includes/ajax.php:266
-#: includes/ajax.php:356
-#: includes/ajax.php:365
+#: includes/ajax.php:407
+#: includes/ajax.php:521
+#: includes/ajax.php:530
 msgid "Cart item not found"
 msgstr ""
 
 #. translators: %s: product name
-#: includes/ajax.php:328
+#: includes/ajax.php:456
+#, php-format
+msgid "You can only have 1 \"%s\" in your cart."
+msgstr ""
+
+#. translators: %1$s: maximum quantity, %2$s: product name
+#: includes/ajax.php:460
+#, php-format
+msgid "You can only have %1$s of \"%2$s\" in your cart."
+msgstr ""
+
+#. translators: %s: product name
+#: includes/ajax.php:466
+#, php-format
+msgid "The quantity of \"%s\" cannot be changed."
+msgstr ""
+
+#: includes/ajax.php:475
+msgid "This plan is not available for this product."
+msgstr ""
+
+#. translators: %s: product name
+#: includes/ajax.php:493
 #, php-format
 msgid "\"%s\" has been updated."
 msgstr ""
 
 #. translators: %s: product name
-#: includes/ajax.php:344
+#: includes/ajax.php:509
 #, php-format
 msgid "Some error occurred in updating the \"%s\""
 msgstr ""
 
 #. translators: %s: product name
-#: includes/ajax.php:385
+#: includes/ajax.php:550
 #, php-format
 msgid "\"%s\" is removed"
 msgstr ""
 
-#: includes/ajax.php:573
+#: includes/ajax.php:738
 msgid "Security check failed"
 msgstr ""
 
-#: includes/ajax.php:604
+#: includes/ajax.php:769
 msgid "Required data missing"
 msgstr ""
 
-#: includes/ajax.php:792
+#: includes/ajax.php:982
 msgid "Funnelkit Pro Needed"
 msgstr ""
 

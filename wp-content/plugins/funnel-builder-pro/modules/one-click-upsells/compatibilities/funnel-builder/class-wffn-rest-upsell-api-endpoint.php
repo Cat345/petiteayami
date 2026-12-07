@@ -341,21 +341,25 @@ if ( ! class_exists( 'WFFN_REST_UPSELL_API_EndPoint' ) ) {
 							}
 						}
 
-						$steps = WFOCU_Core()->funnels->get_funnel_steps( $funnel_id );
-						if ( $steps && is_array( $steps ) && count( $steps ) > 0 ) {
-							foreach ( $steps as $key => $step ) {
-								if ( ! empty( $step ) ) {
+						$update_steps = WFOCU_Common::change_funnel_steps(
+							$funnel_id,
+							static function ( $steps ) use ( $offer_id ) {
+								$update_steps = array();
 
-									if ( intval( $step['id'] ) === intval( $offer_id ) ) {
-										$step = WFOCU_Core()->offers->filter_step_object_for_db( $step );
+								foreach ( $steps as $key => $step ) {
+									if ( ! empty( $step ) ) {
+
+										if ( intval( $step['id'] ) === intval( $offer_id ) ) {
+											$step = WFOCU_Core()->offers->filter_step_object_for_db( $step );
+										}
+										$update_steps[ $key ] = $step;
+
 									}
-									$update_steps[ $key ] = $step;
-
 								}
-							}
-						}
 
-						WFOCU_Common::update_funnel_steps( $funnel_id, $update_steps );
+								return $update_steps;
+							}
+						);
 
 						$getsettings = WFOCU_Common::get_offer( $offer_id );
 
@@ -668,23 +672,23 @@ if ( ! class_exists( 'WFFN_REST_UPSELL_API_EndPoint' ) ) {
 					$funnel_id = WFOCU_Core()->offers->get_parent_funnel( $offer_id );
 				}
 
-				$steps = WFOCU_Core()->funnels->get_funnel_steps( $funnel_id );
-
 				$offer_id = absint( $offer_id );
 				$status   = wp_delete_post( $offer_id, true );
 				WFOCU_Common::update_funnel_time( $funnel_id );
-				$offers = array();
-				if ( count( $steps ) ) {
-					foreach ( $steps as $step ) {
-						if ( $offer_id !== absint( $step['id'] ) ) {
-							$offers[] = $step;
+				WFOCU_Common::change_funnel_steps(
+					$funnel_id,
+					static function ( $steps ) use ( $offer_id ) {
+						$offers = array();
+
+						foreach ( $steps as $step ) {
+							if ( $offer_id !== absint( $step['id'] ) ) {
+								$offers[] = $step;
+							}
 						}
+
+						return count( $steps ) ? $offers : null;
 					}
-					if ( isset( $offers ) ) {
-						// Update Funnel Step Offers.
-						update_post_meta( $funnel_id, '_funnel_steps', $offers );
-					}
-				}
+				);
 
 				if ( null !== $status && false !== $status ) {
 					$resp['status']    = true;
@@ -1686,14 +1690,17 @@ if ( ! class_exists( 'WFFN_REST_UPSELL_API_EndPoint' ) ) {
 							'id'    => $new_offer_id,
 						);
 
-						$steps = WFOCU_Core()->funnels->get_funnel_steps( $upsell_id, false );
-						$steps = ! empty( $steps ) ? $steps : array();
-						array_push( $steps, $default_settings );
-
 						update_post_meta( $new_offer_id, '_funnel_id', $upsell_id );
 						update_post_meta( $new_offer_id, '_offer_type', $offer_type );
 
-						update_post_meta( $upsell_id, '_funnel_steps', $steps );
+						WFOCU_Common::change_funnel_steps(
+							$upsell_id,
+							static function ( $steps ) use ( $default_settings ) {
+								$steps[] = $default_settings;
+
+								return $steps;
+							}
+						);
 
 						/**save default offer setting*/
 						$offer_settings                 = new stdClass();
@@ -1853,16 +1860,29 @@ if ( ! class_exists( 'WFFN_REST_UPSELL_API_EndPoint' ) ) {
 			 */
 			if ( $canvas_data['empty'] !== true ) {
 				if ( ! empty( $canvas_data['offer_id'] ) ) {
+					// The flow code below reads the target's place in the list: the change runs in its own scope, so keep it here.
 					$insert_position = array_search( absint( $canvas_data['offer_id'] ), array_map( 'intval', wp_list_pluck( $steps, 'id' ) ), true );
 
-					$lastElement = array_pop( $steps );
+					WFOCU_Common::change_funnel_steps(
+						$upsell_id,
+						static function ( $steps ) use ( $canvas_data, $new_offer_id ) {
+							$insert_position = array_search( absint( $canvas_data['offer_id'] ), array_map( 'intval', wp_list_pluck( $steps, 'id' ) ), true );
+							$new_position    = array_search( absint( $new_offer_id ), array_map( 'intval', wp_list_pluck( $steps, 'id' ) ), true );
 
-					if ( $insert_position !== false && ( $canvas_data['position'] === 'accept' || $canvas_data['position'] === 'reject' || $canvas_data['position'] !== 'end' ) ) {
-						$insert_index = ( $canvas_data['position'] === 'accept' || $canvas_data['position'] === 'reject' ) ? $insert_position + 1 : $insert_position;
+							if ( false === $insert_position || false === $new_position || ! ( $canvas_data['position'] === 'accept' || $canvas_data['position'] === 'reject' || $canvas_data['position'] !== 'end' ) ) {
+								return null;
+							}
 
-						array_splice( $steps, $insert_index, 0, array( $lastElement ) );
-						update_post_meta( $upsell_id, '_funnel_steps', $steps );
-					}
+							$new_step = array_splice( $steps, $new_position, 1 );
+							// The removal may have moved the target one place up.
+							$insert_position = array_search( absint( $canvas_data['offer_id'] ), array_map( 'intval', wp_list_pluck( $steps, 'id' ) ), true );
+							$insert_index    = ( $canvas_data['position'] === 'accept' || $canvas_data['position'] === 'reject' ) ? $insert_position + 1 : $insert_position;
+
+							array_splice( $steps, $insert_index, 0, $new_step );
+
+							return $steps;
+						}
+					);
 					$offer_settings = WFOCU_Core()->offers->get_offer( $canvas_data['offer_id'], false );
 
 				}
@@ -2260,18 +2280,21 @@ if ( ! class_exists( 'WFFN_REST_UPSELL_API_EndPoint' ) ) {
 				$offer_id = absint( $offer_id );
 				wp_delete_post( $offer_id, true );
 				WFOCU_Common::update_funnel_time( $upsell_id );
-				$offers = array();
-				if ( count( $steps ) ) {
-					foreach ( $steps as $step ) {
-						if ( absint( $offer_id ) !== absint( $step['id'] ) ) {
-							$offers[] = $step;
+				$saved = WFOCU_Common::change_funnel_steps(
+					$upsell_id,
+					static function ( $current ) use ( $offer_id ) {
+						$offers = array();
+						foreach ( $current as $step ) {
+							if ( absint( $offer_id ) !== absint( $step['id'] ) ) {
+								$offers[] = $step;
+							}
 						}
+
+						return count( $current ) ? $offers : null;
 					}
-					if ( isset( $offers ) ) {
-						// Update Funnel Step Offers.
-						update_post_meta( $upsell_id, '_funnel_steps', $offers );
-						$steps = $offers;
-					}
+				);
+				if ( is_array( $saved ) ) {
+					$steps = $saved;
 				}
 			}
 			$upsell_downsell = WFOCU_Core()->funnels->prepare_upsell_downsells( $steps );

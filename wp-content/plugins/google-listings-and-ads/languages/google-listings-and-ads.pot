@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv3.
 msgid ""
 msgstr ""
-"Project-Id-Version: Google for WooCommerce 3.11.0\n"
+"Project-Id-Version: Google for WooCommerce 3.11.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/google-listings-and-ads\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-25T17:10:09+00:00\n"
+"POT-Creation-Date: 2026-12-03T10:41:13+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: google-listings-and-ads\n"
@@ -641,9 +641,9 @@ msgid "Unable to insert site verification: %s"
 msgstr ""
 
 #: src/API/Site/Controllers/Ads/AccountController.php:161
-#: src/API/Site/Controllers/Google/AccountController.php:158
-#: src/API/Site/Controllers/Jetpack/AccountController.php:178
-#: src/API/Site/Controllers/YouTube/AccountController.php:133
+#: src/API/Site/Controllers/Google/AccountController.php:160
+#: src/API/Site/Controllers/Jetpack/AccountController.php:183
+#: src/API/Site/Controllers/YouTube/AccountController.php:135
 msgid "Successfully disconnected."
 msgstr ""
 
@@ -1251,15 +1251,15 @@ msgstr ""
 msgid "Country is not supported"
 msgstr ""
 
-#: src/API/Site/Controllers/Google/AccountController.php:133
+#: src/API/Site/Controllers/Google/AccountController.php:135
 msgid "Indicates the next page name mapped to the redirect URL when back from Google authorization."
 msgstr ""
 
-#: src/API/Site/Controllers/Google/AccountController.php:140
+#: src/API/Site/Controllers/Google/AccountController.php:142
 msgid "Indicate the Google account to suggest for authorization."
 msgstr ""
 
-#: src/API/Site/Controllers/Google/AccountController.php:213
+#: src/API/Site/Controllers/Google/AccountController.php:215
 msgid "The URL for making a connection to Google."
 msgstr ""
 
@@ -1271,11 +1271,15 @@ msgstr ""
 msgid "GTIN Migration successfully started."
 msgstr ""
 
-#: src/API/Site/Controllers/Jetpack/AccountController.php:156
+#: src/API/Site/Controllers/InteractiveSessionTrait.php:60
+msgid "Sorry, you cannot perform this action without an interactive admin session."
+msgstr ""
+
+#: src/API/Site/Controllers/Jetpack/AccountController.php:161
 msgid "Indicates the next page name mapped to the redirect URL when back from Jetpack authorization."
 msgstr ""
 
-#: src/API/Site/Controllers/Jetpack/AccountController.php:277
+#: src/API/Site/Controllers/Jetpack/AccountController.php:290
 msgid "The URL for making a connection to Jetpack (wordpress.com)."
 msgstr ""
 
@@ -1949,21 +1953,21 @@ msgstr ""
 msgid "Whether the tour was checked."
 msgstr ""
 
-#: src/API/Site/Controllers/YouTube/AccountController.php:98
+#: src/API/Site/Controllers/YouTube/AccountController.php:100
 msgid "A Merchant Center account must be connected before connecting YouTube."
 msgstr ""
 
-#: src/API/Site/Controllers/YouTube/AccountController.php:213
+#: src/API/Site/Controllers/YouTube/AccountController.php:215
 msgid "Successfully completed YouTube setup."
 msgstr ""
 
-#: src/API/Site/Controllers/YouTube/AccountController.php:219
+#: src/API/Site/Controllers/YouTube/AccountController.php:221
 #: src/API/YouTube/Connection.php:192
 #: src/API/YouTube/Connection.php:199
 msgid "Unable to complete YouTube setup."
 msgstr ""
 
-#: src/API/Site/Controllers/YouTube/AccountController.php:239
+#: src/API/Site/Controllers/YouTube/AccountController.php:241
 msgid "The URL for making a connection to YouTube."
 msgstr ""
 

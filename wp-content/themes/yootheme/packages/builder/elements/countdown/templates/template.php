@@ -82,7 +82,7 @@ $label = $this->el('div', [
             <?= $number($props, ['class' => ["uk-countdown-{$unit}"]], '') ?>
 
             <?php if ($props['show_label']) : ?>
-                <?= $label($props, $props["label_{$unit}"] ?: ucfirst($unit)) ?>
+                <?= $label($props, $this->trans($props["label_{$unit}"] ?: ucfirst($unit))) ?>
             <?php endif ?>
 
         </div>

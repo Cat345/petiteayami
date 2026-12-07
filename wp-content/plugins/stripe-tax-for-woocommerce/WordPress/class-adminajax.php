@@ -155,7 +155,7 @@ class AdminAjax {
 			}
 
 			$health_report = TaxHealthCheck::run( true );
-			if ( TaxHealthCheck::has_only_missing_restricted_key_issue( $health_report ) ) {
+			if ( ! TaxHealthCheck::has_started_configuration() || empty( $health_report['issues'] ) || TaxHealthCheck::has_only_missing_restricted_key_issue( $health_report ) ) {
 				$data->html = '';
 			} else {
 				ob_start();

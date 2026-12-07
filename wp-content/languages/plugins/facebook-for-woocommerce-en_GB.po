@@ -2,7 +2,7 @@
 # This file is distributed under the same license as the Plugins - Meta for WooCommerce - Stable (latest release) package.
 msgid ""
 msgstr ""
-"PO-Revision-Date: 2026-09-13 11:29:32+0000\n"
+"PO-Revision-Date: 2026-11-17 20:09:04+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -11,15 +11,175 @@ msgstr ""
 "Language: en_GB\n"
 "Project-Id-Version: Plugins - Meta for WooCommerce - Stable (latest release)\n"
 
+#. translators: %s $order_id
+#: includes/Handlers/WhatsAppExtension.php:269
+msgid "WhatsApp utility message for order %1$s sent."
+msgstr "WhatsApp utility message for order %1$s sent."
+
+#. translators: %1$s order ID, %2$s error message
+#: includes/Handlers/WhatsAppExtension.php:260
+msgid "WhatsApp utility message for order %1$s failed: %2$s"
+msgstr "WhatsApp utility message for order %1$s failed: %2$s"
+
+#. translators: %s $order_id
+#: includes/Handlers/WhatsAppExtension.php:198
+msgid "WhatsApp utility message for order %1$s not sent: WhatsApp onboarding is not complete."
+msgstr "WhatsApp utility message for order %1$s not sent: WhatsApp onboarding is not complete."
+
+#. translators: %s $order_id
+#: includes/Handlers/WhatsAppExtension.php:175
+msgid "WhatsApp utility message for order %1$s not sent: WhatsApp is not connected."
+msgstr "WhatsApp utility message for order %1$s not sent: WhatsApp is not connected."
+
+#: facebook-for-woocommerce.php:431
+msgid "Clear crash records"
+msgstr "Clear crash records"
+
+#: facebook-for-woocommerce.php:426
+msgid "Self-check:"
+msgstr "Self-check:"
+
+#. translators: 1: number of unverified crashes, 2: date and time of the latest
+#. one.
+#: facebook-for-woocommerce.php:421
+msgid "Visitor requests crashed the plugin %1$d time (last at %2$s), but the plugin could not confirm that a plain request crashes too, so it stays on rather than let outside requests switch it off. Check the error log for the crash."
+msgid_plural "Visitor requests crashed the plugin %1$d times (last at %2$s), but the plugin could not confirm that a plain request crashes too, so it stays on rather than let outside requests switch it off. Check the error log for the crash."
+msgstr[0] "Visitor requests crashed the plugin %1$d time (last at %2$s), but the plugin could not confirm that a plain request crashes too, so it stays on rather than let outside requests switch it off. Check the error log for the crash."
+msgstr[1] "Visitor requests crashed the plugin %1$d times (last at %2$s), but the plugin could not confirm that a plain request crashes too, so it stays on rather than let outside requests switch it off. Check the error log for the crash."
+
+#: facebook-for-woocommerce.php:418
+msgid "Meta for WooCommerce has crashed repeatedly but was not paused."
+msgstr "Meta for WooCommerce has crashed repeatedly but was not paused."
+
+#: facebook-for-woocommerce.php:363
+msgid "Resume now"
+msgstr "Resume now"
+
+#: facebook-for-woocommerce.php:361 facebook-for-woocommerce.php:429
+msgid "Last crash:"
+msgstr "Last crash:"
+
+#: facebook-for-woocommerce.php:359
+msgid "Paused since:"
+msgstr "Paused since:"
+
+#: facebook-for-woocommerce.php:359
+msgid "Pause length:"
+msgstr "Pause length:"
+
+#: facebook-for-woocommerce.php:359
+msgid "Pause level:"
+msgstr "Pause level:"
+
+#. translators: %s: date and time when the plugin resumes automatically.
+#: facebook-for-woocommerce.php:356
+msgid "It resumes automatically at %s. If it keeps crashing after resuming, the pause grows: 10 minutes, 1 hour, 6 hours, then 24 hours."
+msgstr "It resumes automatically at %s. If it keeps crashing after resuming, the pause grows: 10 minutes, 1 hour, 6 hours, then 24 hours."
+
+#: facebook-for-woocommerce.php:353
+msgid "Meta for WooCommerce is paused after repeated crashes."
+msgstr "Meta for WooCommerce is paused after repeated crashes."
+
+#. translators: %1$s order ID
+#: facebook-commerce-iframe-whatsapp-utility-event.php:86
+msgid "WhatsApp utility message for order %1$s not sent: the order has no phone number or customer first name."
+msgstr "WhatsApp utility message for order %1$s not sent: the order has no phone number or customer first name."
+
+#: includes/Events/POS/WCPOS_Integration.php:40
+msgid "WCPOS"
+msgstr "WCPOS"
+
+#: includes/API/Plugin/Settings/Handler.php:314
+msgid "Unable to finalize the Facebook connection. Please reconnect and try again."
+msgstr "Unable to finalise the Facebook connection. Please reconnect and try again."
+
+#: includes/API/Plugin/Settings/Handler.php:155
+msgid "Unable to save the Facebook access token. Please try again."
+msgstr "Unable to save the Facebook access token. Please try again."
+
+#: includes/AJAX.php:215
+msgid "No supported point of sale plugin is active, so offline purchase events cannot be enabled."
+msgstr "No supported point of sale plugin is active, so offline purchase events cannot be enabled."
+
+#. translators: %s URL to the plugin's offline events documentation.
+#: includes/Admin/Settings_Screens/Configuration.php:321
+msgid "Send offline and physical store events to Meta for use in Omni-channel Ads. Orders taken through a supported point of sale (POS) plugin are detected and reported automatically. <a href=\"%s\" target=\"_blank\">Learn more</a>."
+msgstr "Send offline and physical store events to Meta for use in Omni-channel Ads. Orders taken through a supported point of sale (POS) plugin are detected and reported automatically. <a href=\"%s\" target=\"_blank\">Learn more</a>."
+
+#. translators: %s comma-separated list of the point of sale plugins this
+#. feature supports.
+#: includes/Admin/Settings_Screens/Configuration.php:311
+msgid "No supported POS plugin detected. Works with: %s"
+msgstr "No supported POS plugin detected. Works with: %s"
+
+#. translators: %s comma-separated list of detected point of sale plugin names.
+#: includes/Admin/Settings_Screens/Configuration.php:305
+msgid "Detected supported POS plugins: %s"
+msgstr "Detected supported POS plugins: %s"
+
+#: includes/Admin/Settings_Screens/Configuration.php:154
+msgid "Manually sync your category navigation menu from WooCommerce to your shop. It may take a couple of minutes for the changes to populate."
+msgstr "Manually sync your category navigation menu from WooCommerce to your shop. It may take a couple of minutes for the changes to populate."
+
+#: includes/Admin/Settings_Screens/Configuration.php:152
+msgid "Navigation menu sync"
+msgstr "Navigation menu sync"
+
+#: includes/Admin/Settings_Screens/Configuration.php:149
+msgid "Manually sync your shipping profiles from WooCommerce to your shop. It may take a couple of minutes for the changes to populate."
+msgstr "Manually sync your shipping profiles from WooCommerce to your shop. It may take a couple of minutes for the changes to populate."
+
+#: includes/Admin/Settings_Screens/Configuration.php:147
+msgid "Shipping profiles sync"
+msgstr "Shipping profiles sync"
+
+#: includes/Admin/Settings_Screens/Configuration.php:144
+msgid "Manually sync your coupons from WooCommerce to your shop. It may take a couple of minutes for the changes to populate."
+msgstr "Manually sync your coupons from WooCommerce to your shop. It may take a couple of minutes for the changes to populate."
+
+#: includes/Admin/Settings_Screens/Configuration.php:142
+msgid "Coupon codes sync"
+msgstr "Coupon codes sync"
+
+#: includes/Admin/Settings_Screens/Configuration.php:139
+msgid "Manually sync your products from WooCommerce to your shop. It may take a couple of minutes for the changes to populate."
+msgstr "Manually sync your products from WooCommerce to your shop. It may take a couple of minutes for the changes to populate."
+
+#: includes/Admin/Settings_Screens/Configuration.php:137
+msgid "Product data sync"
+msgstr "Product data sync"
+
+#: includes/Admin/Settings_Screens/Configuration.php:77
+#: includes/Admin/Settings_Screens/Configuration.php:78
+msgid "Configuration"
+msgstr "Configuration"
+
+#: includes/Admin/Offline_Events_Banner.php:122
+msgid "Learn how it works"
+msgstr "Learn how it works"
+
+#: includes/Admin/Offline_Events_Banner.php:120
+#: includes/Admin/Settings_Screens/Configuration.php:270
+msgid "Enable Offline Events"
+msgstr "Enable Offline Events"
+
+#. translators: %s: names of the detected point of sale plugins, e.g. "WCPOS".
+#: includes/Admin/Offline_Events_Banner.php:115
+msgid "Every purchase rung up at your point of sale — through %s, with more point-of-sale systems on the way — can now reach Meta, so you can measure and optimize omni-channel campaigns on what customers actually buy, online and in your store. Setup takes one click."
+msgstr "Every purchase rung up at your point of sale — through %s, with more point-of-sale systems on the way — can now reach Meta, so you can measure and optimise omni-channel campaigns on what customers actually buy, online and in your store. Setup takes one click."
+
+#: includes/Admin/Offline_Events_Banner.php:111
+msgid "New: your in-store sales can now power your Meta ads."
+msgstr "New: your in-store sales can now power your Meta ads."
+
+#: facebook-commerce-events-tracker.php:1575
+msgid "Guest"
+msgstr "Guest"
+
 #. translators: %s error message
 #: includes/Handlers/WhatsAppExtension.php:331
 msgid "WhatsApp onboarding backfill HEAD request failed: %s"
 msgstr "WhatsApp onboarding backfill HEAD request failed: %s"
-
-#. translators: %s $order_id
-#: includes/Handlers/WhatsAppExtension.php:198
-msgid "Customer Events Post API call for Order id %1$s skipped: WhatsApp onboarding not complete."
-msgstr "Customer Events Post API call for Order id %1$s skipped: WhatsApp onboarding not complete."
 
 #. translators: %s $error_message
 #: includes/API/Plugin/WhatsAppSettings/Handler.php:119
@@ -34,84 +194,38 @@ msgstr "WhatsApp onboarding marked complete"
 msgid "WhatsApp onboarding marked complete via WA_CONNECT push signal."
 msgstr "WhatsApp onboarding marked complete via WA_CONNECT push signal."
 
-#: facebook-for-woocommerce.php:592
+#: facebook-for-woocommerce.php:513
 msgid "Missing signature."
 msgstr "Missing signature."
 
-#: facebook-for-woocommerce.php:585
+#: facebook-for-woocommerce.php:506
 msgid "Insufficient permissions."
 msgstr "Insufficient permissions."
 
-#: facebook-for-woocommerce.php:491
+#: facebook-for-woocommerce.php:442
 msgid "You are not allowed to perform this action."
 msgstr "You are not allowed to perform this action."
 
-#: facebook-for-woocommerce.php:481
-msgid "Re-enable plugin"
-msgstr "Re-enable plugin"
-
-#: facebook-for-woocommerce.php:481
-msgid "Source:"
-msgstr "Source:"
-
-#: facebook-for-woocommerce.php:481
-msgid "Disable window:"
-msgstr "Disable window:"
-
-#: facebook-for-woocommerce.php:481
-msgid "Disabled since:"
-msgstr "Disabled since:"
-
-#: facebook-for-woocommerce.php:481
-msgid "Crash count:"
-msgstr "Crash count:"
-
-#: facebook-for-woocommerce.php:481
-msgid "You can re-enable the plugin after reviewing recent crash conditions."
-msgstr "You can re-enable the plugin after reviewing recent crash conditions."
-
-#: facebook-for-woocommerce.php:481
-msgid "Meta for WooCommerce is currently disabled due to repeated crashes."
-msgstr "Meta for WooCommerce is currently disabled due to repeated crashes."
-
-#. translators: %d: disable window duration in minutes.
-#: facebook-for-woocommerce.php:479
-msgid "%d minutes"
-msgstr "%d minutes"
-
-#. translators: %d: disable window duration in minutes.
-#: facebook-for-woocommerce.php:479
-msgid "Permanent (3+ crashes)"
-msgstr "Permanent (3+ crashes)"
-
-#: facebook-for-woocommerce.php:474
-msgid "Transient"
-msgstr "Transient"
-
-#: facebook-for-woocommerce.php:474
-msgid "File"
-msgstr "File"
-
 #. translators: %1$s - <strong>, %2$s - </strong>, %3$s - <a> reconnect link,
 #. %4$s - </a>, %5$s - <a> support link, %6$s - </a>
-#: class-wc-facebookcommerce.php:798
+#: class-wc-facebookcommerce.php:794
 msgid "%1$sMeta for WooCommerce connection error.%2$s Your access token is no longer valid. This may happen if the system user was unconfirmed, the password was changed, or the app was deauthorized. Please %3$sreconnect your store%4$s to restore functionality, or %5$scontact support%6$s for help."
 msgstr "%1$sMeta for WooCommerce connection error.%2$s Your access token is no longer valid. This may happen if the system user was unconfirmed, the password was changed, or the app was deauthorized. Please %3$sreconnect your store%4$s to restore functionality, or %5$scontact support%6$s for help."
 
 #. translators: %s: WordPress.org plugin page URL
-#: includes/Admin.php:2622
+#: includes/Admin.php:2569
 msgid "Meta for WooCommerce is expected to be removed from the WordPress.com marketplace soon. When this happens, it will no longer receive automatic updates on WordPress.com-hosted websites. <a href=\"%s\">Download the latest version from WordPress.org</a> and install it manually via <strong>Plugins</strong> &rsaquo; <strong>Add New Plugin</strong> &rsaquo; <strong>Upload Plugin</strong> to ensure you receive future updates."
 msgstr "Meta for WooCommerce is expected to be removed from the WordPress.com marketplace soon. When this happens, it will no longer receive automatic updates on WordPress.com-hosted websites. <a href=\"%s\">Download the latest version from WordPress.org</a> and install it manually via <strong>Plugins</strong> &rsaquo; <strong>Add New Plugin</strong> &rsaquo; <strong>Upload Plugin</strong> to ensure you receive future updates."
 
-#: facebook-commerce-events-tracker.php:1267
+#: facebook-commerce-events-tracker.php:1352
 msgid "Facebook Pixel event parameters including event_id for deduplication"
 msgstr "Facebook Pixel event parameters including event_id for deduplication"
 
-#: facebook-commerce-events-tracker.php:1261
+#: facebook-commerce-events-tracker.php:1346
 msgid "Facebook Pixel event name"
 msgstr "Facebook Pixel event name"
 
-#: facebook-commerce.php:3231
+#: facebook-commerce.php:3203
 msgid "Meta for WooCommerce error:"
 msgstr "Meta for WooCommerce error:"
 
@@ -126,115 +240,115 @@ msgid "Meta"
 msgstr "Meta"
 
 #. Plugin Name of the plugin
-#: facebook-for-woocommerce.php class-wc-facebookcommerce.php:676
-#: facebook-commerce.php:328 includes/Admin.php:1376 includes/Admin.php:1828
-#: includes/Admin/Enhanced_Settings.php:127
-#: includes/Admin/Enhanced_Settings.php:178
+#: facebook-for-woocommerce.php class-wc-facebookcommerce.php:672
+#: facebook-commerce.php:327 includes/Admin.php:1323 includes/Admin.php:1775
+#: includes/Admin/Enhanced_Settings.php:111
+#: includes/Admin/Enhanced_Settings.php:162
 #: includes/Admin/Global_Attributes_Banner.php:213
 msgid "Meta for WooCommerce"
 msgstr "Meta for WooCommerce"
 
-#: includes/Admin.php:1449
-msgid "Choose the product video that should be synced to the Facebook catalog and displayed for this variation."
-msgstr "Choose the product video that should be synced to the Facebook catalogue and displayed for this variation."
-
 #. translators: 1: product language, 2: default language
-#: includes/ProductSync/ProductValidator.php:471
+#: includes/ProductSync/ProductValidator.php:418
 msgid "Product is in language \"%1$s\" but only default language \"%2$s\" products are synced to the main catalog."
 msgstr "Product is in language \"%1$s\" but only default language \"%2$s\" products are synced to the main catalogue."
-
-#: includes/Admin/Settings_Screens/Localization_Settings_Trait.php:154
-msgid "No active localization plugin detected. Install and activate WPML or Polylang to enable multilingual product catalogs."
-msgstr "No active localisation plugin detected. Install and activate WPML or Polylang to enable multilingual product catalogues."
-
-#: includes/Admin/Settings_Screens/Localization_Settings_Trait.php:114
-msgid "Error loading localization integrations: "
-msgstr "Error loading localisation integrations: "
-
-#: includes/Admin/Settings_Screens/Localization_Settings_Trait.php:83
-msgid "Detected Localization Plugin"
-msgstr "Detected Localisation Plugin"
-
-#: includes/Admin/Settings_Screens/Localization_Settings_Trait.php:65
-msgid "No localization plugin is active and properly configured. Install and activate WPML or Polylang with a default language set."
-msgstr "No localisation plugin is active and properly configured. Install and activate WPML or Polylang with a default language set."
-
-#: includes/Admin/Settings_Screens/Localization_Settings_Trait.php:62
-msgid "Generate and sync language override feeds to Facebook for multilingual product catalogs."
-msgstr "Generate and sync language override feeds to Facebook for multilingual product catalogues."
 
 #. translators: %s: Language code
 #: includes/Locale.php:475
 msgid "Language Feed not supported for override value: %s"
 msgstr "Language Feed not supported for override value: %s"
 
-#: includes/Admin/Settings_Screens/Localization_Settings_Trait.php:289
+#: includes/Admin/Settings_Screens/Localization_Settings_Trait.php:287
 msgid "Not Available"
 msgstr "Not Available"
 
-#: includes/Admin/Settings_Screens/Localization_Settings_Trait.php:288
+#: includes/Admin/Settings_Screens/Localization_Settings_Trait.php:286
 msgid "Installed"
 msgstr "Installed"
 
-#: includes/Admin/Settings_Screens/Localization_Settings_Trait.php:287
+#: includes/Admin/Settings_Screens/Localization_Settings_Trait.php:285
 msgid "Misconfigured"
 msgstr "Misconfigured"
 
-#: includes/Admin/Settings_Screens/Localization_Settings_Trait.php:286
+#: includes/Admin/Settings_Screens/Localization_Settings_Trait.php:284
 msgid "Active - Ineligible"
 msgstr "Active - Ineligible"
 
-#: includes/Admin/Settings_Screens/Localization_Settings_Trait.php:285
+#: includes/Admin/Settings_Screens/Localization_Settings_Trait.php:283
 msgid "Active"
 msgstr "Active"
 
-#: includes/Admin/Settings_Screens/Localization_Settings_Trait.php:185
+#: includes/Admin/Settings_Screens/Localization_Settings_Trait.php:183
 msgid "No additional languages configured"
 msgstr "No additional languages configured"
 
-#: includes/Admin/Settings_Screens/Localization_Settings_Trait.php:147
+#: includes/Admin/Settings_Screens/Localization_Settings_Trait.php:152
+msgid "No active localization plugin detected. Install and activate WPML or Polylang to enable multilingual product catalogs."
+msgstr "No active localisation plugin detected. Install and activate WPML or Polylang to enable multilingual product catalogues."
+
+#: includes/Admin/Settings_Screens/Localization_Settings_Trait.php:145
 msgid "Language Override Feeds"
 msgstr "Language Override Feeds"
 
-#: includes/Admin/Settings_Screens/Localization_Settings_Trait.php:146
+#: includes/Admin/Settings_Screens/Localization_Settings_Trait.php:144
 msgid "Default Language"
 msgstr "Default Language"
 
-#: includes/Admin/Settings_Screens/Localization_Settings_Trait.php:145
+#: includes/Admin/Settings_Screens/Localization_Settings_Trait.php:143
 msgid "Version"
 msgstr "Version"
 
-#: includes/Admin/Settings_Screens/Localization_Settings_Trait.php:144
+#: includes/Admin/Settings_Screens/Localization_Settings_Trait.php:142
 msgid "Status"
 msgstr "Status"
 
-#: includes/Admin/Settings_Screens/Localization_Settings_Trait.php:143
+#: includes/Admin/Settings_Screens/Localization_Settings_Trait.php:141
 msgid "Plugin"
 msgstr "Plugin"
 
-#: includes/Admin/Settings_Screens/Localization_Settings_Trait.php:75
+#: includes/Admin/Settings_Screens/Localization_Settings_Trait.php:112
+msgid "Error loading localization integrations: "
+msgstr "Error loading localisation integrations: "
+
+#: includes/Admin/Settings_Screens/Localization_Settings_Trait.php:81
+msgid "Detected Localization Plugin"
+msgstr "Detected Localisation Plugin"
+
+#: includes/Admin/Settings_Screens/Localization_Settings_Trait.php:73
 msgid "Enable language override feeds"
 msgstr "Enable language override feeds"
 
-#: includes/Admin.php:1517
+#: includes/Admin/Settings_Screens/Localization_Settings_Trait.php:63
+msgid "No localization plugin is active and properly configured. Install and activate WPML or Polylang with a default language set."
+msgstr "No localisation plugin is active and properly configured. Install and activate WPML or Polylang with a default language set."
+
+#: includes/Admin/Settings_Screens/Localization_Settings_Trait.php:60
+msgid "Generate and sync language override feeds to Facebook for multilingual product catalogs."
+msgstr "Generate and sync language override feeds to Facebook for multilingual product catalogues."
+
+#: includes/Admin.php:1464
 msgid "Please enter an absolute URL (e.g. https://domain.com/video.mp4). The URL must be publicly accessible for Facebook to display the video in Commerce Manager."
 msgstr "Please enter an absolute URL (e.g. https://domain.com/video.mp4). The URL must be publicly accessible for Facebook to display the video in Commerce Manager."
 
-#: includes/Admin.php:1512
+#: includes/Admin.php:1459
 msgid "Custom Video URL"
 msgstr "Custom Video URL"
 
-#: includes/Admin.php:1464
+#: includes/Admin.php:1411
 msgid "Choose Video"
 msgstr "Choose Video"
 
-#: includes/Admin.php:1452
+#: includes/Admin.php:1399
 msgid "Use custom video"
 msgstr "Use custom video"
 
-#: includes/Admin.php:1451
+#: includes/Admin.php:1398
 msgid "Choose video(s)"
 msgstr "Choose video(s)"
+
+#: includes/Admin.php:1396
+msgid "Choose the product video that should be synced to the Facebook catalog and displayed for this variation."
+msgstr "Choose the product video that should be synced to the Facebook catalogue and displayed for this variation."
 
 #: includes/API/Plugin/WhatsAppSettings/UpdateIntegrationConfig/Request.php:93
 msgid "Missing integration config id"
@@ -257,25 +371,6 @@ msgstr "Integration Config in WhatsApp settings updated successfully"
 msgid "Update Integration Config in Settings for WhatsApp Utility Messages Integration Successful."
 msgstr "Update Integration Config in Settings for WhatsApp Utility Messages Integration Successful."
 
-#: includes/Handlers/WhatsAppExtension.php:58
-msgid "WhatsApp Utility Messages Iframe Splash Url Fetched."
-msgstr "WhatsApp Utility Messages iframe Splash URL Fetched."
-
-#. translators: %s $order_id
-#: includes/Handlers/WhatsAppExtension.php:269
-msgid "Customer Events Post API call for Order id %1$s Succeeded."
-msgstr "Customer Events Post API call for Order id %1$s Succeeded."
-
-#. translators: %s $order_id %s $error_message
-#: includes/Handlers/WhatsAppExtension.php:260
-msgid "Customer Events Post API call for Order id %1$s Failed %2$s "
-msgstr "Customer Events Post API call for Order id %1$s Failed %2$s "
-
-#. translators: %s $order_id
-#: includes/Handlers/WhatsAppExtension.php:175
-msgid "Customer Events Post API call for Order id %1$s Failed due to failed connection "
-msgstr "Customer Events Post API call for Order id %1$s Failed due to failed connection "
-
 #: includes/Handlers/WhatsAppExtension.php:133
 msgid "WhatsApp Utility Messages Iframe Management Url successfully fetched"
 msgstr "WhatsApp Utility Messages Iframe Management Url successfully fetched"
@@ -288,6 +383,10 @@ msgstr "Failed to fetch iframe Management URI. wa_installation_id: %1$s, error m
 #: includes/Handlers/WhatsAppExtension.php:93
 msgid "WhatsApp Utility Messages Iframe Management Url failed to fetch due to failed WhatsApp connection"
 msgstr "WhatsApp Utility Messages Iframe Management Url failed to fetch due to failed WhatsApp connection"
+
+#: includes/Handlers/WhatsAppExtension.php:58
+msgid "WhatsApp Utility Messages Iframe Splash Url Fetched."
+msgstr "WhatsApp Utility Messages iframe Splash URL Fetched."
 
 #: includes/API/Plugin/WhatsAppSettings/Update/Request.php:156
 msgid "Failed to updateWhatsAppSettings since wa_installation_id param is missing."
@@ -320,13 +419,13 @@ msgstr "Uninstall successful for WhatsApp Utility Messages Integration."
 #. translators: %s $error_message
 #: includes/API/Plugin/WhatsAppSettings/Handler.php:329
 #: includes/API/Plugin/WhatsAppSettings/Handler.php:357
-msgid "Failed to handle_uninstall for WhatsApp Utility Messages Integration. Exception: %1%s"
-msgstr "Failed to handle_uninstall for WhatsApp Utility Messages Integration. Exception: %1%s"
+msgid "Failed to handle_uninstall for WhatsApp Utility Messages Integration. Exception: %1$s"
+msgstr "Failed to handle_uninstall for WhatsApp Utility Messages Integration. Exception: %1$s"
 
 #. translators: %s $error_message
 #: includes/API/Plugin/WhatsAppSettings/Handler.php:171
-msgid "Failed to handle_update for WhatsApp Utility Messages Integration. Exception: %1%s"
-msgstr "Failed to handle_update for WhatsApp Utility Messages Integration. Exception: %1%s"
+msgid "Failed to handle_update for WhatsApp Utility Messages Integration. Exception: %1$s"
+msgstr "Failed to handle_update for WhatsApp Utility Messages Integration. Exception: %1$s"
 
 #: includes/API/Plugin/WhatsAppSettings/Handler.php:158
 msgid "Update Settings for WhatsApp Utility Messages Integration Successful."
@@ -355,11 +454,6 @@ msgstr "There was an error loading the WhatsApp Utility Message Integration. Ple
 #: includes/Admin/WhatsApp_Integration_Settings.php:232
 msgid "WhatsApp Utility Connection Error"
 msgstr "WhatsApp Utility Connection Error"
-
-#. translators: %s $order_id
-#: facebook-commerce-iframe-whatsapp-utility-event.php:83
-msgid "Customer Events Post API call for Order id %1$s skipped due to missing Order info"
-msgstr "Customer Events Post API call for Order id %1$s skipped due to missing Order info"
 
 #: includes/API/Plugin/WhatsAppSettings/Update/Request.php:161
 msgid "Missing wa installation id"
@@ -390,25 +484,21 @@ msgstr "WhatsApp"
 msgid "WhatsApp for WooCommerce"
 msgstr "WhatsApp for WooCommerce"
 
-#: includes/Admin.php:982
-msgid "Choose multiple product images that should be synced to the Facebook catalog and displayed for this variation."
-msgstr "Choose multiple product images that should be synced to the Facebook catalogue and displayed for this variation."
-
-#: includes/Admin.php:1405
+#: includes/Admin.php:1352
 msgid "Add multiple images"
 msgstr "Add multiple images"
 
-#: includes/Admin.php:981
+#: includes/Admin.php:929
+msgid "Choose multiple product images that should be synced to the Facebook catalog and displayed for this variation."
+msgstr "Choose multiple product images that should be synced to the Facebook catalogue and displayed for this variation."
+
+#: includes/Admin.php:928
 msgid "Add Multiple Images"
 msgstr "Add Multiple Images"
 
-#: includes/Admin.php:980
+#: includes/Admin.php:927
 msgid "Facebook Product Images"
 msgstr "Facebook Product Images"
-
-#: includes/Admin/Settings_Screens/Product_Sync.php:445
-msgid "Facebook Catalog"
-msgstr "Facebook Catalogue"
 
 #: includes/Admin/Settings_Screens/Configuration.php:260
 msgid "If this is disabled, some promotional features in Meta business tools may not be available."
@@ -422,16 +512,11 @@ msgstr "Allow Meta to create and manage coupons based on your offer setup on Met
 msgid "Enable Meta-managed coupons"
 msgstr "Enable Meta-managed coupons"
 
-#: facebook-commerce.php:3278 facebook-for-woocommerce.php:481
-#: includes/Admin.php:2660
+#: facebook-commerce.php:3250 facebook-for-woocommerce.php:364
+#: facebook-for-woocommerce.php:432 includes/Admin.php:2607
 #: includes/Admin/Settings_Screens/Product_Attributes.php:986
 msgid "Dismiss this notice."
 msgstr "Dismiss this notice."
-
-#. translators: %1$s - attribute name, %2$s - link start, %3$s - link end
-#: includes/Admin/Global_Attributes_Banner.php:219
-msgid "Your new \"%1$s\" attribute doesn't directly map to a Meta catalog field. %2$sMap it to Facebook%3$s to improve product visibility in Meta ads and help customers find your products more easily."
-msgstr "Your new \"%1$s\" attribute doesn't directly map to a Meta catalogue field. %2$sMap it to Facebook%3$s to improve product visibility in Meta ads and help customers find your products more easily."
 
 #: includes/fbproduct.php:2927
 msgid "GTIN (Global Trade Item Number)"
@@ -561,16 +646,21 @@ msgstr[1] "Cleaned up %d obsolete attribute mappings for attributes that no long
 msgid "Attribute Mapping"
 msgstr "Attribute Mapping"
 
+#. translators: %1$s - attribute name, %2$s - link start, %3$s - link end
+#: includes/Admin/Global_Attributes_Banner.php:219
+msgid "Your new \"%1$s\" attribute doesn't directly map to a Meta catalog field. %2$sMap it to Facebook%3$s to improve product visibility in Meta ads and help customers find your products more easily."
+msgstr "Your new \"%1$s\" attribute doesn't directly map to a Meta catalogue field. %2$sMap it to Facebook%3$s to improve product visibility in Meta ads and help customers find your products more easily."
+
 #. translators: %1$s - attribute list, %2$d - count, %3$s - link start, %4$s -
 #. link end
-#: facebook-commerce.php:1905
+#: facebook-commerce.php:1904
 msgid "%3$s%2$d attribute \"%1$s\" is not mapped to Meta.%4$s Use the %3$sattribute mapper%4$s to map this attribute and improve your product visibility in Meta ads."
 msgid_plural "%3$s%2$d attributes (%1$s) are not mapped to Meta.%4$s Use the %3$sattribute mapper%4$s to map these attributes and improve your product visibility in Meta ads."
 msgstr[0] "%3$s%2$d attribute \"%1$s\" is not mapped to Meta.%4$s Use the %3$sattribute mapper%4$s to map this attribute and improve your product visibility in Meta ads."
 msgstr[1] "%3$s%2$d attributes (%1$s) are not mapped to Meta.%4$s Use the %3$sattribute mapper%4$s to map these attributes and improve your product visibility in Meta ads."
 
 #. translators: %d: number of additional unmapped attributes
-#: facebook-commerce.php:1891
+#: facebook-commerce.php:1890
 msgid " and %d more"
 msgstr " and %d more"
 
@@ -614,52 +704,43 @@ msgstr "Shops"
 msgid "Five Minutes"
 msgstr "Five Minutes"
 
-#. translators: %s $order_id
-#: facebook-commerce-iframe-whatsapp-utility-event.php:56
-msgid "Processing Order id %1$s to send Whatsapp Utility messages"
-msgstr "Processing Order id %1$s to send WhatsApp Utility messages"
-
 #. translators: %s: URL to the WhatsApp order tracking testing program sign-up
 #. page.
 #: facebook-commerce-admin-notice.php:89
 msgid "WhatsApp order tracking is now available for testing. <a href='%s'>Sign up for our testing program</a> and get early access now!"
 msgstr "WhatsApp order tracking is now available for testing. <a href='%s'>Sign up for our testing programme</a> and get early access now!"
 
-#: includes/Admin.php:422
-msgid "Sync to Meta catalog"
-msgstr "Sync to Meta catalogue"
-
-#: includes/Admin.php:336
-msgid "Synced to Meta catalog"
-msgstr "Synced to Meta catalogue"
-
-#: includes/Admin.php:1200
+#: includes/Admin.php:1147
 msgid "Manufacturer Part Number (MPN) of the item"
 msgstr "Manufacturer Part Number (MPN) of the item"
 
-#: includes/Admin.php:426
+#: includes/Admin.php:425
 msgid "Sync"
 msgstr "Sync"
 
-#: includes/Admin.php:425
+#: includes/Admin.php:424
 msgid "— No Change —"
 msgstr "— No Change —"
 
-#: includes/Admin.php:397
+#: includes/Admin.php:421
+msgid "Sync to Meta catalog"
+msgstr "Sync to Meta catalogue"
+
+#: includes/Admin.php:396
 msgid "Filter by synced to Meta"
 msgstr "Filter by synced to Meta"
 
-#: includes/Admin.php:372 includes/Admin.php:399
+#: includes/Admin.php:371 includes/Admin.php:398
 msgid "Not synced"
 msgstr "Not synced"
 
-#: includes/Admin.php:370 includes/Admin.php:398
+#: includes/Admin.php:369 includes/Admin.php:397
 msgid "Synced"
 msgstr "Synced"
 
-#: includes/Admin.php:1254
-msgid "Color of the product item"
-msgstr "Colour of the product item"
+#: includes/Admin.php:335
+msgid "Synced to Meta catalog"
+msgstr "Synced to Meta catalogue"
 
 #: includes/Admin/Product_Categories.php:158
 msgid "To optimize ad performance, we recommend providing these additional product attributes in WooCommerce. Updates made here will be overwritten with attributes provided in WooCommerce."
@@ -669,178 +750,170 @@ msgstr "To optimise ad performance, we recommend providing these additional prod
 msgid "Show more attributes"
 msgstr "Show more attributes"
 
-#: includes/Admin.php:1545
+#: includes/Admin.php:1492
 msgid "Manufacturer Parts Number"
 msgstr "Manufacturer Parts Number"
 
-#: includes/Admin.php:1377
+#: includes/Admin.php:1324
 msgid "Click to toggle"
 msgstr "Click to toggle"
 
-#: includes/Admin.php:1319
+#: includes/Admin.php:1266
 msgid "Pattern of the product item"
 msgstr "Pattern of the product item"
 
-#: includes/Admin.php:1317 includes/fbproduct.php:2922
+#: includes/Admin.php:1264 includes/fbproduct.php:2922
 msgid "Pattern"
 msgstr "Pattern"
 
-#: includes/Admin.php:1305
+#: includes/Admin.php:1252
 msgid "Material of the product item"
 msgstr "Material of the product item"
 
-#: includes/Admin.php:1303 includes/fbproduct.php:2921
+#: includes/Admin.php:1250 includes/fbproduct.php:2921
 msgid "Material"
 msgstr "Material"
 
-#: includes/Admin.php:1296
+#: includes/Admin.php:1243
 msgid "Select the gender for this product."
 msgstr "Select the gender for this product."
 
-#: includes/Admin.php:1292 includes/fbproduct.php:2901
+#: includes/Admin.php:1239 includes/fbproduct.php:2901
 #: includes/fbproduct.php:2942
 msgid "Unisex"
 msgstr "Unisex"
 
-#: includes/Admin.php:1291 includes/fbproduct.php:2900
+#: includes/Admin.php:1238 includes/fbproduct.php:2900
 #: includes/fbproduct.php:2941
 msgid "Male"
 msgstr "Male"
 
-#: includes/Admin.php:1290 includes/fbproduct.php:2899
+#: includes/Admin.php:1237 includes/fbproduct.php:2899
 #: includes/fbproduct.php:2940
 msgid "Female"
 msgstr "Female"
 
-#: includes/Admin.php:1287 includes/fbproduct.php:2918
+#: includes/Admin.php:1234 includes/fbproduct.php:2918
 msgid "Gender"
 msgstr "Gender"
 
-#: includes/Admin.php:1279
+#: includes/Admin.php:1226
 msgid "Select the age group for this product."
 msgstr "Select the age group for this product."
 
-#: includes/Admin.php:1275 includes/fbproduct.php:2895
+#: includes/Admin.php:1222 includes/fbproduct.php:2895
 #: includes/fbproduct.php:2936
 msgid "Newborn"
 msgstr "Newborn"
 
-#: includes/Admin.php:1274 includes/fbproduct.php:2894
+#: includes/Admin.php:1221 includes/fbproduct.php:2894
 #: includes/fbproduct.php:2935
 msgid "Infant"
 msgstr "Infant"
 
-#: includes/Admin.php:1273 includes/fbproduct.php:2896
+#: includes/Admin.php:1220 includes/fbproduct.php:2896
 #: includes/fbproduct.php:2937
 msgid "Toddler"
 msgstr "Toddler"
 
-#: includes/Admin.php:1272 includes/fbproduct.php:2892
+#: includes/Admin.php:1219 includes/fbproduct.php:2892
 #: includes/fbproduct.php:2933
 msgid "Kids"
 msgstr "Kids"
 
-#: includes/Admin.php:1271 includes/fbproduct.php:2893
+#: includes/Admin.php:1218 includes/fbproduct.php:2893
 #: includes/fbproduct.php:2934
 msgid "Teen"
 msgstr "Teen"
 
-#: includes/Admin.php:1270 includes/fbproduct.php:2891
+#: includes/Admin.php:1217 includes/fbproduct.php:2891
 #: includes/fbproduct.php:2932
 msgid "All Ages"
 msgstr "All Ages"
 
-#: includes/Admin.php:1269 includes/fbproduct.php:2890
+#: includes/Admin.php:1216 includes/fbproduct.php:2890
 #: includes/fbproduct.php:2931
 msgid "Adult"
 msgstr "Adult"
 
-#: includes/Admin.php:1266 includes/fbproduct.php:2916
+#: includes/Admin.php:1213 includes/fbproduct.php:2916
 msgid "Age Group"
 msgstr "Age Group"
 
-#: includes/Admin.php:1239
+#: includes/Admin.php:1201
+msgid "Color of the product item"
+msgstr "Colour of the product item"
+
+#: includes/Admin.php:1186
 msgid "Size of the product item"
 msgstr "Size of the product item"
 
-#: includes/Admin.php:1237 includes/fbproduct.php:2920
+#: includes/Admin.php:1184 includes/fbproduct.php:2920
 msgid "Size"
 msgstr "Size"
 
-#: includes/Admin.php:1230
+#: includes/Admin.php:1177
 msgid "This refers to the condition of your product. Supported values are new, refurbished and used."
 msgstr "This refers to the condition of your product. Supported values are new, refurbished and used."
 
-#: includes/Admin.php:1226 includes/fbproduct.php:2906
+#: includes/Admin.php:1173 includes/fbproduct.php:2906
 #: includes/fbproduct.php:2947
 msgid "Used"
 msgstr "Used"
 
-#: includes/Admin.php:1225 includes/fbproduct.php:2905
+#: includes/Admin.php:1172 includes/fbproduct.php:2905
 #: includes/fbproduct.php:2946
 msgid "Refurbished"
 msgstr "Refurbished"
 
-#: includes/Admin.php:1224 includes/fbproduct.php:2904
+#: includes/Admin.php:1171 includes/fbproduct.php:2904
 #: includes/fbproduct.php:2945
 msgid "New"
 msgstr "New"
 
-#: includes/Admin.php:1223 includes/Admin.php:1268 includes/Admin.php:1289
+#: includes/Admin.php:1170 includes/Admin.php:1215 includes/Admin.php:1236
 msgid "Select"
 msgstr "Select"
 
-#: includes/Admin.php:1221 includes/fbproduct.php:2923
+#: includes/Admin.php:1168 includes/fbproduct.php:2923
 msgid "Condition"
 msgstr "Condition"
 
-#: includes/Admin.php:1212
+#: includes/Admin.php:1159
 msgid "Brand name of the item"
 msgstr "Brand name of the item"
 
-#: includes/Admin.php:1196
+#: includes/Admin.php:1143
 msgid "Manufacturer Part Number (MPN)"
 msgstr "Manufacturer Part Number (MPN)"
 
-#: includes/Admin.php:1174
+#: includes/Admin.php:1121
 msgid "Go to attributes"
 msgstr "Go to attributes"
 
-#: includes/Admin.php:918
-msgid "Choose the product video that should be synced to the Facebook catalog and displayed for this product."
-msgstr "Choose the product video that should be synced to the Facebook catalogue and displayed for this product."
-
-#: includes/Admin.php:941 includes/Admin.php:1000 includes/Admin.php:1488
+#: includes/Admin.php:888 includes/Admin.php:947 includes/Admin.php:1435
 msgid "Remove"
 msgstr "Remove"
 
-#: includes/Admin.php:917
+#: includes/Admin.php:865
+msgid "Choose the product video that should be synced to the Facebook catalog and displayed for this product."
+msgstr "Choose the product video that should be synced to the Facebook catalogue and displayed for this product."
+
+#: includes/Admin.php:864
 msgid "Choose"
 msgstr "Choose"
 
-#: includes/Admin.php:916 includes/Admin.php:1447
+#: includes/Admin.php:863 includes/Admin.php:1394
 msgid "Facebook Product Video"
 msgstr "Facebook Product Video"
 
-#: includes/Admin.php:1543
+#: includes/Admin.php:1490
 msgid "Manufacturer Parts Number (MPN)"
 msgstr "Manufacturer Parts Number (MPN)"
 
-#: includes/Admin.php:1208 includes/fbproduct.php:2917
+#: includes/Admin.php:1155 includes/fbproduct.php:2917
 msgid "Brand"
 msgstr "Brand"
-
-#: includes/Admin.php:1119 includes/Admin.php:1414
-msgid "Choose the product image that should be synced to the Facebook catalog and displayed for this product."
-msgstr "Choose the product image that should be synced to the Facebook catalogue and displayed for this product."
-
-#: includes/Admin.php:1080
-msgid "Choose whether to sync this product to Facebook and, if synced, whether it should be visible in the catalog."
-msgstr "Choose whether to sync this product to Facebook and, if synced, whether it should be visible in the catalogue."
-
-#: includes/Admin/Settings_Screens/Product_Sync.php:288
-msgid "Enable product syncing with Facebook."
-msgstr "Enable product syncing with Facebook."
 
 #. translators: %s URL to the documentation page.
 #: includes/Admin/Settings_Screens/Configuration.php:249
@@ -852,11 +925,19 @@ msgstr "Only enable this if you are experiencing problems with the plugin. <a hr
 msgid "Learn more about %s"
 msgstr "Learn more about %s"
 
-#: includes/Admin.php:1137 includes/Admin.php:1431
+#: includes/Admin.php:1084 includes/Admin.php:1378
 msgid "Please enter an absolute URL (e.g. https://domain.com/image.jpg)."
 msgstr "Please enter an absolute URL (e.g. https://domain.com/image.jpg)."
 
-#: includes/Admin.php:1072
+#: includes/Admin.php:1066 includes/Admin.php:1361
+msgid "Choose the product image that should be synced to the Facebook catalog and displayed for this product."
+msgstr "Choose the product image that should be synced to the Facebook catalogue and displayed for this product."
+
+#: includes/Admin.php:1027
+msgid "Choose whether to sync this product to Facebook and, if synced, whether it should be visible in the catalog."
+msgstr "Choose whether to sync this product to Facebook and, if synced, whether it should be visible in the catalogue."
+
+#: includes/Admin.php:1019
 msgid "Facebook Sync"
 msgstr "Facebook Sync"
 
@@ -870,7 +951,7 @@ msgid "The %s property is protected and should not be accessed outside its class
 msgstr "The %s property is protected and should not be accessed outside its class."
 
 #. translators: %s property name.
-#: class-wc-facebookcommerce.php:177 facebook-commerce.php:502
+#: class-wc-facebookcommerce.php:174 facebook-commerce.php:501
 #: includes/Admin/Enhanced_Catalog_Attribute_Fields.php:68
 #: includes/fbbackground.php:47 includes/fbproduct.php:293
 msgid "The %s property is private and should not be accessed outside its class."
@@ -932,11 +1013,6 @@ msgstr "Facebook: Reset connection settings"
 #: facebook-for-woocommerce.php
 msgid "https://github.com/woocommerce/facebook-for-woocommerce/"
 msgstr "https://github.com/woocommerce/facebook-for-woocommerce/"
-
-#. translators: Placeholders: %s - plugin name
-#: includes/Framework/Plugin.php:275
-msgid "You cannot unserialize instances of %s."
-msgstr "You cannot unserialise instances of %s."
 
 #: includes/Framework/Utilities/BackgroundJobHandler.php:1120
 msgid "Could not connect. Please ask your hosting company to ensure your server has loopback connections enabled."
@@ -1042,6 +1118,11 @@ msgid "Heads up! %1$s will soon discontinue support for WooCommerce %2$s. Please
 msgstr "Heads up! %1$s will soon discontinue support for WooCommerce %2$s. Please %3$supdate WooCommerce%4$s to take advantage of the latest updates and features."
 
 #. translators: Placeholders: %s - plugin name
+#: includes/Framework/Plugin.php:275
+msgid "You cannot unserialize instances of %s."
+msgstr "You cannot unserialise instances of %s."
+
+#. translators: Placeholders: %s - plugin name
 #: includes/Framework/Plugin.php:264
 msgid "You cannot clone instances of %s."
 msgstr "You cannot clone instances of %s."
@@ -1088,41 +1169,29 @@ msgstr "Facebook is now found under Marketing"
 msgid "Sync your products and reach customers across Facebook, Instagram, Messenger and WhatsApp through your Facebook plugin, which can be found at Marketing > Facebook."
 msgstr "Sync your products and reach customers across Facebook, Instagram, Messenger and WhatsApp through your Facebook plugin, which can be found at Marketing > Facebook."
 
-#: includes/ProductSync/ProductValidator.php:333
+#: includes/ProductSync/ProductValidator.php:280
 msgid "Product excluded by wc_facebook_should_sync_product filter."
 msgstr "Product excluded by wc_facebook_should_sync_product filter."
 
-#: includes/ProductSync/ProductValidator.php:285
+#: includes/ProductSync/ProductValidator.php:260
 msgid "This product cannot be synced to Facebook because it is hidden from your store catalog."
 msgstr "This product cannot be synced to Facebook because it is hidden from your store catalogue."
 
-#: includes/AJAX.php:134
+#: includes/AJAX.php:124
 msgid "Full product sync disabled by filter."
 msgstr "Full product sync disabled by filter."
 
-#: includes/ProductSync/ProductValidator.php:414
+#: includes/ProductSync/ProductValidator.php:361
 msgid "Too many attributes selected for product. Use 4 or less."
 msgstr "Too many attributes selected for product. Use 4 or less."
 
-#: includes/ProductSync/ProductValidator.php:323
+#: includes/ProductSync/ProductValidator.php:270
 msgid "Sync disabled in product field."
 msgstr "Sync disabled in product field."
 
-#: includes/ProductSync/ProductValidator.php:312
-msgid "Product excluded because of tags."
-msgstr "Product excluded because of tags."
-
-#: includes/ProductSync/ProductValidator.php:305
-msgid "Product excluded because of categories."
-msgstr "Product excluded because of categories."
-
-#: includes/ProductSync/ProductValidator.php:247
+#: includes/ProductSync/ProductValidator.php:222
 msgid "Product is not published."
 msgstr "Product is not published."
-
-#: includes/ProductSync/ProductValidator.php:234
-msgid "Product sync is globally disabled."
-msgstr "Product sync is globally disabled."
 
 #: includes/Handlers/Connection.php:440
 msgid "Disconnection successful."
@@ -1140,22 +1209,15 @@ msgstr "Select default values for enhanced attributes within this category"
 msgid "Choose a default Google product category for products in this category. Products need at least two category levels defined for tax to be correctly applied."
 msgstr "Choose a default Google product category for products in this category. Products need at least two category levels defined for tax to be correctly applied."
 
-#: includes/Admin/Settings_Screens/Product_Sync.php:323
-msgid "Choose a default Google product category for your products. Defaults can also be set for product categories. Products need at least two category levels defined for tax to be correctly applied."
-msgstr "Choose a default Google product category for your products. Defaults can also be set for product categories. Products need at least two category levels defined for tax to be correctly applied."
-
 #: includes/Admin/Product_Categories.php:222
-#: includes/Admin/Settings_Screens/Product_Sync.php:322
 msgid "Default Google product category"
 msgstr "Default Google product category"
 
 #: includes/Admin/Product_Categories.php:120
-#: includes/Admin/Settings_Screens/Product_Sync.php:171
 msgid "Update default Google product category"
 msgstr "Update default Google product category"
 
 #: includes/Admin/Product_Categories.php:99
-#: includes/Admin/Settings_Screens/Product_Sync.php:133
 msgid "Products and categories that inherit this global setting (i.e. they do not have a specific Google product category set) will use the new default immediately. Are you sure you want to proceed?"
 msgstr "Products and categories that inherit this global setting (i.e. they do not have a specific Google product category set) will use the new default immediately. Are you sure you want to proceed?"
 
@@ -1171,32 +1233,27 @@ msgstr "Google Product Category"
 msgid "Category Specific Attributes"
 msgstr "Category Specific Attributes"
 
-#: includes/Admin.php:309
+#: includes/Admin.php:308
 msgid "Close"
 msgstr "Close"
 
-#. translators: Placeholders: %1$s - <strong> tag, %2$s - </strong> tag
-#: includes/Admin/Settings_Screens/Product_Sync.php:147
-msgid "Products and categories that inherit this global setting (they do not have a specific Google product category set) will use the new default immediately.  %1$sIf you have cleared the Google Product Category%2$s, items inheriting the default will not be available for Instagram checkout. Are you sure you want to proceed?"
-msgstr "Products and categories that inherit this global setting (they do not have a specific Google product category set) will use the new default immediately.  %1$sIf you have cleared the Google Product Category%2$s, items inheriting the default will not be available for Instagram checkout. Are you sure you want to proceed?"
-
 #. translators: Placeholders: %1$s - <strong> opening HTML tag, %2$s -
 #. </strong> closing HTML tag
-#: includes/Admin.php:284
+#: includes/Admin.php:283
 msgid "Has the %1$sFacebook Sync%2$s setting set to \"Sync and show\" or \"Sync and hide\""
 msgstr "Has the %1$sFacebook Sync%2$s setting set to \"Sync and show\" or \"Sync and hide\""
 
 #. translators: Placeholders: %1$s - <strong> opening HTML tag, %2$s -
 #. </strong> closing HTML tag
-#: includes/Admin.php:272
+#: includes/Admin.php:271
 msgid "Has %1$sManage Stock%2$s enabled on the %1$sInventory%2$s tab"
 msgstr "Has %1$sManage Stock%2$s enabled on the %1$sInventory%2$s tab"
 
-#: includes/Admin.php:266
+#: includes/Admin.php:265
 msgid "Has a price defined"
 msgstr "Has a price defined"
 
-#: includes/Admin.php:264
+#: includes/Admin.php:263
 msgid "To sell this product on Instagram, please ensure it meets the following requirements:"
 msgstr "To sell this product on Instagram, please ensure it meets the following requirements:"
 
@@ -1208,7 +1265,7 @@ msgstr "Choose a category"
 msgid "Search main categories..."
 msgstr "Search main categories..."
 
-#: includes/Admin.php:209
+#: includes/Admin.php:208
 msgid "Please enter a Google product category and at least one sub-category to sell this product on Instagram."
 msgstr "Please enter a Google product category and at least one sub-category to sell this product on Instagram."
 
@@ -1217,35 +1274,6 @@ msgstr "Please enter a Google product category and at least one sub-category to 
 #: includes/Products/Sync/Background.php:147
 msgid "There was an error trying sync products using the Catalog Batch API for job %1$s: %2$s"
 msgstr "There was an error trying sync products using the Catalogue Batch API for job %1$s: %2$s"
-
-#: includes/Admin/Settings_Screens/Product_Sync.php:327
-#: includes/Admin/Settings_Screens/Product_Sync.php:400
-msgid "Catalog"
-msgstr "Catalogue"
-
-#: includes/Admin.php:1075
-msgid "Sync and hide in catalog"
-msgstr "Sync and hide in catalogue"
-
-#: includes/Admin.php:1074
-msgid "Sync and show in catalog"
-msgstr "Sync and show in catalogue"
-
-#. translators: Placeholders: %1$s - opening HTML <strong> tag, %2$s - closing
-#. HTML </strong> tag, %3$s - opening HTML <a> tag, %4$s - closing HTML </a>
-#. tag
-#: includes/Admin.php:868
-msgid "%1$sHeads up!%2$s Facebook's %3$sCommerce Policies%4$s do not support selling virtual products, so we have hidden your synced Virtual products in your Facebook catalog. You may still advertise Virtual products on Facebook."
-msgstr "%1$sHeads up!%2$s Facebook's %3$sCommerce Policies%4$s do not support selling virtual products, so we have hidden your synced Virtual products in your Facebook catalogue. You may still advertise Virtual products on Facebook."
-
-#. translators: Placeholders: %1$s - number of affected products, %2$s opening
-#. HTML <a> tag, %3$s - closing HTML </a> tag, %4$s - opening HTML <a> tag,
-#. %5$s - closing HTML </a> tag
-#: includes/Admin.php:799
-msgid "%2$s%1$s product%3$s or some of its variations could not be updated to show in the Facebook catalog — %4$sFacebook Commerce Policies%5$s prohibit selling some product types (like virtual products). You may still advertise Virtual products on Facebook."
-msgid_plural "%2$s%1$s products%3$s or some of their variations could not be updated to show in the Facebook catalog — %4$sFacebook Commerce Policies%5$s prohibit selling some product types (like virtual products). You may still advertise Virtual products on Facebook."
-msgstr[0] "%2$s%1$s product%3$s or some of its variations could not be updated to show in the Facebook catalogue — %4$sFacebook Commerce Policies%5$s prohibit selling some product types (like virtual products). You may still advertise Virtual products on Facebook."
-msgstr[1] "%2$s%1$s products%3$s or some of their variations could not be updated to show in the Facebook catalogue — %4$sFacebook Commerce Policies%5$s prohibit selling some product types (like virtual products). You may still advertise Virtual products on Facebook."
 
 #. translators: Placeholders: %s - user-friendly error message
 #: includes/Framework/Utilities/BackgroundJobHandler.php:717
@@ -1259,33 +1287,16 @@ msgstr "Job data key \"%s\" is not an array"
 msgid "Job data key \"%s\" not set"
 msgstr "Job data key \"%s\" not set"
 
-#. translators: Placeholders: %1$s - <a> tag, %2$s - </a> tag
-#: includes/Admin/Settings_Screens/Product_Sync.php:479
-msgid "Please %1$sconnect to Facebook%2$s to enable and manage product sync."
-msgstr "Please %1$sconnect to Facebook%2$s to enable and manage product sync."
-
-#. translators: Placeholders %s - html code for a spinner icon
-#: includes/Admin/Settings_Screens/Product_Sync.php:112
-msgid "Your products are syncing - you may safely leave this page %s"
-msgstr "Your products are syncing - you may safely leave this page %s"
-
-#. translators: Placeholders: {count} number of remaining items
-#: includes/Admin/Settings_Screens/Product_Sync.php:95
-msgid "{count} item remaining."
-msgid_plural "{count} items remaining."
-msgstr[0] "{count} item remaining."
-msgstr[1] "{count} items remaining."
-
 #. translators: Placeholders: %s - user-friendly error message
-#: includes/Admin/Enhanced_Settings.php:300
+#: includes/Admin/Enhanced_Settings.php:284
 msgid "Your settings could not be saved. %s"
 msgstr "Your settings could not be saved. %s"
 
-#: includes/Admin/Enhanced_Settings.php:295
+#: includes/Admin/Enhanced_Settings.php:279
 msgid "Your settings have been saved."
 msgstr "Your settings have been saved."
 
-#: includes/Admin/Enhanced_Settings.php:289
+#: includes/Admin/Enhanced_Settings.php:273
 msgid "You do not have permission to save these settings."
 msgstr "You do not have permission to save these settings."
 
@@ -1297,183 +1308,143 @@ msgstr "Save changes"
 msgid "You do not have permission to uninstall Facebook Business Extension."
 msgstr "You do not have permission to uninstall Facebook Business Extension."
 
+#: includes/Admin.php:1022
+msgid "Sync and hide in catalog"
+msgstr "Sync and hide in catalogue"
+
+#: includes/Admin.php:1021
+msgid "Sync and show in catalog"
+msgstr "Sync and show in catalogue"
+
+#. translators: Placeholders: %1$s - opening HTML <strong> tag, %2$s - closing
+#. HTML </strong> tag, %3$s - opening HTML <a> tag, %4$s - closing HTML </a>
+#. tag
+#: includes/Admin.php:815
+msgid "%1$sHeads up!%2$s Facebook's %3$sCommerce Policies%4$s do not support selling virtual products, so we have hidden your synced Virtual products in your Facebook catalog. You may still advertise Virtual products on Facebook."
+msgstr "%1$sHeads up!%2$s Facebook's %3$sCommerce Policies%4$s do not support selling virtual products, so we have hidden your synced Virtual products in your Facebook catalogue. You may still advertise Virtual products on Facebook."
+
+#. translators: Placeholders: %1$s - number of affected products, %2$s opening
+#. HTML <a> tag, %3$s - closing HTML </a> tag, %4$s - opening HTML <a> tag,
+#. %5$s - closing HTML </a> tag
+#: includes/Admin.php:746
+msgid "%2$s%1$s product%3$s or some of its variations could not be updated to show in the Facebook catalog — %4$sFacebook Commerce Policies%5$s prohibit selling some product types (like virtual products). You may still advertise Virtual products on Facebook."
+msgid_plural "%2$s%1$s products%3$s or some of their variations could not be updated to show in the Facebook catalog — %4$sFacebook Commerce Policies%5$s prohibit selling some product types (like virtual products). You may still advertise Virtual products on Facebook."
+msgstr[0] "%2$s%1$s product%3$s or some of its variations could not be updated to show in the Facebook catalogue — %4$sFacebook Commerce Policies%5$s prohibit selling some product types (like virtual products). You may still advertise Virtual products on Facebook."
+msgstr[1] "%2$s%1$s products%3$s or some of their variations could not be updated to show in the Facebook catalogue — %4$sFacebook Commerce Policies%5$s prohibit selling some product types (like virtual products). You may still advertise Virtual products on Facebook."
+
 #. translators: Placeholders: %1$s - <strong> tag, %2$s - </strong> tag, %3$s -
 #. <a> tag, %4$s - <a> tag
-#: includes/Admin.php:757
+#: includes/Admin.php:704
 msgid "%1$sHeads up!%2$s If this product was previously visible in Facebook, you may need to delete it from the %3$sFacebook catalog%4$s to completely hide it from customer view."
 msgid_plural "%1$sHeads up!%2$s If these products were previously visible in Facebook, you may need to delete them from the %3$sFacebook catalog%4$s to completely hide them from customer view."
 msgstr[0] "%1$sHeads up!%2$s If this product was previously visible in Facebook, you may need to delete it from the %3$sFacebook catalogue%4$s to completely hide it from customer view."
 msgstr[1] "%1$sHeads up!%2$s If these products were previously visible in Facebook, you may need to delete them from the %3$sFacebook catalogue%4$s to completely hide them from customer view."
 
-#: includes/Admin.php:427 includes/Admin.php:1076
+#: includes/Admin.php:426 includes/Admin.php:1023
 msgid "Do not sync"
 msgstr "Do not sync"
 
-#: class-wc-facebookcommerce.php:430
+#: class-wc-facebookcommerce.php:426
 msgid "Cannot create the API instance because the access token is missing."
 msgstr "Cannot create the API instance because the access token is missing."
 
-#: includes/fbproductfeed.php:335
-msgid "Could not open the product catalog temporary feed file for writing"
-msgstr "Could not open the product catalogue temporary feed file for writing"
-
-#: includes/fbproductfeed.php:422
+#: includes/fbproductfeed.php:421
 msgid "Could not rename the product catalog feed file"
 msgstr "Could not rename the product catalogue feed file"
+
+#: includes/fbproductfeed.php:334
+msgid "Could not open the product catalog temporary feed file for writing"
+msgstr "Could not open the product catalogue temporary feed file for writing"
 
 #: includes/WPMLInjector.php:183
 msgid "Saved. An automated sync from Facebook will run every hour to update the catalog with any changes you've made."
 msgstr "Saved. An automated sync from Facebook will run every hour to update the catalogue with any changes you've made."
 
-#: includes/fbproductfeed.php:343
+#: includes/fbproductfeed.php:342
 msgid "Could not open the product catalog feed file for writing"
 msgstr "Could not open the product catalogue feed file for writing"
 
-#: includes/fbproductfeed.php:219
+#: includes/fbproductfeed.php:218
 msgid "Could not create product catalog feed directory"
 msgstr "Could not create product catalogue feed directory"
 
-#: includes/Admin.php:764
+#: includes/Admin.php:711
 msgid "Don't show this notice again"
 msgstr "Don't show this notice again"
-
-#: includes/Admin/Settings_Screens/Product_Sync.php:116
-msgid "Something went wrong while uploading the product information, please try again."
-msgstr "Something went wrong while uploading the product information, please try again."
-
-#: includes/Admin/Settings_Screens/Product_Sync.php:115
-msgid "There was an error trying to sync the products to Facebook."
-msgstr "There was an error trying to sync the products to Facebook."
-
-#: includes/Admin/Settings_Screens/Product_Sync.php:109
-msgid "Your products will now be resynced to Facebook, this may take some time."
-msgstr "Your products will now be resynced to Facebook, this may take some time."
-
-#: includes/Admin/Settings_Screens/Configuration.php:245
-msgid "Enable debug mode"
-msgstr "Enable debug mode"
-
-#: includes/Admin/Settings_Screens/Product_Sync.php:110
-msgid ""
-"Meta for WooCommerce automatically syncs your products on create/update. Are you sure you want to force product resync?\n"
-"\n"
-"This will query all published products and may take some time. You only need to do this if your products are out of sync or some of your products did not sync."
-msgstr ""
-"Meta for WooCommerce automatically syncs your products on create/update. Are you sure you want to force product resync?\n"
-"\n"
-"This will query all published products and may take some time. You only need to do this if your products are out of sync or some of your products did not sync."
 
 #: includes/Admin/Settings_Screens/Configuration.php:247
 msgid "Log plugin events for debugging."
 msgstr "Log plugin events for debugging."
 
-#: includes/Admin/Settings_Screens/Product_Sync.php:198
-msgid "Sync products"
-msgstr "Sync products"
+#: includes/Admin/Settings_Screens/Configuration.php:245
+msgid "Enable debug mode"
+msgstr "Enable debug mode"
 
-#: includes/Admin/Settings_Screens/Product_Sync.php:62
-#: includes/Admin/Settings_Screens/Product_Sync.php:63
-#: includes/Admin/Settings_Screens/Product_Sync.php:190
-#: includes/Admin/Settings_Screens/Product_Sync.php:280
-msgid "Product sync"
-msgstr "Product sync"
+#: includes/Admin.php:1199 includes/fbproduct.php:2919
+msgid "Color"
+msgstr "Colour"
 
-#: includes/Admin/Settings_Screens/Product_Sync.php:315
-msgid "Search for a product tag&hellip;"
-msgstr "Search for a product tag&hellip;"
-
-#: includes/Admin/Settings_Screens/Product_Sync.php:307
-msgid "Exclude tags from sync"
-msgstr "Exclude tags from sync"
-
-#: includes/Admin/Settings_Screens/Product_Sync.php:301
-msgid "Search for a product category&hellip;"
-msgstr "Search for a product category&hellip;"
-
-#: includes/Admin/Settings_Screens/Product_Sync.php:293
-msgid "Exclude categories from sync"
-msgstr "Exclude categories from sync"
-
-#: includes/Admin/Settings_Screens/Product_Sync.php:284
-msgid "Enable product sync"
-msgstr "Enable product sync"
-
-#. translators: Placeholder %s - <br/> tags
-#: includes/AJAX.php:353
-msgid "The categories and/or tags that you have selected to exclude from sync contain products that are currently synced to Facebook.%sTo exclude these products from the Facebook sync, click Exclude Products. To review the category / tag exclusion settings, click Cancel."
-msgstr "The categories and/or tags that you have selected to exclude from sync contain products that are currently synced to Facebook.%sTo exclude these products from the Facebook sync, click Exclude Products. To review the category / tag exclusion settings, click Cancel."
-
-#: includes/AJAX.php:288
-msgid "One or more of the selected products belongs to a category or tag that is excluded from the Facebook catalog sync. To sync these products to Facebook, please remove the category or tag exclusion from the plugin settings."
-msgstr "One or more of the selected products belongs to a category or tag that is excluded from the Facebook catalogue sync. To sync these products to Facebook, please remove the category or tag exclusion from the plugin settings."
+#: facebook-commerce.php:331
+msgid "Meta Commerce and Dynamic Ads (Pixel) Extension"
+msgstr "Meta Commerce and Dynamic Ads (Pixel) Extension"
 
 #: includes/Admin/Product_Categories.php:116
 #: includes/Admin/Settings_Screens/Product_Attributes.php:284
-#: includes/Admin/Settings_Screens/Product_Sync.php:167 includes/AJAX.php:281
-#: includes/AJAX.php:344
 msgid "Cancel"
 msgstr "Cancel"
 
-#: includes/AJAX.php:276
-msgid "Go to Settings"
-msgstr "Go to Settings"
-
-#: includes/Admin.php:1830
+#: includes/Admin.php:1777
 msgid "Close modal panel"
 msgstr "Close modal panel"
 
-#: includes/Admin.php:1398
+#: includes/Admin.php:1345
 msgid "Use parent image"
 msgstr "Use parent image"
 
-#: includes/Admin.php:1397
+#: includes/Admin.php:1344
 msgid "Use variation image"
 msgstr "Use variation image"
 
-#: includes/Admin.php:1153 includes/Admin.php:1532
+#: includes/Admin.php:1100 includes/Admin.php:1479
 msgid "Custom price for product on Facebook. Please enter in monetary decimal (.) format without thousand separators and currency symbols. If blank, product price will be used."
 msgstr "Custom price for product on Facebook. Please enter in monetary decimal (.) format without thousand separators and currency symbols. If blank, product price will be used."
 
 #. translators: Placeholders %1$s - WC currency symbol
-#: includes/Admin.php:1149 includes/Admin.php:1528
+#: includes/Admin.php:1096 includes/Admin.php:1475
 msgid "Facebook Price (%1$s)"
 msgstr "Facebook price (%1$s)"
 
-#: includes/Admin.php:1133 includes/Admin.php:1426
+#: includes/Admin.php:1080 includes/Admin.php:1373
 msgid "Custom Image URL"
 msgstr "Custom image URL"
 
-#: includes/Admin.php:1122 includes/Admin.php:1399
+#: includes/Admin.php:1069 includes/Admin.php:1346
 msgid "Use custom image"
 msgstr "Use custom image"
 
-#: includes/Admin.php:1121
+#: includes/Admin.php:1068
 msgid "Use WooCommerce image"
 msgstr "Use WooCommerce image"
 
-#: includes/Admin.php:1117 includes/Admin.php:1412
+#: includes/Admin.php:1064 includes/Admin.php:1359
 msgid "Facebook Product Image"
 msgstr "Facebook product image"
 
-#: includes/Admin.php:1388
+#: includes/Admin.php:1335
 msgid "Custom (plain-text only) description for product on Facebook. If blank, product description will be used. If product description is blank, shortname will be used."
 msgstr "Custom (plain-text only) description for product on Facebook. If blank, product description will be used. If product description is blank, shortname will be used."
 
-#: includes/Admin.php:1095 includes/Admin.php:1386
+#: includes/Admin.php:1042 includes/Admin.php:1333
 msgid "Facebook Description"
 msgstr "Facebook description"
 
-#: includes/Admin.php:632
+#: includes/Admin.php:583
 msgid "Exclude from Facebook sync"
 msgstr "Exclude from Facebook sync"
 
-#: includes/Admin.php:631
+#: includes/Admin.php:582
 msgid "Include in Facebook sync"
 msgstr "Include in Facebook sync"
-
-#: includes/AJAX.php:338
-msgid "Exclude Products"
-msgstr "Exclude products"
 
 #: includes/WPMLInjector.php:189
 msgid "Save"
@@ -1487,36 +1458,20 @@ msgstr "WooCommerce products with languages that are selected here will be visib
 msgid "Facebook Visibility"
 msgstr "Facebook visibility"
 
+#: includes/Admin/Global_Attributes_Banner.php:227
+msgid "Dismiss this notice"
+msgstr "Dismiss this notice"
+
 #: includes/Locale.php:181
 msgctxt "language"
 msgid "English (United States)"
 msgstr "English (United Kingdom)"
 
-#: includes/Admin.php:897 includes/Admin/Enhanced_Settings.php:128
+#: includes/Admin.php:844 includes/Admin/Enhanced_Settings.php:112
 msgid "Facebook"
 msgstr "Facebook"
-
-#: includes/Admin.php:1252 includes/fbproduct.php:2919
-msgid "Color"
-msgstr "Colour"
-
-#: facebook-commerce.php:332
-msgid "Meta Commerce and Dynamic Ads (Pixel) Extension"
-msgstr "Meta Commerce and Dynamic Ads (Pixel) Extension"
 
 #. Description of the plugin
 #: facebook-for-woocommerce.php
 msgid "Grow your business on Meta platforms! Use this official plugin to help sell more of your products using Facebook and Instagram. After completing the setup, you'll be ready to create ads that promote your products and you can also create a shop section on your Page where customers can browse your products."
 msgstr "Grow your business on Meta platforms! Use this official plugin to help sell more of your products using Facebook and Instagram. After completing the setup, you'll be ready to create ads that promote your products and you can also create a shop section on your Page where customers can browse your products."
-
-#: includes/Admin/Global_Attributes_Banner.php:227
-msgid "Dismiss this notice"
-msgstr "Dismiss this notice"
-
-#: includes/Admin/Settings_Screens/Product_Sync.php:297
-msgid "Products in any of these categories will not sync to Facebook."
-msgstr "Products in any of these categories will not sync to Facebook."
-
-#: includes/Admin/Settings_Screens/Product_Sync.php:311
-msgid "Products with any of these tags will not sync to Facebook."
-msgstr "Products with any of these tags will not sync to Facebook."

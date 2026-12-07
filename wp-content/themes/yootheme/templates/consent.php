@@ -405,8 +405,8 @@ $modal_toggle = $this->el('a', [
                                     <ul class="uk-list tm-toggle uk-margin-small-top <?= $props['modal_categories_right'] ? 'uk-margin-left' : '' ?>"<?= $props['modal_layout'] == 'toggles' ? ' hidden' : '' ?>>
                                         <?php foreach ($services as $service => ['title' => $serviceTitle]) :?>
                                         <li class="uk-text-emphasis">
-                                            <input id="consent-cookies-<?= $service ?>" class="uk-checkbox uk-margin-xsmall-right" type="checkbox" <?= $category === 'functional' ? 'checked disabled' : "name=\"{$category}.{$service}\"" ?>>
-                                            <label for="consent-cookies-<?= $service ?>"><?= __($serviceTitle, 'yootheme') ?></label>
+                                            <input id="consent-cookies-<?= $category ?>-<?= $service ?>" class="uk-checkbox uk-margin-xsmall-right" type="checkbox" <?= $category === 'functional' ? 'checked disabled' : "name=\"{$category}.{$service}\"" ?>>
+                                            <label for="consent-cookies-<?= $category ?>-<?= $service ?>"><?= __($serviceTitle, 'yootheme') ?></label>
                                         </li>
                                         <?php endforeach ?>
                                     </ul>

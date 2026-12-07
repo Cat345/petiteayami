@@ -1,11 +1,11 @@
 === Stripe Tax - Sales tax automation for WooCommerce ===
 Tags: stripe, tax, taxation, shipping
-Stable tag: 2.2.0
+Stable tag: 2.2.1
 Tested up to: 7.1
 Requires at least: 6.3
 Requires PHP: 7.4
 WC requires at least: 6.0
-WC tested up to: 11.1
+WC tested up to: 11.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 

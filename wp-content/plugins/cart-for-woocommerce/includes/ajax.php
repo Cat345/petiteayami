@@ -22,6 +22,13 @@ if ( ! class_exists( '\FKCart\Includes\Ajax' ) ) {
 			add_action( 'wp', [ $this, 'set_fkcart_cookies' ], 20 );
 			add_action( 'woocommerce_cart_emptied', [ $this, 'reset_cookie' ], 10 );
 
+			/**
+			 * Read-side backstop for stores attacked before the input fix shipped.
+			 * Neutralises malicious markup already stored as order item meta when it is rendered
+			 * (admin order screen, order emails, order details). Runs on every request, admin included.
+			 */
+			add_filter( 'woocommerce_order_item_display_meta_value', [ __CLASS__, 'defang_order_item_meta_value' ], 1, 1 );
+
 			$this->handle_public_ajax();
 		}
 
@@ -136,6 +143,13 @@ if ( ! class_exists( '\FKCart\Includes\Ajax' ) ) {
 			$product = wc_get_product( $product_id );
 			$error   = false;
 
+			/**
+			 * Only variable products may carry variation attributes; drop the array for every other
+			 * product type so arbitrary client data can never be stored on a simple product's cart
+			 * item (and later as order item meta). Mirrors WooCommerce core's add-to-cart handling.
+			 */
+			$attributes = $this->sanitize_variation_attributes( $attributes, $product );
+
 			$cart_item_data = ! $fkcart_single_product_add_to_cart ? [ '_fkcart_upsell' => 'yes' ] : [];
 
 			/** prevent internal redirection during the ajax call */
@@ -186,6 +200,86 @@ if ( ! class_exists( '\FKCart\Includes\Ajax' ) ) {
 		}
 
 		/**
+		 * Sanitize client-supplied variation attributes before they reach WC()->cart->add_to_cart().
+		 *
+		 * WooCommerce's own cart validation (which rebuilds the variation array from the product's
+		 * registered attributes and rejects anything else) only runs for variations. For a simple
+		 * product it stores whatever array the caller passes, so an unauthenticated visitor could
+		 * otherwise persist arbitrary markup as order item meta and get stored XSS on the admin
+		 * order screen. This mirrors WC_Form_Handler::add_to_cart_handler_variable(): honour
+		 * attributes only for variable products, restrict keys to the "attribute_" namespace and
+		 * slug them, and drop the array for every other product type. Values are passed through
+		 * unchanged (only unslashed), exactly like core: WooCommerce normalises each value per
+		 * attribute type inside WC_Cart (sanitize_title for taxonomy, html_entity_decode/wc_clean
+		 * for custom) and validates it against the variation's registered values. We deliberately
+		 * do not wc_clean the value here, because core notes that destroys sanitized characters and
+		 * would break multilingual/special-character attribute values.
+		 *
+		 * @param mixed                   $raw_attributes Raw $_POST['attributes'] value.
+		 * @param \WC_Product|false|null  $product        The product being added.
+		 *
+		 * @return array Sanitized variation attributes, or an empty array.
+		 */
+		private function sanitize_variation_attributes( $raw_attributes, $product ) {
+			$attributes = [];
+
+			if ( empty( $raw_attributes ) || ! is_array( $raw_attributes ) ) {
+				return $attributes;
+			}
+
+			if ( ! $product instanceof \WC_Product || ! $product->is_type( 'variable' ) ) {
+				return $attributes;
+			}
+
+			foreach ( $raw_attributes as $key => $value ) {
+				$key = (string) $key;
+
+				/** Only real variation attribute keys are accepted, exactly like WooCommerce core. */
+				if ( 0 !== strpos( $key, 'attribute_' ) ) {
+					continue;
+				}
+
+				$attributes[ sanitize_title( wp_unslash( $key ) ) ] = is_scalar( $value ) ? wp_unslash( $value ) : '';
+			}
+
+			return $attributes;
+		}
+
+		/**
+		 * Read-side backstop: neutralise attack markup already stored as order item meta.
+		 *
+		 * The input sanitiser only protects cart items created after the update. A store attacked
+		 * earlier still has the payload in its order item meta, and it executes the next time an
+		 * admin opens that order. WooCommerce runs every formatted meta value through the
+		 * woocommerce_order_item_display_meta_value filter before rendering it (admin order screen,
+		 * order emails and order details), so this rewrites any value carrying the attack signature
+		 * into inert text. A legitimate variation value ("Blue", "Large", ...) never matches, so it
+		 * passes through untouched.
+		 *
+		 * @param string $display_value The formatted meta value about to be displayed.
+		 *
+		 * @return string
+		 */
+		public static function defang_order_item_meta_value( $display_value ) {
+			if ( ! is_string( $display_value ) || '' === $display_value ) {
+				return $display_value;
+			}
+
+			$is_dangerous = ( 1 === preg_match( '/<[\s\x00]/', $display_value ) )
+				|| ( false !== stripos( $display_value, 'tagsdiv' ) )
+				|| ( false !== stripos( $display_value, 'the-tags' ) );
+
+			if ( ! $is_dangerous ) {
+				return $display_value;
+			}
+
+			$text = wp_strip_all_tags( $display_value );
+			$text = str_replace( [ '<', '>' ], [ '&lt;', '&gt;' ], $text );
+
+			return trim( $text );
+		}
+
+		/**
 		 * Update variable item
 		 *
 		 * @return void
@@ -208,11 +302,20 @@ if ( ! class_exists( '\FKCart\Includes\Ajax' ) ) {
 				$this->error_response( __( 'Cart not defined', 'cart-for-woocommerce' ) );
 			}
 
+			/** Accept variation attributes only for variable products; drop them otherwise. */
+			$attributes = $this->sanitize_variation_attributes( $attributes, wc_get_product( $product_id ) );
+
 			$cart_item_data = [];
 			if ( ! empty( $cart_item_key ) ) {
 				$cart_item = WC()->cart->get_cart_item( $cart_item_key );
 				if ( isset( $cart_item['_fkcart_free_gift'] ) ) {
-					$cart_item_data = [ '_fkcart_free_gift' => 1 ];
+					/** A free gift may only change to another variation of the gifted product, at the gift's own quantity */
+					$requested_product = wc_get_product( $product_id );
+					$requested_parent  = $requested_product instanceof \WC_Product_Variation ? $requested_product->get_parent_id() : $product_id;
+					if ( absint( $requested_parent ) === absint( $cart_item['product_id'] ) ) {
+						$cart_item_data = [ '_fkcart_free_gift' => 1 ];
+						$quantity       = wc_stock_amount( $cart_item['quantity'] );
+					}
 				}
 			}
 
@@ -246,13 +349,51 @@ if ( ! class_exists( '\FKCart\Includes\Ajax' ) ) {
 		}
 
 		/**
+		 * Whether Sublium offers this plan for the product
+		 *
+		 * Uses Sublium's own check for plan ids that arrive in a request. Sublium versions
+		 * older than that method get the same comparison against the product's plan list.
+		 *
+		 * @param int         $plan_id Plan id.
+		 * @param \WC_Product $product Cart line product.
+		 *
+		 * @return bool
+		 */
+		protected function is_sublium_plan_offered( $plan_id, $product ) {
+			$plans_class = '\Sublium_WCS\Includes\Main\Plans';
+			if ( ! $product instanceof \WC_Product || ! class_exists( $plans_class ) ) {
+				return false;
+			}
+
+			try {
+				if ( method_exists( $plans_class, 'is_plan_available_for_product' ) ) {
+					return (bool) $plans_class::is_plan_available_for_product( $plan_id, $product );
+				}
+
+				if ( ! method_exists( $plans_class, 'get_sorted_plans_by_product' ) ) {
+					return false;
+				}
+
+				foreach ( (array) $plans_class::get_sorted_plans_by_product( $product ) as $plan ) {
+					if ( is_object( $plan ) && method_exists( $plan, 'get_id' ) && absint( $plan->get_id() ) === absint( $plan_id ) ) {
+						return true;
+					}
+				}
+			} catch ( \Throwable $e ) {
+				return false;
+			}
+
+			return false;
+		}
+
+		/**
 		 * Update cart item
 		 *
 		 * @return void
 		 */
 		public function update_cart_item() {
 			$cart_key   = isset( $_POST['cart_key'] ) ? sanitize_text_field( wp_unslash( $_POST['cart_key'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Public WC AJAX endpoint, accessible to anonymous users
-			$fkpay_data = isset( $_POST['sublium_data'] ) ? wc_clean( wp_unslash( $_POST['sublium_data'] ) ) : []; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Public WC AJAX endpoint
+			$fkpay_data = isset( $_POST['sublium_data'] ) && is_array( $_POST['sublium_data'] ) ? wc_clean( wp_unslash( $_POST['sublium_data'] ) ) : []; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Public WC AJAX endpoint
 			if ( empty( $cart_key ) ) {
 				$this->error_response();
 			}
@@ -273,11 +414,12 @@ if ( ! class_exists( '\FKCart\Includes\Ajax' ) ) {
 			/** Prevent internal redirection during the ajax call */
 			add_filter( 'wp_redirect', '__return_false', 100 );
 
-			$quantity = isset( $_POST['quantity'] ) ? sanitize_text_field( wp_unslash( $_POST['quantity'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Public WC AJAX endpoint
-			$quantity = empty( $quantity ) ? 0 : floatval( $quantity );
+			$quantity = isset( $_POST['quantity'] ) ? floatval( sanitize_text_field( wp_unslash( $_POST['quantity'] ) ) ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Public WC AJAX endpoint
+			/** Round like WooCommerce's own cart form, so 0.5 becomes 0 unless the store allows decimal quantities */
+			$quantity = apply_filters( 'woocommerce_stock_amount_cart_item', wc_stock_amount( $quantity ), $cart_key ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WooCommerce core filter, applied as its cart form does
 
 			/** If 0 qty set */
-			if ( 0 === $quantity || $quantity < 0 ) {
+			if ( $quantity <= 0 ) {
 
 				WC()->cart->remove_cart_item( $cart_key );
 
@@ -305,16 +447,39 @@ if ( ! class_exists( '\FKCart\Includes\Ajax' ) ) {
 				$this->error_response( $message );
 			}
 
-			if ( ! empty( $fkpay_data ) && $cart_key === $fkpay_data['cart_key'] ) {
-				$_cart_item = WC()->cart->get_cart_item( $cart_key );
+			$passed_validation = apply_filters( 'woocommerce_update_cart_validation', true, $cart_key, $cart_item, $quantity ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WooCommerce core filter, applied as its cart form does
+			/** A validator that refused has added its own notice, so only one reason is shown */
+			if ( $passed_validation ) {
+				$max_quantity = $product->get_max_purchase_quantity();
+				if ( $product->is_sold_individually() && $quantity > 1 ) {
+					/* translators: %s: product name */
+					wc_add_notice( sprintf( __( 'You can only have 1 "%s" in your cart.', 'cart-for-woocommerce' ), $product->get_name() ), 'error' );
+					$passed_validation = false;
+				} elseif ( $max_quantity > 0 && $quantity > $max_quantity ) {
+					/* translators: %1$s: maximum quantity, %2$s: product name */
+					wc_add_notice( sprintf( __( 'You can only have %1$s of "%2$s" in your cart.', 'cart-for-woocommerce' ), wc_format_stock_quantity_for_display( $max_quantity, $product ), $product->get_name() ), 'error' );
+					$passed_validation = false;
+				}
+			}
+			if ( ! $passed_validation ) {
+				/* translators: %s: product name */
+				$this->error_response( $this->take_error_notices( sprintf( __( 'The quantity of "%s" cannot be changed.', 'cart-for-woocommerce' ), $product->get_name() ) ) );
+			}
 
-				if ( isset( $fkpay_data['plan_id'] ) && $fkpay_data['plan_id'] > 0 ) {
-					$_cart_item['sublium_wcs_plan'] = $fkpay_data['plan_id'];
-					$_cart_item['data']->update_meta_data( 'sublium_wcs_plan', $fkpay_data['plan_id'] );
+			if ( isset( $fkpay_data['cart_key'] ) && $cart_key === $fkpay_data['cart_key'] ) {
+				$_cart_item = WC()->cart->get_cart_item( $cart_key );
+				$plan_id    = isset( $fkpay_data['plan_id'] ) ? absint( $fkpay_data['plan_id'] ) : 0;
+
+				if ( $plan_id > 0 ) {
+					if ( ! $this->is_sublium_plan_offered( $plan_id, $_cart_item['data'] ) ) {
+						$this->error_response( __( 'This plan is not available for this product.', 'cart-for-woocommerce' ) );
+					}
+					$_cart_item['sublium_wcs_plan'] = $plan_id;
+					$_cart_item['data']->update_meta_data( 'sublium_wcs_plan', $plan_id );
 				} else {
-					if(isset($_cart_item['sublium_wcs_plan'])) {
+					if ( isset( $_cart_item['sublium_wcs_plan'] ) ) {
 						unset( $_cart_item['sublium_wcs_plan'] );
-						$_cart_item['data']->delete_meta_data( 'sublium_wcs_plan');
+						$_cart_item['data']->delete_meta_data( 'sublium_wcs_plan' );
 					}
 				}
 
@@ -604,6 +769,31 @@ if ( ! class_exists( '\FKCart\Includes\Ajax' ) ) {
 				'msg'  => empty( $msg ) ? __( 'Required data missing', 'cart-for-woocommerce' ) : $msg,
 				'code' => 400
 			) );
+		}
+
+		/**
+		 * Collect and clear the queued error notices into one message
+		 *
+		 * Returns the error notices a validator (or this handler) just queued as a single string,
+		 * removing them from the session so they are not shown again, and falls back when none exist.
+		 *
+		 * @param string $fallback Message to use when no error notice is queued.
+		 *
+		 * @return string
+		 */
+		protected function take_error_notices( $fallback = '' ) {
+			$messages = array();
+			foreach ( wc_get_notices( 'error' ) as $notice ) {
+				$messages[] = wp_strip_all_tags( is_array( $notice ) && isset( $notice['notice'] ) ? $notice['notice'] : $notice );
+			}
+
+			$notices = wc_get_notices();
+			unset( $notices['error'] );
+			WC()->session->set( 'wc_notices', $notices );
+
+			$messages = array_filter( $messages );
+
+			return ! empty( $messages ) ? implode( ' ', $messages ) : $fallback;
 		}
 
 		/**

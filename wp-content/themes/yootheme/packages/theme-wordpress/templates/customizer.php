@@ -22,6 +22,14 @@ $hook_suffix = 'yootheme-customizer';
 
 set_current_screen($hook_suffix);
 
+// This screen is served via admin-ajax.php, which doesn't set the admin menu globals,
+// but plugins may expect them in admin hooks.
+foreach (['menu', 'submenu'] as $global) {
+    if (!is_array($GLOBALS[$global] ?? null)) {
+        $GLOBALS[$global] = [];
+    }
+}
+
 if (is_network_admin()) {
     /* translators: Network admin screen title. %s: Network title. */
     $admin_title = sprintf(__('Network Admin: %s'), get_network()->site_name);

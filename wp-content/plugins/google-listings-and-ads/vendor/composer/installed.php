@@ -1,9 +1,9 @@
 <?php return array(
     'root' => array(
         'name' => 'woocommerce/google-listings-and-ads',
-        'pretty_version' => 'dev-release/3.11.0',
-        'version' => 'dev-release/3.11.0',
-        'reference' => '780321865ee1de0cbe5e8d284fa0ceb415f61036',
+        'pretty_version' => 'dev-release/3.11.1',
+        'version' => 'dev-release/3.11.1',
+        'reference' => 'fc0b52513493d1e9f049b2635debb5b25a804ef4',
         'type' => 'wordpress-plugin',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -374,9 +374,9 @@
             'dev_requirement' => false,
         ),
         'woocommerce/google-listings-and-ads' => array(
-            'pretty_version' => 'dev-release/3.11.0',
-            'version' => 'dev-release/3.11.0',
-            'reference' => '780321865ee1de0cbe5e8d284fa0ceb415f61036',
+            'pretty_version' => 'dev-release/3.11.1',
+            'version' => 'dev-release/3.11.1',
+            'reference' => 'fc0b52513493d1e9f049b2635debb5b25a804ef4',
             'type' => 'wordpress-plugin',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),

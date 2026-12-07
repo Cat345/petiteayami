@@ -27,6 +27,8 @@ $attrs_navbar_container['class'][] = 'uk-navbar-container';
 // Navbar
 $attrs_navbar = [
 
+    'aria-label' => __('Main navigation', 'yootheme'),
+
     'class' => [
         'uk-navbar',
         'uk-navbar-justify' => $layout == 'horizontal-justify',
@@ -308,7 +310,7 @@ if (str_starts_with($config("$dialog.layout"), 'dropbar')) {
 
     <?php if (str_starts_with($config("$dialog.layout"), 'offcanvas')) : ?>
     <div id="tm-dialog-mobile" uk-offcanvas="container: true; overlay: true"<?= $this->attrs($config("$dialog.offcanvas") ?: []) ?>>
-        <div class="uk-offcanvas-bar uk-flex uk-flex-column" aria-label="<?= __('Menu', 'yootheme') ?>">
+        <div class="uk-offcanvas-bar uk-flex uk-flex-column" role="dialog" aria-label="<?= __('Menu', 'yootheme') ?>">
 
             <?php if ($config("$dialog.close")) : ?>
             <button class="uk-offcanvas-close uk-close-large" type="button" uk-close uk-toggle="cls: uk-close-large; mode: media; media: @s"></button>
@@ -332,7 +334,7 @@ if (str_starts_with($config("$dialog.layout"), 'dropbar')) {
 
     <?php if (str_starts_with($config("$dialog.layout"), 'modal')) : ?>
     <div id="tm-dialog-mobile" class="uk-modal uk-modal-full" uk-modal>
-        <div class="uk-modal-dialog uk-flex" aria-label="<?= __('Menu', 'yootheme') ?>">
+        <div class="uk-modal-dialog uk-flex" role="dialog" aria-label="<?= __('Menu', 'yootheme') ?>">
 
             <?php if ($config("$dialog.close")) : ?>
             <button class="uk-modal-close-full uk-close-large" type="button" uk-close uk-toggle="cls: uk-modal-close-full uk-close-large uk-modal-close-default; mode: media; media: @s"></button>

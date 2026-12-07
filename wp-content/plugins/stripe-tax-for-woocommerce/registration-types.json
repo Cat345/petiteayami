@@ -1,0 +1,3158 @@
+{
+    "schema_version": 1,
+    "country": "US",
+    "states": {
+        "Alabama": {
+            "Standard Sales And Use Tax": {
+                "jurisdictions": []
+            }
+        },
+        "Alaska": {
+            "Sales tax (home rule)": {
+                "jurisdictions": {
+                    "00065": {
+                        "name": "Adak",
+                        "level": "city"
+                    },
+                    "100": {
+                        "name": "Haines",
+                        "level": "county"
+                    },
+                    "122": {
+                        "name": "Kenai Peninsula",
+                        "level": "county"
+                    },
+                    "130": {
+                        "name": "Ketchikan Gateway",
+                        "level": "county"
+                    },
+                    "195": {
+                        "name": "Petersburg",
+                        "level": "county"
+                    },
+                    "282": {
+                        "name": "Yakutat",
+                        "level": "county"
+                    },
+                    "01200": {
+                        "name": "Alakanuk",
+                        "level": "city"
+                    },
+                    "01420": {
+                        "name": "Aleknagik",
+                        "level": "city"
+                    },
+                    "01970": {
+                        "name": "Ambler",
+                        "level": "city"
+                    },
+                    "03440": {
+                        "name": "Angoon",
+                        "level": "city"
+                    },
+                    "03550": {
+                        "name": "Aniak",
+                        "level": "city"
+                    },
+                    "06520": {
+                        "name": "Bethel",
+                        "level": "city"
+                    },
+                    "08740": {
+                        "name": "Brevig Mission",
+                        "level": "city"
+                    },
+                    "09600": {
+                        "name": "Buckland",
+                        "level": "city"
+                    },
+                    "12680": {
+                        "name": "Chefornak",
+                        "level": "city"
+                    },
+                    "13230": {
+                        "name": "Chevak",
+                        "level": "city"
+                    },
+                    "13550": {
+                        "name": "Chignik",
+                        "level": "city"
+                    },
+                    "15430": {
+                        "name": "Clark's Point",
+                        "level": "city"
+                    },
+                    "17410": {
+                        "name": "Cordova",
+                        "level": "city"
+                    },
+                    "17740": {
+                        "name": "Craig",
+                        "level": "city"
+                    },
+                    "18510": {
+                        "name": "Deering",
+                        "level": "city"
+                    },
+                    "18950": {
+                        "name": "Dillingham",
+                        "level": "city"
+                    },
+                    "19060": {
+                        "name": "Diomede",
+                        "level": "city"
+                    },
+                    "21040": {
+                        "name": "Eek",
+                        "level": "city"
+                    },
+                    "22250": {
+                        "name": "Elim",
+                        "level": "city"
+                    },
+                    "22910": {
+                        "name": "Emmonak",
+                        "level": "city"
+                    },
+                    "24660": {
+                        "name": "False Pass",
+                        "level": "city"
+                    },
+                    "26760": {
+                        "name": "Fort Yukon",
+                        "level": "city"
+                    },
+                    "27530": {
+                        "name": "Galena",
+                        "level": "city"
+                    },
+                    "27640": {
+                        "name": "Gambell",
+                        "level": "city"
+                    },
+                    "30940": {
+                        "name": "Gustavus",
+                        "level": "city"
+                    },
+                    "31050": {
+                        "name": "Haines",
+                        "level": "city"
+                    },
+                    "33140": {
+                        "name": "Homer",
+                        "level": "city"
+                    },
+                    "33360": {
+                        "name": "Hoonah",
+                        "level": "city"
+                    },
+                    "33470": {
+                        "name": "Hooper Bay",
+                        "level": "city"
+                    },
+                    "33800": {
+                        "name": "Houston",
+                        "level": "city"
+                    },
+                    "34460": {
+                        "name": "Hydaburg",
+                        "level": "city"
+                    },
+                    "36400": {
+                        "name": "Juneau",
+                        "level": "city"
+                    },
+                    "36770": {
+                        "name": "Kake",
+                        "level": "city"
+                    },
+                    "38420": {
+                        "name": "Kenai",
+                        "level": "city"
+                    },
+                    "38970": {
+                        "name": "Ketchikan",
+                        "level": "city"
+                    },
+                    "39300": {
+                        "name": "Kiana",
+                        "level": "city"
+                    },
+                    "39410": {
+                        "name": "King Cove",
+                        "level": "city"
+                    },
+                    "39960": {
+                        "name": "Kivalina",
+                        "level": "city"
+                    },
+                    "40400": {
+                        "name": "Klawock",
+                        "level": "city"
+                    },
+                    "40950": {
+                        "name": "Kodiak",
+                        "level": "city"
+                    },
+                    "41720": {
+                        "name": "Kotlik",
+                        "level": "city"
+                    },
+                    "41830": {
+                        "name": "Kotzebue",
+                        "level": "city"
+                    },
+                    "41940": {
+                        "name": "Koyuk",
+                        "level": "city"
+                    },
+                    "42380": {
+                        "name": "Kwethluk",
+                        "level": "city"
+                    },
+                    "43040": {
+                        "name": "Larsen Bay",
+                        "level": "city"
+                    },
+                    "46890": {
+                        "name": "Manokotak",
+                        "level": "city"
+                    },
+                    "47000": {
+                        "name": "Marshall",
+                        "level": "city"
+                    },
+                    "47990": {
+                        "name": "Mekoryuk",
+                        "level": "city"
+                    },
+                    "51180": {
+                        "name": "Mountain Village",
+                        "level": "city"
+                    },
+                    "52390": {
+                        "name": "Napakiak",
+                        "level": "city"
+                    },
+                    "52720": {
+                        "name": "Napaskiak",
+                        "level": "city"
+                    },
+                    "53050": {
+                        "name": "Nenana",
+                        "level": "city"
+                    },
+                    "53820": {
+                        "name": "Newtok",
+                        "level": "city"
+                    },
+                    "53930": {
+                        "name": "Nightmute",
+                        "level": "city"
+                    },
+                    "54920": {
+                        "name": "Nome",
+                        "level": "city"
+                    },
+                    "55030": {
+                        "name": "Nondalton",
+                        "level": "city"
+                    },
+                    "55140": {
+                        "name": "Noorvik",
+                        "level": "city"
+                    },
+                    "55910": {
+                        "name": "North Pole",
+                        "level": "city"
+                    },
+                    "56600": {
+                        "name": "Nunam Iqua",
+                        "level": "city"
+                    },
+                    "56680": {
+                        "name": "Nunapitchuk",
+                        "level": "city"
+                    },
+                    "57340": {
+                        "name": "Old Harbor",
+                        "level": "city"
+                    },
+                    "58550": {
+                        "name": "Ouzinkie",
+                        "level": "city"
+                    },
+                    "58660": {
+                        "name": "Palmer",
+                        "level": "city"
+                    },
+                    "59650": {
+                        "name": "Pelican",
+                        "level": "city"
+                    },
+                    "60750": {
+                        "name": "Pilot Station",
+                        "level": "city"
+                    },
+                    "61630": {
+                        "name": "Point Hope",
+                        "level": "city"
+                    },
+                    "62510": {
+                        "name": "Port Alexander",
+                        "level": "city"
+                    },
+                    "64600": {
+                        "name": "Quinhagak",
+                        "level": "city"
+                    },
+                    "66140": {
+                        "name": "St. Mary's",
+                        "level": "city"
+                    },
+                    "66360": {
+                        "name": "St. Michael",
+                        "level": "city"
+                    },
+                    "66470": {
+                        "name": "St. Paul",
+                        "level": "city"
+                    },
+                    "67020": {
+                        "name": "Sand Point",
+                        "level": "city"
+                    },
+                    "67460": {
+                        "name": "Savoonga",
+                        "level": "city"
+                    },
+                    "67570": {
+                        "name": "Saxman",
+                        "level": "city"
+                    },
+                    "67680": {
+                        "name": "Scammon Bay",
+                        "level": "city"
+                    },
+                    "68230": {
+                        "name": "Selawik",
+                        "level": "city"
+                    },
+                    "68340": {
+                        "name": "Seldovia",
+                        "level": "city"
+                    },
+                    "68560": {
+                        "name": "Seward",
+                        "level": "city"
+                    },
+                    "68890": {
+                        "name": "Shaktoolik",
+                        "level": "city"
+                    },
+                    "69770": {
+                        "name": "Shishmaref",
+                        "level": "city"
+                    },
+                    "70100": {
+                        "name": "Shungnak",
+                        "level": "city"
+                    },
+                    "70540": {
+                        "name": "Sitka",
+                        "level": "city"
+                    },
+                    "70760": {
+                        "name": "Skagway",
+                        "level": "city"
+                    },
+                    "71640": {
+                        "name": "Soldotna",
+                        "level": "city"
+                    },
+                    "72960": {
+                        "name": "Stebbins",
+                        "level": "city"
+                    },
+                    "75160": {
+                        "name": "Tanana",
+                        "level": "city"
+                    },
+                    "75930": {
+                        "name": "Teller",
+                        "level": "city"
+                    },
+                    "76260": {
+                        "name": "Tenakee Springs",
+                        "level": "city"
+                    },
+                    "77140": {
+                        "name": "Thorne Bay",
+                        "level": "city"
+                    },
+                    "77690": {
+                        "name": "Togiak",
+                        "level": "city"
+                    },
+                    "78240": {
+                        "name": "Toksook Bay",
+                        "level": "city"
+                    },
+                    "80660": {
+                        "name": "Unalakleet",
+                        "level": "city"
+                    },
+                    "80770": {
+                        "name": "Unalaska",
+                        "level": "city"
+                    },
+                    "81920": {
+                        "name": "Utqiagvik",
+                        "level": "city"
+                    },
+                    "82860": {
+                        "name": "Wales",
+                        "level": "city"
+                    },
+                    "83080": {
+                        "name": "Wasilla",
+                        "level": "city"
+                    },
+                    "84070": {
+                        "name": "White Mountain",
+                        "level": "city"
+                    },
+                    "84510": {
+                        "name": "Whittier",
+                        "level": "city"
+                    },
+                    "86380": {
+                        "name": "Wrangell",
+                        "level": "city"
+                    },
+                    "86490": {
+                        "name": "Yakutat",
+                        "level": "city"
+                    },
+                    "US_AK_D000001": {
+                        "name": "Talkeetna Sewer & Water Service Area",
+                        "level": "district"
+                    }
+                }
+            },
+            "Standard Sales And Use Tax": {
+                "jurisdictions": []
+            }
+        },
+        "Arizona": {
+            "Standard Sales And Use Tax": {
+                "jurisdictions": []
+            }
+        },
+        "Arkansas": {
+            "Standard Sales And Use Tax": {
+                "jurisdictions": []
+            },
+            "Tourism Tax": {
+                "jurisdictions": []
+            }
+        },
+        "California": {
+            "Admissions Tax": {
+                "jurisdictions": {
+                    "03274": {
+                        "name": "Avalon",
+                        "level": "city"
+                    },
+                    "18506": {
+                        "name": "Del Mar",
+                        "level": "city"
+                    },
+                    "18688": {
+                        "name": "Del Rey Oaks",
+                        "level": "city"
+                    },
+                    "36434": {
+                        "name": "Indian Wells",
+                        "level": "city"
+                    },
+                    "36826": {
+                        "name": "Irwindale",
+                        "level": "city"
+                    },
+                    "54848": {
+                        "name": "Pacific Grove",
+                        "level": "city"
+                    },
+                    "59451": {
+                        "name": "Rancho Cucamonga",
+                        "level": "city"
+                    },
+                    "69112": {
+                        "name": "Santa Cruz",
+                        "level": "city"
+                    }
+                }
+            },
+            "Parking Tax": {
+                "jurisdictions": {
+                    "06000": {
+                        "name": "Berkeley",
+                        "level": "city"
+                    },
+                    "08954": {
+                        "name": "Burbank",
+                        "level": "city"
+                    },
+                    "36546": {
+                        "name": "Inglewood",
+                        "level": "city"
+                    },
+                    "44000": {
+                        "name": "Los Angeles",
+                        "level": "city"
+                    },
+                    "45246": {
+                        "name": "Malibu",
+                        "level": "city"
+                    },
+                    "53000": {
+                        "name": "Oakland",
+                        "level": "city"
+                    },
+                    "67000": {
+                        "name": "San Francisco",
+                        "level": "city"
+                    },
+                    "70000": {
+                        "name": "Santa Monica",
+                        "level": "city"
+                    }
+                }
+            },
+            "Standard Sales And Use Tax": {
+                "jurisdictions": []
+            },
+            "Utility Users Tax": {
+                "jurisdictions": {
+                    "30000": {
+                        "name": "Glendale",
+                        "level": "city"
+                    },
+                    "56000": {
+                        "name": "Pasadena",
+                        "level": "city"
+                    },
+                    "57526": {
+                        "name": "Placentia",
+                        "level": "city"
+                    },
+                    "68084": {
+                        "name": "San Leandro",
+                        "level": "city"
+                    },
+                    "69070": {
+                        "name": "Santa Barbara",
+                        "level": "city"
+                    },
+                    "69112": {
+                        "name": "Santa Cruz",
+                        "level": "city"
+                    },
+                    "81204": {
+                        "name": "Union City",
+                        "level": "city"
+                    }
+                }
+            }
+        },
+        "Colorado": {
+            "Admissions Tax": {
+                "jurisdictions": {
+                    "03455": {
+                        "name": "Arvada",
+                        "level": "city"
+                    },
+                    "07850": {
+                        "name": "Boulder",
+                        "level": "city"
+                    },
+                    "20000": {
+                        "name": "Denver",
+                        "level": "city"
+                    },
+                    "23135": {
+                        "name": "Edgewater",
+                        "level": "city"
+                    },
+                    "26270": {
+                        "name": "Federal Heights",
+                        "level": "city"
+                    },
+                    "30340": {
+                        "name": "Glendale",
+                        "level": "city"
+                    },
+                    "43550": {
+                        "name": "Larkspur",
+                        "level": "city"
+                    },
+                    "45955": {
+                        "name": "Lone Tree",
+                        "level": "city"
+                    },
+                    "48445": {
+                        "name": "Manitou Springs",
+                        "level": "city"
+                    },
+                    "52570": {
+                        "name": "Mount Crested Butte",
+                        "level": "city"
+                    },
+                    "54330": {
+                        "name": "Northglenn",
+                        "level": "city"
+                    },
+                    "83835": {
+                        "name": "Westminster",
+                        "level": "city"
+                    },
+                    "84440": {
+                        "name": "Wheat Ridge",
+                        "level": "city"
+                    }
+                }
+            },
+            "Sales tax (home rule)": {
+                "jurisdictions": {
+                    "03455": {
+                        "name": "Arvada",
+                        "level": "city"
+                    },
+                    "04000": {
+                        "name": "Aurora",
+                        "level": "city"
+                    },
+                    "04110": {
+                        "name": "Avon",
+                        "level": "city"
+                    },
+                    "07025": {
+                        "name": "Black Hawk",
+                        "level": "city"
+                    },
+                    "07850": {
+                        "name": "Boulder",
+                        "level": "city"
+                    },
+                    "08400": {
+                        "name": "Breckenridge",
+                        "level": "city"
+                    },
+                    "08675": {
+                        "name": "Brighton",
+                        "level": "city"
+                    },
+                    "09280": {
+                        "name": "Broomfield",
+                        "level": "city"
+                    },
+                    "12387": {
+                        "name": "Castle Pines",
+                        "level": "city"
+                    },
+                    "12415": {
+                        "name": "Castle Rock",
+                        "level": "city"
+                    },
+                    "12815": {
+                        "name": "Centennial",
+                        "level": "city"
+                    },
+                    "12910": {
+                        "name": "Central City",
+                        "level": "city"
+                    },
+                    "13845": {
+                        "name": "Cherry Hills Village",
+                        "level": "city"
+                    },
+                    "16000": {
+                        "name": "Colorado Springs",
+                        "level": "city"
+                    },
+                    "16495": {
+                        "name": "Commerce City",
+                        "level": "city"
+                    },
+                    "17375": {
+                        "name": "Cortez",
+                        "level": "city"
+                    },
+                    "17760": {
+                        "name": "Craig",
+                        "level": "city"
+                    },
+                    "18310": {
+                        "name": "Crested Butte",
+                        "level": "city"
+                    },
+                    "19080": {
+                        "name": "Dacono",
+                        "level": "city"
+                    },
+                    "19850": {
+                        "name": "Delta",
+                        "level": "city"
+                    },
+                    "20000": {
+                        "name": "Denver",
+                        "level": "city"
+                    },
+                    "22035": {
+                        "name": "Durango",
+                        "level": "city"
+                    },
+                    "24785": {
+                        "name": "Englewood",
+                        "level": "city"
+                    },
+                    "25280": {
+                        "name": "Evans",
+                        "level": "city"
+                    },
+                    "26270": {
+                        "name": "Federal Heights",
+                        "level": "city"
+                    },
+                    "27425": {
+                        "name": "Fort Collins",
+                        "level": "city"
+                    },
+                    "28690": {
+                        "name": "Frisco",
+                        "level": "city"
+                    },
+                    "30340": {
+                        "name": "Glendale",
+                        "level": "city"
+                    },
+                    "30780": {
+                        "name": "Glenwood Springs",
+                        "level": "city"
+                    },
+                    "30835": {
+                        "name": "Golden",
+                        "level": "city"
+                    },
+                    "31660": {
+                        "name": "Grand Junction",
+                        "level": "city"
+                    },
+                    "32155": {
+                        "name": "Greeley",
+                        "level": "city"
+                    },
+                    "33035": {
+                        "name": "Greenwood Village",
+                        "level": "city"
+                    },
+                    "33695": {
+                        "name": "Gypsum",
+                        "level": "city"
+                    },
+                    "41835": {
+                        "name": "Lafayette",
+                        "level": "city"
+                    },
+                    "43000": {
+                        "name": "Lakewood",
+                        "level": "city"
+                    },
+                    "43110": {
+                        "name": "Lamar",
+                        "level": "city"
+                    },
+                    "45255": {
+                        "name": "Littleton",
+                        "level": "city"
+                    },
+                    "45955": {
+                        "name": "Lone Tree",
+                        "level": "city"
+                    },
+                    "45970": {
+                        "name": "Longmont",
+                        "level": "city"
+                    },
+                    "46355": {
+                        "name": "Louisville",
+                        "level": "city"
+                    },
+                    "46465": {
+                        "name": "Loveland",
+                        "level": "city"
+                    },
+                    "51745": {
+                        "name": "Montrose",
+                        "level": "city"
+                    },
+                    "51800": {
+                        "name": "Monument",
+                        "level": "city"
+                    },
+                    "52550": {
+                        "name": "Mountain Village",
+                        "level": "city"
+                    },
+                    "52570": {
+                        "name": "Mount Crested Butte",
+                        "level": "city"
+                    },
+                    "54330": {
+                        "name": "Northglenn",
+                        "level": "city"
+                    },
+                    "57630": {
+                        "name": "Parker",
+                        "level": "city"
+                    },
+                    "62000": {
+                        "name": "Pueblo",
+                        "level": "city"
+                    },
+                    "64200": {
+                        "name": "Ridgway",
+                        "level": "city"
+                    },
+                    "64255": {
+                        "name": "Rifle",
+                        "level": "city"
+                    },
+                    "69645": {
+                        "name": "Sheridan",
+                        "level": "city"
+                    },
+                    "70525": {
+                        "name": "Silverthorne",
+                        "level": "city"
+                    },
+                    "71755": {
+                        "name": "Snowmass Village",
+                        "level": "city"
+                    },
+                    "73825": {
+                        "name": "Steamboat Springs",
+                        "level": "city"
+                    },
+                    "73935": {
+                        "name": "Sterling",
+                        "level": "city"
+                    },
+                    "76795": {
+                        "name": "Telluride",
+                        "level": "city"
+                    },
+                    "77290": {
+                        "name": "Thornton",
+                        "level": "city"
+                    },
+                    "77510": {
+                        "name": "Timnath",
+                        "level": "city"
+                    },
+                    "80040": {
+                        "name": "Vail",
+                        "level": "city"
+                    },
+                    "83835": {
+                        "name": "Westminster",
+                        "level": "city"
+                    },
+                    "84440": {
+                        "name": "Wheat Ridge",
+                        "level": "city"
+                    },
+                    "85485": {
+                        "name": "Windsor",
+                        "level": "city"
+                    },
+                    "85705": {
+                        "name": "Winter Park",
+                        "level": "city"
+                    },
+                    "86090": {
+                        "name": "Woodland Park",
+                        "level": "city"
+                    }
+                }
+            },
+            "Standard Sales And Use Tax": {
+                "jurisdictions": []
+            },
+            "State Retail Delivery Fee": {
+                "jurisdictions": []
+            }
+        },
+        "Connecticut": {
+            "Admissions Tax": {
+                "jurisdictions": []
+            },
+            "Standard Sales And Use Tax": {
+                "jurisdictions": []
+            }
+        },
+        "District of Columbia": {
+            "Gross Receipts Communications": {
+                "jurisdictions": []
+            },
+            "Standard Sales And Use Tax": {
+                "jurisdictions": []
+            }
+        },
+        "Florida": {
+            "Communications Tax": {
+                "jurisdictions": []
+            },
+            "Parking Tax": {
+                "jurisdictions": {
+                    "45000": {
+                        "name": "Miami",
+                        "level": "city"
+                    }
+                }
+            },
+            "Standard Sales And Use Tax": {
+                "jurisdictions": []
+            }
+        },
+        "Georgia": {
+            "Standard Sales And Use Tax": {
+                "jurisdictions": []
+            }
+        },
+        "Hawaii": {
+            "Standard Sales And Use Tax": {
+                "jurisdictions": []
+            }
+        },
+        "Idaho": {
+            "Standard Sales And Use Tax": {
+                "jurisdictions": []
+            }
+        },
+        "Illinois": {
+            "Admissions Tax": {
+                "jurisdictions": {
+                    "24582": {
+                        "name": "Evanston",
+                        "level": "city"
+                    },
+                    "68081": {
+                        "name": "Schiller Park",
+                        "level": "city"
+                    }
+                }
+            },
+            "Amusement Tax": {
+                "jurisdictions": {
+                    "031": {
+                        "name": "Cook",
+                        "level": "county"
+                    },
+                    "02154": {
+                        "name": "Arlington Heights",
+                        "level": "city"
+                    },
+                    "05248": {
+                        "name": "Bensenville",
+                        "level": "city"
+                    },
+                    "06613": {
+                        "name": "Bloomington",
+                        "level": "city"
+                    },
+                    "10906": {
+                        "name": "Campton Hills",
+                        "level": "city"
+                    },
+                    "14000": {
+                        "name": "Chicago",
+                        "level": "county"
+                    },
+                    "14351": {
+                        "name": "Cicero",
+                        "level": "city"
+                    },
+                    "18628": {
+                        "name": "Darien",
+                        "level": "city"
+                    },
+                    "21696": {
+                        "name": "East Dundee",
+                        "level": "city"
+                    },
+                    "24582": {
+                        "name": "Evanston",
+                        "level": "city"
+                    },
+                    "32018": {
+                        "name": "Gurnee",
+                        "level": "city"
+                    },
+                    "33331": {
+                        "name": "Harvard",
+                        "level": "city"
+                    },
+                    "35411": {
+                        "name": "Hoffman Estates",
+                        "level": "city"
+                    },
+                    "45421": {
+                        "name": "Lynwood",
+                        "level": "city"
+                    },
+                    "47111": {
+                        "name": "Marquette Heights",
+                        "level": "city"
+                    },
+                    "48892": {
+                        "name": "Midlothian",
+                        "level": "city"
+                    },
+                    "49867": {
+                        "name": "Moline",
+                        "level": "city"
+                    },
+                    "49945": {
+                        "name": "Monee",
+                        "level": "city"
+                    },
+                    "50647": {
+                        "name": "Morton Grove",
+                        "level": "city"
+                    },
+                    "52584": {
+                        "name": "New Lenox",
+                        "level": "city"
+                    },
+                    "53442": {
+                        "name": "North Aurora",
+                        "level": "city"
+                    },
+                    "59000": {
+                        "name": "Peoria",
+                        "level": "city"
+                    },
+                    "63706": {
+                        "name": "Richton Park",
+                        "level": "city"
+                    },
+                    "64343": {
+                        "name": "River Grove",
+                        "level": "city"
+                    },
+                    "64421": {
+                        "name": "Riverside",
+                        "level": "city"
+                    },
+                    "65806": {
+                        "name": "Roselle",
+                        "level": "city"
+                    },
+                    "65819": {
+                        "name": "Rosemont",
+                        "level": "city"
+                    },
+                    "68003": {
+                        "name": "Schaumburg",
+                        "level": "city"
+                    },
+                    "68081": {
+                        "name": "Schiller Park",
+                        "level": "city"
+                    },
+                    "70122": {
+                        "name": "Skokie",
+                        "level": "city"
+                    },
+                    "73638": {
+                        "name": "Summit",
+                        "level": "city"
+                    },
+                    "75484": {
+                        "name": "Tinley Park",
+                        "level": "city"
+                    },
+                    "78929": {
+                        "name": "Warrenville",
+                        "level": "city"
+                    },
+                    "80060": {
+                        "name": "West Chicago",
+                        "level": "city"
+                    },
+                    "81087": {
+                        "name": "Wheeling",
+                        "level": "city"
+                    }
+                }
+            },
+            "Attendance Tax": {
+                "jurisdictions": {
+                    "24582": {
+                        "name": "Evanston",
+                        "level": "city"
+                    }
+                }
+            },
+            "Lease Tax": {
+                "jurisdictions": {
+                    "14000": {
+                        "name": "Chicago",
+                        "level": "county"
+                    }
+                }
+            },
+            "Parking Tax": {
+                "jurisdictions": {
+                    "031": {
+                        "name": "Cook",
+                        "level": "county"
+                    },
+                    "14000": {
+                        "name": "Chicago",
+                        "level": "county"
+                    }
+                }
+            },
+            "Standard Sales And Use Tax": {
+                "jurisdictions": []
+            }
+        },
+        "Indiana": {
+            "Admissions Tax": {
+                "jurisdictions": {
+                    "097": {
+                        "name": "Marion",
+                        "level": "county"
+                    }
+                }
+            },
+            "Standard Sales And Use Tax": {
+                "jurisdictions": []
+            }
+        },
+        "Iowa": {
+            "Standard Sales And Use Tax": {
+                "jurisdictions": []
+            }
+        },
+        "Kansas": {
+            "Standard Sales And Use Tax": {
+                "jurisdictions": []
+            }
+        },
+        "Kentucky": {
+            "Communications Tax": {
+                "jurisdictions": []
+            },
+            "Gross Receipts Communications": {
+                "jurisdictions": []
+            },
+            "Standard Sales And Use Tax": {
+                "jurisdictions": []
+            }
+        },
+        "Louisiana": {
+            "Parking Tax": {
+                "jurisdictions": {
+                    "55000": {
+                        "name": "New Orleans",
+                        "level": "city"
+                    }
+                }
+            },
+            "Standard Sales And Use Tax": {
+                "jurisdictions": []
+            }
+        },
+        "Maine": {
+            "Service Communications": {
+                "jurisdictions": []
+            },
+            "Standard Sales And Use Tax": {
+                "jurisdictions": []
+            }
+        },
+        "Maryland": {
+            "Admissions Tax": {
+                "jurisdictions": {
+                    "001": {
+                        "name": "Allegany",
+                        "level": "county"
+                    },
+                    "003": {
+                        "name": "Anne Arundel",
+                        "level": "county"
+                    },
+                    "005": {
+                        "name": "Baltimore",
+                        "level": "county"
+                    },
+                    "009": {
+                        "name": "Calvert",
+                        "level": "county"
+                    },
+                    "013": {
+                        "name": "Carroll",
+                        "level": "county"
+                    },
+                    "015": {
+                        "name": "Cecil",
+                        "level": "county"
+                    },
+                    "017": {
+                        "name": "Charles",
+                        "level": "county"
+                    },
+                    "019": {
+                        "name": "Dorchester",
+                        "level": "county"
+                    },
+                    "023": {
+                        "name": "Garrett",
+                        "level": "county"
+                    },
+                    "025": {
+                        "name": "Harford",
+                        "level": "county"
+                    },
+                    "027": {
+                        "name": "Howard",
+                        "level": "county"
+                    },
+                    "029": {
+                        "name": "Kent",
+                        "level": "county"
+                    },
+                    "031": {
+                        "name": "Montgomery",
+                        "level": "county"
+                    },
+                    "033": {
+                        "name": "Prince Georges",
+                        "level": "county"
+                    },
+                    "035": {
+                        "name": "Queen Annes",
+                        "level": "county"
+                    },
+                    "037": {
+                        "name": "St. Marys",
+                        "level": "county"
+                    },
+                    "039": {
+                        "name": "Somerset",
+                        "level": "county"
+                    },
+                    "041": {
+                        "name": "Talbot",
+                        "level": "county"
+                    },
+                    "043": {
+                        "name": "Washington",
+                        "level": "county"
+                    },
+                    "045": {
+                        "name": "Wicomico",
+                        "level": "county"
+                    },
+                    "047": {
+                        "name": "Worcester",
+                        "level": "county"
+                    },
+                    "00125": {
+                        "name": "Aberdeen",
+                        "level": "city"
+                    },
+                    "00225": {
+                        "name": "Accident",
+                        "level": "city"
+                    },
+                    "01600": {
+                        "name": "Annapolis",
+                        "level": "city"
+                    },
+                    "04000": {
+                        "name": "Baltimore",
+                        "level": "city"
+                    },
+                    "04250": {
+                        "name": "Barclay",
+                        "level": "city"
+                    },
+                    "04475": {
+                        "name": "Barnesville",
+                        "level": "city"
+                    },
+                    "04625": {
+                        "name": "Barton",
+                        "level": "city"
+                    },
+                    "05550": {
+                        "name": "Bel Air",
+                        "level": "city"
+                    },
+                    "06800": {
+                        "name": "Berlin",
+                        "level": "city"
+                    },
+                    "06925": {
+                        "name": "Berwyn Heights",
+                        "level": "city"
+                    },
+                    "07200": {
+                        "name": "Betterton",
+                        "level": "city"
+                    },
+                    "07850": {
+                        "name": "Bladensburg",
+                        "level": "city"
+                    },
+                    "08625": {
+                        "name": "Boonsboro",
+                        "level": "city"
+                    },
+                    "08775": {
+                        "name": "Bowie",
+                        "level": "city"
+                    },
+                    "09500": {
+                        "name": "Brentwood",
+                        "level": "city"
+                    },
+                    "10225": {
+                        "name": "Brookview",
+                        "level": "city"
+                    },
+                    "10575": {
+                        "name": "Brookeville",
+                        "level": "city"
+                    },
+                    "10900": {
+                        "name": "Brunswick",
+                        "level": "city"
+                    },
+                    "12400": {
+                        "name": "Cambridge",
+                        "level": "city"
+                    },
+                    "13000": {
+                        "name": "Capitol Heights",
+                        "level": "city"
+                    },
+                    "14325": {
+                        "name": "Cecilton",
+                        "level": "city"
+                    },
+                    "14950": {
+                        "name": "Centreville",
+                        "level": "city"
+                    },
+                    "15400": {
+                        "name": "Charlestown",
+                        "level": "city"
+                    },
+                    "15925": {
+                        "name": "Chesapeake Beach",
+                        "level": "city"
+                    },
+                    "15950": {
+                        "name": "Chesapeake City",
+                        "level": "city"
+                    },
+                    "16225": {
+                        "name": "Chestertown",
+                        "level": "city"
+                    },
+                    "16550": {
+                        "name": "Cheverly",
+                        "level": "city"
+                    },
+                    "16620": {
+                        "name": "Chevy Chase",
+                        "level": "city"
+                    },
+                    "16775": {
+                        "name": "Chevy Chase View",
+                        "level": "city"
+                    },
+                    "16787": {
+                        "name": "Chevy Chase Village",
+                        "level": "city"
+                    },
+                    "17050": {
+                        "name": "Church Creek",
+                        "level": "city"
+                    },
+                    "17100": {
+                        "name": "Church Hill",
+                        "level": "city"
+                    },
+                    "17600": {
+                        "name": "Clear Spring",
+                        "level": "city"
+                    },
+                    "18750": {
+                        "name": "College Park",
+                        "level": "city"
+                    },
+                    "18850": {
+                        "name": "Colmar Manor",
+                        "level": "city"
+                    },
+                    "20050": {
+                        "name": "Cottage City",
+                        "level": "city"
+                    },
+                    "20775": {
+                        "name": "Crisfield",
+                        "level": "city"
+                    },
+                    "21325": {
+                        "name": "Cumberland",
+                        "level": "city"
+                    },
+                    "22275": {
+                        "name": "Deer Park",
+                        "level": "city"
+                    },
+                    "22600": {
+                        "name": "Delmar",
+                        "level": "city"
+                    },
+                    "22725": {
+                        "name": "Denton",
+                        "level": "city"
+                    },
+                    "23025": {
+                        "name": "District Heights",
+                        "level": "city"
+                    },
+                    "24200": {
+                        "name": "Eagle Harbor",
+                        "level": "city"
+                    },
+                    "24450": {
+                        "name": "East New Market",
+                        "level": "city"
+                    },
+                    "24475": {
+                        "name": "Easton",
+                        "level": "city"
+                    },
+                    "25425": {
+                        "name": "Edmonston",
+                        "level": "city"
+                    },
+                    "25600": {
+                        "name": "Eldorado",
+                        "level": "city"
+                    },
+                    "25800": {
+                        "name": "Elkton",
+                        "level": "city"
+                    },
+                    "26200": {
+                        "name": "Emmitsburg",
+                        "level": "city"
+                    },
+                    "27400": {
+                        "name": "Fairmount Heights",
+                        "level": "city"
+                    },
+                    "27900": {
+                        "name": "Federalsburg",
+                        "level": "city"
+                    },
+                    "28725": {
+                        "name": "Forest Heights",
+                        "level": "city"
+                    },
+                    "30325": {
+                        "name": "Frederick",
+                        "level": "city"
+                    },
+                    "30800": {
+                        "name": "Friendship Heights Village",
+                        "level": "city"
+                    },
+                    "30850": {
+                        "name": "Friendsville",
+                        "level": "city"
+                    },
+                    "30900": {
+                        "name": "Frostburg",
+                        "level": "city"
+                    },
+                    "30950": {
+                        "name": "Fruitland",
+                        "level": "city"
+                    },
+                    "31100": {
+                        "name": "Funkstown",
+                        "level": "city"
+                    },
+                    "31175": {
+                        "name": "Gaithersburg",
+                        "level": "city"
+                    },
+                    "31225": {
+                        "name": "Galena",
+                        "level": "city"
+                    },
+                    "31250": {
+                        "name": "Galestown",
+                        "level": "city"
+                    },
+                    "31525": {
+                        "name": "Garrett Park",
+                        "level": "city"
+                    },
+                    "32500": {
+                        "name": "Glenarden",
+                        "level": "city"
+                    },
+                    "32900": {
+                        "name": "Glen Echo",
+                        "level": "city"
+                    },
+                    "34525": {
+                        "name": "Grantsville",
+                        "level": "city"
+                    },
+                    "34775": {
+                        "name": "Greenbelt",
+                        "level": "city"
+                    },
+                    "36075": {
+                        "name": "Hagerstown",
+                        "level": "city"
+                    },
+                    "36500": {
+                        "name": "Hampstead",
+                        "level": "city"
+                    },
+                    "36600": {
+                        "name": "Hancock",
+                        "level": "city"
+                    },
+                    "37600": {
+                        "name": "Havre De Grace",
+                        "level": "city"
+                    },
+                    "37875": {
+                        "name": "Hebron",
+                        "level": "city"
+                    },
+                    "41125": {
+                        "name": "Hurlock",
+                        "level": "city"
+                    },
+                    "41250": {
+                        "name": "Hyattsville",
+                        "level": "city"
+                    },
+                    "41500": {
+                        "name": "Indian Head",
+                        "level": "city"
+                    },
+                    "43100": {
+                        "name": "Keedysville",
+                        "level": "city"
+                    },
+                    "43500": {
+                        "name": "Kensington",
+                        "level": "city"
+                    },
+                    "44450": {
+                        "name": "Kitzmiller",
+                        "level": "city"
+                    },
+                    "45400": {
+                        "name": "Landover Hills",
+                        "level": "city"
+                    },
+                    "45750": {
+                        "name": "La Plata",
+                        "level": "city"
+                    },
+                    "45900": {
+                        "name": "Laurel",
+                        "level": "city"
+                    },
+                    "46250": {
+                        "name": "Laytonsville",
+                        "level": "city"
+                    },
+                    "46475": {
+                        "name": "Leonardtown",
+                        "level": "city"
+                    },
+                    "47525": {
+                        "name": "Loch Lynn Heights",
+                        "level": "city"
+                    },
+                    "47875": {
+                        "name": "Lonaconing",
+                        "level": "city"
+                    },
+                    "48775": {
+                        "name": "Luke",
+                        "level": "city"
+                    },
+                    "49950": {
+                        "name": "Manchester",
+                        "level": "city"
+                    },
+                    "50525": {
+                        "name": "Mardela Springs",
+                        "level": "city"
+                    },
+                    "50965": {
+                        "name": "Martin",
+                        "level": "city"
+                    },
+                    "52425": {
+                        "name": "Middletown",
+                        "level": "city"
+                    },
+                    "52475": {
+                        "name": "Midland",
+                        "level": "city"
+                    },
+                    "52825": {
+                        "name": "Millington",
+                        "level": "city"
+                    },
+                    "53625": {
+                        "name": "Morningside",
+                        "level": "city"
+                    },
+                    "53800": {
+                        "name": "Mountain Lake Park",
+                        "level": "city"
+                    },
+                    "53875": {
+                        "name": "Mount Airy",
+                        "level": "city"
+                    },
+                    "54275": {
+                        "name": "Mount Rainier",
+                        "level": "city"
+                    },
+                    "55400": {
+                        "name": "New Carrollton",
+                        "level": "city"
+                    },
+                    "55650": {
+                        "name": "New Market",
+                        "level": "city"
+                    },
+                    "55925": {
+                        "name": "New Windsor",
+                        "level": "city"
+                    },
+                    "56300": {
+                        "name": "North Beach",
+                        "level": "city"
+                    },
+                    "56375": {
+                        "name": "North Brentwood",
+                        "level": "city"
+                    },
+                    "56400": {
+                        "name": "North Chevy Chase",
+                        "level": "city"
+                    },
+                    "56450": {
+                        "name": "North East",
+                        "level": "city"
+                    },
+                    "57650": {
+                        "name": "Oakland",
+                        "level": "city"
+                    },
+                    "58225": {
+                        "name": "Ocean City",
+                        "level": "city"
+                    },
+                    "59450": {
+                        "name": "Oxford",
+                        "level": "city"
+                    },
+                    "61150": {
+                        "name": "Perryville",
+                        "level": "city"
+                    },
+                    "62025": {
+                        "name": "Pittsville",
+                        "level": "city"
+                    },
+                    "62475": {
+                        "name": "Pocomoke City",
+                        "level": "city"
+                    },
+                    "62850": {
+                        "name": "Poolesville",
+                        "level": "city"
+                    },
+                    "63075": {
+                        "name": "Port Deposit",
+                        "level": "city"
+                    },
+                    "64000": {
+                        "name": "Princess Anne",
+                        "level": "city"
+                    },
+                    "64500": {
+                        "name": "Queen Anne",
+                        "level": "city"
+                    },
+                    "64600": {
+                        "name": "Queenstown",
+                        "level": "city"
+                    },
+                    "66275": {
+                        "name": "Rising Sun",
+                        "level": "city"
+                    },
+                    "66635": {
+                        "name": "Riverdale Park",
+                        "level": "city"
+                    },
+                    "67400": {
+                        "name": "Rock Hall",
+                        "level": "city"
+                    },
+                    "67675": {
+                        "name": "Rockville",
+                        "level": "city"
+                    },
+                    "69825": {
+                        "name": "St Michaels",
+                        "level": "city"
+                    },
+                    "69925": {
+                        "name": "Salisbury",
+                        "level": "city"
+                    },
+                    "70850": {
+                        "name": "Seat Pleasant",
+                        "level": "city"
+                    },
+                    "70900": {
+                        "name": "Secretary",
+                        "level": "city"
+                    },
+                    "71600": {
+                        "name": "Sharpsburg",
+                        "level": "city"
+                    },
+                    "71650": {
+                        "name": "Sharptown",
+                        "level": "city"
+                    },
+                    "72900": {
+                        "name": "Smithsburg",
+                        "level": "city"
+                    },
+                    "73075": {
+                        "name": "Snow Hill",
+                        "level": "city"
+                    },
+                    "75650": {
+                        "name": "Sudlersville",
+                        "level": "city"
+                    },
+                    "76550": {
+                        "name": "Sykesville",
+                        "level": "city"
+                    },
+                    "76650": {
+                        "name": "Takoma Park",
+                        "level": "city"
+                    },
+                    "76725": {
+                        "name": "Taneytown",
+                        "level": "city"
+                    },
+                    "77200": {
+                        "name": "Templeville",
+                        "level": "city"
+                    },
+                    "77825": {
+                        "name": "Thurmont",
+                        "level": "city"
+                    },
+                    "78575": {
+                        "name": "Trappe",
+                        "level": "city"
+                    },
+                    "79350": {
+                        "name": "Union Bridge",
+                        "level": "city"
+                    },
+                    "79675": {
+                        "name": "University Park",
+                        "level": "city"
+                    },
+                    "79875": {
+                        "name": "Upper Marlboro",
+                        "level": "city"
+                    },
+                    "80600": {
+                        "name": "Vienna",
+                        "level": "city"
+                    },
+                    "81275": {
+                        "name": "Walkersville",
+                        "level": "city"
+                    },
+                    "81675": {
+                        "name": "Washington Grove",
+                        "level": "city"
+                    },
+                    "82750": {
+                        "name": "Westernport",
+                        "level": "city"
+                    },
+                    "83100": {
+                        "name": "Westminster",
+                        "level": "city"
+                    },
+                    "84950": {
+                        "name": "Williamsport",
+                        "level": "city"
+                    },
+                    "85100": {
+                        "name": "Williards",
+                        "level": "city"
+                    },
+                    "86750": {
+                        "name": "Woodsboro",
+                        "level": "city"
+                    },
+                    "D000001": {
+                        "name": "Maryland Stadium Authority",
+                        "level": "district"
+                    },
+                    "D000002": {
+                        "name": "Drummond",
+                        "level": "district"
+                    },
+                    "D000003": {
+                        "name": "Oakmont",
+                        "level": "district"
+                    }
+                }
+            },
+            "Parking Tax": {
+                "jurisdictions": {
+                    "04000": {
+                        "name": "Baltimore",
+                        "level": "city"
+                    }
+                }
+            },
+            "Standard Sales And Use Tax": {
+                "jurisdictions": []
+            }
+        },
+        "Massachusetts": {
+            "Standard Sales And Use Tax": {
+                "jurisdictions": []
+            }
+        },
+        "Michigan": {
+            "Parking Tax": {
+                "jurisdictions": {
+                    "US_MI_D000001": {
+                        "name": "Detroit Metropolitan Wayne County Airport District",
+                        "level": "district"
+                    }
+                }
+            },
+            "Standard Sales And Use Tax": {
+                "jurisdictions": []
+            }
+        },
+        "Minnesota": {
+            "Admissions Tax": {
+                "jurisdictions": {
+                    "06616": {
+                        "name": "Bloomington",
+                        "level": "city"
+                    },
+                    "US_MN_D000062": {
+                        "name": "Giants Ridge Recreation Area",
+                        "level": "district"
+                    }
+                }
+            },
+            "Entertainment Tax": {
+                "jurisdictions": {
+                    "39878": {
+                        "name": "Mankato",
+                        "level": "city"
+                    },
+                    "43000": {
+                        "name": "Minneapolis",
+                        "level": "city"
+                    }
+                }
+            },
+            "Standard Sales And Use Tax": {
+                "jurisdictions": []
+            },
+            "State Retail Delivery Fee": {
+                "jurisdictions": []
+            }
+        },
+        "Mississippi": {
+            "Standard Sales And Use Tax": {
+                "jurisdictions": []
+            }
+        },
+        "Missouri": {
+            "Parking Tax": {
+                "jurisdictions": {
+                    "65000": {
+                        "name": "St. Louis",
+                        "level": "city"
+                    }
+                }
+            },
+            "Standard Sales And Use Tax": {
+                "jurisdictions": []
+            }
+        },
+        "Montana": {
+            "Resort Tax": {
+                "jurisdictions": {
+                    "16600": {
+                        "name": "Columbia Falls",
+                        "level": "city"
+                    },
+                    "61525": {
+                        "name": "Red Lodge",
+                        "level": "city"
+                    },
+                    "77125": {
+                        "name": "Virginia City",
+                        "level": "city"
+                    },
+                    "79525": {
+                        "name": "West Yellowstone",
+                        "level": "city"
+                    },
+                    "79825": {
+                        "name": "Whitefish",
+                        "level": "city"
+                    },
+                    "81400": {
+                        "name": "Wolf Creek",
+                        "level": "city"
+                    },
+                    "US_MT_D000001": {
+                        "name": "Big Sky Resort Area District",
+                        "level": "district"
+                    },
+                    "US_MT_D000002": {
+                        "name": "Cooke City",
+                        "level": "district"
+                    },
+                    "US_MT_D000003": {
+                        "name": "Craig Resort Area District",
+                        "level": "district"
+                    },
+                    "US_MT_D000004": {
+                        "name": "Gardiner Resort Area District",
+                        "level": "district"
+                    },
+                    "US_MT_D000005": {
+                        "name": "Saint Regis Resort Area District",
+                        "level": "district"
+                    }
+                }
+            }
+        },
+        "Nebraska": {
+            "Standard Sales And Use Tax": {
+                "jurisdictions": []
+            }
+        },
+        "Nevada": {
+            "Entertainment Tax": {
+                "jurisdictions": []
+            },
+            "Standard Sales And Use Tax": {
+                "jurisdictions": []
+            }
+        },
+        "New Jersey": {
+            "Admissions Tax": {
+                "jurisdictions": {
+                    "US_NJ_D000001": {
+                        "name": "Millville Sports and Entertainment District",
+                        "level": "district"
+                    }
+                }
+            },
+            "Luxury Tax": {
+                "jurisdictions": {
+                    "02080": {
+                        "name": "Atlantic City",
+                        "level": "city"
+                    }
+                }
+            },
+            "Mass Transit Parking Tax": {
+                "jurisdictions": {
+                    "21000": {
+                        "name": "Elizabeth",
+                        "level": "city"
+                    },
+                    "36000": {
+                        "name": "Jersey City",
+                        "level": "city"
+                    },
+                    "51000": {
+                        "name": "Newark",
+                        "level": "city"
+                    }
+                }
+            },
+            "Parking Tax": {
+                "jurisdictions": {
+                    "03580": {
+                        "name": "Bayonne",
+                        "level": "city"
+                    },
+                    "10000": {
+                        "name": "Camden",
+                        "level": "city"
+                    },
+                    "21000": {
+                        "name": "Elizabeth",
+                        "level": "city"
+                    },
+                    "30210": {
+                        "name": "Harrison",
+                        "level": "city"
+                    },
+                    "32250": {
+                        "name": "Hoboken",
+                        "level": "city"
+                    },
+                    "36000": {
+                        "name": "Jersey City",
+                        "level": "city"
+                    },
+                    "51000": {
+                        "name": "Newark",
+                        "level": "city"
+                    },
+                    "US_NJ_D000002": {
+                        "name": "Newark Special Event District",
+                        "level": "district"
+                    }
+                }
+            },
+            "Standard Sales And Use Tax": {
+                "jurisdictions": []
+            },
+            "Tourism Tax": {
+                "jurisdictions": {
+                    "009": {
+                        "name": "Cape May",
+                        "level": "county"
+                    }
+                }
+            }
+        },
+        "New Mexico": {
+            "Standard Sales And Use Tax": {
+                "jurisdictions": []
+            }
+        },
+        "New York": {
+            "Parking Tax": {
+                "jurisdictions": {
+                    "51000": {
+                        "name": "New York City",
+                        "level": "city"
+                    }
+                }
+            },
+            "Standard Sales And Use Tax": {
+                "jurisdictions": []
+            }
+        },
+        "North Carolina": {
+            "Standard Sales And Use Tax": {
+                "jurisdictions": []
+            }
+        },
+        "North Dakota": {
+            "Standard Sales And Use Tax": {
+                "jurisdictions": []
+            }
+        },
+        "Ohio": {
+            "Admissions Tax": {
+                "jurisdictions": {
+                    "03086": {
+                        "name": "Aurora",
+                        "level": "city"
+                    },
+                    "04500": {
+                        "name": "Beachwood",
+                        "level": "city"
+                    },
+                    "04878": {
+                        "name": "Bedford",
+                        "level": "city"
+                    },
+                    "05690": {
+                        "name": "Berea",
+                        "level": "city"
+                    },
+                    "07790": {
+                        "name": "Boston Heights",
+                        "level": "city"
+                    },
+                    "09246": {
+                        "name": "Brooklyn",
+                        "level": "city"
+                    },
+                    "09288": {
+                        "name": "Brook Park",
+                        "level": "city"
+                    },
+                    "12000": {
+                        "name": "Canton",
+                        "level": "city"
+                    },
+                    "15000": {
+                        "name": "Cincinnati",
+                        "level": "city"
+                    },
+                    "16000": {
+                        "name": "Cleveland",
+                        "level": "city"
+                    },
+                    "16014": {
+                        "name": "Cleveland Heights",
+                        "level": "city"
+                    },
+                    "18000": {
+                        "name": "Columbus",
+                        "level": "city"
+                    },
+                    "19778": {
+                        "name": "Cuyahoga Falls",
+                        "level": "city"
+                    },
+                    "23618": {
+                        "name": "Eastlake",
+                        "level": "city"
+                    },
+                    "35252": {
+                        "name": "Highland Heights",
+                        "level": "city"
+                    },
+                    "45556": {
+                        "name": "Lyndhurst",
+                        "level": "city"
+                    },
+                    "45976": {
+                        "name": "Macedonia",
+                        "level": "city"
+                    },
+                    "48468": {
+                        "name": "Mayfield Village",
+                        "level": "city"
+                    },
+                    "48482": {
+                        "name": "Mayfield Heights",
+                        "level": "city"
+                    },
+                    "49056": {
+                        "name": "Mentor",
+                        "level": "city"
+                    },
+                    "49644": {
+                        "name": "Middleburg Heights",
+                        "level": "city"
+                    },
+                    "50176": {
+                        "name": "Milford",
+                        "level": "city"
+                    },
+                    "51310": {
+                        "name": "Monroe",
+                        "level": "city"
+                    },
+                    "52052": {
+                        "name": "Moreland Hills",
+                        "level": "city"
+                    },
+                    "56448": {
+                        "name": "Northfield",
+                        "level": "city"
+                    },
+                    "56882": {
+                        "name": "North Olmsted",
+                        "level": "city"
+                    },
+                    "57386": {
+                        "name": "Norwood",
+                        "level": "city"
+                    },
+                    "57862": {
+                        "name": "Obetz",
+                        "level": "city"
+                    },
+                    "58604": {
+                        "name": "Orange",
+                        "level": "city"
+                    },
+                    "61000": {
+                        "name": "Parma",
+                        "level": "city"
+                    },
+                    "61686": {
+                        "name": "Pepper Pike",
+                        "level": "city"
+                    },
+                    "66894": {
+                        "name": "Richmond Heights",
+                        "level": "city"
+                    },
+                    "68056": {
+                        "name": "Rocky River",
+                        "level": "city"
+                    },
+                    "70380": {
+                        "name": "Sandusky",
+                        "level": "city"
+                    },
+                    "71682": {
+                        "name": "Shaker Heights",
+                        "level": "city"
+                    },
+                    "72928": {
+                        "name": "Solon",
+                        "level": "city"
+                    },
+                    "74104": {
+                        "name": "Springdale",
+                        "level": "city"
+                    },
+                    "75126": {
+                        "name": "Struthers",
+                        "level": "city"
+                    },
+                    "79268": {
+                        "name": "Valley View",
+                        "level": "city"
+                    },
+                    "80738": {
+                        "name": "Walton Hills",
+                        "level": "city"
+                    },
+                    "83622": {
+                        "name": "Westlake",
+                        "level": "city"
+                    },
+                    "85036": {
+                        "name": "Wickliffe",
+                        "level": "city"
+                    },
+                    "85484": {
+                        "name": "Willoughby",
+                        "level": "city"
+                    },
+                    "85512": {
+                        "name": "Willoughby Hills",
+                        "level": "city"
+                    },
+                    "88000": {
+                        "name": "Youngstown",
+                        "level": "city"
+                    },
+                    "88084": {
+                        "name": "Zanesville",
+                        "level": "city"
+                    },
+                    "US_OH_D000011": {
+                        "name": "Downtown Canton Tourism Development District",
+                        "level": "district"
+                    },
+                    "US_OH_D000012": {
+                        "name": "HOF Village Tourism Development District",
+                        "level": "district"
+                    },
+                    "US_OH_D000013": {
+                        "name": "HOF Fitness Tourism Development District",
+                        "level": "district"
+                    },
+                    "US_OH_D000014": {
+                        "name": "Centennial Plaza Tourism Development District",
+                        "level": "district"
+                    }
+                }
+            },
+            "Parking Tax": {
+                "jurisdictions": {
+                    "16000": {
+                        "name": "Cleveland",
+                        "level": "city"
+                    },
+                    "70380": {
+                        "name": "Sandusky",
+                        "level": "city"
+                    }
+                }
+            },
+            "Standard Sales And Use Tax": {
+                "jurisdictions": []
+            }
+        },
+        "Oklahoma": {
+            "Standard Sales And Use Tax": {
+                "jurisdictions": []
+            }
+        },
+        "Pennsylvania": {
+            "Admissions Tax": {
+                "jurisdictions": {
+                    "21648": {
+                        "name": "Easton",
+                        "level": "city"
+                    },
+                    "87048": {
+                        "name": "York",
+                        "level": "city"
+                    }
+                }
+            },
+            "Amusement Tax": {
+                "jurisdictions": {
+                    "06088": {
+                        "name": "Bethlehem",
+                        "level": "city"
+                    },
+                    "24000": {
+                        "name": "Erie",
+                        "level": "city"
+                    },
+                    "32800": {
+                        "name": "Harrisburg",
+                        "level": "city"
+                    },
+                    "38288": {
+                        "name": "Johnstown",
+                        "level": "city"
+                    },
+                    "60000": {
+                        "name": "Philadelphia City",
+                        "level": "city"
+                    },
+                    "61000": {
+                        "name": "Pittsburgh",
+                        "level": "city"
+                    },
+                    "63624": {
+                        "name": "Reading",
+                        "level": "city"
+                    },
+                    "69000": {
+                        "name": "Scranton",
+                        "level": "city"
+                    },
+                    "D000010": {
+                        "name": "Newtown Township",
+                        "level": "district"
+                    },
+                    "US_PA_D000001": {
+                        "name": "Bensalem Township",
+                        "level": "district"
+                    },
+                    "US_PA_D000002": {
+                        "name": "Montgomery Township",
+                        "level": "district"
+                    },
+                    "US_PA_D000003": {
+                        "name": "Middletown Township",
+                        "level": "district"
+                    },
+                    "US_PA_D000004": {
+                        "name": "Upper Merion Township",
+                        "level": "district"
+                    },
+                    "US_PA_D000005": {
+                        "name": "Plymouth Township",
+                        "level": "district"
+                    },
+                    "US_PA_D000006": {
+                        "name": "Hatfield Township",
+                        "level": "district"
+                    },
+                    "US_PA_D000007": {
+                        "name": "Pocono Township",
+                        "level": "district"
+                    },
+                    "US_PA_D000008": {
+                        "name": "College Township",
+                        "level": "district"
+                    },
+                    "US_PA_D000009": {
+                        "name": "Union Township",
+                        "level": "district"
+                    }
+                }
+            },
+            "Parking Tax": {
+                "jurisdictions": {
+                    "32800": {
+                        "name": "Harrisburg",
+                        "level": "city"
+                    },
+                    "60000": {
+                        "name": "Philadelphia City",
+                        "level": "city"
+                    },
+                    "61000": {
+                        "name": "Pittsburgh",
+                        "level": "city"
+                    }
+                }
+            },
+            "Standard Sales And Use Tax": {
+                "jurisdictions": []
+            }
+        },
+        "PR": {
+            "Standard Sales And Use Tax": {
+                "jurisdictions": []
+            }
+        },
+        "Rhode Island": {
+            "Standard Sales And Use Tax": {
+                "jurisdictions": []
+            }
+        },
+        "South Carolina": {
+            "Admissions Tax": {
+                "jurisdictions": {
+                    "013": {
+                        "name": "Beaufort",
+                        "level": "county"
+                    }
+                }
+            },
+            "Hospitality Tax": {
+                "jurisdictions": {
+                    "051": {
+                        "name": "Horry",
+                        "level": "county"
+                    },
+                    "03430": {
+                        "name": "Aynor",
+                        "level": "city"
+                    },
+                    "16405": {
+                        "name": "Conway",
+                        "level": "city"
+                    },
+                    "49075": {
+                        "name": "Myrtle Beach",
+                        "level": "city"
+                    },
+                    "51280": {
+                        "name": "North Myrtle Beach",
+                        "level": "city"
+                    },
+                    "70585": {
+                        "name": "Surfside Beach",
+                        "level": "city"
+                    }
+                }
+            },
+            "Standard Sales And Use Tax": {
+                "jurisdictions": []
+            }
+        },
+        "South Dakota": {
+            "Gross Receipts Tax": {
+                "jurisdictions": {
+                    "00100": {
+                        "name": "Aberdeen",
+                        "level": "city"
+                    },
+                    "03380": {
+                        "name": "Baltic",
+                        "level": "city"
+                    },
+                    "04380": {
+                        "name": "Belle Fourche",
+                        "level": "city"
+                    },
+                    "04980": {
+                        "name": "Beresford",
+                        "level": "city"
+                    },
+                    "06620": {
+                        "name": "Box Elder",
+                        "level": "city"
+                    },
+                    "06840": {
+                        "name": "Brandon",
+                        "level": "city"
+                    },
+                    "07380": {
+                        "name": "Britton",
+                        "level": "city"
+                    },
+                    "07580": {
+                        "name": "Brookings",
+                        "level": "city"
+                    },
+                    "09300": {
+                        "name": "Canistota",
+                        "level": "city"
+                    },
+                    "09500": {
+                        "name": "Canton",
+                        "level": "city"
+                    },
+                    "11060": {
+                        "name": "Centerville",
+                        "level": "city"
+                    },
+                    "11220": {
+                        "name": "Chamberlain",
+                        "level": "city"
+                    },
+                    "11380": {
+                        "name": "Chancellor",
+                        "level": "city"
+                    },
+                    "12180": {
+                        "name": "Clark",
+                        "level": "city"
+                    },
+                    "12540": {
+                        "name": "Clear Lake",
+                        "level": "city"
+                    },
+                    "13300": {
+                        "name": "Colome",
+                        "level": "city"
+                    },
+                    "13380": {
+                        "name": "Colton",
+                        "level": "city"
+                    },
+                    "13980": {
+                        "name": "Corsica",
+                        "level": "city"
+                    },
+                    "14740": {
+                        "name": "Crooks",
+                        "level": "city"
+                    },
+                    "15140": {
+                        "name": "Custer",
+                        "level": "city"
+                    },
+                    "15300": {
+                        "name": "Dallas",
+                        "level": "city"
+                    },
+                    "15700": {
+                        "name": "Deadwood",
+                        "level": "city"
+                    },
+                    "15980": {
+                        "name": "Dell Rapids",
+                        "level": "city"
+                    },
+                    "16260": {
+                        "name": "De Smet",
+                        "level": "city"
+                    },
+                    "17620": {
+                        "name": "Eagle Butte",
+                        "level": "city"
+                    },
+                    "18300": {
+                        "name": "Edgemont",
+                        "level": "city"
+                    },
+                    "18620": {
+                        "name": "Elk Point",
+                        "level": "city"
+                    },
+                    "20980": {
+                        "name": "Faith",
+                        "level": "city"
+                    },
+                    "21540": {
+                        "name": "Flandreau",
+                        "level": "city"
+                    },
+                    "22260": {
+                        "name": "Fort Pierre",
+                        "level": "city"
+                    },
+                    "23820": {
+                        "name": "Garretson",
+                        "level": "city"
+                    },
+                    "24260": {
+                        "name": "Gettysburg",
+                        "level": "city"
+                    },
+                    "26180": {
+                        "name": "Gregory",
+                        "level": "city"
+                    },
+                    "27260": {
+                        "name": "Harrisburg",
+                        "level": "city"
+                    },
+                    "27540": {
+                        "name": "Hartford",
+                        "level": "city"
+                    },
+                    "28300": {
+                        "name": "Hermosa",
+                        "level": "city"
+                    },
+                    "28980": {
+                        "name": "Highmore",
+                        "level": "city"
+                    },
+                    "29100": {
+                        "name": "Hill City",
+                        "level": "city"
+                    },
+                    "30220": {
+                        "name": "Hot Springs",
+                        "level": "city"
+                    },
+                    "30900": {
+                        "name": "Humboldt",
+                        "level": "city"
+                    },
+                    "31060": {
+                        "name": "Huron",
+                        "level": "city"
+                    },
+                    "31620": {
+                        "name": "Interior",
+                        "level": "city"
+                    },
+                    "31940": {
+                        "name": "Irene",
+                        "level": "city"
+                    },
+                    "33820": {
+                        "name": "Keystone",
+                        "level": "city"
+                    },
+                    "33980": {
+                        "name": "Kimball",
+                        "level": "city"
+                    },
+                    "36220": {
+                        "name": "Lead",
+                        "level": "city"
+                    },
+                    "36380": {
+                        "name": "Lennox",
+                        "level": "city"
+                    },
+                    "41100": {
+                        "name": "Martin",
+                        "level": "city"
+                    },
+                    "43100": {
+                        "name": "Mitchell",
+                        "level": "city"
+                    },
+                    "44100": {
+                        "name": "Mount Vernon",
+                        "level": "city"
+                    },
+                    "44260": {
+                        "name": "Murdo",
+                        "level": "city"
+                    },
+                    "44860": {
+                        "name": "Newell",
+                        "level": "city"
+                    },
+                    "45700": {
+                        "name": "North Sioux City",
+                        "level": "city"
+                    },
+                    "46180": {
+                        "name": "Oacoma",
+                        "level": "city"
+                    },
+                    "49600": {
+                        "name": "Pierre",
+                        "level": "city"
+                    },
+                    "52500": {
+                        "name": "Quinn",
+                        "level": "city"
+                    },
+                    "52980": {
+                        "name": "Rapid City",
+                        "level": "city"
+                    },
+                    "57340": {
+                        "name": "Salem",
+                        "level": "city"
+                    },
+                    "59020": {
+                        "name": "Sioux Falls",
+                        "level": "city"
+                    },
+                    "60020": {
+                        "name": "Spearfish",
+                        "level": "city"
+                    },
+                    "62100": {
+                        "name": "Sturgis",
+                        "level": "city"
+                    },
+                    "62155": {
+                        "name": "Summerset",
+                        "level": "city"
+                    },
+                    "63100": {
+                        "name": "Tea",
+                        "level": "city"
+                    },
+                    "66700": {
+                        "name": "Vermillion",
+                        "level": "city"
+                    },
+                    "67020": {
+                        "name": "Viborg",
+                        "level": "city"
+                    },
+                    "68020": {
+                        "name": "Wagner",
+                        "level": "city"
+                    },
+                    "68380": {
+                        "name": "Wall",
+                        "level": "city"
+                    },
+                    "69300": {
+                        "name": "Watertown",
+                        "level": "city"
+                    },
+                    "69780": {
+                        "name": "Webster",
+                        "level": "city"
+                    },
+                    "71180": {
+                        "name": "White Lake",
+                        "level": "city"
+                    },
+                    "71580": {
+                        "name": "Whitewood",
+                        "level": "city"
+                    },
+                    "72820": {
+                        "name": "Worthing",
+                        "level": "city"
+                    },
+                    "73060": {
+                        "name": "Yankton",
+                        "level": "city"
+                    }
+                }
+            },
+            "Standard Sales And Use Tax": {
+                "jurisdictions": []
+            },
+            "Tourism Tax": {
+                "jurisdictions": []
+            }
+        },
+        "Tennessee": {
+            "Amusement Tax": {
+                "jurisdictions": {
+                    "28800": {
+                        "name": "Gatlinburg",
+                        "level": "city"
+                    },
+                    "58080": {
+                        "name": "Pigeon Forge",
+                        "level": "city"
+                    },
+                    "67120": {
+                        "name": "Sevierville",
+                        "level": "city"
+                    }
+                }
+            },
+            "Standard Sales And Use Tax": {
+                "jurisdictions": []
+            }
+        },
+        "Texas": {
+            "Standard Sales And Use Tax": {
+                "jurisdictions": []
+            }
+        },
+        "Utah": {
+            "Digital Excise Tax": {
+                "jurisdictions": []
+            },
+            "Service Communications": {
+                "jurisdictions": []
+            },
+            "Standard Sales And Use Tax": {
+                "jurisdictions": []
+            }
+        },
+        "Vermont": {
+            "Admissions Tax": {
+                "jurisdictions": {
+                    "10675": {
+                        "name": "Burlington",
+                        "level": "city"
+                    }
+                }
+            },
+            "Entertainment Tax": {
+                "jurisdictions": {
+                    "61225": {
+                        "name": "Rutland",
+                        "level": "city"
+                    }
+                }
+            },
+            "Standard Sales And Use Tax": {
+                "jurisdictions": []
+            }
+        },
+        "Virginia": {
+            "Admissions Tax": {
+                "jurisdictions": {
+                    "053": {
+                        "name": "Dinwiddie",
+                        "level": "county"
+                    },
+                    "161": {
+                        "name": "Roanoke",
+                        "level": "county"
+                    },
+                    "09816": {
+                        "name": "Bristol",
+                        "level": "city"
+                    },
+                    "12808": {
+                        "name": "Cape Charles",
+                        "level": "city"
+                    },
+                    "16000": {
+                        "name": "Chesapeake",
+                        "level": "city"
+                    },
+                    "20752": {
+                        "name": "Culpeper",
+                        "level": "city"
+                    },
+                    "27200": {
+                        "name": "Falls Church",
+                        "level": "city"
+                    },
+                    "29744": {
+                        "name": "Fredericksburg",
+                        "level": "city"
+                    },
+                    "35000": {
+                        "name": "Hampton",
+                        "level": "city"
+                    },
+                    "35624": {
+                        "name": "Harrisonburg",
+                        "level": "city"
+                    },
+                    "56000": {
+                        "name": "Newport News",
+                        "level": "city"
+                    },
+                    "57000": {
+                        "name": "Norfolk",
+                        "level": "city"
+                    },
+                    "61832": {
+                        "name": "Petersburg",
+                        "level": "city"
+                    },
+                    "64000": {
+                        "name": "Portsmouth",
+                        "level": "city"
+                    },
+                    "67000": {
+                        "name": "Richmond",
+                        "level": "city"
+                    },
+                    "68000": {
+                        "name": "Roanoke",
+                        "level": "city"
+                    },
+                    "70000": {
+                        "name": "Salem",
+                        "level": "city"
+                    },
+                    "76432": {
+                        "name": "Suffolk",
+                        "level": "city"
+                    },
+                    "82000": {
+                        "name": "Virginia Beach",
+                        "level": "city"
+                    },
+                    "86720": {
+                        "name": "Winchester",
+                        "level": "city"
+                    }
+                }
+            },
+            "Amusement Tax": {
+                "jurisdictions": {
+                    "47672": {
+                        "name": "Lynchburg",
+                        "level": "city"
+                    }
+                }
+            },
+            "Communications Tax": {
+                "jurisdictions": []
+            },
+            "Standard Sales And Use Tax": {
+                "jurisdictions": []
+            }
+        },
+        "Washington": {
+            "Admissions Tax": {
+                "jurisdictions": {
+                    "037": {
+                        "name": "Kittitas",
+                        "level": "county"
+                    },
+                    "061": {
+                        "name": "Snohomish",
+                        "level": "county"
+                    },
+                    "03180": {
+                        "name": "Auburn",
+                        "level": "city"
+                    },
+                    "05210": {
+                        "name": "Bellevue",
+                        "level": "city"
+                    },
+                    "05280": {
+                        "name": "Bellingham",
+                        "level": "city"
+                    },
+                    "08920": {
+                        "name": "Burlington",
+                        "level": "city"
+                    },
+                    "12945": {
+                        "name": "Cle Elum",
+                        "level": "city"
+                    },
+                    "18965": {
+                        "name": "Dupont",
+                        "level": "city"
+                    },
+                    "21240": {
+                        "name": "Ellensburg",
+                        "level": "city"
+                    },
+                    "22640": {
+                        "name": "Everett",
+                        "level": "city"
+                    },
+                    "23515": {
+                        "name": "Federal Way",
+                        "level": "city"
+                    },
+                    "33805": {
+                        "name": "Issaquah",
+                        "level": "city"
+                    },
+                    "35275": {
+                        "name": "Kennewick",
+                        "level": "city"
+                    },
+                    "35415": {
+                        "name": "Kent",
+                        "level": "city"
+                    },
+                    "35940": {
+                        "name": "Kirkland",
+                        "level": "city"
+                    },
+                    "36745": {
+                        "name": "Lacey",
+                        "level": "city"
+                    },
+                    "38038": {
+                        "name": "Lakewood",
+                        "level": "city"
+                    },
+                    "40245": {
+                        "name": "Longview",
+                        "level": "city"
+                    },
+                    "40840": {
+                        "name": "Lynnwood",
+                        "level": "city"
+                    },
+                    "43955": {
+                        "name": "Marysville",
+                        "level": "city"
+                    },
+                    "48645": {
+                        "name": "Newcastle",
+                        "level": "city"
+                    },
+                    "53545": {
+                        "name": "Pasco",
+                        "level": "city"
+                    },
+                    "55785": {
+                        "name": "Port Orchard",
+                        "level": "city"
+                    },
+                    "55995": {
+                        "name": "Poulsbo",
+                        "level": "city"
+                    },
+                    "56695": {
+                        "name": "Puyallup",
+                        "level": "city"
+                    },
+                    "57535": {
+                        "name": "Redmond",
+                        "level": "city"
+                    },
+                    "57745": {
+                        "name": "Renton",
+                        "level": "city"
+                    },
+                    "58235": {
+                        "name": "Richland",
+                        "level": "city"
+                    },
+                    "61115": {
+                        "name": "Sammamish",
+                        "level": "city"
+                    },
+                    "63000": {
+                        "name": "Seattle",
+                        "level": "city"
+                    },
+                    "67000": {
+                        "name": "Spokane",
+                        "level": "city"
+                    },
+                    "70000": {
+                        "name": "Tacoma",
+                        "level": "city"
+                    },
+                    "72625": {
+                        "name": "Tukwila",
+                        "level": "city"
+                    },
+                    "74060": {
+                        "name": "Vancouver",
+                        "level": "city"
+                    },
+                    "79590": {
+                        "name": "Woodinville",
+                        "level": "city"
+                    }
+                }
+            },
+            "Amusement Tax": {
+                "jurisdictions": {
+                    "40805": {
+                        "name": "Lynden",
+                        "level": "city"
+                    }
+                }
+            },
+            "Parking Tax": {
+                "jurisdictions": {
+                    "62288": {
+                        "name": "SeaTac",
+                        "level": "city"
+                    },
+                    "63000": {
+                        "name": "Seattle",
+                        "level": "city"
+                    }
+                }
+            },
+            "Standard Sales And Use Tax": {
+                "jurisdictions": []
+            }
+        },
+        "West Virginia": {
+            "Admissions Tax": {
+                "jurisdictions": {
+                    "14600": {
+                        "name": "Charleston",
+                        "level": "city"
+                    },
+                    "55756": {
+                        "name": "Morgantown",
+                        "level": "city"
+                    }
+                }
+            },
+            "Standard Sales And Use Tax": {
+                "jurisdictions": []
+            }
+        },
+        "Wisconsin": {
+            "Standard Sales And Use Tax": {
+                "jurisdictions": []
+            }
+        },
+        "Wyoming": {
+            "Standard Sales And Use Tax": {
+                "jurisdictions": []
+            }
+        }
+    }
+}

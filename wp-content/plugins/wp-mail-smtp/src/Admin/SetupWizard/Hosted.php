@@ -131,7 +131,6 @@ class Hosted {
 	 */
 	public function render_welcome( $fallback_url ) {
 
-		// JSON-encoded, not HTML-escaped: these are read as JavaScript string literals.
 		$settings = wp_json_encode(
 			[
 				'ajax_url'     => admin_url( 'admin-ajax.php' ),
@@ -152,8 +151,7 @@ class Hosted {
 		header( 'X-Content-Type-Options: nosniff' );
 		header( 'Content-Type: text/html; charset=' . get_option( 'blog_charset' ) );
 
-		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- The template escapes what it prints.
-		echo wp_mail_smtp_render(
+		wp_mail_smtp_render(
 			'setup-wizard/welcome',
 			[
 				'settings'             => $settings,
@@ -204,6 +202,12 @@ class Hosted {
 			wp_send_json_success( [] );
 		}
 
+		if ( ! Transport::is_supported() ) {
+			Launcher::record_start( Launcher::VARIANT_LOCAL, 'transport_unsupported' );
+
+			wp_send_json_success( [] );
+		}
+
 		$token = $this->get_auth()->get_token();
 
 		if ( empty( $token ) ) {
@@ -247,6 +251,7 @@ class Hosted {
 					[
 						'token'           => $token,
 						'rest_url'        => $this->api->get_url(),
+						'protocol'        => 2,
 						'installation_id' => $this->get_installation_id(),
 						'site_url'        => wp_mail_smtp()->get_license_site_url()->get(),
 					],

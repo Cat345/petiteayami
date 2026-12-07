@@ -3154,6 +3154,63 @@ abstract class Abstract_Payment_Gateway extends WC_Payment_Gateway {
 	}
 
 	/**
+	 * Hold or complete an order when Stripe reports that its payment intent succeeded.
+	 *
+	 * Shared by every gateway that registers `fkwcs_webhook_event_intent_succeeded`. This used to be
+	 * copy-pasted into CreditCard, Klarna and P24, and the copies drifted: when the hold marker was
+	 * changed from 'yes' to the hold timestamp, only the CreditCard copy was updated. The upsells
+	 * sweep reads that marker with is_numeric(), so for Klarna and P24 it fell back to the order
+	 * creation time and the funnel TTL was counted from checkout rather than from the hold. One
+	 * implementation, so the marker cannot diverge per gateway again.
+	 *
+	 * With one-click upsells active the order is only marked as held: the shopper's own session owns
+	 * completion, and the upsells sweep finishes the order once the funnel TTL has passed. Without
+	 * upsells there is nothing to wait for, so the order is completed inline.
+	 *
+	 * @param object    $intent Payment intent reported by the webhook.
+	 * @param \WC_Order $order  Order the intent belongs to.
+	 *
+	 * @return void
+	 */
+	public function handle_webhook_intent_succeeded( $intent, $order ) {
+
+		if ( false === wc_string_to_bool( $this->enabled ) ) {
+			return;
+		}
+
+		if ( ! $order instanceof \WC_Order || $order->get_payment_method() !== $this->id || $order->is_paid() || ! is_null( $order->get_date_paid() ) || $order->has_status( 'wfocu-pri-order' ) ) {
+			return;
+		}
+
+		$save_intent = $this->get_intent_from_order( $order );
+		if ( empty( $save_intent ) ) {
+			Helper::log( 'Could not find intent in the order handle_webhook_intent_succeeded ' . $order->get_id() );
+
+			return;
+		}
+
+		if ( class_exists( '\WFOCU_Core' ) ) {
+			Helper::log( $order->get_id() . ' :: Saving meta data during webhook to later process this order' );
+
+			// The time is when the shopper's return was put on hold; one-click upsells waits from it before completing the order
+			$order->update_meta_data( '_fkwcs_webhook_paid', time() );
+			$order->save_meta_data();
+			$order->save();
+		} else {
+
+			try {
+				Helper::log( $order->get_id() . ' :: Processing order during webhook' );
+
+				$this->handle_intent_success( $intent, $order );
+
+			} catch ( \Exception $e ) {
+
+			}
+		}
+	}
+
+
+	/**
 	 * This method handle all the formalities we need to do with order in cases of the successful payment
 	 * This method could only trigger by the payment_intent.succeeded webhook OR manually by upsell scheduled action
 	 *
