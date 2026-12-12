@@ -570,7 +570,7 @@ if ( ! class_exists( 'BWF_WC_Compatibility' ) ) :
 			}
 
 			if ( ! empty( $meta_value ) ) {
-				return maybe_unserialize( $meta_value );
+				return bwf_safe_unserialize( $meta_value );
 			}
 
 			return $meta_value;

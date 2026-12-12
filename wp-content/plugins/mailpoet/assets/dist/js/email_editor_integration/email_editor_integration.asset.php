@@ -15,7 +15,6 @@ if (!defined('ABSPATH')) exit;
 		'wp-block-editor',
 		'wp-block-library',
 		'wp-blocks',
-		'wp-commands',
 		'wp-components',
 		'wp-compose',
 		'wp-core-data',
@@ -42,5 +41,5 @@ if (!defined('ABSPATH')) exit;
 		'wp-style-engine',
 		'wp-url'
 	),
-	'version' => 'b99603c7f6a51c7cc0c0'
+	'version' => 'eff7f8d8f205115d20df'
 );

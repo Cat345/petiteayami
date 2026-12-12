@@ -39,6 +39,16 @@ return true;
 }
 return 1 === preg_match( '/^[a-z][a-z0-9-]*\(.*\)$/', $value );
 }
+public static function is_email_safe_color( $color ): bool {
+if ( ! is_string( $color ) ) {
+return false;
+}
+$color = strtolower( trim( $color ) );
+if ( false !== strpos( $color, '(' ) ) {
+return 1 === preg_match( '/^(rgb|hsl)a?\([^()]+\)$/', $color );
+}
+return self::is_color_literal( $color ) || 1 === preg_match( '/^[a-z]+$/', $color );
+}
 public static function palette_definitions( array $settings ): array {
 $palette = $settings['color']['palette'] ?? array();
 $definitions = array();
@@ -93,9 +103,10 @@ array(
 ),
 )
 );
+$block_style = $block_attributes['style'] ?? array();
 return array_replace_recursive(
 $normalized_colors,
-$block_attributes['style'] ?? array()
+is_array( $block_style ) ? $block_style : array()
 );
 }
 public static function get_styles_from_block( array $block_styles, $skip_convert_vars = false ) {

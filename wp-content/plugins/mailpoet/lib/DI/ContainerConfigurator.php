@@ -36,12 +36,14 @@ class ContainerConfigurator implements IContainerConfigurator {
     $container->autowire(\MailPoet\Abilities\AbilitiesRegistrar::class)
       ->setPublic(true)
       ->setArgument('$container', new Reference(ContainerWrapper::class));
+    $container->autowire(\MailPoet\Abilities\AbilityUsageTracker::class)->setPublic(true);
     $container->autowire(\MailPoet\Abilities\CreateNewsletterDraftAbility::class)->setPublic(true);
     $container->autowire(\MailPoet\Abilities\GetNewsletterDraftAbility::class)->setPublic(true);
     $container->autowire(\MailPoet\Abilities\NewsletterDraftBlocks::class)->setPublic(true);
     $container->autowire(\MailPoet\Abilities\NewsletterDraftOptionsAbility::class)->setPublic(true);
     $container->autowire(\MailPoet\Abilities\NewsletterDraftReader::class)->setPublic(true);
     $container->autowire(\MailPoet\Abilities\NewsletterDrafts::class)->setPublic(true);
+    $container->autowire(\MailPoet\Abilities\NewsletterReportSummary::class)->setPublic(true);
     $container->autowire(\MailPoet\Abilities\RecentNewslettersAbility::class)->setPublic(true);
     $container->autowire(\MailPoet\Abilities\SendTestEmailAbility::class)->setPublic(true);
     $container->autowire(\MailPoet\Abilities\SendingStatusAbility::class)->setPublic(true);
@@ -79,6 +81,7 @@ class ContainerConfigurator implements IContainerConfigurator {
     $container->autowire(\MailPoet\Analytics\Analytics::class)->setPublic(true);
     $container->autowire(\MailPoet\Analytics\Reporter::class)->setPublic(true);
     $container->autowire(\MailPoet\Analytics\ReporterCampaignData::class)->setPublic(true);
+    $container->autowire(\MailPoet\Analytics\TracksEventSender::class)->setPublic(true);
     $container->autowire(\MailPoet\Analytics\UnsubscribeReporter::class)->setPublic(true);
     // API
     $container->autowire(\MailPoet\API\JSON\API::class)
@@ -285,6 +288,7 @@ class ContainerConfigurator implements IContainerConfigurator {
     $container->autowire(\MailPoet\Config\Localizer::class);
     $container->autowire(\MailPoet\Config\Menu::class)->setPublic(true);
     $container->autowire(\MailPoet\Config\RendererFactory::class)->setPublic(true);
+    $container->autowire(\MailPoet\Config\PremiumInstallState::class)->setPublic(true);
     $container->autowire(\MailPoet\Config\ServicesChecker::class)->setPublic(true);
     $container->autowire(\MailPoet\Config\UpdateFailureNotifier::class)->setPublic(true);
     $container->autowire(\MailPoet\Config\Router::class)->setPublic(true);
@@ -423,6 +427,8 @@ class ContainerConfigurator implements IContainerConfigurator {
     $container->autowire(\MailPoet\EmailEditor\Integrations\MailPoet\EmailPresets\RestApi\Endpoints\EmailPresetTrashEndpoint::class)->setPublic(true);
     $container->autowire(\MailPoet\EmailEditor\Integrations\MailPoet\EmailPresets\RestApi\Endpoints\EmailPresetRestoreEndpoint::class)->setPublic(true);
     $container->autowire(\MailPoet\EmailEditor\Integrations\MailPoet\EmailPresets\RestApi\Endpoints\EmailPresetPreviewEndpoint::class)->setPublic(true);
+    $container->autowire(\MailPoet\EmailEditor\Integrations\MailPoet\EmailPresets\RestApi\Endpoints\EmailPresetBuiltInDuplicateEndpoint::class)->setPublic(true);
+    $container->autowire(\MailPoet\EmailEditor\Integrations\MailPoet\EmailPresets\RestApi\Endpoints\EmailPresetBuiltInPreviewEndpoint::class)->setPublic(true);
     $container->autowire(\MailPoet\EmailEditor\Integrations\MailPoet\EditorPageRenderer::class)->setPublic(true);
     $container->autowire(\MailPoet\EmailEditor\Integrations\MailPoet\MailPoetCssInliner::class)->setPublic(true);
     $container->autowire(\MailPoet\EmailEditor\Integrations\MailPoet\EmailApiController::class)->setPublic(true);
@@ -546,6 +552,8 @@ class ContainerConfigurator implements IContainerConfigurator {
     $container->autowire(\MailPoet\Mailer\WordPress\WordpressMailerReplacer::class);
     $container->autowire(\MailPoet\Mailer\Methods\Common\BlacklistCheck::class);
     $container->autowire(\MailPoet\Mailer\MetaInfo::class);
+    $container->autowire(\MailPoet\Mailer\SuperSendingController::class)->setPublic(true);
+    $container->autowire(\MailPoet\Mailer\MssSendingIssueTracker::class)->setPublic(true);
     $container->autowire(\MailPoet\Mailer\Methods\ErrorMappers\MailPoetMapper::class)->setPublic(true);
     // Subscribers
     $container->autowire(\MailPoet\Subscribers\ApiSourcePluginResolver::class)->setPublic(true);
@@ -707,6 +715,7 @@ class ContainerConfigurator implements IContainerConfigurator {
     $container->autowire(\MailPoet\Newsletter\Renderer\Renderer::class)->setPublic(true);
     $container->autowire(\MailPoet\Newsletter\Segment\NewsletterSegmentRepository::class)->setPublic(true);
     $container->autowire(\MailPoet\Newsletter\Shortcodes\ShortcodesHelper::class)->setPublic(true);
+    $container->autowire(\MailPoet\Newsletter\Shortcodes\ShortcodesDisabler::class)->setPublic(true);
     $container->autowire(\MailPoet\Newsletter\Shortcodes\Shortcodes::class)->setPublic(true);
     $container->autowire(\MailPoet\Newsletter\Shortcodes\Categories\Date::class)->setPublic(true);
     $container->autowire(\MailPoet\Newsletter\Shortcodes\Categories\Link::class)->setPublic(true);

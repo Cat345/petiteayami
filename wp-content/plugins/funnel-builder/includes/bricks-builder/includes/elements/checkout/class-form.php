@@ -299,8 +299,9 @@ if ( ! class_exists( '\FunnelKit\Bricks\Elements\Checkout\Form' ) ) {
 				);
 
 				for ( $bi = 0; $bi < $num_of_steps; $bi++ ) {
-					$heading    = $labels[ $bi ]['heading'];
-					$subheading = $labels[ $bi ]['sub-heading'];
+					// Only three steps have default labels; a checkout can report more (Pro's optional fourth step).
+					$heading    = isset( $labels[ $bi ] ) ? $labels[ $bi ]['heading'] : '';
+					$subheading = isset( $labels[ $bi ] ) ? $labels[ $bi ]['sub-heading'] : '';
 
 					if ( $num_of_steps > 1 ) {
 						/* translators: %s: Steps counter */
@@ -1800,7 +1801,7 @@ if ( ! class_exists( '\FunnelKit\Bricks\Elements\Checkout\Form' ) ) {
 
 			// Best value Controls
 
-			if ( true === WFACP_Common::is_best_value_available() ) {
+			if ( method_exists( 'WFACP_Common', 'is_best_value_available' ) && true === WFACP_Common::is_best_value_available() ) {
 				$this->add_heading( __( 'Best Value', 'funnel-builder' ) );
 				$selector = array(
 					'#wfacp-e-form .wfacp_main_form.woocommerce #product_switching_field fieldset .wfacp_best_value',
@@ -1819,7 +1820,7 @@ if ( ! class_exists( '\FunnelKit\Bricks\Elements\Checkout\Form' ) ) {
 				$this->add_border( $field_key . '_best_value_border', $selector );
 			}
 
-			if ( true === WFACP_Common::is_what_included_available() ) {
+			if ( method_exists( 'WFACP_Common', 'is_what_included_available' ) && true === WFACP_Common::is_what_included_available() ) {
 				$this->add_heading( __( 'Custom Product Description', 'funnel-builder' ) );
 
 				/* Section Heading Setting */

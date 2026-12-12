@@ -64,7 +64,7 @@ class __TwigTemplate_b2e90aa663ee76ef09938814932102214bf0368922c2c205f621d8de927
       <br>
       <strong>";
             // line 9
-            yield $this->env->getRuntime('MailPoetVendor\Twig\Runtime\EscaperRuntime')->escape(($context["subscriberEmail"] ?? null));
+            yield MailPoet\Util\Helpers::encodeSquareBrackets($this->env->getRuntime('MailPoetVendor\Twig\Runtime\EscaperRuntime')->escape(($context["subscriberEmail"] ?? null)));
             yield "</strong>
     </p>
   ";

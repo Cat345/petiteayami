@@ -33,6 +33,18 @@ $classes = $result;
 }
 return trim( $classes );
 }
+public static function scale_height_attribute( \WP_HTML_Tag_Processor $html, float $new_width ): void {
+$saved_width = $html->get_attribute( 'width' );
+$saved_height = $html->get_attribute( 'height' );
+if ( ! is_string( $saved_width ) || ! is_numeric( $saved_width ) || ! is_string( $saved_height ) || ! is_numeric( $saved_height ) ) {
+return;
+}
+if ( (float) $saved_width <= 0 ) {
+return;
+}
+$scaled_height = max( 1, (int) round( (float) $saved_height * ( $new_width / (float) $saved_width ) ) );
+$html->set_attribute( 'height', esc_attr( (string) $scaled_height ) );
+}
 public static function remove_wrapper_handled_classes( \WP_HTML_Tag_Processor $html ): void {
 $class_attribute = $html->get_attribute( 'class' );
 if ( ! is_string( $class_attribute ) ) {
@@ -56,6 +68,26 @@ if ( str_starts_with( $class_name, 'has-' ) && str_ends_with( $class_name, '-bac
 return true;
 }
 return false !== strpos( $class_name, '-border-' );
+}
+public static function parse_aspect_ratio( string $aspect_ratio ): ?float {
+if ( ! preg_match( '/^(\d+(?:\.\d+)?)(?:\s*\/\s*(\d+(?:\.\d+)?))?$/', trim( $aspect_ratio ), $matches ) ) {
+return null;
+}
+$numerator = (float) $matches[1];
+$denominator = isset( $matches[2] ) ? (float) $matches[2] : 1.0;
+if ( $numerator <= 0 || $denominator <= 0 ) {
+return null;
+}
+return $numerator / $denominator;
+}
+public static function get_crop_height( int $width, float $ratio_value ): int {
+return $width > 0 && $ratio_value > 0 ? max( 1, (int) round( $width / $ratio_value ) ) : 0;
+}
+public static function get_server_cropped_url( $filtered_url, string $image_url ): string {
+if ( ! is_string( $filtered_url ) || '' === $image_url || '' === $filtered_url || $filtered_url === $image_url ) {
+return '';
+}
+return esc_url( $filtered_url );
 }
 public static function sanitize_css_value( string $value ): string {
 $result = preg_replace( '/[<>]/', '', $value );
@@ -91,7 +123,7 @@ if ( is_numeric( $value ) ) {
 $value = $value . 'px';
 }
 $sanitized_value = self::sanitize_css_value( $value );
-if ( ! empty( $sanitized_value ) && preg_match( '/^(\d+(?:\.\d+)?)(px|em|rem|%|vh|vw|ex|ch|in|cm|mm|pt|pc)$/', $sanitized_value ) ) {
+if ( ! empty( $sanitized_value ) && preg_match( '/^(\d*\.?\d+)(px|em|rem|%|vh|vw|ex|ch|in|cm|mm|pt|pc)$/', $sanitized_value ) ) {
 return $sanitized_value;
 }
 return '';
@@ -392,6 +424,16 @@ return $matches[0];
 }
 return '';
 }
+public static function get_plain_text( string $html ): string {
+$processor = new \WP_HTML_Tag_Processor( $html );
+$text = '';
+while ( $processor->next_token() ) {
+if ( '#text' === $processor->get_token_type() ) {
+$text .= $processor->get_modifiable_text();
+}
+}
+return trim( $text );
+}
 private static function sanitize_image_styles( string $style_value ): string {
 $sanitized_styles = array();
 $style_parts = explode( ';', $style_value );
@@ -415,5 +457,25 @@ $sanitized_styles[] = $property . ': ' . $sanitized_value;
 }
 }
 return implode( '; ', $sanitized_styles );
+}
+public static function has_visible_content( string $html ): bool {
+$processor = new \WP_HTML_Tag_Processor( $html );
+while ( $processor->next_token() ) {
+$token_type = $processor->get_token_type();
+if ( in_array( $token_type, array( '#comment', '#doctype', '#funky-comment', '#presumptuous-tag' ), true ) ) {
+continue;
+}
+if ( '#text' === $token_type ) {
+if ( '' !== trim( $processor->get_modifiable_text() ) ) {
+return true;
+}
+continue;
+}
+if ( '#tag' === $token_type && ( $processor->is_tag_closer() || in_array( $processor->get_tag(), array( 'STYLE', 'SCRIPT' ), true ) ) ) {
+continue;
+}
+return true;
+}
+return $processor->paused_at_incomplete_token();
 }
 }

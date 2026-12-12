@@ -3,7 +3,7 @@ declare(strict_types = 1);
 namespace Automattic\WooCommerce\EmailEditor\Engine;
 if (!defined('ABSPATH')) exit;
 class Dependency_Check {
-public const MIN_WP_VERSION = '6.7';
+public const MIN_WP_VERSION = '7.0';
 public function are_dependencies_met(): bool {
 if ( ! $this->is_wp_version_compatible() ) {
 return false;

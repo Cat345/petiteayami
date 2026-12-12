@@ -36,13 +36,27 @@
 		true
 	);
 
-	// A bundle reopened from its cart line: its add says which line it replaces, and the server swaps them.
+	/** The drawer opens on every `added_to_cart` while it is on the page, which makes it the add's confirmation. */
+	function drawerConfirms() {
+		var app = window.fkcart_app_data;
+		return !!document.getElementById("fkcart-modal") && !!app && "yes" === app.should_open_cart;
+	}
+
 	var skins = (window.wffnBundlesSkins = window.wffnBundlesSkins || {});
 	skins.requestExtras = function () {
+		// The server then leaves WooCommerce's "added to cart" notice out (Adapter::drawer_confirms_add).
+		var extras = drawerConfirms() ? { wffn_bundles_drawer: "1" } : {};
+		// A bundle reopened from its cart line: its add says which line it replaces, and the server swaps them.
 		// Only while the quick view is open: a closed one keeps its line key, and a page add would replace that line.
 		var key = document.querySelector("#fkcart-modal .fkcart-quick-view-drawer.fkcart-show .fkcart-drawer-content input[name='fkcart-cart-key']");
-		return key && key.value ? { replace: key.value } : null;
+		if (key && key.value) extras.replace = key.value;
+		return extras;
 	};
+
+	// Nor the widget's own "Added to your cart", its stand-in for that notice.
+	(skins.addedHandlers = skins.addedHandlers || []).push(function (data, widget) {
+		if (drawerConfirms() && "function" === typeof skins.clearSuccess) skins.clearSuccess(widget);
+	});
 
 	// The quick view draws its own copy of a bundle the page also shows; its gifts and upsells are the drawer's.
 	skins.partsRoot = function (widget) {

@@ -2,7 +2,7 @@
 /**
  * Consent page of the FunnelKit AI connect flow (the gateway sends the merchant here).
  * $data: store_host, user_name, user_email, user_role, account_email (the FunnelKit AI account), blocked,
- * handle, nonce, consent_url, logout_url. A non-empty `blocked` replaces the buttons and
+ * request (the signed pending request), nonce, consent_url, logout_url. A non-empty `blocked` replaces the buttons and
  * there is no form. No JavaScript; inline CSS only (the page's CSP allows nothing else).
  * Same card as the gateway's pages, so both sides read as one flow.
  */
@@ -100,7 +100,7 @@ $fkai_pencil  = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" str
 			</div>
 
 			<form method="post" action="<?php echo esc_url( $data['consent_url'] ); ?>" class="actions">
-				<input type="hidden" name="handle" value="<?php echo esc_attr( $data['handle'] ); ?>">
+				<input type="hidden" name="request" value="<?php echo esc_attr( $data['request'] ); ?>">
 				<input type="hidden" name="_fkai_nonce" value="<?php echo esc_attr( $data['nonce'] ); ?>">
 				<button type="submit" name="decision" value="allow" class="btn btn-allow"><?php echo esc_html_x( 'Allow', 'consent page: approve the AI connection', 'funnel-builder' ); ?></button>
 				<button type="submit" name="decision" value="deny" class="btn btn-deny"><?php esc_html_e( "Don't allow", 'funnel-builder' ); ?></button>

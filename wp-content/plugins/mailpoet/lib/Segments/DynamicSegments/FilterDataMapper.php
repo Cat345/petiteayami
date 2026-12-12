@@ -311,6 +311,15 @@ class FilterDataMapper {
       ) {
         throw new InvalidFilterException('Missing automation IDs', InvalidFilterException::MISSING_VALUE);
       }
+      foreach ($data['automation_ids'] as $automationId) {
+        // IDs are stored as sent (the editor sends numeric strings), so only their format is checked.
+        if (
+          !(is_int($automationId) || is_string($automationId))
+          || filter_var($automationId, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]) === false
+        ) {
+          throw new InvalidFilterException('Invalid automation IDs', InvalidFilterException::MISSING_VALUE);
+        }
+      }
       return new DynamicSegmentFilterData(DynamicSegmentFilterData::TYPE_AUTOMATIONS, $data['action'], [
         'action' => $data['action'],
         'automation_ids' => $data['automation_ids'],

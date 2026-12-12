@@ -157,7 +157,7 @@ class Ability_Pack extends \FKMCP_Pack {
 
 			'get-bundle-funnel-options' => array(
 				'label'               => __( 'Get Bundle Funnel Options', 'funnel-builder' ),
-				'description'         => 'The ways a bundle can be sold as a row in a checkout or an upsell offer, as the admin\'s product search offers them: the whole pack, just the product (a Fixed Bundle\'s "Buy 1"), the bought-together set, or a Quantity Breaks tier. Pass bundle_id, or product_id for the bundle that product shows. Each option\'s option value is what add-bundle-to-funnel takes. Only a live bundle, and only the one its product shows, has options; a Mix & Match bundle sells on its product page, not as a row. Read-only.',
+				'description'         => 'The ways a bundle can be sold as a row in a checkout or an upsell offer, as the admin\'s product search offers them: the whole pack, just the product on its own (a Fixed Bundle\'s single-product option), the bought-together set, or a Quantity Breaks tier. Pass bundle_id, or product_id for the bundle that product shows. Each option\'s option value is what add-bundle-to-funnel takes. Only a live bundle, and only the one its product shows, has options; a Mix & Match bundle sells on its product page, not as a row. Read-only.',
 				'input_schema'        => Schema::input(
 					array(
 						'bundle_id'  => Schema::in_id( 'A bundle, from list-bundles.' ),

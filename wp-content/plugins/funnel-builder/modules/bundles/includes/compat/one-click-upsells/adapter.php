@@ -7,6 +7,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 use WFFN\Bundles\Includes\Ajax\Controller;
+use WFFN\Bundles\Includes\Compat\Currency\Layer;
 use WFFN\Bundles\Includes\Compat\Integration;
 use WFFN\Bundles\Includes\Compat\Render_Api;
 use WFFN\Bundles\Includes\Compat\Funnel_Builder\Adapter as Funnel_Builder_Adapter;
@@ -1486,8 +1487,8 @@ class Adapter implements Integration {
 				$product,
 				$qty,
 				array(
-					'subtotal' => self::booked( self::line_total( $unit_price, 1, $qty ), $product, $order ),
-					'total'    => self::booked( self::line_total( $unit_price, 1, $qty ), $product, $order ),
+					'subtotal' => self::booked( self::line_total( $unit_price, 1, $qty, $order ), $product, $order ),
+					'total'    => self::booked( self::line_total( $unit_price, 1, $qty, $order ), $product, $order ),
 				)
 			);
 			if ( ! $item_id ) {
@@ -1561,7 +1562,7 @@ class Adapter implements Integration {
 	 * The "Buy 1" pick: the anchor itself at its own price, no bundle discount
 	 * — mirrors Cart::ajax_add_single()'s pricing (cart.php:1587), reusing its
 	 * same building blocks (Cart::resolve_variation(),
-	 * Currency\Layer::raw_base_price()) rather than going through
+	 * Currency\Layer::get_base_price()) rather than going through
 	 * WC()->cart, which OCU orders never have.
 	 */
 	private function write_single_purchase_line( array $bundle, $qty, array $decoded, array $fields, $order ) {
@@ -1587,13 +1588,13 @@ class Adapter implements Integration {
 			}
 		}
 
-		$unit_price = (float) \WFFN\Bundles\Includes\Compat\Currency\Layer::raw_base_price( $product );
+		$unit_price = (float) Layer::get_base_price( $product );
 		$item_id    = $order->add_product(
 			$product,
 			$qty,
 			array(
-				'subtotal' => self::booked( self::line_total( $unit_price, 1, $qty ), $product, $order ),
-				'total'    => self::booked( self::line_total( $unit_price, 1, $qty ), $product, $order ),
+				'subtotal' => self::booked( self::line_total( $unit_price, 1, $qty, $order ), $product, $order ),
+				'total'    => self::booked( self::line_total( $unit_price, 1, $qty, $order ), $product, $order ),
 			)
 		);
 		if ( ! $item_id ) {
@@ -1635,8 +1636,8 @@ class Adapter implements Integration {
 				$product,
 				$member_qty,
 				array(
-					'subtotal' => self::booked( self::line_total( $unit_price, $member_qty ), $product, $order ),
-					'total'    => self::booked( self::line_total( $unit_price, $member_qty ), $product, $order ),
+					'subtotal' => self::booked( self::line_total( $unit_price, $member_qty, 1, $order ), $product, $order ),
+					'total'    => self::booked( self::line_total( $unit_price, $member_qty, 1, $order ), $product, $order ),
 				)
 			);
 			if ( ! $item_id ) {
@@ -1679,8 +1680,8 @@ class Adapter implements Integration {
 			$product,
 			$member_qty,
 			array(
-				'subtotal' => self::booked( self::line_total( $unit_price, max( 1, (int) ( $member['qty'] ?? 1 ) ), $qty ), $product, $order ),
-				'total'    => self::booked( self::line_total( $unit_price, max( 1, (int) ( $member['qty'] ?? 1 ) ), $qty ), $product, $order ),
+				'subtotal' => self::booked( self::line_total( $unit_price, max( 1, (int) ( $member['qty'] ?? 1 ) ), $qty, $order ), $product, $order ),
+				'total'    => self::booked( self::line_total( $unit_price, max( 1, (int) ( $member['qty'] ?? 1 ) ), $qty, $order ), $product, $order ),
 			)
 		);
 		if ( ! $item_id ) {
@@ -1721,9 +1722,7 @@ class Adapter implements Integration {
 	public function write_grouped_bundle_lines( array $members, array $bundle, $qty, array $fields, $order, $type, $offer, $anchor = null ) {
 		$container = Cart::container_product();
 		if ( ! $container ) {
-			// Cart::ajax_add() fails the same way when the shared container
-			// product is missing (re-run activation/upgrade) — nothing safe to
-			// add here either.
+			// Trashed, unpublished or deleted: the next page load restores it (Install::container_status_changed()).
 			return false;
 		}
 
@@ -1731,7 +1730,7 @@ class Adapter implements Integration {
 		foreach ( $members as $m ) {
 			$total += (float) ( $m['pricedUnit'] ?? 0 ) * max( 1, (int) ( $m['qty'] ?? 1 ) );
 		}
-		$total        = self::line_total( $total, 1, $qty );
+		$total        = self::line_total( $total, 1, $qty, $order );
 		$group        = $this->new_group();
 		$bundle_id  = (int) ( $bundle['id'] ?? 0 );
 		$bundle_title = '' !== (string) ( $members[0]['label'] ?? '' ) ? (string) $members[0]['label'] : __( 'Bundle', 'funnel-builder' );
@@ -1887,8 +1886,8 @@ class Adapter implements Integration {
 				$product,
 				$line_qty,
 				array(
-					'subtotal' => self::booked( self::line_total( $unit_price, max( 1, (int) ( $member['qty'] ?? 1 ) ), $qty ), $product, $order ),
-					'total'    => self::booked( self::line_total( $unit_price, max( 1, (int) ( $member['qty'] ?? 1 ) ), $qty ), $product, $order ),
+					'subtotal' => self::booked( self::line_total( $unit_price, max( 1, (int) ( $member['qty'] ?? 1 ) ), $qty, $order ), $product, $order ),
+					'total'    => self::booked( self::line_total( $unit_price, max( 1, (int) ( $member['qty'] ?? 1 ) ), $qty, $order ), $product, $order ),
 				)
 			);
 			if ( ! $item_id ) {
@@ -2060,10 +2059,43 @@ class Adapter implements Integration {
 	 * @param int   $offer_qty Bundles the accepted offer sells.
 	 * @return float
 	 */
-	private static function line_total( $unit, $qty, $offer_qty = 1 ) {
+	private static function line_total( $unit, $qty, $offer_qty = 1, $order = null ) {
 		$decimals = wc_get_price_decimals();
+		$unit     = self::in_order_currency( (float) $unit, $order );
 
-		return round( round( (float) $unit * (int) $qty, $decimals ) * max( 1, (int) $offer_qty ), $decimals );
+		return round( round( $unit * (int) $qty, $decimals ) * max( 1, (int) $offer_qty ), $decimals );
+	}
+
+	/**
+	 * A base-currency unit in the currency the order is charged in.
+	 *
+	 * Bundle prices are figured in base. An order a currency switcher placed in the
+	 * shopper's currency is charged in it, so the unit is converted the way the
+	 * offer page converted it: the upsell request runs in the shopper's own
+	 * session, under the same rate and the same manual prices.
+	 *
+	 * A request priced in another currency than the order's (no session, or the
+	 * shopper moved zone) cannot convert into it, so the rate the switcher stored
+	 * on the order is used instead.
+	 *
+	 * @param float          $unit  Unit price, base currency.
+	 * @param \WC_Order|null $order The order, or the charge check's stand-in for it.
+	 * @return float
+	 */
+	private static function in_order_currency( $unit, $order ) {
+		$code = $order instanceof \WC_Order ? strtoupper( (string) $order->get_currency() ) : '';
+		if ( '' === $code || Layer::get_base_currency() === $code ) {
+			return $unit;
+		}
+		if ( strtoupper( (string) Layer::get_current_currency() ) === $code ) {
+			return Layer::to_float( Layer::convert( $unit, $code ) );
+		}
+		$base_per_unit = Layer::get_order_base_amount( $order, 1.0 );
+		if ( $base_per_unit > 0 && abs( $base_per_unit - 1.0 ) > 0.000001 ) {
+			return (float) $unit / $base_per_unit;
+		}
+		Layer::log( sprintf( 'One-Click Upsell: no rate to convert into order #%1$d\'s %2$s; the base amount is used.', $order->get_id(), $code ) );
+		return $unit;
 	}
 
 	/**

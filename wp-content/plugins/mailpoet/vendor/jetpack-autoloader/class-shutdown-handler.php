@@ -1,5 +1,5 @@
 <?php
-namespace Automattic\Jetpack\Autoloader\jp69c96667bff44ad06241ad5575a6f31f\al5_0_23;
+namespace Automattic\Jetpack\Autoloader\jp70ee7ff41af5dd618133e43ba0d3cf6d\al5_0_23;
 if (!defined('ABSPATH')) exit;
 class Shutdown_Handler {
 private $plugins_handler;

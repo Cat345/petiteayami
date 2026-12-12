@@ -5,7 +5,7 @@ if (!defined('ABSPATH')) exit;
 use MailPoetVendor\Doctrine\Persistence\Mapping\ClassMetadata;
 use MailPoetVendor\Doctrine\Persistence\Mapping\MappingException;
 use function array_keys;
-use function spl_object_hash;
+use function spl_object_id;
 use function strpos;
 class MappingDriverChain implements MappingDriver
 {
@@ -46,7 +46,7 @@ public function getAllClassNames()
 $classNames = [];
 $driverClasses = [];
 foreach ($this->drivers as $namespace => $driver) {
-$oid = spl_object_hash($driver);
+$oid = spl_object_id($driver);
 if (!isset($driverClasses[$oid])) {
 $driverClasses[$oid] = $driver->getAllClassNames();
 }

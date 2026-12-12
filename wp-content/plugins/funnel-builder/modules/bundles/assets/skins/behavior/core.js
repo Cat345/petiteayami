@@ -612,6 +612,56 @@
 			link.textContent = i18n.viewCart || "View cart";
 			el.appendChild(link);
 		}
+		F.fadeSuccess(el);
+	};
+
+	/** How long the success confirmation stays before it fades, in ms; 0 keeps it. */
+	if (typeof F.successHoldMs !== "number") F.successHoldMs = 5000;
+
+	/**
+	 * Fade the success confirmation out once the shopper has had time to read it.
+	 *
+	 * It is a polite live region, so a screen reader has already announced it. A
+	 * pointer over it or focus inside it (its "View cart" link) holds it, and the
+	 * full wait starts again once both have left. Showing it again restarts the wait.
+	 */
+	F.fadeSuccess = function (el) {
+		if (!el || !F.successHoldMs) return;
+		var held = function () {
+			return el.matches(":hover") || el.contains(document.activeElement);
+		};
+		var hold = function () {
+			clearTimeout(el._wffnBundlesFade);
+			el.classList.remove("wffn-bundles-success--leaving");
+			el.style.maxHeight = "";
+		};
+		var leave = function () {
+			if (!el.parentNode || held()) return;
+			// A fixed start height, so max-height can transition down to 0.
+			el.style.maxHeight = el.scrollHeight + "px";
+			void el.offsetHeight;
+			el.classList.add("wffn-bundles-success--leaving");
+			el.style.maxHeight = "0px";
+			el._wffnBundlesFade = setTimeout(function () {
+				if (el.parentNode) el.parentNode.removeChild(el);
+			}, 400);
+		};
+		var arm = function () {
+			hold();
+			el._wffnBundlesFade = setTimeout(leave, F.successHoldMs);
+		};
+		if (!el._wffnBundlesHold) {
+			el._wffnBundlesHold = true;
+			el.addEventListener("mouseenter", hold);
+			el.addEventListener("focusin", hold);
+			el.addEventListener("mouseleave", function () {
+				if (!el.contains(document.activeElement)) arm();
+			});
+			el.addEventListener("focusout", function (e) {
+				if (!el.contains(e.relatedTarget) && !el.matches(":hover")) arm();
+			});
+		}
+		arm();
 	};
 
 	/**
@@ -639,6 +689,7 @@
 	F.clearSuccess = function (widget) {
 		if (!widget) return;
 		var el = widget.querySelector(":scope > .wffn-bundles-success");
+		if (el) clearTimeout(el._wffnBundlesFade);
 		if (el && el.parentNode) el.parentNode.removeChild(el);
 	};
 

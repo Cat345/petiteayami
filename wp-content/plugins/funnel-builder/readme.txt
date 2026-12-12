@@ -2,9 +2,9 @@
 Contributors: teamfunnelkit, amans2k
 Tags: woocommerce checkout, checkout, funnel builder, order bump, upsell
 Requires at least: 6.2
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 3.19.0.2
+Stable tag: 3.19.0.4
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -417,6 +417,25 @@ Reach our [Support Team](https://funnelkit.com/support/). We answer questions on
 4. Start creating Funnels.
 
 == Change log ==
+
+= 3.19.0.4 =
+* Fixed: Checkout: Importing Bricks template sometime showing PHP errors during the import status requests.
+
+= 3.19.0.3 =
+* Added: Bundles: Added the wffn_bundles_item_restricted, wffn_bundles_bundle_item_ids and wffn_bundles_queue_added_notice developer filters. (#378, #380)
+* Improved: Funnel: Improved compatibility with Complianz. (#9972)
+* Improved: FunnelKit AI: MCP abilities improved. (#9878, #9921, #9985, #10001)
+* Improved: Optin: Improved compatibility with Simple Cloudflare Turnstile. (#9966)
+* Improved: Funnel: Hardened overall plugin security, thanks to WordFence. (#9723,#9926)
+* Improved: Bundles: Improved compatibility with Price Based on Country. Bundle prices now use the shopper's zone price, and product page bundle widgets refresh for each zone in its caching mode. (#378)
+* Improved: Bundles: Improved compatibility with Country Based Restrictions. A bundle with an item restricted in the shopper's country is no longer offered, and is removed from the cart with a notice when the shopper's country changes. (#378)
+* Fixed: Bundles: Bundle discounts are now calculated from the price for the shopper's zone instead of the base currency price. (#378)
+* Fixed: Bundles: Fixed-amount discounts (for example "$5 off") are now converted to the shopper's currency in the widget, cart and order. (#378)
+* Fixed: Bundles: The bundle widget and cart now show the same total when the zone's currency rounds differently. (#378)
+* Fixed: Bundles: One Click Upsell offer totals for bundles are now converted to the order's currency. (#378)
+* Fixed: Bundles: Adding a bundle from the widget no longer shows WooCommerce's "added to your cart" notice behind the FunnelKit Cart drawer. (#380)
+* Fixed: Funnel: Meta ViewContent events on product pages now send a quantity of 1 for accurate catalog reporting. (#9988)
+* Fixed: Funnel: Database update checks no longer re-alter the conversion tracking table, keeping them quick. (#10051)
 
 = 3.19.0.2 =
 * Fixed: Funnels: Compatibility with FunnelKit Stripe gateway updated. (#9930)

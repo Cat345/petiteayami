@@ -1097,7 +1097,7 @@ if ( ! class_exists( 'WFACP_Common' ) ) {
 			$parsed_results = array();
 			if ( is_array( $results ) && count( $results ) > 0 ) {
 				foreach ( $results as $key => $result ) {
-					$parsed_results[ $key ] = maybe_unserialize( $result['0'] );
+					$parsed_results[ $key ] = bwf_safe_unserialize( $result['0'] );
 				}
 			}
 

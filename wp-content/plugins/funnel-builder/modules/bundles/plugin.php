@@ -55,6 +55,9 @@ class Plugin {
 		// After WooCommerce's own init-time taxonomy registration, so the hidden
 		// container product's catalog-visibility term actually exists to assign.
 		add_action( 'init', array( Includes\Storage\Install::class, 'maybe_ensure_container_product' ), 20 );
+		// A container trashed, unpublished or deleted by hand comes back on the next load, not the next update.
+		add_action( 'transition_post_status', array( Includes\Storage\Install::class, 'container_status_changed' ), 10, 3 );
+		add_action( 'deleted_post', array( Includes\Storage\Install::class, 'container_removed' ) );
 		add_action( 'plugins_loaded', array( $this, 'init' ), 20 );
 		// Fired last so an add-on attaching here can rely on this plugin's runtime being up.
 		add_action( 'plugins_loaded', array( $this, 'loaded' ), 25 );
@@ -575,6 +578,8 @@ class Plugin {
 			return;
 		}
 		add_filter( 'woocommerce_is_purchasable', array( Includes\Frontend\Cart::class, 'container_purchasable' ), 10, 2 );
+		// Shopper text follows the store's language even where no translation of it is installed.
+		Includes\Helpers\Builtin_Translations::register();
 		// Before anything prices, reads or records money.
 		Includes\Compat\Currency\Layer::boot();
 		// Hooks only: a discount engine installs its runtime instance on `init`,
@@ -598,6 +603,7 @@ class Plugin {
 		if ( is_admin() ) {
 			Includes\Admin\Product_Tab::boot();
 			Includes\Admin\Order_Refund_Share::boot();
+			Includes\Admin\Container_Guard::boot();
 		}
 		if ( ! is_admin() || wp_doing_ajax() ) {
 			Includes\Frontend\Product_Display::get_instance();

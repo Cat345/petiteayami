@@ -2,6 +2,7 @@
 declare(strict_types = 1);
 namespace Automattic\WooCommerce\EmailEditor\Engine\Renderer\ContentRenderer;
 if (!defined('ABSPATH')) exit;
+use WP_Theme_JSON;
 class Preset_Variable_Resolver {
 private static function to_css_variable_name( string $value ): string {
 return '--wp--' . str_replace( '|', '--', str_replace( 'var:', '', $value ) );
@@ -15,6 +16,16 @@ return $value;
 }
 $css_var_name = self::to_css_variable_name( $value );
 return $variables_map[ $css_var_name ] ?? $value;
+}
+public static function get_variables_map( WP_Theme_JSON $theme ): array {
+$variables_css = $theme->get_stylesheet( array( 'variables' ) );
+$map = array();
+if ( preg_match_all( '/--(.*?):\s*(.*?);/', $variables_css, $matches, PREG_SET_ORDER ) ) {
+foreach ( $matches as $match ) {
+$map[ '--' . $match[1] ] = $match[2];
+}
+}
+return $map;
 }
 public static function to_css_var( string $value ): string {
 if ( ! self::is_preset_reference( $value ) ) {

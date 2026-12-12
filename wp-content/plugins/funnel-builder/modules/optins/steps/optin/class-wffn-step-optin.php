@@ -21,7 +21,7 @@ if ( ! class_exists( 'WFFN_Step_Optin' ) ) {
 			parent::__construct();
 			add_action( 'bwf_funnels_funnels_display_admin_footer_text', array( $this, 'maybe_show_footer_text' ), 10, 2 );
 			add_action( 'wffn_optin_action_woo_order_created', array( $this, 'maybe_set_order_in_data' ) );
-			add_filter( 'wffn_optin_redirect', array( $this, 'maybe_redirect_to_thankyou_page' ), 10, 2 );
+			add_filter( 'wffn_optin_redirect', array( $this, 'maybe_redirect_to_thankyou_page' ), 10, 3 );
 			add_filter( 'maybe_setup_funnel_for_breadcrumb', array( $this, 'maybe_funnel_breadcrumb' ) );
 		}
 
@@ -264,11 +264,11 @@ if ( ! class_exists( 'WFFN_Step_Optin' ) ) {
 			if ( is_array( $all_meta ) ) {
 				foreach ( $all_meta as $meta_key => $value ) {
 					if ( substr( $meta_key, 0, strlen( '_wfop' ) ) === '_wfop' ) {
-						$new_all_meta[ $meta_key ] = maybe_unserialize( $value[0] );
+						$new_all_meta[ $meta_key ] = bwf_safe_unserialize( $value[0] );
 					} elseif ( substr( $meta_key, 0, strlen( 'wffn_' ) ) === 'wffn_' ) {
-						$new_all_meta[ $meta_key ] = maybe_unserialize( $value[0] );
+						$new_all_meta[ $meta_key ] = bwf_safe_unserialize( $value[0] );
 					} elseif ( in_array( $meta_key, $valid_step_meta_keys, true ) ) {
-						$new_all_meta[ $meta_key ] = maybe_unserialize( $value[0] );
+						$new_all_meta[ $meta_key ] = bwf_safe_unserialize( $value[0] );
 					} else {
 						$new_all_meta[ $meta_key ] = $value[0];
 					}
@@ -352,7 +352,26 @@ if ( ! class_exists( 'WFFN_Step_Optin' ) ) {
 			WFFN_Core()->data->set( 'optin_woo_order', $order->get_id() )->save();
 		}
 
-		public function maybe_redirect_to_thankyou_page( $url, $current ) {
+		public function maybe_redirect_to_thankyou_page( $url, $current, $posted_data = array() ) {
+			/**
+			 * get_checkout_order_received_url() embeds the WooCommerce order key, and possessing
+			 * that key is itself the credential WFFN_Common::current_request_can_view_order()
+			 * accepts. So this must not resolve off the funnel session alone: `wffn-si` is a
+			 * carrier accepted from the query string, so any visitor can present a key of their
+			 * choosing and would otherwise be redirected to the order of whoever last used it
+			 * (#9926, same root cause as CVE-2026-133358).
+			 *
+			 * Gating on a *present* opid is not enough: an opid is obtained by submitting the
+			 * form once, so an attacker can present their own and still be handed the order
+			 * belonging to the fixed session. The gate is therefore the submit request itself.
+			 * `optin_entry_id` is set only by WFFN_Optin_Action_Create_BWF_Contact on the
+			 * request that creates the entry, so the visitor who placed the order is
+			 * unaffected and no navigation route can qualify, whichever opid it carries.
+			 */
+			if ( empty( $posted_data['optin_entry_id'] ) || absint( $posted_data['optin_entry_id'] ) < 1 ) {
+				return $url;
+			}
+
 			if ( is_array( $current ) && 'optin' === $current['type'] ) {
 				$get_saved_optin_order = WFFN_Core()->data->get( 'optin_woo_order', false );
 				if ( ! empty( $get_saved_optin_order ) ) {

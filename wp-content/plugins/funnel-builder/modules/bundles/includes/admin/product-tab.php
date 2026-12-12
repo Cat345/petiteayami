@@ -14,6 +14,7 @@ namespace WFFN\Bundles\Includes\Admin;
 
 use WFFN\Bundles\Includes\Products\Repository;
 use WFFN\Bundles\Includes\Skins\Frequently_Bought_Together;
+use WFFN\Bundles\Includes\Skins\Shopper_Text;
 use WFFN\Bundles\Includes\Storage\Bundle_Rules;
 use WFFN\Bundles\Includes\Storage\Bundle_Store;
 use WFFN\Bundles\Includes\Storage\Install;
@@ -249,6 +250,24 @@ class Product_Tab {
 		 * @param int $product_id The product being edited.
 		 */
 		do_action( 'wffn_bundles_product_tab_enqueue', $post->ID );
+	}
+
+	/**
+	 * The preview's "+%d more" for each count it can show, so the script never needs plural rules.
+	 *
+	 * Above 30 the script reuses the count in 10–30 with the same last digit and the
+	 * same teen-ness (112 like 12, 122 like 22), which is the rule Polish, the most
+	 * demanding of the built-in languages, follows.
+	 *
+	 * @return string[] Count => format.
+	 */
+	private static function more_units_forms() {
+		$forms = array();
+		for ( $n = 0; $n <= 30; $n++ ) {
+			/* translators: %d: number of bundle items not drawn in the preview. */
+			$forms[ $n ] = _n( '+%d more', '+%d more', $n, 'funnel-builder' );
+		}
+		return $forms;
 	}
 
 	/**
@@ -881,14 +900,13 @@ class Product_Tab {
 			/* translators: %s: discount, such as "20%" or "$5.00". */
 			'saveX'          => __( 'Save %s', 'funnel-builder' ),
 			'regularPrice'   => __( 'Regular price', 'funnel-builder' ),
-			/* translators: %d: number of bundle items not drawn in the preview. */
-			'moreUnits'      => __( '+%d more', 'funnel-builder' ),
+			'moreUnits'      => self::more_units_forms(),
 			/* translators: %s: product name. */
 			'kitName'        => __( '%s Kit', 'funnel-builder' ),
 			/* translators: 1: product name, 2: bundle type. */
 			'typedName'      => __( '%1$s - %2$s', 'funnel-builder' ),
 			'fixedHeading'   => __( 'Buy together & save', 'funnel-builder' ),
-			'fbtHeading'     => __( 'Frequently bought together', 'funnel-builder' ),
+			'fbtHeading'     => Shopper_Text::get( 'fbtHeading' ),
 			'fbtScope'       => __( 'Apply discount on', 'funnel-builder' ),
 			'fbtCompanions'  => __( 'Added items only', 'funnel-builder' ),
 			'fbtSet'         => __( 'The whole set', 'funnel-builder' ),
@@ -910,14 +928,11 @@ class Product_Tab {
 			'fbtNoLinked'    => __( '%s has no cross-sells set', 'funnel-builder' ),
 			/* translators: %s: product name. */
 			'fbtNoLinkedUp'  => __( '%s has no cross-sells or upsells set', 'funnel-builder' ),
-			'fbtThis'        => __( 'This item:', 'funnel-builder' ),
-			'fbtTotal'       => __( 'Total:', 'funnel-builder' ),
-			/* translators: %s: the amount saved on the set. */
-			'fbtSave'        => __( 'You save %s', 'funnel-builder' ),
-			/* translators: %d: number of products the button adds. */
-			'fbtAddOne'      => _n( 'Add %d item to cart', 'Add %d items to cart', 1, 'funnel-builder' ),
-			/* translators: %d: number of products the button adds. */
-			'fbtAddMany'     => _n( 'Add %d item to cart', 'Add %d items to cart', 2, 'funnel-builder' ),
+			'fbtThis'        => Shopper_Text::get( 'fbtThis' ),
+			'fbtTotal'       => Shopper_Text::get( 'fbtTotal' ),
+			'fbtSave'        => Shopper_Text::get( 'fbtSave' ),
+			'fbtAddOne'      => Shopper_Text::get( 'fbtAdd.1' ),
+			'fbtAddMany'     => Shopper_Text::get( 'fbtAdd.2' ),
 			'pro'            => __( 'Pro', 'funnel-builder' ),
 			'upgrade'        => __( 'Upgrade to Pro', 'funnel-builder' ),
 			'pitchText'      => __( 'Let customers build their own bundle by choosing products from a selection you curate.', 'funnel-builder' ),

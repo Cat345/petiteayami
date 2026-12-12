@@ -183,27 +183,28 @@ $query_attrs['woocommerceHandPickedProducts']
 );
 $query_args['orderby'] = 'post__in';
 }
+$visibility_terms = wc_get_product_visibility_term_ids();
 $is_featured = $query_attrs['featured'] ?? false;
 if ( 'woocommerce/product-collection/featured' === $collection || $is_featured ) {
-$featured_query = wc_get_product_visibility_term_ids();
-if ( isset( $featured_query['featured'] ) ) {
+if ( isset( $visibility_terms['featured'] ) ) {
 $query_args['tax_query'][] = array(
 'taxonomy' => 'product_visibility',
 'field' => 'term_taxonomy_id',
-'terms' => array( (int) $featured_query['featured'] ),
+'terms' => array( (int) $visibility_terms['featured'] ),
 'operator' => 'IN',
 );
 }
 }
 $is_on_sale = $query_attrs['woocommerceOnSale'] ?? false;
 if ( 'woocommerce/product-collection/on-sale' === $collection || $is_on_sale ) {
-$query_args['meta_query'][] = array(
-'relation' => 'OR',
-array(
-'key' => '_sale_price',
-'value' => '',
-'compare' => '!=',
-),
+$query_args['post__in'] = $this->restrict_post_ids( $query_args['post__in'] ?? null, wc_get_product_ids_on_sale() );
+}
+if ( 'woocommerce/product-collection/cart-contents' !== $collection && ! empty( $visibility_terms['exclude-from-catalog'] ) ) {
+$query_args['tax_query'][] = array(
+'taxonomy' => 'product_visibility',
+'field' => 'term_taxonomy_id',
+'terms' => array( (int) $visibility_terms['exclude-from-catalog'] ),
+'operator' => 'NOT IN',
 );
 }
 $stock_status = $query_attrs['woocommerceStockStatus'] ?? array();
@@ -224,13 +225,22 @@ $query_args['tax_query'] = array_merge( $query_args['tax_query'], $attribute_que
 }
 $product_ids_to_include = $this->get_collection_specific_product_ids( $collection, $parsed_block, $rendering_context );
 if ( ! empty( $product_ids_to_include ) ) {
-$query_args['post__in'] = $product_ids_to_include;
+$query_args['post__in'] = $this->restrict_post_ids( $query_args['post__in'] ?? null, $product_ids_to_include );
+}
+if ( ! empty( $query_args['post__in'] ) && ! empty( $query_args['post__not_in'] ) ) {
+$query_args['post__in'] = $this->match_ids_or_nothing( array_diff( $query_args['post__in'], $query_args['post__not_in'] ) );
 }
 if ( count( $query_args['tax_query'] ) > 1 ) {
 $query_args['tax_query']['relation'] = 'AND';
 }
 $wp_query = new WP_Query( $query_args );
 return $wp_query;
+}
+private function restrict_post_ids( ?array $current_ids, array $allowed_ids ): array {
+return $this->match_ids_or_nothing( null === $current_ids ? $allowed_ids : array_intersect( $current_ids, $allowed_ids ) );
+}
+private function match_ids_or_nothing( array $ids ): array {
+return empty( $ids ) ? array( 0 ) : array_values( array_map( 'intval', $ids ) );
 }
 private function is_all_stock_statuses( array $stock_status ): bool {
 if ( empty( $stock_status ) ) {

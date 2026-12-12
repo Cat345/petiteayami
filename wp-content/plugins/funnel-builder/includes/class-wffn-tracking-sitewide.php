@@ -162,7 +162,7 @@ if ( ! class_exists( 'WFFN_Tracking_SiteWide' ) ) {
 			}
 
 			$event_data = array(
-				'value'        => $price,
+				'value'        => round( floatval( $price ) * $quantity, wc_get_price_decimals() ),
 				'content_name' => esc_html( $product->get_name() ),
 				'content_type' => 'product',
 				'currency'     => get_woocommerce_currency(),
@@ -639,7 +639,7 @@ if ( ! class_exists( 'WFFN_Tracking_SiteWide' ) ) {
 				'contents'       => array(
 					array(
 						'id'       => $content_id,
-						'quantity' => ( null !== $view_product->get_stock_quantity() ) ? $view_product->get_stock_quantity() : 1,
+						'quantity' => 1,
 					),
 				),
 				'traffic_source' => $this->get_traffic_source( 'source' ),

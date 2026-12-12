@@ -136,11 +136,10 @@ class Summary implements Integration {
 	 * @return string
 	 */
 	private static function toggle_text( $translated, $original, $woo_msgid, $count, $source ) {
-		if ( $translated === $original ) {
-			$label = Builtin_Translations::plural( $source, $count );
-			if ( '' !== $label ) {
-				return $label;
-			}
+		// The gettext filter may already have answered with the built-in form.
+		$label = Builtin_Translations::plural( $source, $count );
+		if ( '' !== $label && ( $translated === $original || sprintf( $translated, $count ) === $label ) ) {
+			return $label;
 		}
 		$text = WooCommerce::translated_or_woo( $translated, $original, $woo_msgid );
 		if ( $text === $translated ) {

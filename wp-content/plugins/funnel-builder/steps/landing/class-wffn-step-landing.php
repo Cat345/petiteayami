@@ -260,11 +260,11 @@ if ( ! class_exists( 'WFFN_Step_Landing' ) ) {
 			if ( is_array( $all_meta ) ) {
 				foreach ( $all_meta as $meta_key => $value ) {
 					if ( substr( $meta_key, 0, strlen( '_wflp' ) ) === '_wflp' ) {
-						$new_all_meta[ $meta_key ] = maybe_unserialize( $value[0] );
+						$new_all_meta[ $meta_key ] = bwf_safe_unserialize( $value[0] );
 					} elseif ( substr( $meta_key, 0, strlen( 'wffn_' ) ) === 'wffn_' ) {
-						$new_all_meta[ $meta_key ] = maybe_unserialize( $value[0] );
+						$new_all_meta[ $meta_key ] = bwf_safe_unserialize( $value[0] );
 					} elseif ( in_array( $meta_key, $valid_step_meta_keys, true ) ) {
-						$new_all_meta[ $meta_key ] = maybe_unserialize( $value[0] );
+						$new_all_meta[ $meta_key ] = bwf_safe_unserialize( $value[0] );
 					} else {
 						$new_all_meta[ $meta_key ] = $value[0];
 					}

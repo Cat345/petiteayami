@@ -21,7 +21,13 @@ $processor = new \WP_HTML_Tag_Processor( $html );
 while ( $processor->next_tag() ) {
 $style = $processor->get_attribute( 'style' );
 if ( null !== $style && true !== $style ) {
-$processed_style = preg_replace( array_keys( $replacements ), array_values( $replacements ), $style );
+$processed_style = $style;
+for ( $pass = 0; $pass < 3 && null !== $processed_style; $pass++ ) {
+$processed_style = preg_replace( array_keys( $replacements ), array_values( $replacements ), $processed_style );
+}
+if ( null !== $processed_style ) {
+$processed_style = preg_replace( '/[^;]*var\(--wp--preset--[^;]*;?/i', '', $processed_style );
+}
 if ( null !== $processed_style ) {
 $processor->set_attribute( 'style', $processed_style );
 }

@@ -1117,7 +1117,9 @@ class Pack extends \FKMCP_Pack {
 				static function ( $row ) use ( $search ) {
 					return false !== strpos( strtolower( (string) $row['name'] ), $search )
 						|| (string) $row['id'] === $search
-						|| false !== strpos( strtolower( Bundle_Store::type_label( $row['discountType'] ) ), $search );
+						|| false !== strpos( strtolower( Bundle_Store::type_label( $row['discountType'] ) ), $search )
+						// The label follows the site's language; the English slug matches "quantity breaks" everywhere.
+						|| false !== strpos( str_replace( '_', ' ', Bundle_Store::type_slug( $row['discountType'] ) ), str_replace( array( '-', '_' ), ' ', $search ) );
 				}
 			);
 		}

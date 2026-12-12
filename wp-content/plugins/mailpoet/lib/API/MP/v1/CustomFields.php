@@ -7,19 +7,25 @@ if (!defined('ABSPATH')) exit;
 
 use MailPoet\CustomFields\ApiDataSanitizer;
 use MailPoet\CustomFields\CustomFieldsRepository;
+use MailPoet\Form\ApiDataSanitizer as FormApiDataSanitizer;
 
 class CustomFields {
   /** @var ApiDataSanitizer */
   private $customFieldsDataSanitizer;
+
+  /** @var FormApiDataSanitizer */
+  private $formDataSanitizer;
 
   /** @var CustomFieldsRepository */
   private $customFieldsRepository;
 
   public function __construct(
     ApiDataSanitizer $customFieldsDataSanitizer,
+    FormApiDataSanitizer $formDataSanitizer,
     CustomFieldsRepository $customFieldsRepository
   ) {
     $this->customFieldsDataSanitizer = $customFieldsDataSanitizer;
+    $this->formDataSanitizer = $formDataSanitizer;
     $this->customFieldsRepository = $customFieldsRepository;
   }
 
@@ -71,7 +77,7 @@ class CustomFields {
     // carrying the original sanitizer code (1001-1010). Wrapping it here would
     // collapse every validation error into FAILED_TO_SAVE_SUBSCRIBER_FIELD (1)
     // and make the documented sanitizer codes unreachable.
-    $sanitized = $this->customFieldsDataSanitizer->sanitize($data);
+    $sanitized = $this->formDataSanitizer->sanitizeBlock($this->customFieldsDataSanitizer->sanitize($data));
     try {
       $customField = $this->customFieldsRepository->createOrUpdate($sanitized);
     } catch (\Exception $e) {

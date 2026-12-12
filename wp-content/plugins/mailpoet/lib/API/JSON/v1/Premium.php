@@ -10,15 +10,13 @@ use MailPoet\API\JSON\Error as APIError;
 use MailPoet\API\JSON\Response;
 use MailPoet\Config\AccessControl;
 use MailPoet\Config\Installer;
+use MailPoet\Config\PremiumInstallState;
 use MailPoet\Config\ServicesChecker;
 use MailPoet\WP\Functions as WPFunctions;
-use MailPoet\WPCOM\DotcomHelperFunctions;
 
 class Premium extends APIEndpoint {
   const PREMIUM_PLUGIN_SLUG = 'mailpoet-premium';
   const PREMIUM_PLUGIN_PATH = 'mailpoet-premium/mailpoet-premium.php';
-  // This is the path to the managed plugin on Dotcom platform. It is relative to WP_PLUGIN_DIR.
-  const DOTCOM_SYMLINK_PATH = '../../../../wordpress/plugins/mailpoet-premium/latest';
 
   public $permissions = [
     'global' => AccessControl::PERMISSION_MANAGE_SETTINGS,
@@ -28,66 +26,51 @@ class Premium extends APIEndpoint {
 
   private WPFunctions $wp;
 
-  private DotcomHelperFunctions $dotcomHelperFunctions;
-
   private Installer $premiumInstaller;
+
+  private PremiumInstallState $premiumInstallState;
 
   public function __construct(
     ServicesChecker $servicesChecker,
     WPFunctions $wp,
-    DotcomHelperFunctions $dotcomHelperFunctions,
-    ?Installer $premiumInstaller = null
+    ?Installer $premiumInstaller = null,
+    ?PremiumInstallState $premiumInstallState = null
   ) {
     $this->servicesChecker = $servicesChecker;
     $this->wp = $wp;
-    $this->dotcomHelperFunctions = $dotcomHelperFunctions;
     $this->premiumInstaller = $premiumInstaller ?? new Installer(Installer::PREMIUM_PLUGIN_SLUG);
+    $this->premiumInstallState = $premiumInstallState ?? new PremiumInstallState($wp);
   }
 
-  public function installPlugin() {
+  /**
+   * Data for a form that the browser posts to download the Premium zip to the merchant's computer.
+   * The key goes in the POST body so it never ends up in a URL.
+   */
+  public function getDownloadForm() {
     if (!$this->wp->currentUserCan('install_plugins')) {
       return $this->forbidden();
     }
 
-    $premiumKeyValid = $this->servicesChecker->isPremiumKeyValid(false);
-    if (!$premiumKeyValid) {
+    if (!$this->servicesChecker->isPremiumKeyValid(false)) {
       return $this->error(__('Premium key is not valid.', 'mailpoet'));
     }
 
-    // If we are in Dotcom platform, we try to symlink the plugin instead of downloading it
-    try {
-      if ($this->dotcomHelperFunctions->isDotcom()) {
-        $result = symlink(self::DOTCOM_SYMLINK_PATH, WP_PLUGIN_DIR . '/' . self::PREMIUM_PLUGIN_SLUG);
-        if ($result === true) {
-          return $this->successResponse();
-        }
-      }
-    } catch (\Exception $e) {
-      // Do nothing and continue with a regular installation
-    }
-
-    $result = $this->wp->installPlugin($this->premiumInstaller->buildDownloadUrl());
-    if ($result !== true) {
-      return $this->error(__('Error when installing MailPoet Premium plugin.', 'mailpoet'));
-    }
-    return $this->successResponse();
+    return $this->successResponse([
+      'url' => $this->premiumInstaller->buildDownloadUrl(),
+      'api_key' => $this->premiumInstaller->getPremiumKey(),
+      'upload_url' => $this->wp->networkAdminUrl('plugin-install.php?tab=upload'),
+      'plugins_url' => $this->wp->networkAdminUrl('plugins.php'),
+    ]);
   }
 
-  public function activatePlugin() {
-    if (!$this->wp->currentUserCan('activate_plugins')) {
-      return $this->forbidden();
-    }
-
-    $premiumKeyValid = $this->servicesChecker->isPremiumKeyValid(false);
-    if (!$premiumKeyValid) {
-      return $this->error(__('Premium key is not valid.', 'mailpoet'));
-    }
-
-    $result = $this->wp->activatePlugin(self::PREMIUM_PLUGIN_PATH);
-    if ($result !== null) {
-      return $this->error(__('Error when activating MailPoet Premium plugin.', 'mailpoet'));
-    }
-    return $this->successResponse();
+  public function getStatus() {
+    return $this->successResponse([
+      'premium_plugin_installed' => Installer::isPluginInstalled(self::PREMIUM_PLUGIN_SLUG),
+      'premium_plugin_active' => $this->servicesChecker->isPremiumPluginActive(),
+      'premium_plugin_activation_url' => $this->premiumInstaller->generatePluginActivationUrl(self::PREMIUM_PLUGIN_PATH),
+      'premium_plugin_version' => $this->premiumInstallState->getInstalledPremiumVersion(),
+      'premium_plugin_out_of_date' => $this->premiumInstallState->isPremiumOutOfDate(),
+    ]);
   }
 
   private function forbidden() {

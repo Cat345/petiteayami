@@ -170,7 +170,7 @@ class WooCommercePurchasedWithAttribute implements Filter {
       $subQuery = $this->filterHelper->getNewSubscribersQueryBuilder();
       $this->applyForTaxonomyAnyOperator($subQuery, $filterData);
       $subscribersTable = $this->filterHelper->getSubscribersTable();
-      $queryBuilder->where("{$subscribersTable}.id NOT IN ({$this->filterHelper->getInterpolatedSQL($subQuery)})");
+      $queryBuilder->where("{$subscribersTable}.id NOT IN ({$this->filterHelper->getSubQuerySQL($queryBuilder, $subQuery)})");
     }
   }
 
@@ -189,7 +189,7 @@ class WooCommercePurchasedWithAttribute implements Filter {
       $subQuery = $this->filterHelper->getNewSubscribersQueryBuilder();
       $this->applyForLocalAnyAttribute($subQuery, $filterData);
       $subscribersTable = $this->filterHelper->getSubscribersTable();
-      $queryBuilder->where("{$subscribersTable}.id NOT IN ({$this->filterHelper->getInterpolatedSQL($subQuery)})");
+      $queryBuilder->where("{$subscribersTable}.id NOT IN ({$this->filterHelper->getSubQuerySQL($queryBuilder, $subQuery)})");
     }
   }
 

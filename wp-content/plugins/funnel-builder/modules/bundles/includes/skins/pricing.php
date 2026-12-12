@@ -70,13 +70,16 @@ class Pricing {
 	 * @return float
 	 */
 	public static function convert_line( $amount, $qty = 1 ) {
-		$qty  = max( 1, (int) $qty );
-		$line = round( (float) $amount, Layer::get_decimals( Layer::get_base_currency() ) );
+		$qty      = max( 1, (int) $qty );
+		$decimals = Layer::calc_decimals();
+		$line     = round( (float) $amount, $decimals );
 		// A push-style engine converts and charges the whole line itself, at full precision.
 		if ( Discount_Layer::is_active() && Discount_Layer::supplies_own_price() ) {
 			return Layer::to_float( Layer::convert( $line ) );
 		}
-		return Layer::to_float( Layer::convert( $line / $qty ) ) * $qty;
+		$display = Layer::to_float( Layer::convert( $line / $qty ) ) * $qty;
+		// Kept past the base's cents, the line rounds once, in the currency it is paid in.
+		return $decimals > Layer::get_decimals( Layer::get_base_currency() ) ? round( $display, Layer::get_decimals() ) : $display;
 	}
 
 	/**

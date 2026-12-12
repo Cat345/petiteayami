@@ -34,3 +34,48 @@ body.wffn-bundles-theme-oceanwp .wffn-bundles-variant-modal {
 	--wffn-bundles-sale-price-color: var(--owp-link-color, #353030);
 	--wffn-bundles-control-fg: var(--owp-input-text-color, #353030);
 }
+
+/* The Add button. OceanWP sizes it to share a row with the quantity box: 55% at the
+   Customizer's "Big" style (`.woocommerce .owp-btn-big .summary form button.button`,
+   woocommerce.css, (0,4,2)) and content-width at "Normal". The widget hides that box, so
+   the button takes the whole row.
+   Rungs 1-3: the width is the theme's layout for its quantity row, not a token, and the
+   theme's selector matches WooCommerce's button, not anything the widget renders. Styling
+   WooCommerce's `.single_add_to_cart_button` is one of this file's two exceptions to the
+   prefix rule (the other is `form.cart`'s top edge, below), because the theme sizes that
+   element. Scoped to `.summary`, where the theme's rule
+   applies, so a page-builder product template keeps the alignment it sets. (0,8,3) */
+body.wffn-bundles-theme-oceanwp.wffn-bundles-has-bundle.wffn-bundles-owns-pickers div.product .summary form.cart:not(.fkcart-drawer-content *) .single_add_to_cart_button {
+	inline-size: 100%;
+}
+
+/* The separator. OceanWP draws a rule and spacing at the top of the form
+   (`.woocommerce div.product form.cart`, (0,2,2): margin-top 20px, padding 20px 0, 1px
+   border top and bottom, #eaeaea). A widget placed ahead of the form, as `before_cart` puts
+   it on a simple product, sits outside that edge and flush against the short description.
+   Move the edge from the form to the widget: description, one rule, the bundle, then the
+   button with no rule between them, which is what a widget rendered inside the form (a
+   variable product) already gets.
+   Rungs 1-3: there is no token for the edge, and it is drawn on an element the widget is
+   not inside, so `form.cart` is this file's second exception to the prefix rule. Both
+   halves carry the same `:has(~ form.cart)`, so a browser without `:has()` drops them
+   together and keeps the theme's own edge. (0,6,3) and (0,5,4) clear the theme's (0,2,2). */
+body.wffn-bundles-theme-oceanwp div.product .wffn-bundles:not(.wffn-bundles ~ .wffn-bundles):has(~ form.cart) {
+	margin-block-start: 20px;
+	padding-block-start: 20px;
+	border-block-start-width: 1px;
+	border-block-start-style: solid;
+}
+
+body.wffn-bundles-theme-oceanwp div.product .wffn-bundles:has(~ form.cart) ~ form.cart {
+	margin-block-start: 0;
+	padding-block-start: 0;
+	border-block-start-width: 0;
+}
+
+/* The separator's colour, held at (0,1,1) so the merchant's Customizer "Borders color"
+   wins: includes/compat/oceanwp/adapter.php adds the widget to the theme's
+   `ocean_border_color_elements`, printed at (0,3,1) only when that setting is changed. */
+body.wffn-bundles-theme-oceanwp :where(div.product .wffn-bundles) {
+	border-block-start-color: #eaeaea;
+}

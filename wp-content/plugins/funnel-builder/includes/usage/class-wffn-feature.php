@@ -101,7 +101,7 @@ if ( ! class_exists( 'WFFN_Feature' ) ) {
 			}
 			$value = $meta_data[ $post_id ][ $meta_key ];
 			// Unserialize on-demand only when accessed
-			return maybe_unserialize( $value );
+			return bwf_safe_unserialize( $value );
 		}
 
 		/**
@@ -996,7 +996,7 @@ if ( ! class_exists( 'WFFN_Feature' ) ) {
 
 			$max_steps = 0;
 			foreach ( $funnels as $funnel ) {
-				$steps = maybe_unserialize( $funnel['steps'] );
+				$steps = bwf_safe_unserialize( $funnel['steps'] );
 				if ( is_array( $steps ) ) {
 					$step_count = count( $steps );
 					if ( $step_count > $max_steps ) {

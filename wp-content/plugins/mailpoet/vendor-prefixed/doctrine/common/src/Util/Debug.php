@@ -22,7 +22,7 @@ use function method_exists;
 use function ob_end_clean;
 use function ob_get_contents;
 use function ob_start;
-use function spl_object_hash;
+use function spl_object_id;
 use function strip_tags;
 use function var_dump;
 final class Debug
@@ -103,6 +103,6 @@ return $return;
 }
 public static function toString($obj)
 {
-return method_exists($obj, '__toString') ? (string) $obj : get_class($obj) . '@' . spl_object_hash($obj);
+return method_exists($obj, '__toString') ? (string) $obj : get_class($obj) . '@' . spl_object_id($obj);
 }
 }

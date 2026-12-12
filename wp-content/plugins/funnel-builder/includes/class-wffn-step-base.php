@@ -679,7 +679,10 @@ if ( ! class_exists( 'WFFN_Step_Base' ) ) {
 					 * Good to remove slashes before adding
 					 */
 					if ( is_serialized( $meta_val, false ) ) {
-						$meta_value = $meta_val;
+						$meta_value = $this->get_importable_meta_value( $id, $meta_key, $meta_val );
+						if ( null === $meta_value ) {
+							continue;
+						}
 					} else {
 						$meta_value = maybe_serialize( $meta_val );
 					}
@@ -690,10 +693,133 @@ if ( ! class_exists( 'WFFN_Step_Base' ) ) {
 					$sql_query_selects[] = "($id, '$meta_key', '$meta_value')";
 				}
 
+				if ( empty( $sql_query_selects ) ) {
+					return;
+				}
+
 				$sql_query_meta_val = implode( ',', $sql_query_selects );
 				$wpdb->query( $wpdb->prepare( 'INSERT INTO %1$s (post_id, meta_key, meta_value) VALUES ' . $sql_query_meta_val, $wpdb->postmeta ) ); // phpcs:ignore WordPress.DB.PreparedSQLPlaceholders.UnquotedComplexPlaceholder,WordPress.DB.PreparedSQL.NotPrepared,PluginCheck.Security.DirectDB.UnescapedDBParameter,WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- values esc_sql()d in the assembly loop above and the table bound via placeholder; the loop-built VALUES string is invisible to taint tracking. direct core-table operation used for bulk/maintenance work where the per-row core APIs are prohibitive; request-scoped read, no persistent cache layer applies.
 
 			}
+		}
+
+		/**
+		 * Imported meta is untrusted, so it is decoded with instantiation limited to stdClass and the classes a builder
+		 * registers, and stored only when it can carry no other object: a crafted object would otherwise be
+		 * instantiated when the meta is read. A value that does not decode (truncated, or a multibyte length mismatch)
+		 * is stored as it came so it stays repairable, unless it names another class: unserialize() builds those
+		 * objects before it fails.
+		 *
+		 * @param int    $step_id Step the meta is imported into.
+		 * @param string $meta_key Meta key.
+		 * @param string $meta_val Serialized meta value from the import.
+		 *
+		 * @return string|null Value to store, null to leave the key out.
+		 */
+		private function get_importable_meta_value( $step_id, $meta_key, $meta_val ) {
+			/**
+			 * Classes that imported step meta may keep, for builders that store typed objects in their layout.
+			 *
+			 * @param string[] $classes Class names; stdClass is always allowed.
+			 */
+			$allowed = array_values( array_unique( array_merge( array( 'stdClass' ), array_filter( (array) apply_filters( 'wffn_import_meta_allowed_classes', array( 'stdClass' ) ), 'is_string' ) ) ) );
+			$decoded = @unserialize( trim( $meta_val ), array( 'allowed_classes' => $allowed ) ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.serialize_unserialize,WordPress.PHP.NoSilencedErrors.Discouraged -- allowed_classes limits instantiation; a value that fails to decode is handled below, as maybe_unserialize() does.
+			$dropped = array();
+
+			if ( false === $decoded && 'b:0;' !== trim( $meta_val ) ) {
+				if ( preg_match_all( '/[OC]:\+?\d+:"([^"]+)"/', $meta_val, $matches ) && array_diff( array_map( 'strtolower', $matches[1] ), array_map( 'strtolower', $allowed ) ) ) {
+					$this->report_dropped_import_meta( $step_id, $meta_key, array_values( array_unique( $matches[1] ) ), 'not stored: it does not decode and names a class outside wffn_import_meta_allowed_classes' );
+
+					return null;
+				}
+
+				return $meta_val;
+			}
+
+			$value = self::strip_unsafe_objects( $decoded, $dropped );
+			if ( empty( $dropped ) ) {
+				return $meta_val;
+			}
+
+			$this->report_dropped_import_meta( $step_id, $meta_key, array_values( array_unique( $dropped ) ), 'stored without these objects, which are outside wffn_import_meta_allowed_classes' );
+
+			return maybe_serialize( $value );
+		}
+
+		/**
+		 * Logs and announces imported meta that lost objects, so the change to the layout is visible.
+		 *
+		 * @param int      $step_id Step the meta is imported into.
+		 * @param string   $meta_key Meta key.
+		 * @param string[] $classes Classes that were dropped.
+		 * @param string   $outcome What happened to the value.
+		 */
+		private function report_dropped_import_meta( $step_id, $meta_key, $classes, $outcome ) {
+			WFFN_Core()->logger->log( sprintf( 'Import of step %d meta %s %s: %s', $step_id, $meta_key, $outcome, implode( ', ', $classes ) ), 'wffn_template_import', true );
+
+			/**
+			 * Imported step meta had objects removed, or was not stored, because of classes outside the allowed list.
+			 *
+			 * @param int      $step_id Step the meta is imported into.
+			 * @param string   $meta_key Meta key.
+			 * @param string[] $classes Classes that were dropped.
+			 */
+			do_action( 'wffn_import_meta_dropped_objects', $step_id, $meta_key, $classes );
+		}
+
+		/**
+		 * Recursively drops every object a restricted unserialize() could not build (the __PHP_Incomplete_Class
+		 * placeholders, which would re-serialize as the original class), and any allowed object that holds one.
+		 *
+		 * @param mixed $value Decoded meta value.
+		 * @param array $dropped Receives the names of the classes dropped.
+		 * @param int   $depth Nesting level, bounded so a self-referencing value cannot recurse forever.
+		 *
+		 * @return mixed Value with those objects replaced by null.
+		 */
+		private static function strip_unsafe_objects( $value, &$dropped, $depth = 0 ) {
+			if ( $depth > 64 ) {
+				$dropped[] = 'nesting deeper than 64 levels';
+
+				return null;
+			}
+
+			if ( is_array( $value ) ) {
+				foreach ( $value as $key => $item ) {
+					$value[ $key ] = self::strip_unsafe_objects( $item, $dropped, $depth + 1 );
+				}
+
+				return $value;
+			}
+
+			if ( ! is_object( $value ) ) {
+				return $value;
+			}
+
+			if ( $value instanceof __PHP_Incomplete_Class ) {
+				$props     = (array) $value;
+				$dropped[] = isset( $props['__PHP_Incomplete_Class_Name'] ) ? $props['__PHP_Incomplete_Class_Name'] : '__PHP_Incomplete_Class';
+
+				return null;
+			}
+
+			if ( $value instanceof stdClass ) {
+				foreach ( get_object_vars( $value ) as $key => $item ) {
+					$value->$key = self::strip_unsafe_objects( $item, $dropped, $depth + 1 );
+				}
+
+				return $value;
+			}
+
+			$inner = array();
+			self::strip_unsafe_objects( (array) $value, $inner, $depth + 1 );
+			if ( ! empty( $inner ) ) {
+				$dropped = array_merge( $dropped, array( get_class( $value ) ), $inner );
+
+				return null;
+			}
+
+			return $value;
 		}
 
 		/**

@@ -162,7 +162,8 @@ class WooCommerce {
         ];
         // Until the account confirms the address, keep the subscriber's own source and name.
         $isLinkUnconfirmed = $this->wpUserSubscriberLink->isUnconfirmed($wpUserId);
-        if (!empty($newCustomer) && !$isLinkUnconfirmed) {
+        // A subscriber the WP user sync created for the account has no source of its own to keep
+        if (!empty($newCustomer) && (!$isLinkUnconfirmed || $subscriber->getSource() === Source::WORDPRESS_USER)) {
           $data['source'] = Source::WOOCOMMERCE_USER;
         }
         $data['id'] = $subscriber->getId();
@@ -229,19 +230,24 @@ class WooCommerce {
     $this->guestSyncCreatedSubscriber[$email] = $wasNewlyCreated;
     $subscriber = $this->subscribersRepository->findOneBy(['email' => $email]);
 
-    if ($subscriber) {
-      $firstName = $wcOrder->get_billing_first_name(); // phpcs:ignore Squiz.NamingConventions.ValidVariableName.MemberNotCamelCaps
-      $lastName = $wcOrder->get_billing_last_name(); // phpcs:ignore Squiz.NamingConventions.ValidVariableName.MemberNotCamelCaps
-      // Use only names that pass the character check the subscription form also runs in the browser
-      if ($firstName && strpbrk($firstName, '<>') === false) {
-        $subscriber->setFirstName($firstName);
-      }
-      if ($lastName && strpbrk($lastName, '<>') === false) {
-        $subscriber->setLastName($lastName);
-      }
-      if ($firstName || $lastName) {
-        $this->subscribersRepository->flush();
-      }
+    // Billing names are used only for a subscriber without any name
+    if (!$subscriber || $subscriber->getFirstName() !== '' || $subscriber->getLastName() !== '') {
+      return;
+    }
+    $firstName = $wcOrder->get_billing_first_name(); // phpcs:ignore Squiz.NamingConventions.ValidVariableName.MemberNotCamelCaps
+    $lastName = $wcOrder->get_billing_last_name(); // phpcs:ignore Squiz.NamingConventions.ValidVariableName.MemberNotCamelCaps
+    $isChanged = false;
+    // Use only names that pass the character check the subscription form also runs in the browser
+    if ($firstName && strpbrk($firstName, '<>') === false) {
+      $subscriber->setFirstName($firstName);
+      $isChanged = true;
+    }
+    if ($lastName && strpbrk($lastName, '<>') === false) {
+      $subscriber->setLastName($lastName);
+      $isChanged = true;
+    }
+    if ($isChanged) {
+      $this->subscribersRepository->flush();
     }
   }
 
@@ -314,18 +320,20 @@ class WooCommerce {
     // Mark WP users having a customer role as WooCommerce subscribers
     global $wpdb;
     $subscribersTable = $this->entityManager->getClassMetadata(SubscriberEntity::class)->getTableName();
-    // Users who haven't confirmed the address of their linked subscriber keep its source
+    // Users who haven't confirmed the address of their linked subscriber keep its source,
+    // unless the WP user sync created that subscriber for them
     $this->connection->executeQuery("
       UPDATE LOW_PRIORITY {$subscribersTable} mps
         JOIN {$wpdb->users} wu ON mps.wp_user_id = wu.id
         JOIN {$wpdb->usermeta} wpum ON wu.id = wpum.user_id AND wpum.meta_key = :capabilities
         LEFT JOIN {$wpdb->usermeta} linkMark ON wu.id = linkMark.user_id AND linkMark.meta_key = :unconfirmedLinkMetaKey
-      SET is_woocommerce_user = 1, source = IF(linkMark.umeta_id IS NULL, :source, mps.source)
+      SET is_woocommerce_user = 1, source = IF(linkMark.umeta_id IS NULL OR mps.source = :wpUserSource, :source, mps.source)
         WHERE wpum.meta_value LIKE '%\"customer\"%'
     ", [
       'capabilities' => $wpdb->prefix . 'capabilities',
       'unconfirmedLinkMetaKey' => $this->wpUserSubscriberLink->getUnconfirmedMetaKey(),
       'source' => Source::WOOCOMMERCE_USER,
+      'wpUserSource' => Source::WORDPRESS_USER,
     ]);
   }
 
@@ -495,11 +503,19 @@ class WooCommerce {
 
     $now = (Carbon::now())->format('Y-m-d H:i:s');
     foreach ($subscribersData as $subscriber) {
-      $data = [];
-      $data['woocommerce_synced_at'] = $now;
-      if (!empty($subscriber['_billing_first_name'])) $data['first_name'] = $subscriber['_billing_first_name'];
-      if (!empty($subscriber['_billing_last_name'])) $data['last_name'] = $subscriber['_billing_last_name'];
-      $this->connection->update($subscribersTable, $data, ['email' => $subscriber['email']]);
+      $this->connection->update($subscribersTable, ['woocommerce_synced_at' => $now], ['email' => $subscriber['email']]);
+      $names = [];
+      if (!empty($subscriber['_billing_first_name'])) $names['first_name'] = $subscriber['_billing_first_name'];
+      if (!empty($subscriber['_billing_last_name'])) $names['last_name'] = $subscriber['_billing_last_name'];
+      if (!$names) {
+        continue;
+      }
+      // Billing names are used only for a subscriber without any name
+      $this->connection->update(
+        $subscribersTable,
+        $names,
+        ['email' => $subscriber['email'], 'first_name' => '', 'last_name' => '']
+      );
     }
   }
 

@@ -116,8 +116,8 @@ if ( ! class_exists( 'WFFN_REST_API_Dashboard_EndPoint' ) ) {
 
 			if ( ! isset( $get_total_revenue['db_error'] ) ) {
 				if ( is_array( $get_total_revenue ) ) {
-					$total_revenue = $checkout_revenue = $get_total_revenue['aero'][0]['total'];
 					if ( count( $get_total_revenue['aero'] ) > 0 ) {
+						$total_revenue    = $get_total_revenue['aero'][0]['total'];
 						$checkout_revenue = $get_total_revenue['aero'][0]['sum_aero'];
 					}
 					if ( count( $get_total_revenue['bump'] ) > 0 ) {
@@ -129,17 +129,19 @@ if ( ! class_exists( 'WFFN_REST_API_Dashboard_EndPoint' ) ) {
 				}
 			}
 
+			$total_orders = intval( $get_total_orders );
+
 			$result = array(
 				'revenue'          => is_null( $total_revenue ) ? 0 : $total_revenue,
-				'total_orders'     => intval( $get_total_orders ),
+				'total_orders'     => $total_orders,
 				'checkout_revenue' => floatval( $checkout_revenue ),
 				'upsell_revenue'   => floatval( $upsell_revenue ),
 				'bump_revenue'     => floatval( $bump_revenue ),
 			);
 			if ( $is_email_data === true ) {
-				$result['total_contacts'] = is_array( $get_total_contact ) ? $get_total_contact[0]['contacts'] : 0;
+				$result['total_contacts'] = isset( $get_total_contact[0]['contacts'] ) ? $get_total_contact[0]['contacts'] : 0;
 
-				$result['average_order_value'] = ( absint( $total_revenue ) !== 0 ) ? ( $total_revenue ) / $get_total_orders : 0;
+				$result['average_order_value'] = ( absint( $total_revenue ) !== 0 && $total_orders > 0 ) ? $total_revenue / $total_orders : 0;
 			}
 			$resp = array(
 				'status' => true,

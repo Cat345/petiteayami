@@ -1009,7 +1009,7 @@ if ( ! class_exists( 'WFFN_Step_WC_Checkout' ) ) {
 		 */
 		public function map_checkout_product( $meta_value ) {
 
-			$old_products = maybe_unserialize( $meta_value );
+			$old_products = bwf_safe_unserialize( $meta_value );
 			if ( ! empty( $old_products ) ) {
 				$new_products = array();
 				foreach ( $old_products as $o_product ) {

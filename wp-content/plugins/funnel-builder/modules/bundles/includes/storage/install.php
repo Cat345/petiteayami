@@ -33,6 +33,9 @@ class Install {
 	/** Container product id; written here only, and read by the cart. */
 	const OPTION_CONTAINER_ID = 'wffn_bundles_bundle_container_id';
 
+	/** Held while one request makes the container product, so concurrent requests do not each make one. */
+	const OPTION_CONTAINER_LOCK = 'wffn_bundles_container_lock';
+
 	/**
 	 * Autoloaded `yes`/`no`: whether this site has ever saved a bundle.
 	 *
@@ -631,7 +634,8 @@ class Install {
 	 * Ensure the hidden placeholder product used as a bundle's container line exists.
 	 *
 	 * The product carries no price of its own; the bundle total is stored per cart
-	 * item. Never created on a public request. Kept private: only the running cart
+	 * item. Created on activation and upgrade, and on a shopper's grouped add when
+	 * the container was trashed or deleted. Kept private: only the running cart
 	 * makes it purchasable (Cart::container_purchasable()), so it cannot be sold
 	 * on its own once this plugin stops loading.
 	 *
@@ -659,6 +663,17 @@ class Install {
 			return $id;
 		}
 
+		// A container deleted mid-session is noticed by every request of the next page load
+		// at once (the page, its cart fragments, the Store API): one of them makes it.
+		if ( ! self::take_container_lock() ) {
+			return self::await_container_id( $id );
+		}
+		$made = self::fresh_container_id( $id );
+		if ( $made > 0 ) {
+			delete_option( self::OPTION_CONTAINER_LOCK );
+			return $made;
+		}
+
 		$product = new \WC_Product_Simple();
 		$product->set_name( __( 'Bundle', 'funnel-builder' ) );
 		$product->set_status( 'private' );
@@ -672,6 +687,135 @@ class Install {
 		if ( $id > 0 ) {
 			update_option( self::OPTION_CONTAINER_ID, $id, true );
 		}
+		delete_option( self::OPTION_CONTAINER_LOCK );
 		return $id;
+	}
+
+	/**
+	 * Take the container lock, or take over one older than 30 seconds.
+	 *
+	 * Atomic in the database: add_option() upserts, so two requests could both win it.
+	 *
+	 * @return bool Whether this request holds the lock.
+	 */
+	private static function take_container_lock() {
+		global $wpdb;
+		$now = time();
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+		if ( $wpdb->query( $wpdb->prepare( "INSERT IGNORE INTO {$wpdb->options} ( option_name, option_value, autoload ) VALUES ( %s, %s, 'off' )", self::OPTION_CONTAINER_LOCK, (string) $now ) ) ) {
+			return true;
+		}
+		// Left by a request that died; the compare-and-set lets only one request take it over.
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+		return (bool) $wpdb->query( $wpdb->prepare( "UPDATE {$wpdb->options} SET option_value = %s WHERE option_name = %s AND CAST( option_value AS UNSIGNED ) < %d", (string) $now, self::OPTION_CONTAINER_LOCK, $now - 30 ) );
+	}
+
+	/**
+	 * The container the request holding the lock is making, once it is saved, or 0.
+	 *
+	 * @param int $stale The id this request read, which no longer names a product.
+	 * @return int
+	 */
+	private static function await_container_id( $stale ) {
+		for ( $i = 0; $i < 15; $i++ ) {
+			$made = self::fresh_container_id( $stale );
+			if ( $made > 0 || null === self::stored_option( self::OPTION_CONTAINER_LOCK ) ) {
+				return $made;
+			}
+			usleep( 200000 );
+		}
+		return self::fresh_container_id( $stale );
+	}
+
+	/**
+	 * The container another request made since this one read the option, or 0.
+	 *
+	 * @param int $stale The id this request read, which no longer names a product.
+	 * @return int
+	 */
+	private static function fresh_container_id( $stale ) {
+		$id = (int) self::stored_option( self::OPTION_CONTAINER_ID );
+		if ( $id <= 0 || $id === (int) $stale || 'product' !== get_post_type( $id ) ) {
+			return 0;
+		}
+		// Once found, so this request's later get_option() reads see it too.
+		wp_cache_delete( 'alloptions', 'options' );
+		wp_cache_delete( self::OPTION_CONTAINER_ID, 'options' );
+		return $id;
+	}
+
+	/**
+	 * An option's value as stored now, read past the object cache, or null when absent.
+	 *
+	 * @param string $name Option name.
+	 * @return string|null
+	 */
+	private static function stored_option( $name ) {
+		global $wpdb;
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+		return $wpdb->get_var( $wpdb->prepare( "SELECT option_value FROM {$wpdb->options} WHERE option_name = %s LIMIT 1", $name ) );
+	}
+
+	/**
+	 * Whether the container product can carry a cart line: it exists and is private or published.
+	 *
+	 * @param int $id Container product id.
+	 * @return bool
+	 */
+	public static function container_is_usable( $id ) {
+		$id = (int) $id;
+		return $id > 0 && 'product' === get_post_type( $id ) && in_array( get_post_status( $id ), array( 'private', 'publish' ), true );
+	}
+
+	/**
+	 * Bring back a container product that was trashed or deleted, and return its id.
+	 *
+	 * The add path calls this when it finds the container unusable, so the
+	 * shopper's own add is the one that repairs it, not the next plugin update.
+	 * When the product cannot be made yet, the stamp is dropped so the `init`
+	 * check keeps retrying.
+	 *
+	 * @return int Container product id, or 0 on failure.
+	 */
+	public static function repair_container_product() {
+		$id = self::ensure_container_product();
+		if ( $id <= 0 ) {
+			delete_option( self::OPTION_DB_VERSION );
+		}
+		return $id;
+	}
+
+	/**
+	 * Re-arm the `init` check when the container product is deleted.
+	 *
+	 * Hooked to `deleted_post`, which fires for every post, so it only compares
+	 * ids. Without it, a container a merchant removed stayed broken until the
+	 * next plugin update, and every mixed-variation add failed.
+	 *
+	 * @param int $post_id Post that was deleted.
+	 * @return void
+	 */
+	public static function container_removed( $post_id ) {
+		if ( (int) $post_id > 0 && (int) get_option( self::OPTION_CONTAINER_ID, 0 ) === (int) $post_id ) {
+			delete_option( self::OPTION_DB_VERSION );
+		}
+	}
+
+	/**
+	 * Re-arm the `init` check when the container product leaves private or published.
+	 *
+	 * Hooked to `transition_post_status`, so trash, draft and pending all bring
+	 * it back on the next load, the way container_is_usable() reads it.
+	 *
+	 * @param string   $new_status New post status.
+	 * @param string   $old_status Previous post status.
+	 * @param \WP_Post $post       Post whose status changed.
+	 * @return void
+	 */
+	public static function container_status_changed( $new_status, $old_status, $post ) {
+		if ( $new_status === $old_status || in_array( $new_status, array( 'private', 'publish' ), true ) || ! $post instanceof \WP_Post ) {
+			return;
+		}
+		self::container_removed( $post->ID );
 	}
 }

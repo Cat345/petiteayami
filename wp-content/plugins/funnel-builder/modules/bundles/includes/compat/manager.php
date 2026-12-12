@@ -32,6 +32,9 @@ class Manager {
 		One_Click_Upsells\Adapter::class,
 		Paypal_Payments\Adapter::class,
 		Funnelkit_Paypal\Adapter::class,
+		Oceanwp\Adapter::class,
+		Country_Restrictions\Adapter::class,
+		Price_Based_Country\Adapter::class,
 	);
 
 	/**
@@ -109,6 +112,10 @@ class Manager {
 				return class_exists( '\WooCommerce\PayPalCommerce\WcGateway\Gateway\PayPalGateway' );
 			case Funnelkit_Paypal\Adapter::class:
 				return class_exists( '\FunnelKit\PayPal\Main' );
+			case Country_Restrictions\Adapter::class:
+				return class_exists( '\ZH_Product_Country_Restrictions' );
+			case Price_Based_Country\Adapter::class:
+				return function_exists( 'wcpbc_the_zone' );
 		}
 		return true;
 	}

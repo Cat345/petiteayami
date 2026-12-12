@@ -141,7 +141,7 @@ return isset($this->initializedObjects[$cacheKey]);
 public function generateCacheKey(object $object): string
 {
 if (!isset($this->cachedObjectsRefs[$object])) {
-$this->cachedObjectsRefs[$object] = spl_object_hash($object);
+$this->cachedObjectsRefs[$object] = spl_object_id($object);
 }
 return $this->cachedObjectsRefs[$object];
 }

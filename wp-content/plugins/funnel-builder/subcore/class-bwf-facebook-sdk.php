@@ -51,6 +51,16 @@ if ( ! class_exists( 'BWF_Facebook_Sdk' ) ) {
 			$this->source_url = $url;
 		}
 
+		/**
+		 * Whether the visitor allows marketing tracking, so a server event is not sent after the cookie banner was denied.
+		 * Consent plugins answer through this filter (see the Complianz compatibility). Without one it allows, as before.
+		 *
+		 * @return bool
+		 */
+		protected function has_marketing_consent() {
+			return (bool) apply_filters( 'bwf_conversion_api_has_consent', true, $this->event_name );
+		}
+
 		public function execute() {
 			$out_response = array(
 				'status' => false,
@@ -59,6 +69,10 @@ if ( ! class_exists( 'BWF_Facebook_Sdk' ) ) {
 
 			if ( empty( $this->event_name ) && empty( $this->event_data ) ) {
 				$out_response['errors'][] = 'Event Name is empty';
+			}
+
+			if ( ! $this->has_marketing_consent() ) {
+				$out_response['errors'][] = 'No marketing consent';
 			}
 
 			if ( count( $out_response['errors'] ) > 0 ) {

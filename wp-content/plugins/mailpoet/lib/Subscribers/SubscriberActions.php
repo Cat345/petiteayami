@@ -11,6 +11,7 @@ use MailPoet\Newsletter\Scheduler\WelcomeScheduler;
 use MailPoet\Segments\SegmentsRepository;
 use MailPoet\Settings\SettingsController;
 use MailPoet\Subscribers\ConfirmationEmailResolver;
+use MailPoet\UnexpectedValueException;
 use MailPoet\Util\Helpers;
 use MailPoetVendor\Carbon\Carbon;
 
@@ -77,6 +78,10 @@ class SubscriberActions {
    * @return array{0: SubscriberEntity, 1: array{confirmationEmailResult: bool|\Exception, error?: string}}
    */
   public function subscribe($subscriberData = [], $segmentIds = []): array {
+    if (isset($subscriberData['email']) && !is_string($subscriberData['email'])) {
+      throw new UnexpectedValueException(__('Your email address is invalid!', 'mailpoet'));
+    }
+
     // filter out keys from the subscriber_data array
     // that should not be editable when subscribing
     $subscriberData = $this->subscriberSaveController->filterOutReservedColumns($subscriberData);

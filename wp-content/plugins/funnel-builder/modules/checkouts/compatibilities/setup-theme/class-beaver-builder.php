@@ -34,7 +34,7 @@ if ( ! class_exists( 'WFACP_Compatibility_With_Beaver_builder' ) ) {
 			$meta = get_post_meta( $post_id );
 			foreach ( $meta as $key => $value ) {
 				if ( false !== strpos( $key, '_fl_builder' ) ) {
-					$meta_data = maybe_unserialize( $value[0] );
+					$meta_data = is_serialized( $value[0] ) ? unserialize( trim( $value[0] ), array( 'allowed_classes' => array( 'stdClass' ) ) ) : $value[0]; // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.serialize_unserialize -- Beaver layouts are stdClass trees; no other class is instantiated
 					update_post_meta( $new_post_id, $key, $meta_data );
 				}
 

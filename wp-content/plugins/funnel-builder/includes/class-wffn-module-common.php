@@ -161,10 +161,7 @@ if ( ! class_exists( 'WFFN_Module_Common' ) ) {
 				$this->setup_custom_options( $post->ID );
 				$custom_js = html_entity_decode( $this->get_custom_option( 'custom_js' ), ENT_QUOTES | ENT_HTML401 );
 				if ( ! empty( $custom_js ) ) {
-					$sanitized_custom_js = WFFN_Common::sanitize_global_script( $custom_js );
-					if ( $sanitized_custom_js === $custom_js ) {
-						echo $custom_js; //phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- merchant-supplied tracking-script feature; intentionally raw after sanitize_global_script().
-					}
+					echo $custom_js; //phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- merchant-supplied step script, saved only by a funnel editor (WFFN_Role_Capability), printed as entered.
 				}
 				$global_script = $this->get_option( 'script' );
 				if ( ! empty( $global_script ) ) {

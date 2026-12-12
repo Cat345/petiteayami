@@ -144,7 +144,7 @@ if ( ! class_exists( 'BWF_Ecomm_Tracking_Common' ) ) {
 						`checkout_total` double DEFAULT 0 NOT NULL,
 						`bump_total` double DEFAULT 0 NOT NULL,
 						`offer_total` double DEFAULT 0 NOT NULL,
-						`bump_accepted` varchar(255)" . $blank . ',
+						`bump_accepted` varchar(255) " . $blank . ',
 						`bump_rejected` varchar(255) ' . $blank . ',
 						`offer_accepted` varchar(255) ' . $blank . ',
 						`offer_rejected` varchar(255) ' . $blank . ',

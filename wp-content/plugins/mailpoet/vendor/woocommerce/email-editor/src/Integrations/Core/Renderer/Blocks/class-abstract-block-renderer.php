@@ -5,6 +5,7 @@ if (!defined('ABSPATH')) exit;
 use Automattic\WooCommerce\EmailEditor\Engine\Renderer\ContentRenderer\Block_Renderer;
 use Automattic\WooCommerce\EmailEditor\Engine\Renderer\ContentRenderer\Rendering_Context;
 use Automattic\WooCommerce\EmailEditor\Integrations\Utils\Dom_Document_Helper;
+use Automattic\WooCommerce\EmailEditor\Integrations\Utils\Html_Processing_Helper;
 use Automattic\WooCommerce\EmailEditor\Integrations\Utils\Styles_Helper;
 use Automattic\WooCommerce\EmailEditor\Integrations\Utils\Table_Wrapper_Helper;
 use WP_Style_Engine;
@@ -49,8 +50,12 @@ $this->current_rendering_context = $previous_context;
 }
 }
 public function render( string $block_content, array $parsed_block, Rendering_Context $rendering_context ): string {
+$content = $this->render_content( $block_content, $parsed_block, $rendering_context );
+if ( ! Html_Processing_Helper::has_visible_content( $content ) ) {
+return $content;
+}
 return $this->add_spacer_with_context(
-$this->render_content( $block_content, $parsed_block, $rendering_context ),
+$content,
 $parsed_block['email_attrs'] ?? array(),
 $rendering_context
 );

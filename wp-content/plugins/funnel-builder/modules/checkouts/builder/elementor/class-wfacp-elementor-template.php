@@ -652,8 +652,8 @@ if ( ! class_exists( 'WFACP_Elementor_Template' ) ) {
 								<div class="wfacp-payment-tab-list <?php echo esc_attr( $activeClass . ' ' . $page_class . ' ' . $addfull_width . ' ' . $bread_visited ); ?>  wfacp-tab<?php echo esc_attr( $count ); ?>" step="<?php echo esc_attr( $steps_count_here ); ?>">
 									<div class="wfacp-order2StepNumber"><?php echo esc_html( $count ); ?></div>
 									<div class="wfacp-order2StepHeaderText">
-										<div class="wfacp-order2StepTitle wfacp-order2StepTitleS1 wfacp_tcolor"><?php echo esc_html( $value['heading'] ); ?></div>
-										<div class="wfacp-order2StepSubTitle wfacp-order2StepSubTitleS1 wfacp_tcolor"><?php echo esc_html( $value['subheading'] ); ?></div>
+										<div class="wfacp-order2StepTitle wfacp-order2StepTitleS1 wfacp_tcolor"><?php echo esc_html( isset( $value['heading'] ) ? $value['heading'] : '' ); ?></div>
+										<div class="wfacp-order2StepSubTitle wfacp-order2StepSubTitleS1 wfacp_tcolor"><?php echo esc_html( isset( $value['subheading'] ) ? $value['subheading'] : '' ); ?></div>
 									</div>
 								</div>
 								<?php

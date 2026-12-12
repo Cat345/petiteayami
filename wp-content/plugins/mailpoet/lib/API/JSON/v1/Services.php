@@ -24,7 +24,6 @@ use MailPoet\Services\SubscribersCountReporter;
 use MailPoet\Settings\SettingsController;
 use MailPoet\Util\Helpers;
 use MailPoet\Util\Notices\PendingApprovalNotice;
-use MailPoet\WP\DateTime;
 use MailPoet\WP\Functions as WPFunctions;
 
 class Services extends APIEndpoint {
@@ -36,9 +35,6 @@ class Services extends APIEndpoint {
 
   /** @var AnalyticsHelper */
   private $analytics;
-
-  /** @var DateTime */
-  public $dateTime;
 
   /** @var SendingServiceKeyCheck */
   private $mssWorker;
@@ -91,7 +87,6 @@ class Services extends APIEndpoint {
     $this->analytics = $analytics;
     $this->mssWorker = $mssWorker;
     $this->premiumWorker = $premiumWorker;
-    $this->dateTime = new DateTime();
     $this->servicesChecker = $servicesChecker;
     $this->subscribersCountReporter = $subscribersCountReporter;
     $this->congratulatoryMssEmailController = $congratulatoryMssEmailController;
@@ -146,16 +141,10 @@ class Services extends APIEndpoint {
     $state = !empty($result['state']) ? $result['state'] : null;
 
     $successMessage = null;
-    if ($state == Bridge::KEY_VALID) {
+    if ($state == Bridge::KEY_VALID || $state == Bridge::KEY_EXPIRING) {
       $successMessage = __('Your MailPoet Sending Service key has been successfully validated', 'mailpoet');
     } else if ($state == Bridge::KEY_VALID_UNDERPRIVILEGED) {
       $successMessage = __('Your Premium key has been successfully validated, but is not valid for MailPoet Sending Service', 'mailpoet');
-    } elseif ($state == Bridge::KEY_EXPIRING) {
-      $successMessage = sprintf(
-        // translators: %s is the expiration date.
-        __('Your MailPoet Sending Service key expires on %s!', 'mailpoet'),
-        $this->dateTime->formatDate(strtotime($result['data']['expire_at']))
-      );
     }
 
     if (!empty($result['data']['public_id'])) {
@@ -221,16 +210,10 @@ class Services extends APIEndpoint {
     $state = !empty($result['state']) ? $result['state'] : null;
 
     $successMessage = null;
-    if ($state == Bridge::KEY_VALID) {
+    if ($state == Bridge::KEY_VALID || $state == Bridge::KEY_EXPIRING) {
       $successMessage = __('Your Premium key has been successfully validated', 'mailpoet');
     } else if ($state == Bridge::KEY_VALID_UNDERPRIVILEGED) {
       $successMessage = __('Your Premium key has been successfully validated, but is not valid for MailPoet Sending Service', 'mailpoet');
-    } elseif ($state == Bridge::KEY_EXPIRING) {
-      $successMessage = sprintf(
-        // translators: %s is the expiration date.
-        __('Your Premium key expires on %s', 'mailpoet'),
-        $this->dateTime->formatDate(strtotime($result['data']['expire_at']))
-      );
     }
 
     if (!empty($result['data']['public_id'])) {

@@ -11,6 +11,7 @@ private const INITIAL_THEME_DATA = array(
 'isGlobalStylesUserThemeJSON' => true,
 );
 private ?WP_Post $user_theme_post = null;
+private ?int $user_theme_post_blog_id = null;
 public function get_theme(): WP_Theme_JSON {
 $post = $this->get_user_theme_post();
 $theme_data = json_decode( $post->post_content, true );
@@ -27,9 +28,11 @@ throw new \Exception( 'Error creating user theme post' );
 return $this->user_theme_post;
 }
 private function ensure_theme_post(): void {
-if ( $this->user_theme_post ) {
+$blog_id = get_current_blog_id();
+if ( $this->user_theme_post && $blog_id === $this->user_theme_post_blog_id ) {
 return;
 }
+$this->user_theme_post_blog_id = $blog_id;
 $this->user_theme_post = get_page_by_path( self::USER_THEME_POST_NAME, OBJECT, 'wp_global_styles' );
 if ( $this->user_theme_post instanceof WP_Post ) {
 return;

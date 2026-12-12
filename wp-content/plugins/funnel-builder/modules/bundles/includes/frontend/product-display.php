@@ -9,6 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 use WFFN\Bundles\Includes\Skins\Fixed_Bundle;
 use WFFN\Bundles\Includes\Skins\Registry;
 use WFFN\Bundles\Includes\Skins\Frequently_Bought_Together;
+use WFFN\Bundles\Includes\Skins\Shopper_Text;
 use WFFN\Bundles\Includes\Storage\Install;
 use WFFN\Bundles\Includes\Skins\Variants;
 use WFFN\Bundles\Includes\Skins\Assets;
@@ -220,12 +221,7 @@ class Product_Display {
 		if ( null === $bundle ) {
 			return;
 		}
-		$type   = Bundle_Store::TYPE_FREQUENTLY_BOUGHT_TOGETHER;
-		$dc     = is_array( $bundle['discountConfig'] ?? null ) ? $bundle['discountConfig'] : array();
-		$layout = self::fbt_layout( $dc );
-		$this->enqueue( $type, $layout, false, $dc );
-		Assets::enqueue_behavior( true, Assets::modules_for( $type, $dc ) );
-		$this->enqueue_theme_compat();
+		$this->enqueue_for_bundle( $bundle );
 	}
 
 	/**
@@ -258,7 +254,7 @@ class Product_Display {
 		if ( $this->skips_current_hook( $product ) ) {
 			return;
 		}
-		Markup::output( $this->render_fbt_product( $product ) );
+		Markup::output( $this->page_widget( $this->render_fbt_product( $product ), $product, Bundle_Store::SLOT_FBT ) );
 	}
 
 	/**
@@ -487,7 +483,7 @@ class Product_Display {
 		$heading = (string) ( $dc['bundleHeading'] ?? '' );
 		return array(
 			'bundleId'    => (string) ( $bundle['id'] ?? '' ),
-			'heading'       => '' !== trim( $heading ) ? $heading : __( 'Frequently bought together', 'funnel-builder' ),
+			'heading'       => '' !== trim( $heading ) ? $heading : Shopper_Text::get( 'fbtHeading' ),
 			'subheading'    => (string) ( $dc['bundleSubheading'] ?? '' ),
 			'design'        => $design,
 			'buttonLabel'   => (string) ( $dc['fbtButtonLabel'] ?? '' ),
@@ -556,10 +552,29 @@ class Product_Display {
 		if ( Bundle_Store::TYPE_FIXED_BUNDLES === $type && ! self::fb_members_complete( $dc ) ) {
 			return;
 		}
+		$this->enqueue_for_bundle( $bundle );
+	}
 
-		$layout = $this->bundle_layout( $type, $dc );
-		if ( null === Registry::layout( $type, $layout ) ) {
-			return; // Unsupported type; render() would bail too.
+	/**
+	 * Enqueue what one bundle's widget needs, whoever is visiting.
+	 *
+	 * Public for a page whose widget may be rendered later for another visitor,
+	 * as a page cache refreshing it by AJAX does: the copy it stores must already
+	 * carry the assets.
+	 *
+	 * @param array $bundle Hydrated or raw bundle config.
+	 * @return void
+	 */
+	public function enqueue_for_bundle( array $bundle ) {
+		$type = (int) ( $bundle['discountType'] ?? 0 );
+		$dc   = is_array( $bundle['discountConfig'] ?? null ) ? $bundle['discountConfig'] : array();
+		if ( Bundle_Store::TYPE_FREQUENTLY_BOUGHT_TOGETHER === $type ) {
+			$layout = self::fbt_layout( $dc );
+		} else {
+			$layout = $this->bundle_layout( $type, $dc );
+			if ( null === Registry::layout( $type, $layout ) ) {
+				return; // Unsupported type; render() would bail too.
+			}
 		}
 		$this->enqueue( $type, $layout, false, $dc );
 		Assets::enqueue_behavior( true, Assets::modules_for( $type, $dc ) );
@@ -729,7 +744,7 @@ class Product_Display {
 			return;
 		}
 
-		Markup::output( $this->render_product( $product ) );
+		Markup::output( $this->page_widget( $this->render_product( $product ), $product, Bundle_Store::SLOT_BUNDLE ) );
 	}
 
 	/**
@@ -755,7 +770,34 @@ class Product_Display {
 			return $content;
 		}
 
-		return $content . $this->render_product( $product ) . $this->render_fbt_product( $product );
+		return $content
+			. $this->page_widget( $this->render_product( $product ), $product, Bundle_Store::SLOT_BUNDLE )
+			. $this->page_widget( $this->render_fbt_product( $product ), $product, Bundle_Store::SLOT_FBT );
+	}
+
+	/**
+	 * A widget printed on the product page itself, as a page cache stores it.
+	 *
+	 * Only the page placements pass through here, never a quick view, cart
+	 * drawer or checkout render, so markup added here reaches the copy a full-page
+	 * cache serves to every visitor.
+	 *
+	 * @param string      $html    Widget markup; '' when nothing renders for this visitor.
+	 * @param \WC_Product $product Product the page shows.
+	 * @param string      $slot    Bundle_Store::SLOT_BUNDLE or Bundle_Store::SLOT_FBT.
+	 * @return string
+	 */
+	public function page_widget( $html, $product, $slot ) {
+		/**
+		 * Filters a bundle widget printed on the product page.
+		 *
+		 * @since 1.0.2
+		 *
+		 * @param string      $html    Widget markup; '' when nothing renders for this visitor.
+		 * @param \WC_Product $product Product the page shows.
+		 * @param string      $slot    'bundle' or 'fbt'.
+		 */
+		return (string) apply_filters( 'wffn_bundles_product_page_widget', (string) $html, $product, $slot );
 	}
 
 	/**
@@ -1177,7 +1219,7 @@ class Product_Display {
 			return false;
 		}
 		$product = wc_get_product( $product_id );
-		return $product && $product->is_purchasable() && 'trash' !== $product->get_status();
+		return $product && $product->is_purchasable() && 'trash' !== $product->get_status() && ! Bundle_Store::is_restricted( $product );
 	}
 
 	/**
@@ -1221,7 +1263,7 @@ class Product_Display {
 			return false;
 		}
 		$product = wc_get_product( $product_id );
-		if ( ! $product || ! $product->is_purchasable() || ! $product->is_in_stock() ) {
+		if ( ! $product || ! $product->is_purchasable() || ! $product->is_in_stock() || Bundle_Store::is_restricted( $product ) ) {
 			return false;
 		}
 		return $product->has_enough_stock( max( 1, (int) $qty ) );
@@ -1243,11 +1285,11 @@ class Product_Display {
 		$qty        = max( 1, (int) $qty );
 		$product_id = (int) $product_id;
 		if ( ! $product_id || ! function_exists( 'wc_get_product' ) ) {
-			return array( false, __( 'Out of stock', 'funnel-builder' ) );
+			return array( false, WooCommerce::translated_or_woo( __( 'Out of stock', 'funnel-builder' ), 'Out of stock', 'Out of stock' ) );
 		}
 		$product = wc_get_product( $product_id );
 		if ( ! $product || ! $product->is_purchasable() || ! $product->is_in_stock() ) {
-			return array( false, __( 'Out of stock', 'funnel-builder' ) );
+			return array( false, WooCommerce::translated_or_woo( __( 'Out of stock', 'funnel-builder' ), 'Out of stock', 'Out of stock' ) );
 		}
 		// Cart::validate_stock refuses more than one of these, so the pack could never be added.
 		if ( $qty > 1 && $product->is_sold_individually() ) {

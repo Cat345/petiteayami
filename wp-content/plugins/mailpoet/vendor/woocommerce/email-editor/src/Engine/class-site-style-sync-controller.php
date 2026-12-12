@@ -7,6 +7,7 @@ use WP_Theme_JSON_Resolver;
 use Automattic\WooCommerce\EmailEditor\Integrations\Utils\Styles_Helper;
 class Site_Style_Sync_Controller {
 private ?WP_Theme_JSON $site_theme = null;
+private ?int $site_theme_blog_id = null;
 private ?array $base_theme_data = null;
 private $email_safe_fonts = array();
 public function __construct() {
@@ -48,7 +49,18 @@ return;
 $this->site_theme = null;
 }
 private function get_site_theme(): WP_Theme_JSON {
-if ( null === $this->site_theme ) {
+$blog_id = get_current_blog_id();
+if ( null === $this->site_theme || $blog_id !== $this->site_theme_blog_id ) {
+$site_changed = null !== $this->site_theme_blog_id && $blog_id !== $this->site_theme_blog_id;
+if ( is_multisite() ) {
+if ( $site_changed || ms_is_switched() ) {
+Theme_Json_Cache::clean();
+}
+if ( ms_is_switched() ) {
+Theme_Json_Cache::clean_on_next_blog_switch();
+}
+}
+$this->site_theme_blog_id = $blog_id;
 $this->site_theme = new WP_Theme_JSON();
 $this->site_theme->merge( WP_Theme_JSON_Resolver::get_theme_data() );
 $this->site_theme->merge( WP_Theme_JSON_Resolver::get_user_data() );
@@ -62,7 +74,14 @@ return $this->site_theme;
 private function sync_settings_data( array $site_settings ): array {
 $email_settings = array();
 if ( isset( $site_settings['color']['palette'] ) ) {
-$email_settings['color']['palette'] = $site_settings['color']['palette'];
+$email_settings['color']['palette'] = array_values(
+array_filter(
+$site_settings['color']['palette'],
+function ( $preset ) {
+return $this->is_usable_color( $preset['color'] ?? null );
+}
+)
+);
 }
 return $email_settings;
 }
@@ -98,7 +117,18 @@ private function convert_color_styles( array $color_styles ): array {
 $email_colors = array();
 $this->resolve_and_assign( $color_styles, 'background', $email_colors );
 $this->resolve_and_assign( $color_styles, 'text', $email_colors );
+foreach ( $email_colors as $color ) {
+if ( ! $this->is_usable_color( $color ) ) {
+return array();
+}
+}
 return $email_colors;
+}
+private function is_usable_color( $color ): bool {
+if ( is_string( $color ) && 1 === preg_match( '/^var\(--wp--preset--color--[\w-]+\)$/', trim( $color ) ) ) {
+return true;
+}
+return Styles_Helper::is_email_safe_color( $color );
 }
 private function convert_typography_styles( array $typography_styles, string $element = '' ): array {
 $email_typography = array();

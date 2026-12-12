@@ -91,6 +91,7 @@ class Adapter implements Integration {
 		add_filter( 'woocommerce_add_cart_item_data', array( $this, 'tier_upsell_line' ), 9, 4 );
 		// After Frontend\Cart::item_thumbnail at 10, which builds the container image.
 		add_filter( 'woocommerce_cart_item_thumbnail', array( $this, 'thumbnail_class' ), 20, 2 );
+		add_filter( 'wffn_bundles_queue_added_notice', array( $this, 'drawer_confirms_add' ) );
 		// FKCart enqueues its own drawer assets on this hook at 13.
 		add_action( 'wp_enqueue_scripts', array( $this, 'enqueue' ), 20 );
 	}
@@ -706,6 +707,24 @@ class Adapter implements Integration {
 			return $html;
 		}
 		return self::with_class( (string) $html, 'fkcart-image' );
+	}
+
+	/**
+	 * Leave WooCommerce's "added to cart" notice out of a widget add the drawer confirms.
+	 *
+	 * The drawer opens on `added_to_cart` and FunnelKit Cart's own add queues no notice,
+	 * so the widget's add says it once, the same way. Only the page knows whether it
+	 * drew the drawer (FunnelKit Cart leaves it off checkout and funnel steps), so
+	 * fkcart-quick-view.js posts `wffn_bundles_drawer` with the add.
+	 *
+	 * @param bool $queue Whether to queue the notice.
+	 * @return bool
+	 */
+	public function drawer_confirms_add( $queue ) {
+		if ( ! $queue ) {
+			return $queue;
+		}
+		return '1' !== Controller::param( 'wffn_bundles_drawer', '' );
 	}
 
 	/**

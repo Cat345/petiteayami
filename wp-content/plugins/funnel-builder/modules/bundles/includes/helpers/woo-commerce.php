@@ -17,6 +17,7 @@ class WooCommerce {
 	 * While this plugin has no translation of its own for the string, the store's
 	 * WooCommerce translation of the same phrase is used, so a translated store shows
 	 * it in its language from the start. An English store keeps this plugin's wording.
+	 * This plugin's built-in words come last: WooCommerce's translation is the store's own.
 	 *
 	 * @param string $translated  This plugin's gettext result.
 	 * @param string $original    This plugin's English source string.
@@ -24,7 +25,7 @@ class WooCommerce {
 	 * @return string
 	 */
 	public static function translated_or_woo( $translated, $original, $woo_msgid ) {
-		if ( $translated !== $original ) {
+		if ( $translated !== $original && Builtin_Translations::text( $original ) !== $translated ) {
 			return $translated;
 		}
 		$woo = (string) get_translations_for_domain( 'woocommerce' )->translate( $woo_msgid );

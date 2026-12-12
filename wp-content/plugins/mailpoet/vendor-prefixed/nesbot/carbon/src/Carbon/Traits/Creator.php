@@ -40,7 +40,7 @@ parent::__construct($time ?: 'now', static::safeCreateDateTimeZone($tz) ?: null)
 } catch (Exception $exception) {
 throw new InvalidFormatException($exception->getMessage(), 0, $exception);
 }
-$this->constructedObjectId = spl_object_hash($this);
+$this->constructedObjectId = spl_object_id($this);
 if (isset($locale)) {
 setlocale(\LC_NUMERIC, $locale);
 }
@@ -60,7 +60,7 @@ return $date;
 }
 public function __clone()
 {
-$this->constructedObjectId = spl_object_hash($this);
+$this->constructedObjectId = spl_object_id($this);
 }
 public static function instance($date)
 {

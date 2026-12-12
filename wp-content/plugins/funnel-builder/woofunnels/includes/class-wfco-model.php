@@ -76,6 +76,12 @@ if ( ! class_exists( 'WFCO_Model' ) ) {
 
 			$sql = 'SELECT COUNT(*) FROM ' . self::_table();
 			if ( ! is_null( $dependency ) ) {
+				// Identifiers cannot be bound by prepare(); accept only plain table/column names.
+				foreach ( array( 'dependency_table', 'dependent_col', 'dependency_col', 'col_name', 'connector_table', 'connector_col' ) as $identifier ) {
+					if ( isset( $dependency[ $identifier ] ) && 1 !== preg_match( '/^[A-Za-z0-9_]+$/', (string) $dependency[ $identifier ] ) ) {
+						return 0;
+					}
+				}
 				$col_value = isset( $dependency['col_value'] ) ? $dependency['col_value'] : '';
 
 				$sql .= ' INNER JOIN ' . $dependency['dependency_table'];

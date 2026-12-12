@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"PO-Revision-Date: 2026-11-30 15:43:46+0000\n"
+"PO-Revision-Date: 2026-12-08 11:20:40+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -8,6 +8,159 @@ msgstr ""
 "X-Generator: GlotPress/2.4.0-alpha\n"
 "Language: de\n"
 "Project-Id-Version: MailPoet - MailPoet\n"
+
+#: lib/Util/Notices/PendingApprovalNotice.php:107
+msgid "We couldn’t open your website. Make sure it’s online and visible to visitors."
+msgstr ""
+
+#: lib/Util/Notices/PendingApprovalNotice.php:104
+msgid "Your customers haven’t agreed to receive marketing emails. Send your one-time invitation with another sending method, then import only the customers who accept."
+msgstr ""
+
+#: lib/Util/Notices/PendingApprovalNotice.php:102
+msgid "Your list has never received an email from you. Ask your subscribers to confirm their subscription before you send with us."
+msgstr ""
+
+#: lib/Util/Notices/PendingApprovalNotice.php:100
+msgid "Your website looks unfinished or shows placeholder content. Add your real content, or reply with details about your business, like a social media page or your address."
+msgstr ""
+
+#: lib/Util/Notices/PendingApprovalNotice.php:89
+msgid "You can use all MailPoet features and send [link1]email previews[/link1] to your [link2]authorized email addresses[/link2], but sending to your email list contacts is temporarily paused until we review your subscription."
+msgstr ""
+
+#: lib/Util/Notices/PendingApprovalNotice.php:76
+msgid "Why is that?"
+msgstr "Warum?"
+
+#: lib/Util/Notices/PendingApprovalNotice.php:75
+msgid "We’re reviewing your plan"
+msgstr ""
+
+#: lib/Util/Notices/PendingApprovalNotice.php:75
+msgid "Action required"
+msgstr "Handlung erforderlich"
+
+#. translators: %s is the date the review started.
+#: lib/Util/Notices/PendingApprovalNotice.php:71
+msgid "We started on %s. We’ll email you when we’re done."
+msgstr ""
+
+#. translators: %s is the date of the customer's reply.
+#: lib/Util/Notices/PendingApprovalNotice.php:68
+msgid "We got your reply on %s. We’ll email you when we’re done."
+msgstr ""
+
+#. translators: %s is the date of our email.
+#: lib/Util/Notices/PendingApprovalNotice.php:63
+msgid "We emailed you a question about your plan on %s. Reply to that email, and we’ll continue the review."
+msgstr ""
+
+#. translators: %s is the date of our email.
+#: lib/Util/Notices/PendingApprovalNotice.php:59
+msgid "We emailed you about this on %s. Reply to that email when you’re done, and we’ll continue the review."
+msgstr ""
+
+#. translators: %d is the minimum number of hours required before the first
+#. timezone batch can send.
+#: lib/Newsletter/Sending/TimeZoneCampaignScheduler.php:480
+msgid "To send in each subscriber’s time zone, schedule the email at least %d hours ahead."
+msgstr ""
+
+#: lib/Newsletter/Sending/TimeZoneCampaignScheduler.php:475
+msgid "The selected time has already passed in some subscribers’ time zones. Pick a later date."
+msgstr ""
+
+#: lib/Newsletter/Sending/TimeZoneCampaignScheduler.php:78
+msgid "Sending in each subscriber’s time zone needs a paid MailPoet plan."
+msgstr ""
+
+#: lib/Newsletter/Sending/TimeZoneCampaignScheduler.php:74
+msgid "Only newsletters can be sent in each subscriber’s time zone."
+msgstr ""
+
+#: lib/Config/Menu.php:392
+msgid "New"
+msgstr "Neu"
+
+#: lib/Config/Menu.php:388 lib/Config/Menu.php:396
+msgid "Email templates"
+msgstr ""
+
+#: lib/API/JSON/v1/NewsletterTemplates.php:208
+msgid "MailPoet templates cannot be edited. Duplicate the template first."
+msgstr ""
+
+#: lib/API/JSON/v1/NewsletterTemplates.php:179
+msgid "This template cannot be renamed."
+msgstr ""
+
+#: lib/API/JSON/v1/NewsletterTemplates.php:164
+#: lib/API/JSON/v1/NewsletterTemplates.php:185
+msgid "Please enter a template name."
+msgstr ""
+
+#: lib/Abilities/SendTestEmailAbility.php:175
+msgid "mailpoet/get-sending-status shows how the site sends emails."
+msgstr ""
+
+#: lib/Abilities/SendTestEmailAbility.php:173
+msgid "An administrator can check the sender and the sending method in MailPoet > Settings."
+msgstr ""
+
+#: lib/Abilities/SendTestEmailAbility.php:171
+msgid "Sending is paused. An administrator has to resolve the problem and resume sending in MailPoet."
+msgstr ""
+
+#: lib/Abilities/SendTestEmailAbility.php:162
+msgid "The test email was not sent because MailPoet is still reviewing the subscription of this site. Until then, test emails can go only to the authorized email addresses of the MailPoet account."
+msgstr ""
+
+#: lib/Abilities/SendTestEmailAbility.php:160
+msgid "The test email was not sent because the email volume limit of the MailPoet plan is reached. An administrator can upgrade the plan."
+msgstr ""
+
+#: lib/Abilities/SendTestEmailAbility.php:158
+msgid "The test email was not sent because the site has more subscribers than its MailPoet plan allows. An administrator can upgrade the plan or remove subscribers."
+msgstr ""
+
+#. translators: %s is an email address.
+#: lib/Abilities/SendTestEmailAbility.php:155
+msgid "The test email was not sent because the domain of the sender address %s is not authenticated with the MailPoet Sending Service. An administrator can authenticate it, or choose another sender, in MailPoet > Settings."
+msgstr ""
+
+#. translators: %s is an email address.
+#: lib/Abilities/SendTestEmailAbility.php:152
+msgid "The test email was not sent because the MailPoet Sending Service has not authorized the sender address %s. An administrator can authorize it, or choose another sender, in MailPoet > Settings."
+msgstr ""
+
+#: lib/Abilities/SendTestEmailAbility.php:131
+msgid "The test email could not be created. Ask the site owner to check the MailPoet logs."
+msgstr ""
+
+#: lib/Abilities/SendTestEmailAbility.php:105
+msgid "Your user account has no valid email address, so no test email was sent."
+msgstr ""
+
+#: lib/Abilities/SendTestEmailAbility.php:97
+msgid "This newsletter is no longer a draft, so no test email was sent."
+msgstr ""
+
+#: lib/Abilities/SendTestEmailAbility.php:72
+msgid "The address the test email went to."
+msgstr ""
+
+#: lib/Abilities/SendTestEmailAbility.php:57
+msgid "Sends one test email of a newsletter draft to the email address of the current user, the same as the test email in the editor. It never sends to other addresses or to lists. Find ids in mailpoet/get-newsletter-draft-options."
+msgstr ""
+
+#: lib/Abilities/SendTestEmailAbility.php:56
+msgid "Send MailPoet newsletter draft test email"
+msgstr ""
+
+#: views/settings_translations.html:109
+msgid "Note: attachments are not supported. CC, BCC and multiple TO are supported with up to 5 addresses each. [link]Learn more[/link]"
+msgstr ""
 
 #: lib/Util/Notices/IISServerNotice.php:26
 msgid "MailPoet doesn’t officially support Microsoft IIS web servers. It may work, but we can’t help with problems specific to IIS. We recommend a web server powered by Apache or NGINX. [link]Read more about the requirements.[/link]"
@@ -34,11 +187,12 @@ msgstr "Die E-Mail-Voreinstellung existiert nicht."
 msgid "The email preset could not be restored."
 msgstr "Die E-Mail-Voreinstellung konnte nicht wiederhergestellt werden."
 
+#: lib/EmailEditor/Integrations/MailPoet/EmailPresets/RestApi/Endpoints/EmailPresetDeleteEndpoint.php:17
 #: lib/EmailEditor/Integrations/MailPoet/EmailPresets/RestApi/Endpoints/EmailPresetRestoreEndpoint.php:14
 msgid "The email preset is not in the trash."
 msgstr "Die E-Mail-Voreinstellung befindet sich nicht im Papierkorb."
 
-#: lib/EmailEditor/Integrations/MailPoet/EmailPresets/RestApi/Endpoints/EmailPresetDeleteEndpoint.php:16
+#: lib/EmailEditor/Integrations/MailPoet/EmailPresets/RestApi/Endpoints/EmailPresetDeleteEndpoint.php:20
 msgid "The email preset could not be deleted."
 msgstr "Die E-Mail-Voreinstellung konnte nicht gelöscht werden."
 
@@ -68,7 +222,7 @@ msgid "This email preset does not exist."
 msgstr "Diese E-Mail-Voreinstellung existiert nicht."
 
 #. translators: %s is the product name "MailPoet". Do not translate it.
-#: lib/AdminPages/PageRenderer.php:300
+#: lib/AdminPages/PageRenderer.php:301
 msgid "You're chatting with AI from %s Support."
 msgstr "Du chattest gerade mit der KI des %s-Supports."
 
@@ -276,7 +430,7 @@ msgstr "Newsletter, Benachrichtigungen per Post, automatisierte E-Mails und Mehr
 msgid "MailPoet isn’t sending emails because this is a %1$s site."
 msgstr "MailPoet versendet keine E-Mails, da es sich hierbei um eine %1$s-Website handelt."
 
-#: lib/Subscription/Pages.php:702
+#: lib/Subscription/Pages.php:736
 msgid "To manage your subscription, use the link in one of our emails."
 msgstr "Um dein Abonnement zu verwalten, nutze bitte den Link in einer unserer E-Mails."
 
@@ -475,11 +629,11 @@ msgstr "Anzahl der zurückzugebenden Newsletter."
 msgid "List recent MailPoet newsletters"
 msgstr "Aktuelle MailPoet-Newsletter auflisten"
 
-#: lib/Abilities/AbilitiesRegistrar.php:70
+#: lib/Abilities/AbilitiesRegistrar.php:71
 msgid "MailPoet email marketing: sending health, subscriber limits and email statistics."
 msgstr "MailPoet-E-Mail-Marketing: Versandstatus, Abonnentenbegrenzungen und E-Mail-Statistiken."
 
-#: views/settings_translations.html:161
+#: views/settings_translations.html:162
 msgid "Choose what MailPoet records for diagnostics. “Errors only” records problems. “Everything” also records routine activity, which helps when troubleshooting; switch it back afterwards because the log grows fast. “Nothing” records only emergencies."
 msgstr "Wähle aus, was MailPoet zu Diagnosezwecken protokollieren soll. Bei „Errors only“ werden Probleme protokolliert. Bei „Everything“ werden auch Routinevorgänge protokolliert, was bei der Problembehandlung hilfreich ist; stelle die Einstellung anschließend wieder zurück, da das Protokoll sonst schnell sehr groß wird. Bei „Nothing“ werden nur Notfälle protokolliert."
 
@@ -561,7 +715,7 @@ msgstr "Ein unterstützter E-Mail-Typ ist erforderlich."
 #. translators: %1$s is the name of a filter option, %2$s is the number of
 #. matching items.
 #: lib/Newsletter/Listing/NewsletterListingRepository.php:180
-#: lib/Subscribers/SubscriberListingRepository.php:1587
+#: lib/Subscribers/SubscriberListingRepository.php:1592
 msgid "%1$s (%2$s)"
 msgstr "%1$s (%2$s)"
 
@@ -696,11 +850,11 @@ msgstr "Deine Website läuft mit PHP %1$s. Seit %2$s erfordern neue Versionen v
 msgid "Your website is running PHP %1$s. Starting %2$s, new versions of MailPoet will require PHP %3$s or newer. MailPoet will keep working on this site, but it won’t receive updates, including security fixes. Ask your hosting provider to upgrade PHP. We recommend PHP %4$s. Read our [link]simple PHP upgrade guide.[/link]"
 msgstr "Auf deiner Website läuft PHP %1$s. Ab %2$s benötigen neue Versionen von MailPoet PHP %3$s oder neuer. MailPoet funktioniert auf dieser Website zwar weiterhin, erhält aber keine Updates mehr, auch keine Sicherheitspatches. Bitte deinen Hosting-Anbieter, PHP zu aktualisieren. Wir empfehlen PHP %4$s. Lies unsere [link]Anleitung zum einfachen PHP-Upgrade.[/link]"
 
-#: views/settings_translations.html:152
+#: views/settings_translations.html:153
 msgid "None - I use another spam protection"
 msgstr "Keine – Ich nutze einen anderen Spamschutz"
 
-#: views/settings_translations.html:134
+#: views/settings_translations.html:135
 msgid "Built-in CAPTCHA protects your subscription forms against bots. Alternatively, use reCAPTCHA by Google or Cloudflare Turnstile. Unprotected forms are often abused by bots and can hurt your deliverability."
 msgstr "Das integrierte CAPTCHA schützt deine Anmeldeformulare vor Bots. Alternativ kannst du reCAPTCHA von Google oder Cloudflare Turnstile nutzen. Ungeschützte Formulare werden oft von Bots missbraucht und können deine Zustellbarkeit beeinträchtigen."
 
@@ -730,7 +884,7 @@ msgstr "Die Standard-Bestätigungs-E-Mail kann nicht gelöscht werden."
 msgid "Confirmation emails can only be deleted from the list settings."
 msgstr "Bestätigungs-E-Mails können nur in den Listeneinstellungen gelöscht werden."
 
-#: views/settings_translations.html:265
+#: views/settings_translations.html:266
 msgid "Nobody is measured until they allow it, including subscribers already on your list. Use this for the consent rules in France and Italy. Until people answer, only a small share of your list can be measured, and your open and click rates will be based on that share."
 msgstr "Niemand wird erfasst, solange er dem nicht zustimmt – auch nicht die Abonnenten, die bereits auf deiner Liste stehen. Nutze das für die Einwilligungsvorschriften in Frankreich und Italien. Solange die Leute nicht antworten, kann nur ein kleiner Teil deiner Liste erfasst werden, und deine Öffnungs- und Klickraten basieren auf diesem Anteil."
 
@@ -880,31 +1034,31 @@ msgstr "Text zum Kontrollkästchen"
 msgid "Ask subscribers to allow tracking of email opens and link clicks. This is separate from the subscription opt-in and is always shown unchecked."
 msgstr "Bitte die Abonnenten, das Nachverfolgen von E-Mail-Öffnungen und Link-Klicks zuzulassen. Das ist unabhängig von der Anmeldung zum Newsletter und wird immer deaktiviert angezeigt."
 
-#: views/settings_translations.html:264
+#: views/settings_translations.html:265
 msgid "Ask everyone"
 msgstr "Alle fragen"
 
-#: views/settings_translations.html:263
+#: views/settings_translations.html:264
 msgid "New subscribers choose when they sign up. Everyone already on your list keeps being tracked until they turn it off themselves, so your current statistics are unaffected."
 msgstr "Neue Abonnenten entscheiden sich bei der Anmeldung. Alle, die bereits auf deiner Liste stehen, werden weiterhin erfasst, bis sie die Erfassung selbst deaktivieren – deine aktuellen Statistiken bleiben also davon unberührt."
 
-#: views/settings_translations.html:262
+#: views/settings_translations.html:263
 msgid "Ask new subscribers"
 msgstr "Neue Abonnenten fragen"
 
-#: views/settings_translations.html:261
+#: views/settings_translations.html:262
 msgid "Subscribers see no tracking controls, and nothing is added to your emails, forms or checkout. This is how MailPoet works today."
 msgstr "Abonnenten sehen keine Tracking-Elemente, und es wird nichts zu euren E-Mails, Formularen oder dem Bestellvorgang hinzugefügt. So funktioniert MailPoet derzeit."
 
-#: views/settings_translations.html:260
+#: views/settings_translations.html:261
 msgid "Track everyone, don't ask"
 msgstr "Jeden verfolgen und nicht nachfragen"
 
-#: views/settings_translations.html:259
+#: views/settings_translations.html:260
 msgid "Choose whether subscribers can decide for themselves whether their opens and clicks are measured. This has no effect when engagement tracking above is set to Basic / None."
 msgstr "Lege fest, ob Abonnenten selbst entscheiden können, ob ihre Öffnungen und Klicks erfasst werden. Das hat keine Auswirkungen, wenn die oben genannte Interaktionserfassung auf „Basis“ oder „Keine“ eingestellt ist."
 
-#: views/settings_translations.html:258
+#: views/settings_translations.html:259
 msgid "Subscriber choice (open and click tracking)"
 msgstr "Entscheidung des Abonnenten (Erfassung von Öffnungen und Klicks)"
 
@@ -936,23 +1090,23 @@ msgstr "Die Anzahl der Empfänger konnte nicht ermittelt werden."
 msgid "Invalid filter segment."
 msgstr "Ungültiges Filtersegment."
 
-#: lib/Subscription/Pages.php:674
+#: lib/Subscription/Pages.php:708
 msgid "Stop tracking my activity"
 msgstr "Meine Aktivitäten nicht mehr nachverfolgen"
 
-#: lib/Subscription/Pages.php:667
+#: lib/Subscription/Pages.php:701
 msgid "Tracking of email opens and link clicks is now off. You will keep receiving emails as usual."
 msgstr "Die Nachverfolgung von E-Mail-Öffnungen und Link-Klicks ist nun deaktiviert. Du erhältst weiterhin wie gewohnt E-Mails."
 
-#: lib/Subscription/Pages.php:507
+#: lib/Subscription/Pages.php:541
 msgid "Opt out of email activity tracking"
 msgstr "E-Mail-Aktivitätsnachverfolgung deaktivieren"
 
-#: lib/Subscription/Pages.php:505
+#: lib/Subscription/Pages.php:539
 msgid "You have opted out of email activity tracking."
 msgstr "Du hast die Nachverfolgung deiner E-Mail-Aktivitäten deaktiviert."
 
-#: lib/Subscription/Pages.php:346
+#: lib/Subscription/Pages.php:380
 msgid "If you confirm, tracking of email opens and link clicks will stop. This is separate from unsubscribing: you will keep receiving emails."
 msgstr "Mit deiner Bestätigung wird die Erfassung von E-Mail-Öffnungen und Link-Klicks eingestellt. Dies ist nicht mit einer Abmeldung gleichzusetzen: Du erhältst weiterhin E-Mails."
 
@@ -966,16 +1120,16 @@ msgstr "Nachverfolgung von E-Mail-Aktivitäten"
 msgid "Allow tracking of email opens and link clicks"
 msgstr "Das Nachverfolgen von E-Mail-Öffnungen und Link-Klicks zulassen"
 
-#: lib/Services/Bridge/API.php:296
+#: lib/Services/Bridge/API.php:298
 msgid "The bounces report response was not in the expected format"
 msgstr "Die Antwort des Bounces-Berichts entsprach nicht dem erwarteten Format."
 
 #. translators: %d is the HTTP response code.
-#: lib/Services/Bridge/API.php:284
+#: lib/Services/Bridge/API.php:286
 msgid "The bounces report request failed with response code %d"
 msgstr "Die Anfrage des Bounces-Berichts ist mit dem Antwortcode %d fehlgeschlagen"
 
-#: lib/Services/Bridge/API.php:282
+#: lib/Services/Bridge/API.php:284
 msgid "The bounces report request failed without a response"
 msgstr "Die Anfrage für den Bounces-Bericht ist ohne Antwort fehlgeschlagen"
 
@@ -1004,11 +1158,11 @@ msgid "Local send time"
 msgstr "Lokale Sendezeit"
 
 #: lib/Newsletter/Statistics/Export/StatisticsExporter.php:155
-msgid "Timezone fallback used"
+msgid "Time zone fallback used"
 msgstr "Zeitzonen-Fallback verwendet"
 
 #: lib/Newsletter/Statistics/Export/StatisticsExporter.php:154
-msgid "Delivery timezone"
+msgid "Delivery time zone"
 msgstr "Zeitzone für die Auslieferung"
 
 #: views/form/editor.html:184
@@ -1910,20 +2064,20 @@ msgid "Sign-up confirmation is disabled in your MailPoet settings. Please enable
 msgstr "Die Anmeldebestätigung ist in deinen MailPoet-Einstellungen deaktiviert. Bitte aktiviere sie, um Bestätigungs-E-Mails erneut zu versenden oder den Status deiner Abonnenten manuell zu aktualisieren."
 
 #. translators: %s is the action name.
-#: lib/Subscribers/BulkActionController.php:236
+#: lib/Subscribers/BulkActionController.php:249
 msgid "The '%s' bulk action requires a tag."
 msgstr "Für die Mehrfachaktion '%s' ist ein Schlagwort erforderlich."
 
 #. translators: %s is the action name.
-#: lib/Subscribers/BulkActionController.php:224
+#: lib/Subscribers/BulkActionController.php:237
 msgid "The '%s' bulk action requires a list."
 msgstr "Für die Mehrfachaktion '%s' ist eine Liste erforderlich."
 
-#: lib/Subscribers/BulkActionController.php:204
+#: lib/Subscribers/BulkActionController.php:217
 msgid "A tag is required for this bulk action."
 msgstr "Für diese Mehrfachaktion ist ein Schlagwort erforderlich."
 
-#: lib/Subscribers/BulkActionController.php:182
+#: lib/Subscribers/BulkActionController.php:195
 msgid "A list is required for this bulk action."
 msgstr "Für diese Mehrfachaktion ist eine Liste erforderlich."
 
@@ -1934,7 +2088,7 @@ msgstr "Es wurden keine Newsletter ausgewählt."
 #. translators: %s is the offending bulk-action name.
 #: lib/Newsletter/BulkActionController.php:60
 #: lib/Subscribers/BulkActionController.php:93
-#: lib/Subscribers/BulkActionController.php:169
+#: lib/Subscribers/BulkActionController.php:182
 msgid "Invalid bulk action '%s' provided."
 msgstr "Die angegebene Mehrfachaktion '%s' ist ungültig."
 
@@ -2007,7 +2161,7 @@ msgid "How was your experience?"
 msgstr "Wie war deine Erfahrung?"
 
 #: lib/Automation/Integrations/MailPoet/Actions/SendEmailAction.php:357
-#: lib/Cron/Workers/SendingQueue/Tasks/Newsletter.php:690
+#: lib/Cron/Workers/SendingQueue/Tasks/Newsletter.php:694
 msgid "Cannot send the email because WooCommerce cannot generate an order review link for this order."
 msgstr "Die E-Mail kann nicht gesendet werden, da WooCommerce für diese Bestellung keinen Link zur Bestellübersicht generieren kann."
 
@@ -2155,11 +2309,11 @@ msgstr "Das Ändern des Auslösers einer bestehenden Automatisierung wird nicht 
 msgid "You need to specify a sharing visibility."
 msgstr "Du musst die Sichtbarkeit der Freigabe festlegen."
 
-#: views/settings_translations.html:124
+#: views/settings_translations.html:125
 msgid "Applies to sent standard emails that don't have their visibility set explicitly (for example, emails sent before per-email sharing controls existed). New emails default to this setting too, but can be changed individually."
 msgstr "Gilt für versendete Standard-E-Mails, deren Sichtbarkeit nicht ausdrücklich festgelegt wurde (zum Beispiel E-Mails, die versendet wurden, bevor es Freigabekontrollen für einzelne E-Mails gab). Auch neue E-Mails werden standardmäßig so eingestellt, können aber individuell angepasst werden."
 
-#: views/settings_translations.html:123
+#: views/settings_translations.html:124
 msgid "Default email sharing visibility"
 msgstr "Standard-Sichtbarkeit bei der E-Mail-Freigabe"
 
@@ -2253,27 +2407,27 @@ msgstr "Die Automatisierung kann nicht aktiviert werden, da die E-Mail keinen In
 
 #: lib/API/JSON/v1/SubscriberStats.php:188
 #: lib/Automation/Integrations/MailPoet/Fields/SubscriberFieldsFactory.php:168
-#: lib/Subscribers/SubscriberListingRepository.php:1603
+#: lib/Subscribers/SubscriberListingRepository.php:1608
 msgid "WordPress user (deleted)"
 msgstr "WordPress-Benutzer (gelöscht)"
 
-#: views/settings_translations.html:148
+#: views/settings_translations.html:149
 msgid "Please fill the Turnstile keys."
 msgstr "Bitte gib die Turnstile-Schlüssel ein."
 
-#: views/settings_translations.html:147
+#: views/settings_translations.html:148
 msgid "Your Turnstile Secret Key"
 msgstr "Dein Turnstile Secret Key"
 
-#: views/settings_translations.html:146
+#: views/settings_translations.html:147
 msgid "Your Turnstile Site Key"
 msgstr "Dein Turnstile Site Key"
 
-#: views/settings_translations.html:145
+#: views/settings_translations.html:146
 msgid "We recommend using Cloudflare Turnstile in Managed mode."
 msgstr "Wir empfehlen, Cloudflare Turnstile im Managed-Modus zu verwenden."
 
-#: views/settings_translations.html:144
+#: views/settings_translations.html:145
 msgid "Cloudflare Turnstile"
 msgstr "Cloudflare Turnstile"
 
@@ -2333,11 +2487,11 @@ msgid_plural "Some post notifications are stuck and may not have reached all of 
 msgstr[0] "Eine Benachrichtigung über einen neuen Beitrag ist hängen geblieben und hat möglicherweise nicht alle deine Abonnenten erreicht."
 msgstr[1] "Einige Benachrichtigungen über neue Beiträge sind hängen geblieben und haben möglicherweise nicht alle deine Abonnenten erreicht."
 
-#: lib/Subscription/Pages.php:578
+#: lib/Subscription/Pages.php:612
 msgid "Thank you for letting us know why you unsubscribed."
 msgstr "Vielen Dank, dass du uns mitgeteilt hast, warum du dich abgemeldet hast."
 
-#: lib/Subscribers/SubscriberActions.php:162
+#: lib/Subscribers/SubscriberActions.php:251
 msgid "We've already sent you a confirmation email. Please check your inbox or spam folder."
 msgstr "Wir haben dir bereits eine Bestätigungs-E-Mail geschickt. Bitte schau in deinem Posteingang oder im Spam-Ordner nach."
 
@@ -2349,7 +2503,7 @@ msgstr "Details zum Grund für die Abmeldung"
 msgid "Unsubscribe reason"
 msgstr "Grund für die Abmeldung"
 
-#: lib/Subscribers/ConfirmationEmailMailer.php:176
+#: lib/Subscribers/ConfirmationEmailMailer.php:182
 msgid "Confirm your subscription"
 msgstr "Bestätige dein Abonnement"
 
@@ -2449,35 +2603,13 @@ msgstr "Die Suche wird für diese Auflistung nicht unterstützt."
 msgid "Unsupported sort field. Allowed values are: %s."
 msgstr "Nicht unterstütztes Sortierfeld. Zulässige Werte sind: %s."
 
-#. translators: %d is the minimum number of hours required before the first
-#. timezone batch can send.
-#: lib/Newsletter/Sending/TimeZoneCampaignScheduler.php:487
-msgid "Subscriber time zone scheduling requires at least %d hours of lead time."
-msgstr "Für die Terminplanung in der Zeitzone des Abonnenten sind mindestens %d Stunden Vorlaufzeit erforderlich."
-
-#: lib/Newsletter/Sending/TimeZoneCampaignScheduler.php:482
-msgid "Subscriber time zone scheduling cannot include time zones that have already passed."
-msgstr "Bei der Zeitplanung für Abonnenten können keine Zeitzonen berücksichtigt werden, die bereits vergangen sind."
-
-#: lib/Newsletter/Sending/TimeZoneCampaignScheduler.php:416
+#: lib/Newsletter/Sending/TimeZoneCampaignScheduler.php:409
 msgid "Please enter a valid scheduled time."
 msgstr "Bitte gib eine gültige geplante Zeit ein."
 
-#: lib/Newsletter/Sending/TimeZoneCampaignScheduler.php:401
+#: lib/Newsletter/Sending/TimeZoneCampaignScheduler.php:394
 msgid "Please enter a valid scheduled date."
 msgstr "Bitte gib eine gültiges geplantes Datum ein."
-
-#: lib/Newsletter/Sending/TimeZoneCampaignScheduler.php:85
-msgid "Send by subscriber time zone requires a paid MailPoet plan."
-msgstr "Für den Versand nach der Zeitzone des Abonnenten ist ein kostenpflichtiger MailPoet-Tarif erforderlich."
-
-#: lib/Newsletter/Sending/TimeZoneCampaignScheduler.php:81
-msgid "Send by subscriber time zone is available only for standard newsletters."
-msgstr "Die Option „Nach Zeitzone des Abonnenten versenden“ ist nur für Standard-Newsletter verfügbar."
-
-#: lib/Newsletter/Sending/TimeZoneCampaignScheduler.php:78
-msgid "Send by subscriber time zone is not available."
-msgstr "Die Option „Nach Zeitzone des Abonnenten senden“ ist nicht verfügbar."
 
 #: lib/Form/RestApi/Endpoints/FormsBulkActionEndpoint.php:45
 #: lib/Form/RestApi/Endpoints/FormsBulkActionEndpoint.php:59
@@ -2540,12 +2672,12 @@ msgstr "Es ist mindestens eine ID für ein individuelles Feld erforderlich."
 msgid "Unsupported bulk action. Allowed values are: %s."
 msgstr "Nicht unterstützte Mehrfachaktion. Zulässige Werte sind: %s."
 
-#: lib/Cron/Workers/SendingQueue/Tasks/Newsletter.php:447
+#: lib/Cron/Workers/SendingQueue/Tasks/Newsletter.php:451
 #: lib/EmailEditor/Integrations/MailPoet/Coupons/CouponBlockFailureTranslator.php:17
 msgid "Auto-generated coupon codes are only supported in regular newsletters and automation emails sent to one subscriber at a time. Remove the generated coupon block or use an existing coupon before sending this email."
 msgstr "Automatisch generierte Gutscheincodes werden nur in regulären Newslettern und automatisierten E-Mails unterstützt, die jeweils an einen einzelnen Abonnenten gesendet werden. Entferne den generierten Gutscheinblock oder verwende einen vorhandenen Gutschein, bevor du diese E-Mail versendest."
 
-#: lib/Cron/Workers/SendingQueue/Tasks/Newsletter.php:446
+#: lib/Cron/Workers/SendingQueue/Tasks/Newsletter.php:450
 msgid "Recipient-restricted generated coupons are only supported in automation emails sent to one subscriber at a time. Disable recipient restriction, remove the generated coupon block, or use an existing coupon before sending this email."
 msgstr "Empfängergebundene generierte Gutscheine werden nur in automatisierten E-Mails unterstützt, die jeweils an einen einzelnen Abonnenten gesendet werden. Deaktiviere die Empfängerbeschränkung, entferne den Block für generierte Gutscheine oder verwende einen vorhandenen Gutschein, bevor du diese E-Mail versendest."
 
@@ -2576,12 +2708,12 @@ msgid "Invalid value for deleting unconfirmed subscribers."
 msgstr "Ungültiger Wert für das Löschen unbestätigter Abonnenten."
 
 #: lib/API/JSON/v1/SendingQueue.php:174
-#: lib/Newsletter/NewsletterSaveController.php:510
-#: lib/Newsletter/Sending/TimeZoneCampaignScheduler.php:88
+#: lib/Newsletter/NewsletterSaveController.php:531
+#: lib/Newsletter/Sending/TimeZoneCampaignScheduler.php:81
 msgid "This email can no longer be edited because one or more time zone batches have already started."
 msgstr "Diese E-Mail kann nicht mehr bearbeitet werden, da bereits ein oder mehrere Zeitzonen-Stapelverarbeitungen gestartet wurden."
 
-#: lib/API/JSON/v1/NewsletterTemplates.php:93
+#: lib/API/JSON/v1/NewsletterTemplates.php:107
 msgid "Invalid template body payload."
 msgstr "Ungültige Inhalte im Template-Body."
 
@@ -2599,11 +2731,11 @@ msgstr "Ungültige Importdaten."
 msgid "No reason provided"
 msgstr "Kein Grund angegeben"
 
-#: views/settings_translations.html:130
+#: views/settings_translations.html:131
 msgid "Collect subscribers' browser time zones from MailPoet forms. This is used to send newsletters based on each subscriber's local time."
 msgstr "Erfasse die Zeitzonen der Abonnenten über MailPoet-Formulare. Dies dient dazu, Newsletter entsprechend der Ortszeit der jeweiligen Abonnenten zu versenden."
 
-#: views/settings_translations.html:129
+#: views/settings_translations.html:130
 msgid "Collect subscribers' time zones"
 msgstr "Zeitzonen der Abonnenten erfassen"
 
@@ -2892,12 +3024,12 @@ msgid "Failed to save subscriber tags: %s"
 msgstr "Das Speichern der Abonnenten-Schlagworts ist fehlgeschlagen: %s"
 
 #: lib/API/JSON/v1/SubscriberStats.php:190
-#: lib/Subscribers/SubscriberListingRepository.php:1604
+#: lib/Subscribers/SubscriberListingRepository.php:1609
 msgid "WooCommerce customer sync"
 msgstr "WooCommerce-Kundensynchronisierung"
 
 #: lib/API/JSON/v1/SubscriberStats.php:186
-#: lib/Subscribers/SubscriberListingRepository.php:1602
+#: lib/Subscribers/SubscriberListingRepository.php:1607
 msgid "WordPress user sync"
 msgstr "WordPress-Benutzersynchronisierung"
 
@@ -2910,7 +3042,7 @@ msgid "import"
 msgstr "Import"
 
 #: lib/API/JSON/v1/SubscriberStats.php:178
-#: lib/Subscribers/SubscriberListingRepository.php:1598
+#: lib/Subscribers/SubscriberListingRepository.php:1603
 msgid "MailPoet subscription form"
 msgstr "MailPoet-Anmeldeformular"
 
@@ -2951,27 +3083,27 @@ msgstr "Es wurden keine Newsletter für den Export ausgewählt."
 msgid "Bulk statistics export requires a MailPoet plan with detailed analytics."
 msgstr "Für den Export von Statistiken in großen Mengen ist ein MailPoet-Tarif mit detaillierten Analysen erforderlich."
 
-#: views/settings_translations.html:122
+#: views/settings_translations.html:123
 msgid "After 12 months"
 msgstr "Nach 12 Monaten"
 
-#: views/settings_translations.html:121
+#: views/settings_translations.html:122
 msgid "After 90 days"
 msgstr "Nach 90 Tagen"
 
-#: views/settings_translations.html:120
+#: views/settings_translations.html:121
 msgid "After 30 days (default)"
 msgstr "Nach 30 Tagen (Standard)"
 
-#: views/settings_translations.html:119
+#: views/settings_translations.html:120
 msgid "After 7 days"
 msgstr "Nach 7 Tagen"
 
-#: views/settings_translations.html:118
+#: views/settings_translations.html:119
 msgid "The rendered HTML of sent emails is stored to power the \"View in browser\" link. Purging it for old sends reduces database size. If purged, the \"View in browser\" page for old sends will re-render from the original template."
 msgstr "Der gerenderte HTML-Code der versendeten E-Mails wird gespeichert, um den Link „Im Browser anzeigen“ zu ermöglichen. Das Löschen dieser Daten für alte Sendungen reduziert die Datenbankgröße. Nach dem Löschen wird die Seite „Im Browser anzeigen“ für alte Sendungen anhand des ursprünglichen Templates neu gerendert."
 
-#: views/settings_translations.html:117
+#: views/settings_translations.html:118
 msgid "Purge rendered email body from old sends"
 msgstr "Gerenderten E-Mail-Inhalt aus alten Sendungen löschen"
 
@@ -3859,7 +3991,7 @@ msgid "REST API"
 msgstr "REST-API"
 
 #: lib/Automation/Integrations/WooCommerce/Fields/OrderFieldsFactory.php:443
-#: lib/Subscribers/SubscriberListingRepository.php:1600
+#: lib/Subscribers/SubscriberListingRepository.php:1605
 msgid "Admin"
 msgstr "Admin"
 
@@ -3988,19 +4120,19 @@ msgstr "Wir haben deine Bestellung erfolgreich bearbeitet, und sie ist auf dem W
 msgid "Customer buys from a tag"
 msgstr "Kunde kauft von einem Schlagwort"
 
-#: views/settings_translations.html:151
+#: views/settings_translations.html:152
 msgid "Protect WordPress and WooCommerce registration pages with a CAPTCHA."
 msgstr "Schütze WordPress- und WooCommerce-Registrierungsseiten mit einem CAPTCHA."
 
-#: views/settings_translations.html:150
+#: views/settings_translations.html:151
 msgid "Protect WordPress registration pages with a CAPTCHA."
 msgstr "Schütze WordPress-Registrierungsseiten mit einem CAPTCHA."
 
-#: views/settings_translations.html:149
+#: views/settings_translations.html:150
 msgid "Protect registration forms"
 msgstr "Schütze Registrierungsformulare"
 
-#: views/settings_translations.html:133
+#: views/settings_translations.html:134
 msgid "Protect your MailPoet forms against spam signups"
 msgstr "Schütze deine MailPoet-Formulare vor Spam-Anmeldungen"
 
@@ -4327,6 +4459,14 @@ msgstr "Weitere Informationen findest du unter %1$s. %2$s."
 msgid "Manage help"
 msgstr "Hilfe verwalten"
 
+#: views/newsletter/templates/components/save.hbs:25
+msgid "Save template"
+msgstr "Template speichern"
+
+#: views/newsletter/templates/components/heading.hbs:16
+msgid "Edit template"
+msgstr "Template bearbeiten"
+
 #: lib/EmailEditor/Integrations/MailPoet/Patterns/PatternsController.php:314
 msgctxt "Block pattern category"
 msgid "Welcome"
@@ -4481,7 +4621,7 @@ msgstr "Authentifiziere deine Absenderdomain"
 msgid "Improve email delivery rates"
 msgstr "Verbessere die Zustellungsrate von E-Mails"
 
-#: lib/Services/Bridge/API.php:529
+#: lib/Services/Bridge/API.php:543
 msgid "Email violates Sender Domain requirements. Please authenticate the sender domain."
 msgstr "Die E-Mail verstößt gegen die Anforderungen der Absenderdomäne. Bitte authentifiziere die Absenderdomäne."
 
@@ -4507,7 +4647,7 @@ msgstr "Es tut uns leid, dass du uns verlässt. Würdest du uns mehr darüber sa
 
 #: lib/Abilities/UpdateNewsletterDraftAbility.php:142
 #: lib/Automation/Integrations/MailPoet/Templates/EmailFactory.php:135
-#: lib/Newsletter/NewsletterSaveController.php:559
+#: lib/Newsletter/NewsletterSaveController.php:580
 msgid "New Email"
 msgstr "Neue E-Mail"
 
@@ -4611,11 +4751,11 @@ msgid "Link URL"
 msgstr "Link URL"
 
 #. translators: %s is the email subject, which will always be in English
-#: lib/Util/Notices/PendingApprovalNotice.php:54
+#: lib/Util/Notices/PendingApprovalNotice.php:136
 msgid "You can use all MailPoet features and send [link1]email previews[/link1] to your [link2]authorized email addresses[/link2], but sending to your email list contacts is temporarily paused until we review your subscription. If you don't hear from us within 48 hours, please check the inbox and spam folders of your MailPoet account email for follow-up emails with the subject \"%s\" and reply, or [link3]contact us[/link3]."
 msgstr "Du kannst alle MailPoet-Funktionen nutzen und [link1]Vorschau-E-Mails[/link1] an deine [link2]autorisierten E-Mail-Adressen[/link2] senden, aber der Versand an deine E-Mail-Listenkontakte ist vorübergehend pausiert, bis wir dein Abonnement überprüfen. Wenn du innerhalb von 48 Stunden nichts von uns hörst, überprüfe bitte den Posteingang und die Spam-Ordner deines MailPoet-Kontos auf Folge-E-Mails mit dem Betreff „%s“ und antworte darauf oder [link3]kontaktiere uns[/link3]."
 
-#: lib/Util/Notices/PendingApprovalNotice.php:40
+#: lib/Util/Notices/PendingApprovalNotice.php:122
 msgid "MailPoet is [link]reviewing your subscription[/link]."
 msgstr "MailPoet [link]prüft gerade dein Abonnement[/link]."
 
@@ -4826,7 +4966,7 @@ msgstr "Der Kunde kauft aus einer Kategorie"
 msgid "Customer buys a product"
 msgstr "Der Kunde kauft ein Produkt"
 
-#: views/settings_translations.html:128
+#: views/settings_translations.html:129
 msgid "E.g. Google Fonts in the Form and Email editor and WordPress.com to get help. When disabled, you can still reach support at [link]www.mailpoet.com/support/[/link]."
 msgstr "Z. B. Google Fonts im Formular- und E-Mail-Editor und WordPress.com, um Hilfe zu erhalten. Wenn diese Funktion deaktiviert ist, kannst du den Support immer noch unter [link]www.mailpoet.com/support/[/link] erreichen."
 
@@ -4930,7 +5070,7 @@ msgstr "am oder nach"
 msgid "on or before"
 msgstr "am oder vor"
 
-#: lib/Subscribers/BulkActionController.php:212
+#: lib/Subscribers/BulkActionController.php:225
 msgid "This tag does not exist."
 msgstr "Dieses Schlagwort existiert nicht."
 
@@ -4994,7 +5134,7 @@ msgstr "Nachfolgend findest du eine Liste der Cookies, die von MailPoet erzeugt 
 msgid "Revenue"
 msgstr "Umsatz"
 
-#: lib/Config/Menu.php:493 lib/Config/Menu.php:494
+#: lib/Config/Menu.php:516 lib/Config/Menu.php:517
 msgid "Automation Analytics"
 msgstr "Automatisierungsanalyse"
 
@@ -5200,7 +5340,7 @@ msgstr "Beginn des Abonnements"
 
 #: lib/API/JSON/v1/SubscriberStats.php:192
 #: lib/Automation/Integrations/MailPoet/Fields/SubscriberFieldsFactory.php:176
-#: lib/Subscribers/SubscriberListingRepository.php:1605
+#: lib/Subscribers/SubscriberListingRepository.php:1610
 msgid "WooCommerce checkout"
 msgstr "WooCommerce-Kasse"
 
@@ -5224,7 +5364,7 @@ msgstr "Importiert"
 
 #: lib/API/JSON/v1/SubscriberStats.php:184
 #: lib/Automation/Integrations/MailPoet/Fields/SubscriberFieldsFactory.php:144
-#: lib/Subscribers/SubscriberListingRepository.php:1601
+#: lib/Subscribers/SubscriberListingRepository.php:1606
 msgid "API"
 msgstr "API"
 
@@ -5959,59 +6099,59 @@ msgstr "Fang an, mit deinen Kunden in Kontakt zu treten"
 msgid "Skip survey and deactivate MailPoet"
 msgstr "Befragung überspringen und MailPoet deaktivieren"
 
-#: lib/Services/Bridge/API.php:551
+#: lib/Services/Bridge/API.php:565
 msgid "This domain was already added to the list."
 msgstr "Diese Domain wurde bereits zur Liste hinzugefügt."
 
-#: lib/Services/Bridge/API.php:549
+#: lib/Services/Bridge/API.php:563
 msgid "Invalid domain. Please enter a valid domain name."
 msgstr "Ungültige Domain. Bitte gib einen gültigen Domainnamen ein."
 
-#: lib/Services/Bridge/API.php:547
+#: lib/Services/Bridge/API.php:561
 msgid "Some DNS records were not set up correctly. Please check the records again. You may need to wait up to 24 hours for DNS changes to propagate."
 msgstr "Einige DNS-Einträge wurden nicht korrekt eingerichtet. Bitte überprüfe die Einträge noch einmal. Es kann bis zu 24 Stunden dauern, bis DNS-Änderungen übernommen werden."
 
-#: lib/Services/Bridge/API.php:545
+#: lib/Services/Bridge/API.php:559
 msgid "Domain not found."
 msgstr "Domain nicht gefunden."
 
-#: lib/Services/Bridge/API.php:543
+#: lib/Services/Bridge/API.php:557
 msgid "This email was already added to the list."
 msgstr "Diese E-Mail-Adresse wurde der Liste bereits hinzugefügt."
 
-#: lib/Services/Bridge/API.php:541
+#: lib/Services/Bridge/API.php:555
 msgid "Invalid email."
 msgstr "Ungültige E-Mail-Adresse."
 
-#: lib/Services/Bridge/API.php:539
+#: lib/Services/Bridge/API.php:553
 msgid "You cannot use a free email address. Please use an address from your website’s domain, for example."
 msgstr "Du kannst keine kostenlose E-Mail-Adresse verwenden. Bitte verwende zum Beispiel eine Adresse von der Domain deiner Website."
 
-#: lib/Services/Bridge/API.php:535
+#: lib/Services/Bridge/API.php:549
 msgid "Email volume limit reached."
 msgstr "E-Mail-Volumengrenze erreicht."
 
-#: lib/Services/Bridge/API.php:533
+#: lib/Services/Bridge/API.php:547
 msgid "Insufficient privileges."
 msgstr "Unzureichende Rechte."
 
-#: lib/Services/Bridge/API.php:531
+#: lib/Services/Bridge/API.php:545
 msgid "No valid API key provided."
 msgstr "Kein gültiger API-Schlüssel angegeben."
 
-#: lib/Services/Bridge/API.php:527
+#: lib/Services/Bridge/API.php:541
 msgid "Email violates Sender Domain's DMARC policy. Please set up sender authentication."
 msgstr "Die E-Mail verstößt gegen die DMARC-Richtlinie der Absenderdomäne. Bitte richte eine Absenderauthentifizierung ein."
 
-#: lib/Services/Bridge/API.php:525
+#: lib/Services/Bridge/API.php:539
 msgid "Key is valid, but not approved yet; you can send only to authorized email addresses at the moment."
 msgstr "Der Schlüssel ist gültig, aber noch nicht genehmigt; du kannst im Moment nur an autorisierte E-Mail-Adressen senden."
 
-#: lib/Services/Bridge/API.php:523
+#: lib/Services/Bridge/API.php:537
 msgid "The email address is not authorized."
 msgstr "Die E-Mail-Adresse ist nicht autorisiert."
 
-#: lib/Services/Bridge/API.php:521
+#: lib/Services/Bridge/API.php:535
 msgid "Key is valid, but the action is forbidden."
 msgstr "Der Schlüssel ist gültig, aber die Aktion ist verboten."
 
@@ -6102,7 +6242,7 @@ msgstr "Vervollständige zuerst deine Einrichtung"
 msgid "Welcome to MailPoet 🎉"
 msgstr "Willkommen bei MailPoet 🎉"
 
-#: lib/Subscribers/ConfirmationEmailMailer.php:312
+#: lib/Subscribers/ConfirmationEmailMailer.php:318
 msgid "There was an error when sending a confirmation email for your subscription. Please contact the website owner."
 msgstr "Es gab einen Fehler beim Senden einer Bestätigungs-E-Mail für dein Abonnement. Bitte kontaktiere den Inhaber der Website."
 
@@ -6126,11 +6266,11 @@ msgstr "Stelle deine Marke ein und passe an, wie deine E-Mails zur Bestätigung 
 msgid "Enable visual subscription confirmation emails"
 msgstr "Aktiviere visuelle E-Mails zur Bestätigung des Abonnements"
 
-#: views/newsletter/templates/components/save.hbs:40
+#: views/newsletter/templates/components/save.hbs:52
 msgid "The usage of this email template for your Confirmation emails is not yet activated."
 msgstr "Die Benutzung dieser E-Mail-Templates für deine Bestätigungs-E-Mails ist noch nicht aktiviert."
 
-#: views/newsletter/templates/components/heading.hbs:16
+#: views/newsletter/templates/components/heading.hbs:27
 msgctxt "Name of user interface used to customize email template used for confirmation emails"
 msgid "Edit template for Confirmation emails"
 msgstr "Template für Bestätigungs-E-Mails bearbeiten"
@@ -6145,19 +6285,19 @@ msgstr "Kündigen-Link (ohne Bestätigung)"
 msgid "The maximum execution time of %1$d seconds was exceeded by %2$d seconds. This task will resume during the next run."
 msgstr "Die maximale Ausführungszeit von %1$d Sekunden wurde um %2$d Sekunden überschritten. Diese Aufgabe wird beim nächsten Durchlauf wieder aufgenommen."
 
-#: views/settings_translations.html:176
+#: views/settings_translations.html:177
 msgid "Don't yet have a plan? [link]Sign up for one[/link]."
 msgstr "Du hast noch keinen Tarif? [link]Melde dich dafür an[/link]."
 
-#: views/settings_translations.html:175
+#: views/settings_translations.html:176
 msgid "Already have a MailPoet plan? [link]Get your activation key[/link]."
 msgstr "Du hast bereits einen MailPoet-Tarif? [link]Hol dir deinen Aktivierungsschlüssel[/link]."
 
-#: views/settings_translations.html:174
+#: views/settings_translations.html:175
 msgid "Activate your [link]MailPoet plan[/link] to access advanced features like detailed analytics or subscriber segmentation, faster customer support and more."
 msgstr "Aktiviere deinen [link]MailPoet-Tarif[/link], um auf erweiterte Funktionen wie detaillierte Analysen oder Abonnentensegmentierung, schnelleren Kundensupport und mehr zuzugreifen."
 
-#: views/settings_translations.html:173
+#: views/settings_translations.html:174
 msgid "MailPoet Activation Key"
 msgstr "MailPoet-Aktivierungsschlüssel"
 
@@ -6173,7 +6313,7 @@ msgstr "Verbinde deine Website mit MailPoet und fange an, kostenlos zu versenden
 msgid "Get ready to send your first campaign."
 msgstr "Mach dich bereit, deine erste Kampagne zu versenden."
 
-#: lib/Config/Menu.php:222 lib/Config/Menu.php:223
+#: lib/Config/Menu.php:225 lib/Config/Menu.php:226
 msgid "Home"
 msgstr "Start"
 
@@ -6400,15 +6540,15 @@ msgstr "Automatisierung nicht gefunden."
 msgid "Don't forget to include:<br /><br />[activation_link]Confirm your subscription.[/activation_link]<br /><br />Optional:<br /><br /> [lists_to_confirm] - comma separated subscriber's list names<br /><br />[subscriber:firstname | default: there] - Subscriber's first name, defaults to 'there' if not available<br /><br />[subscriber:lastname | default: there] - Subscriber's last name, defaults to 'there' if not available<br /><br />[subscriber:email] - Subscriber's email address<br /><br />[subscriber:count] - Total number of subscribers<br /><br />[site:title] - Your WordPress site title (currently '[current_site_title]')<br /><br />[site:homepage_link] - Link to your site's homepage."
 msgstr "Vergiss nicht, Folgendes anzugeben:<br /><br />[activation_link]Bestätige dein Abonnement.[/activation_link]<br /><br />Optional:<br /><br /> [lists_to_confirm] - Kommagetrennte Namen der Abonnentenlisten<br /><br />[subscriber:firstname | default:] - Vorname des Abonnenten, standardmäßig leer, wenn nicht vorhanden<br /><br />[subscriber:lastname | default:] - Nachname des Abonnenten, standardmäßig leer, falls nicht vorhanden<br /><br />[subscriber:email] - E-Mail-Adresse des Abonnenten<br /><br />[subscriber:count] - Gesamtzahl der Abonnenten<br /><br />[site:title] - Titel deiner WordPress-Website (derzeit '[current_site_title]')<br /><br />[site:homepage_link] - Link zur Homepage deiner Seite."
 
-#: lib/Config/Menu.php:503 lib/Config/Menu.php:504
+#: lib/Config/Menu.php:526 lib/Config/Menu.php:527
 msgid "Automation Templates"
 msgstr "Automatisierungs-Templates"
 
-#: lib/Config/Menu.php:483 lib/Config/Menu.php:484
+#: lib/Config/Menu.php:506 lib/Config/Menu.php:507
 msgid "Automation Editor"
 msgstr "Automatisierungs-Editor"
 
-#: lib/Config/Menu.php:452
+#: lib/Config/Menu.php:475
 msgid "Experimental Features"
 msgstr "Experimentelle Funktionen"
 
@@ -6495,7 +6635,7 @@ msgctxt "block title"
 msgid "MailPoet Marketing Opt-in"
 msgstr "MailPoet Marketing Opt-in"
 
-#: views/segments/translations.html:141 lib/Config/Menu.php:473
+#: views/segments/translations.html:141 lib/Config/Menu.php:496
 msgid "Automations"
 msgstr "Automatisierungen"
 
@@ -6673,7 +6813,7 @@ msgid "Color"
 msgstr "Farbe"
 
 #. translators: %s is email address which already exists.
-#: lib/Subscribers/SubscriberSaveController.php:330
+#: lib/Subscribers/SubscriberSaveController.php:340
 msgid "A subscriber with E-mail \"%s\" already exists."
 msgstr "Ein Abonnent mit der E-Mail-Adresse „%s“ existiert bereits."
 
@@ -6778,7 +6918,7 @@ msgid "Can't unsubscribe from a WordPress Users list with ID '%d'."
 msgstr "Von einer WordPress-Benutzerliste mit der ID '%d' kann sich nicht abgemeldet werden."
 
 #. translators: %s is the error message.
-#: lib/API/JSON/v1/Settings.php:477
+#: lib/API/JSON/v1/Settings.php:478
 msgid "Unable to deactivate re-engagement emails: %s"
 msgstr "Wiederaufnahme-E-Mails können nicht deaktiviert werden: %s"
 
@@ -6818,7 +6958,7 @@ msgstr "Version"
 msgid "WP Cron / Action Scheduler Status"
 msgstr "WP Cron/Aktionsplaner-Status"
 
-#: lib/Subscribers/SubscriberListingRepository.php:1680
+#: lib/Subscribers/SubscriberListingRepository.php:1685
 msgid "All Tags"
 msgstr "Alle Schlagwörter"
 
@@ -6870,15 +7010,15 @@ msgstr "Meine E-Mail-Adresse autorisieren"
 msgid "Can‘t generate cron URL."
 msgstr "Kann Cron-URL nicht erzeugen."
 
-#: views/settings_translations.html:140
+#: views/settings_translations.html:141
 msgid "Google reCAPTCHA v2 Invisible"
 msgstr "Google reCAPTCHA v2 Invisible"
 
-#: views/settings_translations.html:139
+#: views/settings_translations.html:140
 msgid "Google reCAPTCHA v2 Checkbox"
 msgstr "Google reCAPTCHA v2 per Auswahlbox"
 
-#: views/settings_translations.html:135
+#: views/settings_translations.html:136
 msgid "Please use the same reCAPTCHA type as in Google reCAPTCHA Settings."
 msgstr "Bitte benutze denselben reCAPTCHA-Typ wie in den Google-reCAPTCHA-Einstellungen."
 
@@ -7003,7 +7143,7 @@ msgstr "geöffnet"
 msgid "clicked"
 msgstr "angeklickt"
 
-#: views/settings_translations.html:115
+#: views/settings_translations.html:116
 msgid "After 12 months (default)"
 msgstr "Nach 12 Monaten (Standard)"
 
@@ -7067,23 +7207,23 @@ msgstr "Dein aktueller MailPoet-Tarif unterstützt keine fortgeschrittenen Segme
 msgid "A subscriber is required."
 msgstr "Ein Abonnent ist erforderlich."
 
-#: views/settings_translations.html:257
+#: views/settings_translations.html:258
 msgid "Basic / None – only use data your site already has about your subscribers. Disable email engagement and cookie-based tracking, and re-engagement emails."
 msgstr "Basis / Keine – nur Daten verwenden, die deine Website bereits von deinen Abonnenten hat. Deaktiviere E-Mail-Aktivitäten, Cookie-basiertes Tracking und Wiederaufnahme-E-Mails."
 
-#: views/settings_translations.html:256
+#: views/settings_translations.html:257
 msgid "Partial – additionally track email engagement (opens, clicks). Disable cookie-based tracking."
 msgstr "Teilweise – zusätzliches Tracking von E-Mail-Aktivitäten (Öffnungen, Klicks). Deaktiviere Cookie-basiertes Tracking."
 
-#: views/settings_translations.html:255
+#: views/settings_translations.html:256
 msgid "Full – additionally use browser cookies to improve the site and email engagement tracking and abandoned cart email accuracy."
 msgstr "Vollständig – verwende zusätzlich Browser-Cookies, um das Tracking der Website und von E-Mails und die Zuverlässigkeit bei E-Mails wegen verlassener Warenkörbe zu verbessern"
 
-#: views/settings_translations.html:254
+#: views/settings_translations.html:255
 msgid "Choose the balance between subscriber privacy and deeper engagement insights that is right for your business."
 msgstr "Wähle die Balance zwischen der Privatsphäre der Abonnenten und tieferen Einsichten in deren Aktivitäten, die für dein Unternehmen am besten passt."
 
-#: views/settings_translations.html:253
+#: views/settings_translations.html:254
 msgid "Engagement analytics tracking"
 msgstr "Aktivitätsanalyse-Tracking"
 
@@ -7238,11 +7378,11 @@ msgstr "Bedanke dich bei deinen Abonnementen, die aufgrund einer Wiederaufnahme-
 msgid "Re-engagement page"
 msgstr "Wiederaufnahme-Seite"
 
-#: lib/Subscription/Pages.php:656
+#: lib/Subscription/Pages.php:690
 msgid "We appreciate your continued interest in our updates. Expect to hear from us again soon!"
 msgstr "Wir wissen dein anhaltendes Interesse an unseren Updates zu schätzen. Du wirst bald wieder von uns hören!"
 
-#: lib/Subscription/Pages.php:498
+#: lib/Subscription/Pages.php:532
 msgid "Thank you for letting us know!"
 msgstr "Danke, dass du es uns mitteilst!"
 
@@ -7268,7 +7408,7 @@ msgstr "Eine andere E-Mail-Adresse benutzen"
 msgid "Authorize this email address"
 msgstr "Diese E-Mail-Adresse autorisieren"
 
-#: views/settings_translations.html:137
+#: views/settings_translations.html:138
 msgid "Built-in CAPTCHA (default)"
 msgstr "Eingebautes CAPTCHA (Standard)"
 
@@ -7425,37 +7565,37 @@ msgctxt "Error message when importing addresses like postmaster@domain.com"
 msgid "%1$s [link]role-based addresses[/link] are not permitted: %2$s"
 msgstr "%1$s [link]Rollenbasierte Adressen[/link] sind nicht erlaubt: %2$s"
 
-#: views/settings_translations.html:181
+#: views/settings_translations.html:182
 msgctxt "Settings button to go to WooCommerce email editor"
 msgid "Open template editor"
 msgstr "Template-Editor öffnen"
 
-#: views/settings_translations.html:180
+#: views/settings_translations.html:181
 msgctxt "Setting for using our editor for WooCommerce email"
 msgid "You can use the MailPoet editor to customize the template used to send WooCommerce emails (notification for order processing, completed, ...)."
 msgstr "Du kannst den MailPoet-Editor benutzen, um das Template anzupassen, mit dem WooCommerce-E-Mails gesendet werden (Hinweise für Bearbeitungsstatus, ...)."
 
-#: views/settings_translations.html:179
+#: views/settings_translations.html:180
 msgctxt "Setting for using our editor for WooCommerce email"
 msgid "Use MailPoet to customize WooCommerce emails"
 msgstr "Benutze MailPoet, um deine WooCommerce-E-Mails zu individualisieren"
 
-#: views/settings_translations.html:165
+#: views/settings_translations.html:166
 msgctxt "In settings: \"Logging: Nothing\""
 msgid "Nothing"
 msgstr "Nichts"
 
-#: views/settings_translations.html:164
+#: views/settings_translations.html:165
 msgctxt "In settings: \"Logging: Errors only\""
 msgid "Errors only"
 msgstr "Nur Fehler"
 
-#: views/settings_translations.html:163
+#: views/settings_translations.html:164
 msgctxt "In settings: \"Logging: Everything\""
 msgid "Everything"
 msgstr "Alles"
 
-#: views/settings_translations.html:109
+#: views/settings_translations.html:110
 msgctxt "Transactional emails settings option"
 msgid "The default WordPress sending method (default)"
 msgstr "Die Standard-WordPress-Sendemethode (Standard)"
@@ -9219,252 +9359,252 @@ msgstr "Wähle eine oder mehrere Listen"
 msgid "Yikes! Couldn't find any subscribers"
 msgstr "Kreisch! Konnte keine Abonnenten finden"
 
-#: views/settings_translations.html:251
+#: views/settings_translations.html:252
 msgid "or Cancel"
 msgstr "oder Abbrechen"
 
-#: views/settings_translations.html:250
+#: views/settings_translations.html:251
 msgid "The email has been sent! Check your inbox."
 msgstr "Die E-Mail wurde gesendet! Prüfe deinen Posteingang."
 
-#: views/settings_translations.html:249
+#: views/settings_translations.html:250
 msgid "Yup, it works! You can start blasting away emails to the moon."
 msgstr "Ja, es funktioniert! Du kannst damit anfangen, E-Mails rund um die Erde zu verteilen."
 
-#: views/settings_translations.html:248
+#: views/settings_translations.html:249
 msgid "This is a Sending Method Test"
 msgstr "Dies ist ein Test der Sendemethode"
 
-#: views/settings_translations.html:247
+#: views/settings_translations.html:248
 msgid "The email could not be sent. Make sure the option \"Email notifications\" has a FROM email address in the Basics tab."
 msgstr "Die E-Mail konnte nicht gesendet werden. Stelle sicher, dass die Option „E-Mail-Benachrichtigungen“ eine VON-Adresse im Grundlagen-Tab hat."
 
-#: views/settings_translations.html:246
+#: views/settings_translations.html:247
 msgid "Didn't receive the test email? Read our [link]quick guide[/link] to sending issues."
 msgstr "Die Test-Email ist nicht angekommen? Lies unsere [link]Schnellanleitung[/link] bei Sendeproblemen."
 
-#: views/settings_translations.html:245
+#: views/settings_translations.html:246
 msgid "Send a test email"
 msgstr "Test-E-Mail senden"
 
-#: views/settings_translations.html:244
+#: views/settings_translations.html:245
 msgid "Test the sending method"
 msgstr "Die Sendemethode testen"
 
-#: views/settings_translations.html:243
+#: views/settings_translations.html:244
 msgid "SPF is set up in your DNS. Read your host's support documentation for more information."
 msgstr "SPF ist in deinem DNS eingerichtet. Lies die Dokumentation deines Hosts für mehr Information."
 
-#: views/settings_translations.html:242
+#: views/settings_translations.html:243
 msgid "This improves your delivery rate by verifying that you're allowed to send emails from your domain."
 msgstr "Dies verbessert die Übertragungsrate durch die Prüfung der Erlaubnis, von deiner Domain aus E-Mails versenden zu dürfen."
 
-#: views/settings_translations.html:241
+#: views/settings_translations.html:242
 msgid "SPF Signature (Highly recommended!)"
 msgstr "SPF-Signatur (Dringend empfohlen!)"
 
-#: views/settings_translations.html:240
+#: views/settings_translations.html:241
 msgid "Leave this option set to Yes. Only a tiny portion of SMTP services prefer Authentication to be turned off."
 msgstr "Lasse diese Option auf Ja. Nur ein winziger Anteil von SMTP-Diensten bevorzugt das Ausschalten der Authentifizierung."
 
-#: views/settings_translations.html:239
+#: views/settings_translations.html:240
 msgid "Authentication"
 msgstr "Authentifizierung"
 
-#: views/settings_translations.html:238
+#: views/settings_translations.html:239
 msgid "Secure Connection"
 msgstr "Sichere Verbindung"
 
-#: views/settings_translations.html:237
+#: views/settings_translations.html:238
 msgid "Password"
 msgstr "Passwort"
 
-#: views/settings_translations.html:236
+#: views/settings_translations.html:237
 msgid "Login"
 msgstr "Anmelden"
 
-#: views/settings_translations.html:235
+#: views/settings_translations.html:236
 msgid "API Key"
 msgstr "API-Schlüssel"
 
-#: views/settings_translations.html:234
+#: views/settings_translations.html:235
 msgid "Secret Key"
 msgstr "Geheimschlüssel"
 
-#: views/settings_translations.html:233
+#: views/settings_translations.html:234
 msgid "Access Key"
 msgstr "Zugangsschlüssel"
 
-#: views/settings_translations.html:232
+#: views/settings_translations.html:233
 msgid "Region"
 msgstr "Region"
 
-#: views/settings_translations.html:231
+#: views/settings_translations.html:232
 msgid "SMTP Port"
 msgstr "SMTP Port"
 
-#: views/settings_translations.html:230
+#: views/settings_translations.html:231
 msgid "e.g.: smtp.mydomain.com"
 msgstr "z.B.: smtp.mydomain.com"
 
-#: views/settings_translations.html:229
+#: views/settings_translations.html:230
 msgid "SMTP Hostname"
 msgstr "SMTP Hostname"
 
-#: views/settings_translations.html:228
+#: views/settings_translations.html:229
 msgid "<strong>Warning!</strong> You may break the terms of your web host or provider by sending more than the recommended emails per day. Contact your host if you want to send more."
 msgstr "<strong>Warnung!</strong> Du könntest gegen die AGBs deines Webhosters verstoßen, wenn du mehr als die empfohlenen E-Mails pro Tag sendest. Kontaktiere deinen Hoster, falls du mehr senden möchtest."
 
-#: views/settings_translations.html:227
+#: views/settings_translations.html:228
 msgid "That's %1$s emails per second. <strong>We highly recommend to send 1 email per second, at the absolute maximum.</strong> MailPoet needs at least one second to process and send a single email (on most hosts.) <strong>Alternatively, send with MailPoet, which can be up to 50 times faster.</strong>"
 msgstr "Das sind %1$s E-Mails pro Sekunde. <strong>Wir empfehlen dringend, als absoutes Maximum, eine E-Mail pro Sekunde zu senden.</strong> MailPoet benötigt mindestens eine Sekunden, um eine einzige E-Mail zu bearbeiten und zu senden (auf dein meisten Hosts). <strong>Sende stattdessen mit MailPoet, was bis zu 50-mal schneller sein kann.</strong>"
 
-#: views/settings_translations.html:226
+#: views/settings_translations.html:227
 msgid "That's <strong>%1$s emails</strong> per day"
 msgstr "Das sind <strong>%1$s E-Mails</strong> pro Tag"
 
-#: views/settings_translations.html:221
+#: views/settings_translations.html:222
 msgid "%1$s emails"
 msgstr "%1$s E-Mails"
 
-#: views/settings_translations.html:219
+#: views/settings_translations.html:220
 msgid "I'll set my own frequency"
 msgstr "Ich stelle meine eigene Frequenz ein"
 
-#: views/settings_translations.html:218
+#: views/settings_translations.html:219
 msgid "recommended"
 msgstr "empfohlen"
 
-#: views/settings_translations.html:217
+#: views/settings_translations.html:218
 msgid "Recommended"
 msgstr "Empfohlen"
 
-#: views/settings_translations.html:216
+#: views/settings_translations.html:217
 msgid "Sending frequency"
 msgstr "Sendefrequenz"
 
-#: views/settings_translations.html:215
+#: views/settings_translations.html:216
 msgid "Not listed (default)"
 msgstr "Nicht aufgeführt (Standard)"
 
-#: views/settings_translations.html:214
+#: views/settings_translations.html:215
 msgid "Your web host"
 msgstr "Dein Webhoster"
 
-#: views/settings_translations.html:213
+#: views/settings_translations.html:214
 msgid "Select your provider"
 msgstr "Wähle deinen Anbieter aus"
 
-#: views/settings_translations.html:212
+#: views/settings_translations.html:213
 msgid "SMTP"
 msgstr "SMTP"
 
-#: views/settings_translations.html:211
+#: views/settings_translations.html:212
 msgid "Your web host / web server"
 msgstr "Dein Host / Webserver"
 
-#: views/settings_translations.html:210
+#: views/settings_translations.html:211
 msgid "Method"
 msgstr "Methode"
 
-#: views/settings_translations.html:209
+#: views/settings_translations.html:210
 msgid "Configure"
 msgstr "Konfigurieren"
 
-#: views/settings_translations.html:208
+#: views/settings_translations.html:209
 msgid "Bounce handling is available, but only with an extra [link]add-on[/link]."
 msgstr "Bounce Handling ist verfügbar, aber nur mit einem extra [link]Add-On[/link]."
 
-#: views/settings_translations.html:207
+#: views/settings_translations.html:208
 msgid "Manual configuration of SPF and DKIM required."
 msgstr "Manuelle Konfiguration von SPF und DKIM erforderlich."
 
-#: views/settings_translations.html:206
+#: views/settings_translations.html:207
 msgid "Sending speed is limited by your host and/or your third-party (with a 2,000 per hour maximum)."
 msgstr "Die Sendegeschwindigkeit ist durch deinen Host und/oder Drittanbieter begrenzt (auf ein Maximum von 2000 pro Stunde)."
 
-#: views/settings_translations.html:205
+#: views/settings_translations.html:206
 msgid "Unless you're a pro, you’ll probably end up in spam."
 msgstr "Wenn du kein Profi bist, wirst du vermutlich im Spam landen."
 
-#: views/settings_translations.html:204
+#: views/settings_translations.html:205
 msgid "Get a new plan"
 msgstr "Erhalte einen neuen Tarif"
 
-#: views/settings_translations.html:203
+#: views/settings_translations.html:204
 msgid "Your key is not valid for MailPoet Sending Service."
 msgstr "Dein Schlüssel ist nicht gültig für den MailPoet Sending Service."
 
-#: views/settings_translations.html:202
+#: views/settings_translations.html:203
 msgid "or via a third-party sender."
 msgstr "oder über einen Drittanbieter."
 
-#: views/settings_translations.html:201
+#: views/settings_translations.html:202
 msgid "(not recommended!)"
 msgstr "(nicht empfohlen!)"
 
-#: views/settings_translations.html:200
+#: views/settings_translations.html:201
 msgid "Send emails via your host"
 msgstr "E-Mails über deinen Hoster versenden"
 
-#: views/settings_translations.html:199
+#: views/settings_translations.html:200
 #: lib/Statistics/UnsubscribeReasonTracker.php:43
 msgid "Other"
 msgstr "Andere"
 
-#: views/settings_translations.html:198
+#: views/settings_translations.html:199
 msgid "[link]enter your key[/link]"
 msgstr "[link]Gib deinen Schlüssel ein[/link]"
 
-#: views/settings_translations.html:197
+#: views/settings_translations.html:198
 msgid "or"
 msgstr "oder"
 
-#: views/settings_translations.html:196
+#: views/settings_translations.html:197
 msgid "Free up to 500 subscribers"
 msgstr "Kostenlos für bis zu 500 Abonnenten"
 
-#: views/settings_translations.html:195
+#: views/settings_translations.html:196
 msgid "Activated"
 msgstr "Aktiviert"
 
-#: views/settings_translations.html:192
+#: views/settings_translations.html:193
 msgid "Automatically remove invalid and bounced addresses (bounce handling) to keep your lists clean."
 msgstr "Ungültige und bounced Adressen automatisch entfernen (Bounce Handling), um deine Listen sauber zu halten."
 
-#: views/settings_translations.html:191
+#: views/settings_translations.html:192
 msgid "All emails are signed with SPF & DKIM."
 msgstr "Alle E-Mails sind mit SPF & DKIM signiert."
 
-#: views/settings_translations.html:190
+#: views/settings_translations.html:191
 msgid "Super fast: send up to 50,000 emails per hour."
 msgstr "Superschnell: Sende bis zu 50000 E-Mails pro Stunde."
 
-#: views/settings_translations.html:189
+#: views/settings_translations.html:190
 msgid "Easy configuration: enter a key to activate the sending service."
 msgstr "Einfache Konfiguration: Gib einen Schlüssel zur Aktivierung des Sende-Dienstes ein."
 
-#: views/settings_translations.html:188
+#: views/settings_translations.html:189
 msgid "Reach the inbox, not the spam box."
 msgstr "Erreiche den Posteingang, nicht den Spam-Ordner."
 
-#: views/settings_translations.html:187
+#: views/settings_translations.html:188
 msgid "Solve all of your sending problems!"
 msgstr "Löse alle deine Sendeprobleme!"
 
-#: views/settings_translations.html:186
+#: views/settings_translations.html:187
 msgid "You're now sending with MailPoet!"
 msgstr "Du versendest jetzt mit MailPoet!"
 
-#: views/settings_translations.html:185
+#: views/settings_translations.html:186
 msgid "MailPoet Sending Service"
 msgstr "MailPoet Sending Service"
 
-#: views/settings_translations.html:183
+#: views/settings_translations.html:184
 msgid "Subscribe all my past customers to this list because they agreed to receive marketing emails from me."
 msgstr "All meine ehemaligen Kunden zu dieser Liste hinzufügen, weil sie Ihr Einverständnis erklärt haben, Marketing-E-Mails von mir zu erhalten."
 
-#: views/settings_translations.html:182
+#: views/settings_translations.html:183
 msgid "Subscribe old WooCommerce customers"
 msgstr "Alte WooCommerce-Kunden registrieren"
 
@@ -9473,7 +9613,7 @@ msgstr "Alte WooCommerce-Kunden registrieren"
 msgid "Download MailPoet Premium plugin"
 msgstr "MailPoet-Premium-Plugin herunterladen"
 
-#: views/settings_translations.html:177
+#: views/settings_translations.html:178
 #: views/subscribers/importExport/import.html:123
 msgid "Verify"
 msgstr "Verifizieren"
@@ -9482,111 +9622,111 @@ msgstr "Verifizieren"
 msgid "Activation key"
 msgstr "Aktivierungsschlüssel"
 
-#: views/settings_translations.html:171
+#: views/settings_translations.html:172
 msgid "(You can turn this feature off if it’s too many emails.)"
 msgstr "(Du kannst diese Funktion ausschalten, falls es zu viele sind.)"
 
-#: views/settings_translations.html:170
+#: views/settings_translations.html:171
 msgid "It’s been a popular feature request from our users, we hope you get lots of emails about all your new subscribers!"
 msgstr "Es ist eine beliebte Funktionsanfrage von unseren Benutzern, wir hoffen, du bekommst viele E-Mails über neue Abonnenten!"
 
-#: views/settings_translations.html:169
+#: views/settings_translations.html:170
 msgid "Get notified when someone subscribes"
 msgstr "Erhalte eine Benachrichtigung, wenn jemand ein Abonnement abschließt"
 
-#: views/settings_translations.html:166
+#: views/settings_translations.html:167
 msgid "Are you sure? All of your MailPoet data will be permanently erased (newsletters, statistics, subscribers, etc.)."
 msgstr "Bist du sicher? All deine MailPoet-Daten werden unwiederbringlich gelöscht (Newsletter, Statistiken, Abonnenten, etc.)."
 
-#: views/settings_translations.html:162
+#: views/settings_translations.html:163
 msgid "See logs."
 msgstr "Siehe Protokolle."
 
-#: views/settings_translations.html:160
+#: views/settings_translations.html:161
 msgid "Logging"
 msgstr "Protokollierung"
 
-#: views/settings_translations.html:159
+#: views/settings_translations.html:160
 msgid "Reinstall now..."
 msgstr "Jetzt neu installieren..."
 
-#: views/settings_translations.html:158
+#: views/settings_translations.html:159
 msgid "Want to start from the beginning? This will completely delete MailPoet and reinstall it from scratch. Remember: you will lose all of your data!"
 msgstr "Willst du ganz neu beginnen? Dies wird MailPoet komplett löschen und es von Grund auf neu installieren. Bedenke: Du wirst all deine Daten verlieren!"
 
-#: views/settings_translations.html:157
+#: views/settings_translations.html:158
 msgid "Reinstall from scratch"
 msgstr "Von Grund auf neu installieren"
 
-#: views/settings_translations.html:156
+#: views/settings_translations.html:157
 msgid "Subscriber score recalculation has been scheduled and will start soon. It may take some time to complete."
 msgstr "Neuberechnung für Abonnenten-Bewertung ist geplant und wird in Kürze starten. Dies kann eine Weile dauern."
 
-#: views/settings_translations.html:155
+#: views/settings_translations.html:156
 msgid "Update now…"
 msgstr "Jetzt aktualisieren…"
 
-#: views/settings_translations.html:154
+#: views/settings_translations.html:155
 msgid "MailPoet will recalculate subscriber engagement scores for all subscribers. This may take some time to complete."
 msgstr "MailPoet berechnet die Engagement-Bewertungen für alle Abonnenten neu. Dies kann eine Weile dauern."
 
-#: views/settings_translations.html:153
+#: views/settings_translations.html:154
 msgid "Recalculate Subscriber Scores"
 msgstr "Abonnenten-Bewertungen neu berechnen"
 
-#: views/settings_translations.html:143
+#: views/settings_translations.html:144
 msgid "Please fill the reCAPTCHA keys."
 msgstr "Bitte die reCAPTCHA-Schlüssel eintragen."
 
-#: views/settings_translations.html:142
+#: views/settings_translations.html:143
 msgid "Your reCAPTCHA Secret Key"
 msgstr "Dein reCAPTCHA-Secret-Schlüssel"
 
-#: views/settings_translations.html:141
+#: views/settings_translations.html:142
 msgid "Your reCAPTCHA Site Key"
 msgstr "Dein reCAPTCHA-Website-Schlüssel"
 
-#: views/settings_translations.html:138
+#: views/settings_translations.html:139
 msgid "(disabled because GD or FreeType extension is missing)"
 msgstr "(deaktiviert, weil GD- oder FreeType-Erweiterung fehlt)"
 
-#: views/settings_translations.html:136
+#: views/settings_translations.html:137
 msgid "Sign up for an API key pair here."
 msgstr "Hier anmelden, um ein API-Schlüsselpaar zu erhalten"
 
-#: views/settings_translations.html:132
+#: views/settings_translations.html:133
 msgid "Share anonymous data and help us improve the plugin. We appreciate your help!"
 msgstr "Teile anonyme Daten und hilf uns, das Plugin zu verbessern. Wir sind dankbar für deine Hilfe!"
 
-#: views/settings_translations.html:131
+#: views/settings_translations.html:132
 msgid "Share anonymous data"
 msgstr "Anonyme Daten teilen"
 
-#: views/settings_translations.html:127
+#: views/settings_translations.html:128
 msgid "Load 3rd-party libraries"
 msgstr "Bibliotheken von Dritten laden"
 
-#: views/settings_translations.html:116
+#: views/settings_translations.html:117
 msgid "After 18 months"
 msgstr "Nach 12 Monaten"
 
-#: views/settings_translations.html:114
+#: views/settings_translations.html:115
 msgid "After 6 months (recommended if you send at least twice a month)"
 msgstr "Nach 6 Monaten (Standard, empfohlen, falls du mindestens einmal im Monat sendest)"
 
-#: views/settings_translations.html:113
+#: views/settings_translations.html:114
 msgid "After 3 months (recommended if you send once a day)"
 msgstr "Nach 3 Monaten (empfohlen, falls du einmal am Tag sendest)"
 
-#: views/settings_translations.html:112
+#: views/settings_translations.html:113
 msgid "This option is disabled because tracking is disabled."
 msgstr "Diese Option ist deaktiviert, weil Tracking deaktiviert wurde."
 
-#: views/settings_translations.html:111
+#: views/settings_translations.html:112
 msgid "Gmail, Yahoo and other email providers will treat your emails like spam if your subscribers don't open your emails in the long run. This option will mark your subscribers as Inactive and MailPoet will stop sending to them."
 msgstr "Gmail, Yahoo und andere E-Mail-Anbieter werden deine E-Mails als Spam behandeln, falls deine Abonnenten deine E-Mail über längere Zeit nicht öffnen. Diese Option wird deine Abonnenten als inaktiv markieren und MailPoet wird aufhören, ihnen etwas zu senden."
 
-#: views/settings_translations.html:110
+#: views/settings_translations.html:111
 msgid "Stop sending to inactive subscribers"
 msgstr "Nicht länger an inaktive Abonnenten senden"
 
@@ -10031,7 +10171,7 @@ msgstr "Sende einen Newsletter mit Bildern, Buttons, Trennlinien, und Sozialen L
 msgid "Learn more"
 msgstr "Mehr erfahren"
 
-#: views/settings_translations.html:193
+#: views/settings_translations.html:194
 msgid "See video guide"
 msgstr "Video-Anleitung"
 
@@ -10103,26 +10243,27 @@ msgstr "Zum Aus-/Einklappen klicken"
 msgid "Content"
 msgstr "Inhalt"
 
-#: views/newsletter/templates/components/save.hbs:71
+#: views/newsletter/templates/components/save.hbs:83
+#: views/newsletter/templates/components/heading.hbs:23
 msgid "Template name"
 msgstr "Template-Name"
 
-#: views/newsletter/templates/components/save.hbs:70
-#: views/newsletter/templates/components/save.hbs:72
+#: views/newsletter/templates/components/save.hbs:82
+#: views/newsletter/templates/components/save.hbs:84
 msgid "Export template"
 msgstr "Template exportieren"
 
-#: views/newsletter/templates/components/save.hbs:66
+#: views/newsletter/templates/components/save.hbs:78
 msgid "Insert template name"
 msgstr "Template-Namen einfügen"
 
-#: views/newsletter/templates/components/save.hbs:61
+#: views/newsletter/templates/components/save.hbs:73
 msgid "Export as template"
 msgstr "Als Template exportieren"
 
-#: views/newsletter/templates/components/save.hbs:60
-#: views/newsletter/templates/components/save.hbs:65
-#: views/newsletter/templates/components/save.hbs:67
+#: views/newsletter/templates/components/save.hbs:72
+#: views/newsletter/templates/components/save.hbs:77
+#: views/newsletter/templates/components/save.hbs:79
 msgid "Save as new template"
 msgstr "Als neues Template speichern"
 
@@ -10132,12 +10273,13 @@ msgstr "Weiter"
 
 #: views/settings_translations.html:35
 #: views/newsletter/templates/components/save.hbs:21
-#: views/newsletter/templates/components/save.hbs:26
+#: views/newsletter/templates/components/save.hbs:24
+#: views/newsletter/templates/components/save.hbs:38
 msgid "Preview"
 msgstr "Vorschau"
 
 #: views/newsletter/templates/components/save.hbs:18
-#: views/newsletter/templates/components/save.hbs:41
+#: views/newsletter/templates/components/save.hbs:53
 msgid "Activate now"
 msgstr "Jetzt aktivieren"
 
@@ -10146,8 +10288,9 @@ msgid "The usage of this email template for your WooCommerce emails is not yet a
 msgstr "Die Benutzung dieses E-Mail-Templates für deine WooCommerce-E-Mails ist noch nicht aktiviert."
 
 #: views/newsletter/templates/components/save.hbs:11
-#: views/newsletter/templates/components/save.hbs:34
-#: views/newsletter/templates/components/save.hbs:55
+#: views/newsletter/templates/components/save.hbs:31
+#: views/newsletter/templates/components/save.hbs:46
+#: views/newsletter/templates/components/save.hbs:67
 msgid "Autosaved"
 msgstr "Automatisch gespeichert"
 
@@ -10179,12 +10322,12 @@ msgstr "Sende Vorschau an"
 msgid "Send to email"
 msgstr "Zu E-Mail-Adresse senden"
 
-#: views/newsletter/templates/components/heading.hbs:42
+#: views/newsletter/templates/components/heading.hbs:53
 msgid "Preview text (usually displayed underneath the subject line in the inbox)"
 msgstr "Text-Voransicht (meist angezeigt unterhalb der Betreff-Zeile im Posteingang)"
 
-#: views/newsletter/templates/components/heading.hbs:23
 #: views/newsletter/templates/components/heading.hbs:34
+#: views/newsletter/templates/components/heading.hbs:45
 msgid "Click here to change the subject!"
 msgstr "Hier klicken, um das Thema zu ändern!"
 
@@ -10398,7 +10541,7 @@ msgstr "Keine Beiträge verfügbar"
 msgid "Loading posts..."
 msgstr "Lade Beiträge ..."
 
-#: views/settings_translations.html:126
+#: views/settings_translations.html:127
 #: views/newsletter/templates/blocks/posts/settingsSelection.hbs:14
 msgid "Private"
 msgstr "Privat"
@@ -11223,8 +11366,8 @@ msgstr "Fehler bei der Ausführung einer Anfrage, die Server-Anfrage wurde nach 
 #. translators: %d is an HTTP response code, such as 500.
 #. translators: %d is the error code.
 #. translators: %d will be replaced by an error code
-#: lib/API/JSON/AjaxErrorMessages.php:14 lib/Services/Bridge/API.php:385
-#: lib/Services/Bridge/API.php:444 lib/Services/Bridge/API.php:493
+#: lib/API/JSON/AjaxErrorMessages.php:14 lib/Services/Bridge/API.php:399
+#: lib/Services/Bridge/API.php:458 lib/Services/Bridge/API.php:507
 msgid "An error has happened while performing a request, the server has responded with response code %d"
 msgstr "Fehler bei der Ausführung einer Anfrage, der Server antwortete mit dem Code %d"
 
@@ -11564,7 +11707,7 @@ msgstr "Anzahl Zeilen"
 msgid "Layout"
 msgstr "Layout"
 
-#: views/form/editor.html:124 lib/Config/Menu.php:361 lib/Config/Menu.php:362
+#: views/form/editor.html:124 lib/Config/Menu.php:364 lib/Config/Menu.php:365
 msgid "Custom Fields"
 msgstr "Individuelle Felder"
 
@@ -11819,20 +11962,20 @@ msgid "Congrats! You’re progressing well so far. Complete your upgrade thanks 
 msgstr "Gratulation! Du kommst bisher gut voran. Vervollständige dein Upgrade anhand dieser [link]Checkliste[/link]."
 
 #. translators: %1$d is the amount of hours.
-#: views/settings_translations.html:225 lib/Twig/Functions.php:250
+#: views/settings_translations.html:226 lib/Twig/Functions.php:250
 msgid "every %1$d hours"
 msgstr "alle %1$d Stunden"
 
-#: views/settings_translations.html:224 lib/Twig/Functions.php:248
+#: views/settings_translations.html:225 lib/Twig/Functions.php:248
 msgid "every hour"
 msgstr "jede Stunde"
 
 #. translators: %1$d is the amount of minutes.
-#: views/settings_translations.html:223 lib/Twig/Functions.php:247
+#: views/settings_translations.html:224 lib/Twig/Functions.php:247
 msgid "every %1$d minutes"
 msgstr "alle %1$d Minuten"
 
-#: views/settings_translations.html:222 lib/Twig/Functions.php:245
+#: views/settings_translations.html:223 lib/Twig/Functions.php:245
 msgid "every minute"
 msgstr "jede Minute"
 
@@ -11857,44 +12000,44 @@ msgid_plural "%d hours"
 msgstr[0] "%d Stunde"
 msgstr[1] "%d Stunden"
 
-#: lib/Subscription/Pages.php:721
+#: lib/Subscription/Pages.php:755
 msgid "Link to subscription management page is only available to mailing lists subscribers."
 msgstr "Der Link zur Abonnement-Verwaltungs-Seite ist nur für Abonnenten einer Mailingliste verfügbar."
 
-#: lib/Subscription/Pages.php:572
+#: lib/Subscription/Pages.php:606
 msgid "Accidentally unsubscribed?"
 msgstr "Abonnement versehentlich beendet?"
 
-#: lib/Subscription/Pages.php:539
+#: lib/Subscription/Pages.php:573
 msgid "Subscription management form is only available to mailing lists subscribers."
 msgstr "Das Formular zur Abonnement-Verwaltung ist nur für Abonnenten einer Mailingliste verfügbar."
 
-#: lib/Subscription/Pages.php:519
+#: lib/Subscription/Pages.php:553
 msgid "Yup, we've added you to our email list. You'll hear from us shortly."
 msgstr "Ja, wir haben dich in unsere E-Mail-Liste eingetragen. Du wirst in Kürze von uns hören."
 
-#: lib/Subscription/Pages.php:513
+#: lib/Subscription/Pages.php:547
 msgid "Confirm you want to unsubscribe"
 msgstr "Bestätige deine Abmeldung"
 
-#: lib/Subscription/Pages.php:492
+#: lib/Subscription/Pages.php:526
 msgid "You are now unsubscribed."
 msgstr "Du bist nun ausgetragen."
 
-#: lib/Subscription/Pages.php:472
+#: lib/Subscription/Pages.php:506
 msgid "You are now subscribed!"
 msgstr "Du bist jetzt als Abonnent eingetragen!"
 
 #. translators: %s is the website title or website name.
-#: lib/Subscription/Pages.php:476
+#: lib/Subscription/Pages.php:510
 msgid "You have subscribed to %s"
 msgstr "Du hast %s abonniert"
 
-#: lib/Subscription/Pages.php:402
+#: lib/Subscription/Pages.php:436
 msgid "Your email address doesn't appear in our lists anymore. Sign up again or contact us if this appears to be a mistake."
 msgstr "Deine E-Mail-Adresse ist in keiner unserer Listen mehr vorhanden. Registriere dich erneut oder kontaktiere uns, falls dies ein Fehler zu sein scheint."
 
-#: lib/Subscription/Pages.php:371
+#: lib/Subscription/Pages.php:405
 msgid "Hmmm... we don't have a record of you."
 msgstr "Hmm ... Wir haben keinen Eintrag von dir."
 
@@ -11917,8 +12060,8 @@ msgstr "Musst du deine E-Mail-Adresse ändern? Trage dich einfach hier aus und r
 #: views/subscribers/subscribers.html:92
 #: views/newsletter/templates/components/save.hbs:4
 #: views/newsletter/templates/components/save.hbs:22
-#: views/newsletter/templates/components/save.hbs:27
-#: views/newsletter/templates/components/save.hbs:48
+#: views/newsletter/templates/components/save.hbs:39
+#: views/newsletter/templates/components/save.hbs:60
 #: lib/Subscription/ManageSubscriptionFormRenderer.php:89
 msgid "Save"
 msgstr "Speichern"
@@ -11979,8 +12122,8 @@ msgstr "Bitte das erste Feld leer lassen."
 #: views/subscribers/subscribers.html:37 views/segments/translations.html:11
 #: lib/Automation/Integrations/MailPoet/Fields/SubscriberFieldsFactory.php:128
 #: lib/Newsletter/Statistics/Export/StatisticsExporter.php:150
-#: lib/Subscribers/SubscriberListingRepository.php:1530
-#: lib/Subscribers/SubscriberListingRepository.php:1572
+#: lib/Subscribers/SubscriberListingRepository.php:1535
+#: lib/Subscribers/SubscriberListingRepository.php:1577
 #: lib/Subscription/ManageSubscriptionFormRenderer.php:258
 msgid "Bounced"
 msgstr "Bounced"
@@ -11989,8 +12132,8 @@ msgstr "Bounced"
 #: views/subscribers/importExport/import.html:138
 #: views/segments/translations.html:10
 #: lib/Automation/Integrations/MailPoet/Fields/SubscriberFieldsFactory.php:124
-#: lib/Subscribers/SubscriberListingRepository.php:1525
-#: lib/Subscribers/SubscriberListingRepository.php:1571
+#: lib/Subscribers/SubscriberListingRepository.php:1530
+#: lib/Subscribers/SubscriberListingRepository.php:1576
 #: lib/Subscription/ManageSubscriptionFormRenderer.php:270
 msgid "Inactive"
 msgstr "Inaktiv"
@@ -12001,16 +12144,16 @@ msgstr "Inaktiv"
 #: views/segments/translations.html:9
 #: lib/Automation/Integrations/MailPoet/Fields/SubscriberFieldsFactory.php:120
 #: lib/Newsletter/Statistics/Export/StatisticsExporter.php:151
-#: lib/Subscribers/SubscriberListingRepository.php:1520
-#: lib/Subscribers/SubscriberListingRepository.php:1570
+#: lib/Subscribers/SubscriberListingRepository.php:1525
+#: lib/Subscribers/SubscriberListingRepository.php:1575
 #: lib/Subscription/ManageSubscriptionFormRenderer.php:250
 msgid "Unsubscribed"
 msgstr "Deabonniert"
 
 #: views/subscribers/subscribers.html:33 views/segments/translations.html:8
 #: lib/Automation/Integrations/MailPoet/Fields/SubscriberFieldsFactory.php:116
-#: lib/Subscribers/SubscriberListingRepository.php:1515
-#: lib/Subscribers/SubscriberListingRepository.php:1569
+#: lib/Subscribers/SubscriberListingRepository.php:1520
+#: lib/Subscribers/SubscriberListingRepository.php:1574
 msgid "Unconfirmed"
 msgstr "Unbestätigt"
 
@@ -12019,8 +12162,8 @@ msgstr "Unbestätigt"
 #: views/subscribers/importExport/import.html:136
 #: views/segments/translations.html:7
 #: lib/Automation/Integrations/MailPoet/Fields/SubscriberFieldsFactory.php:112
-#: lib/Subscribers/SubscriberListingRepository.php:1510
-#: lib/Subscribers/SubscriberListingRepository.php:1568
+#: lib/Subscribers/SubscriberListingRepository.php:1515
+#: lib/Subscribers/SubscriberListingRepository.php:1573
 #: lib/Subscription/ManageSubscriptionFormRenderer.php:242
 msgid "Subscribed"
 msgstr "Eingetragen"
@@ -12036,7 +12179,7 @@ msgstr "Neuer Abonnent von %s"
 #: lib/Subscribers/ImportExport/PersonalDataExporters/NewsletterClicksExporter.php:28
 #: lib/Subscribers/ImportExport/PersonalDataExporters/NewsletterOpensExporter.php:24
 #: lib/Subscribers/ImportExport/PersonalDataExporters/SubscriberExporter.php:205
-#: lib/Subscribers/SubscriberListingRepository.php:1606
+#: lib/Subscribers/SubscriberListingRepository.php:1611
 #: lib/SystemReport/SystemReportCollector.php:224
 msgid "Unknown"
 msgstr "Unbekannt"
@@ -12284,7 +12427,7 @@ msgstr "Für den Export ist eine ZIP-Erweiterung auf dem Host erforderlich."
 msgid "The export file could not be saved on the server."
 msgstr "Die Exportdatei konnte nicht auf dem Server gespeichert werden."
 
-#: lib/Captcha/PageRenderer.php:68 lib/Subscription/Pages.php:364
+#: lib/Captcha/PageRenderer.php:68 lib/Subscription/Pages.php:398
 msgid "MailPoet Page"
 msgstr "MailPoet-Seite"
 
@@ -12449,12 +12592,12 @@ msgid "Click here to view media."
 msgstr "Hier klicken, um die Medien zu sehen."
 
 #. translators: %s is the number of subscribers without a list.
-#: lib/Subscribers/SubscriberListingRepository.php:1627
+#: lib/Subscribers/SubscriberListingRepository.php:1632
 msgid "Subscribers without a list (%s)"
 msgstr "Abonnenten ohne eine Liste (%s)"
 
 #: lib/Newsletter/Listing/NewsletterListingRepository.php:142
-#: lib/Subscribers/SubscriberListingRepository.php:1641
+#: lib/Subscribers/SubscriberListingRepository.php:1646
 msgid "All Lists"
 msgstr "Alle Listen"
 
@@ -12601,7 +12744,7 @@ msgstr "Beispielseite zur Vorschau deines Formulars"
 #: lib/Form/Listing/FormListingRepository.php:47
 #: lib/Newsletter/Listing/NewsletterListingRepository.php:293
 #: lib/Segments/SegmentListingRepository.php:122
-#: lib/Subscribers/SubscriberListingRepository.php:1535
+#: lib/Subscribers/SubscriberListingRepository.php:1540
 msgid "Trash"
 msgstr "Papierkorb"
 
@@ -12610,7 +12753,7 @@ msgstr "Papierkorb"
 #: lib/Newsletter/Listing/NewsletterListingRepository.php:271
 #: lib/Newsletter/Sending/ScheduledTaskSubscribersListingRepository.php:45
 #: lib/Segments/SegmentListingRepository.php:117
-#: lib/Subscribers/SubscriberListingRepository.php:1505
+#: lib/Subscribers/SubscriberListingRepository.php:1510
 msgid "All"
 msgstr "Alle"
 
@@ -12619,12 +12762,14 @@ msgstr "Alle"
 #. translators: %s is name of the form which has been duplicated.
 #. translators: %s is the subject of the mail which has been copied.
 #. translators: %s is the campaign name of the mail which has been copied.
+#. translators: %s is the name of the template that is copied.
 #. translators: %s is the name of the segment
 #: lib/Automation/Engine/Builder/DuplicateAutomationController.php:79
 #: lib/EmailEditor/Integrations/MailPoet/EmailPresets/EmailPresetsController.php:109
 #: lib/Form/FormSaveController.php:22
-#: lib/Newsletter/NewsletterSaveController.php:220
-#: lib/Newsletter/NewsletterSaveController.php:249
+#: lib/Newsletter/NewsletterSaveController.php:241
+#: lib/Newsletter/NewsletterSaveController.php:270
+#: lib/NewsletterTemplates/NewsletterTemplatesRepository.php:82
 #: lib/Segments/DynamicSegments/SegmentSaveController.php:55
 #: lib/Segments/SegmentSaveController.php:62
 msgid "Copy of %s"
@@ -12815,11 +12960,11 @@ msgstr "Austragen-Link"
 msgid "Your monthly stats are in!"
 msgstr "Deine monatlichen Statistiken sind da!"
 
-#: lib/Cron/Workers/SendingQueue/Tasks/Newsletter.php:770
+#: lib/Cron/Workers/SendingQueue/Tasks/Newsletter.php:774
 msgid "There was an error processing your newsletter during sending. If possible, please contact us and report this issue."
 msgstr "Während der Verarbeitung deines Newsletters zum Senden ist ein Fehler aufgetreten. Falls möglich, kontaktiere uns bitte und melde den Vorfall."
 
-#: lib/Cron/Workers/SendingQueue/Tasks/Newsletter.php:413
+#: lib/Cron/Workers/SendingQueue/Tasks/Newsletter.php:417
 msgid "No subject"
 msgstr "Kein Betreff"
 
@@ -13950,7 +14095,7 @@ msgstr "Glaube"
 #: lib/Config/PopulatorData/Templates/WordPressTheme.php:1266
 #: lib/Config/PopulatorData/Templates/WorldCup.php:725
 #: lib/Config/PopulatorData/Templates/YogaStudio.php:699
-#: lib/Subscription/Pages.php:486 lib/Subscription/Pages.php:727
+#: lib/Subscription/Pages.php:520 lib/Subscription/Pages.php:761
 msgid "Manage your subscription"
 msgstr "Verwalte dein Abonnement"
 
@@ -14183,11 +14328,11 @@ msgstr "Listen von MailPoet"
 msgid "MailPoet Subscribers"
 msgstr "MailPoet-Abonnenten"
 
-#: lib/Config/Menu.php:439 lib/Config/Menu.php:440
+#: lib/Config/Menu.php:462 lib/Config/Menu.php:463
 msgid "WooCommerce Setup"
 msgstr "WooCommerce-Einrichtung"
 
-#: lib/Config/Menu.php:192 lib/Config/Menu.php:193
+#: lib/Config/Menu.php:195 lib/Config/Menu.php:196
 msgid "Welcome Wizard"
 msgstr "Konfigurations-Assistent"
 
@@ -14195,37 +14340,37 @@ msgstr "Konfigurations-Assistent"
 msgid "Settings"
 msgstr "Einstellungen"
 
-#: views/subscribers/subscribers.html:54 lib/Config/Menu.php:374
+#: views/subscribers/subscribers.html:54 lib/Config/Menu.php:377
 msgid "Lists"
 msgstr "Listen"
 
-#: views/subscribers/importExport/export.html:90 lib/Config/Menu.php:335
+#: views/subscribers/importExport/export.html:90 lib/Config/Menu.php:338
 msgid "Export"
 msgstr "Exportieren"
 
-#: views/subscribers/importExport/import.html:106 lib/Config/Menu.php:322
-#: lib/Config/Menu.php:323 lib/Subscribers/SubscriberListingRepository.php:1599
+#: views/subscribers/importExport/import.html:106 lib/Config/Menu.php:325
+#: lib/Config/Menu.php:326 lib/Subscribers/SubscriberListingRepository.php:1604
 msgid "Import"
 msgstr "Importieren"
 
-#: views/homepage.html:64 lib/Config/Menu.php:309 lib/Config/Menu.php:310
+#: views/homepage.html:64 lib/Config/Menu.php:312 lib/Config/Menu.php:313
 msgid "Subscribers"
 msgstr "Abonnenten"
 
-#: lib/Config/Menu.php:296 lib/Config/Menu.php:297
+#: lib/Config/Menu.php:299 lib/Config/Menu.php:300
 msgid "Select Form Template"
 msgstr "Formular-Template auswählen"
 
-#: lib/Config/Menu.php:276 lib/Config/Menu.php:277
+#: lib/Config/Menu.php:279 lib/Config/Menu.php:280
 msgid "Form Editor"
 msgstr "Formulareditor"
 
-#: views/newsletter/editor.html:368 lib/Config/Menu.php:249
+#: views/newsletter/editor.html:368 lib/Config/Menu.php:252
 msgid "Newsletter Editor"
 msgstr "Newslettereditor"
 
 #. translators: Name of a content pattern used as starting content of an email
-#: lib/Config/Menu.php:248
+#: lib/Config/Menu.php:251
 #: lib/EmailEditor/Integrations/MailPoet/Patterns/Library/NewsletterPattern.php:69
 #: lib/EmailEditor/Integrations/MailPoet/PersonalizationTagManager.php:213
 #: lib/EmailEditor/Integrations/MailPoet/Templates/Library/Newsletter.php:21
@@ -14233,7 +14378,7 @@ msgstr "Newslettereditor"
 msgid "Newsletter"
 msgstr "Newsletter"
 
-#: lib/Config/Menu.php:235 lib/Config/Menu.php:236
+#: lib/Config/Menu.php:238 lib/Config/Menu.php:239
 #: lib/EmailEditor/Integrations/MailPoet/EmailEditor.php:117
 msgid "Emails"
 msgstr "E-Mails"
@@ -14245,8 +14390,8 @@ msgstr "MailPoet Newsletter"
 #. Plugin Name of the plugin
 #. Author of the plugin
 #: views/woo_system_info.html:5 mailpoet.php:4 mailpoet.php:8
-#: lib/Abilities/AbilitiesRegistrar.php:69 lib/Config/Capabilities.php:114
-#: lib/Config/Menu.php:205 lib/Config/Menu.php:206 lib/Config/Menu.php:632
+#: lib/Abilities/AbilitiesRegistrar.php:70 lib/Config/Capabilities.php:114
+#: lib/Config/Menu.php:208 lib/Config/Menu.php:209 lib/Config/Menu.php:659
 #: lib/Config/PrivacyPolicy.php:12
 #: lib/EmailEditor/Integrations/MailPoet/Blocks/BlockTypes/LatestPosts.php:195
 #: lib/WooCommerce/MultichannelMarketing/MPMarketingChannel.php:49
@@ -14564,8 +14709,8 @@ msgid "This newsletter has not been sent yet."
 msgstr "Dieser Newsletter wurde noch nicht gesendet."
 
 #: lib/API/JSON/v1/SendingQueue.php:230
+#: lib/Newsletter/Sending/TimeZoneCampaignScheduler.php:91
 #: lib/Newsletter/Sending/TimeZoneCampaignScheduler.php:98
-#: lib/Newsletter/Sending/TimeZoneCampaignScheduler.php:105
 msgid "There are no subscribers in that list!"
 msgstr "In dieser Liste befinden sich keine Abonnenten!"
 
@@ -14593,7 +14738,7 @@ msgstr "Diese Liste kann nicht in den Papierkorb gelegt werden."
 #: lib/Segments/RestApi/Endpoints/SegmentsBulkActionEndpoint.php:188
 #: lib/Segments/RestApi/Endpoints/SegmentsBulkActionEndpoint.php:238
 #: lib/Segments/RestApi/Endpoints/SegmentsBulkActionEndpoint.php:264
-#: lib/Subscribers/BulkActionController.php:190
+#: lib/Subscribers/BulkActionController.php:203
 msgid "This list does not exist."
 msgid_plural "These lists do not exist."
 msgstr[0] "Diese Liste existiert nicht."
@@ -14626,7 +14771,7 @@ msgstr "Diese E-Mail hat einen ungültigen Status."
 #: lib/API/JSON/v1/SendingQueue.php:132 lib/API/JSON/v1/SendingQueue.php:311
 #: lib/API/JSON/v1/SendingQueue.php:357
 #: lib/Newsletter/NewsletterResendController.php:157
-#: lib/Newsletter/StatusController.php:65 lib/Services/Bridge/API.php:537
+#: lib/Newsletter/StatusController.php:65 lib/Services/Bridge/API.php:551
 msgid "Subscribers limit reached."
 msgstr "Maximalanzahl Abonnenten erreicht."
 
@@ -14637,21 +14782,22 @@ msgstr "Maximalanzahl Abonnenten erreicht."
 #: lib/API/JSON/v1/Newsletters.php:344 lib/API/JSON/v1/Newsletters.php:430
 #: lib/API/JSON/v1/StatisticsExport.php:203
 #: lib/EmailEditor/Integrations/MailPoet/EmailEditorPreviewEmail.php:96
-#: lib/Newsletter/NewsletterSaveController.php:319
+#: lib/Newsletter/NewsletterSaveController.php:340
 #: lib/Newsletter/RestApi/Endpoints/NewsletterDuplicateEndpoint.php:58
 #: lib/Newsletter/RestApi/Endpoints/NewsletterStatusEndpoint.php:60
 msgid "This email does not exist."
 msgstr "Diese E-Mail existiert nicht."
 
-#: lib/API/JSON/v1/NewsletterTemplates.php:65
-#: lib/API/JSON/v1/NewsletterTemplates.php:120
+#: lib/API/JSON/v1/NewsletterTemplates.php:79
+#: lib/API/JSON/v1/NewsletterTemplates.php:134
+#: lib/API/JSON/v1/NewsletterTemplates.php:242
 msgid "This template does not exist."
 msgstr "Dieses Template existiert nicht."
 
 #. translators: %s is the error message.
 #. translators: %s contains the actual error message.
 #: lib/API/JSON/v1/Mailer.php:78
-#: lib/EmailEditor/Integrations/MailPoet/EmailPresets/EmailPresetsController.php:235
+#: lib/EmailEditor/Integrations/MailPoet/EmailPresets/EmailPresetsController.php:237
 #: lib/Newsletter/Preview/SendPreviewController.php:120
 msgid "The email could not be sent: %s"
 msgstr "Die E-Mail konnte nicht gesendet werden: %s"

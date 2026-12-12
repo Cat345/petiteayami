@@ -12,12 +12,19 @@ if ( ! class_exists( 'WFFN_Optin_Simple_Cloudflare_Turnstile' ) ) {
 			add_action( 'wp_head', array( $this, 'add_css' ) );
 		}
 
+		/**
+		 * One widget serves every opt-in form on the page. A widget per form runs one challenge each in parallel,
+		 * which slows every one of them; the submit script hands the shared token to the form that is sent.
+		 */
+		private $widget_rendered = false;
+
 		public function render_turnstile_widget( $optin_page_id, $optin_settings, $form_controller ) {
-			if ( ! function_exists( 'cfturnstile_field_show' ) ) {
+			if ( ! function_exists( 'cfturnstile_field_show' ) || $this->widget_rendered ) {
 				return;
 			}
+			$this->widget_rendered = true;
 
-			cfturnstile_field_show( '', '', 'wffn-optin', '-wffn-optin-' . absint( $optin_page_id ), 'sct-wffn-optin' );
+			cfturnstile_field_show( '', 'wffnOptinTurnstileDone', 'wffn-optin', '-wffn-optin-' . absint( $optin_page_id ), 'sct-wffn-optin' );
 		}
 
 		public function verify_turnstile( $response, $posted_data ) {
@@ -25,13 +32,13 @@ if ( ! class_exists( 'WFFN_Optin_Simple_Cloudflare_Turnstile' ) ) {
 				return $response;
 			}
 
-			$token  = isset( $_POST['cf-turnstile-response'] ) ? sanitize_text_field( wp_unslash( $_POST['cf-turnstile-response'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing
-			$result = cfturnstile_check( $token );
+			// cfturnstile_check() reads the cf-turnstile-response token from the request itself.
+			$result = cfturnstile_check();
 
 			if ( ! is_array( $result ) || empty( $result['success'] ) ) {
 				return array(
 					'success' => false,
-					'message' => __( 'Turnstile verification failed. Please try again.', 'funnel-builder' ),
+					'message' => function_exists( 'cfturnstile_failed_message' ) ? cfturnstile_failed_message() : __( 'Turnstile verification failed. Please try again.', 'funnel-builder' ),
 				);
 			}
 

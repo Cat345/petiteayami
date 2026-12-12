@@ -266,7 +266,7 @@ class Order_Display {
 		$formatted['wffn_bundles_offer'] = (object) array(
 			'key'           => '_wffn_bundles_offer_display',
 			'value'         => $label,
-			'display_key'   => __( 'Offer', 'funnel-builder' ),
+			'display_key'   => _x( 'Offer', 'bundle offer line', 'funnel-builder' ),
 			'display_value' => '<span class="wffn-bundles-cart-offer">' . esc_html( $label ) . '</span>',
 		);
 		return $formatted;

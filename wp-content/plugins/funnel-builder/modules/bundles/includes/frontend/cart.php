@@ -31,6 +31,7 @@ use WFFN\Bundles\Includes\Ajax\Controller;
 use WFFN\Bundles\Includes\Helpers\Request_Context;
 use WFFN\Bundles\Includes\Helpers\WooCommerce;
 use WFFN\Bundles\Includes\Skins\Pricing;
+use WFFN\Bundles\Includes\Skins\Shopper_Text;
 use WFFN\Bundles\Includes\Skins\Frequently_Bought_Together;
 use WFFN\Bundles\Includes\Products\Repository;
 use WFFN\Bundles\Includes\Storage\Bundle_Rules;
@@ -166,6 +167,8 @@ class Cart {
 		// Ahead of the clamp and the pricing pass: a set's prices follow what is still in it.
 		// Ahead of every callback that reads a line's bundle, add-ons' included.
 		add_action( 'woocommerce_before_calculate_totals', array( $this, 'prime_bundles' ), 1 );
+		add_action( 'woocommerce_before_calculate_totals', array( $this, 'rezone_lines' ), 2 );
+		add_action( 'woocommerce_before_calculate_totals', array( $this, 'claim_price_filter_order' ), 3 );
 		add_action( 'woocommerce_before_calculate_totals', array( $this, 'reprice_fbt' ), 18 );
 		add_action( 'woocommerce_before_calculate_totals', array( $this, 'lock_quantities' ), 19 );
 		add_action( 'woocommerce_before_calculate_totals', array( $this, 'apply_pricing' ), 20 );
@@ -185,6 +188,8 @@ class Cart {
 		add_action( 'woocommerce_add_to_cart', array( $this, 'drop_bare_container' ), PHP_INT_MAX );
 		add_action( 'woocommerce_check_cart_items', array( $this, 'drop_bare_container' ), 0 );
 		// A pack's children never outlive their container (it can leave while Bundles is not running).
+		// A nested group whose heading line WooCommerce dropped (its container product was deleted) gets it back.
+		add_action( 'woocommerce_cart_loaded_from_session', array( $this, 'restore_lost_headings' ), 19 );
 		add_action( 'woocommerce_cart_loaded_from_session', array( $this, 'drop_orphan_children' ), 20 );
 		add_action( 'woocommerce_check_cart_items', array( $this, 'drop_orphan_children' ), 0 );
 		add_filter( 'woocommerce_get_item_data', array( $this, 'item_meta' ), 10, 2 );
@@ -837,12 +842,36 @@ class Cart {
 	 *
 	 * A pure read of the autoloaded option, with no post lookup: it runs on
 	 * every cart request. Install::maybe_ensure_container_product() keeps it
-	 * pointing at a product; a stale id makes the add path fail soft (`add_failed`).
+	 * pointing at a product, and container_for_add() repairs a stale id on an add.
 	 *
 	 * @return int
 	 */
 	private static function container_id() {
 		return max( 0, (int) get_option( Install::OPTION_CONTAINER_ID, 0 ) );
+	}
+
+	/**
+	 * The container product's id for an add, repaired first when it was trashed or deleted.
+	 *
+	 * Only the add path pays for the post lookup; container_id() stays a pure
+	 * option read. Without the repair, a container a merchant removed failed
+	 * every grouped add (a Fixed Bundle, or Quantity Breaks with mixed
+	 * variations) until the next plugin update.
+	 *
+	 * @return int Container product id, or 0 when none can be made.
+	 */
+	private static function container_for_add() {
+		$id = self::container_id();
+		if ( Install::container_is_usable( $id ) ) {
+			return $id;
+		}
+		$id = Install::repair_container_product();
+		if ( ! Install::container_is_usable( $id ) ) {
+			wc_get_logger()->error( 'Bundle container product missing and could not be recreated.', array( 'source' => 'wffn-bundles' ) );
+			return 0;
+		}
+		wc_get_logger()->warning( sprintf( 'Bundle container product was missing or in the trash; restored as #%d.', $id ), array( 'source' => 'wffn-bundles' ) );
+		return $id;
 	}
 
 	/**
@@ -989,6 +1018,140 @@ class Cart {
 	}
 
 	/**
+	 * Give a nested group back the heading line WooCommerce dropped from the cart.
+	 *
+	 * A heading line rests on the shared container product. When that product is
+	 * trashed or deleted while a group is in a cart, WooCommerce drops the heading
+	 * on the next load and leaves its members marked nested: no heading to remove
+	 * them by, and no remove control of their own. With the container repaired
+	 * (container_for_add()) the heading is written back above them, as the add
+	 * draws it. A group down to one line, or one no container can be made for,
+	 * turns into plain lines, each removable on its own.
+	 *
+	 * @return void
+	 */
+	public function restore_lost_headings() {
+		if ( ! function_exists( 'WC' ) || ! WC()->cart ) {
+			return;
+		}
+		$cart    = WC()->cart;
+		$headed  = array();
+		$members = array();
+		foreach ( $cart->cart_contents as $key => $item ) {
+			$b     = is_array( $item['wffn_bundles_bundle'] ?? null ) ? $item['wffn_bundles_bundle'] : array();
+			$group = (string) ( $b['group'] ?? '' );
+			if ( '' === $group ) {
+				continue;
+			}
+			if ( 'heading' === (string) ( $b['role'] ?? '' ) ) {
+				$headed[ $group ] = true;
+			} elseif ( self::is_nested( $b ) ) {
+				$members[ $group ][] = (string) $key;
+			}
+		}
+		$placed = false;
+		foreach ( $members as $group => $keys ) {
+			if ( isset( $headed[ $group ] ) ) {
+				continue;
+			}
+			$container = count( $keys ) > 1 ? self::container_for_add() : 0;
+			$product   = $container ? wc_get_product( $container ) : null;
+			$heading   = $product instanceof \WC_Product ? self::place_lost_heading( $cart, $product, $keys ) : '';
+			if ( '' === $heading ) {
+				foreach ( $keys as $key ) {
+					unset( $cart->cart_contents[ $key ]['wffn_bundles_bundle']['nested'] );
+				}
+				continue;
+			}
+			// Session lines got their image and name earlier in this load; the new heading gets them here.
+			$cart->cart_contents[ $heading ] = $this->restore_item( $cart->cart_contents[ $heading ], $cart->cart_contents[ $heading ] );
+			$placed                          = true;
+		}
+		if ( $placed ) {
+			$this->name_container_lines();
+		}
+	}
+
+	/**
+	 * Write a group's heading line back above its members, built from their own data.
+	 *
+	 * Not through add_to_cart(): this runs while the cart is loading from the session.
+	 *
+	 * @param \WC_Cart    $cart    The cart.
+	 * @param \WC_Product $product The container product.
+	 * @param string[]    $keys    Cart keys of the group's members, in cart order.
+	 * @return string The heading's cart key, or '' when it could not be built.
+	 */
+	private static function place_lost_heading( $cart, $product, array $keys ) {
+		$first = $cart->cart_contents[ $keys[0] ] ?? array();
+		$b     = is_array( $first['wffn_bundles_bundle'] ?? null ) ? $first['wffn_bundles_bundle'] : array();
+		$type  = (int) ( $b['type'] ?? 0 );
+		if ( ! $type || '' === (string) ( $b['group'] ?? '' ) ) {
+			return '';
+		}
+		$rows = array();
+		foreach ( $keys as $key ) {
+			$rows[] = array(
+				'product_id'   => absint( $cart->cart_contents[ $key ]['product_id'] ?? 0 ),
+				'variation_id' => absint( $cart->cart_contents[ $key ]['variation_id'] ?? 0 ),
+			);
+		}
+		$anchor = $rows[0]['product_id'];
+		$offer  = (string) ( $b['offer'] ?? '' );
+		$label  = (string) ( $b['bundleTitle'] ?? ( $b['label'] ?? '' ) );
+		$bundle = Bundle_Store::get_config( (string) ( $b['bundle'] ?? '' ) );
+		$dc     = is_array( $bundle['discountConfig'] ?? null ) ? $bundle['discountConfig'] : array();
+		$thumb  = self::heading_thumb( $dc, $anchor, $rows, $offer );
+		$data   = array(
+			'wffn_bundles_bundle' => array(
+				'bundle'       => (string) ( $b['bundle'] ?? '' ),
+				'type'         => $type,
+				'group'        => (string) $b['group'],
+				'role'         => 'heading',
+				'offer'        => $offer,
+				'anchor'       => $anchor,
+				'label'        => $label,
+				'bundleTitle'  => sprintf(
+					/* translators: 1: bundle type name, 2: box size label. */
+					__( '%1$s: %2$s', 'funnel-builder' ),
+					Bundle_Store::type_label( $type ),
+					$label
+				),
+				'thumbId'      => $rows[0]['variation_id'] ? $rows[0]['variation_id'] : $rows[0]['product_id'],
+				'thumbImgId'   => (int) $thumb['imgId'],
+				'thumbSrc'     => (string) $thumb['src'],
+				'unit'         => 0.0,
+				'pricedUnit'   => 0.0,
+				'discountType' => (string) ( $b['discountType'] ?? '' ),
+			),
+		);
+		$key  = $cart->generate_cart_id( $product->get_id(), 0, array(), $data );
+		$item = array_merge(
+			$data,
+			array(
+				'key'          => $key,
+				'product_id'   => $product->get_id(),
+				'variation_id' => 0,
+				'variation'    => array(),
+				'quantity'     => 1,
+				'data'         => $product,
+				'data_hash'    => wc_get_cart_item_data_hash( $product ),
+			)
+		);
+		// The heading sits right above its first member, where the add placed it.
+		$ordered = array();
+		foreach ( $cart->cart_contents as $k => $ci ) {
+			if ( (string) $k === $keys[0] ) {
+				$ordered[ $key ] = apply_filters( 'woocommerce_add_cart_item', $item, $key );
+			}
+			$ordered[ $k ] = $ci;
+		}
+		$cart->cart_contents = $ordered;
+
+		return $key;
+	}
+
+	/**
 	 * Remove add-on lines whose bundle has no line of its own left in the cart.
 	 *
 	 * An upsell or gift is priced off the bundle it came with; a bundle line that
@@ -1094,7 +1257,7 @@ class Cart {
 	public static function container_product() {
 		$id      = self::container_id();
 		$product = $id ? wc_get_product( $id ) : null;
-		return $product ? $product : null;
+		return $product && Install::container_is_usable( $id ) ? $product : null;
 	}
 
 	/**
@@ -1468,7 +1631,7 @@ class Cart {
 		$bundle  = Bundle_Store::get_config( $posted );
 		$default = is_array( $bundle ) ? self::native_form_default( $bundle, $anchor, $quantity, $variation_id ) : null;
 		if ( null === $default ) {
-			wc_add_notice( __( 'Choose your bundle options on the product page before adding this to your cart.', 'funnel-builder' ), 'error' );
+			wc_add_notice( self::choose_options_notice(), 'error' );
 			return false;
 		}
 		$fields = array(
@@ -1944,7 +2107,7 @@ class Cart {
 			// A form posted without JavaScript names the shopper's options, not the variation.
 			$variation_id = (int) $variation_id ? (int) $variation_id : self::posted_variation( (int) $product_id, $variations );
 			if ( $variation_id < 0 ) {
-				wc_add_notice( __( 'Choose your bundle options on the product page before adding this to your cart.', 'funnel-builder' ), 'error' );
+				wc_add_notice( self::choose_options_notice(), 'error' );
 				return false;
 			}
 			return self::add_native_form( $posted, (int) $product_id, (int) $quantity, $variation_id );
@@ -1979,7 +2142,7 @@ class Cart {
 		if ( apply_filters( 'wffn_bundles_allow_bare_add', false, (int) $anchor, $bundle ) ) {
 			return $passed;
 		}
-		wc_add_notice( __( 'Choose your bundle options on the product page before adding this to your cart.', 'funnel-builder' ), 'error' );
+		wc_add_notice( self::choose_options_notice(), 'error' );
 		return false;
 	}
 
@@ -2062,15 +2225,57 @@ class Cart {
 	 * answer is JSON, so nothing shows that notice, and while it is queued every
 	 * Store API checkout answers 409 with it, for a cart the refusal left valid.
 	 *
+	 * The reason WooCommerce gave is not lost with them: it becomes the text of
+	 * the answer, so the shopper reads why (stock, a store rule, another
+	 * plugin's validation) instead of a generic "couldn't add". A refused
+	 * container or heading line keeps the generic copy, since WooCommerce's
+	 * words there name a hidden product the shopper never chose.
+	 *
 	 * @param string $code    Machine code, as keyed in Ajax\Controller::config.
 	 * @param array  $notices The notices queued before the add began.
+	 * @param bool   $explain Whether to pass on WooCommerce's reason.
 	 * @return void
 	 */
-	private static function fail_add( $code, array $notices ) {
+	private static function fail_add( $code, array $notices, $explain = true ) {
+		$reason = $explain ? self::refusal_reason( $notices ) : '';
 		if ( function_exists( 'wc_set_notices' ) ) {
 			wc_set_notices( $notices );
 		}
+		if ( '' !== $reason ) {
+			Controller::fail_detail( $code, $reason );
+		}
 		Controller::fail( $code );
+	}
+
+	/**
+	 * The newest error notice queued since the add began, as plain text.
+	 *
+	 * Links inside it (WooCommerce's "View cart") are dropped with their words.
+	 *
+	 * @param array $before The notices queued before the add began.
+	 * @return string The reason, or '' when the refusal queued none.
+	 */
+	private static function refusal_reason( array $before ) {
+		if ( ! function_exists( 'wc_get_notices' ) ) {
+			return '';
+		}
+		$seen = array();
+		foreach ( (array) ( $before['error'] ?? array() ) as $notice ) {
+			$seen[] = is_array( $notice ) ? (string) ( $notice['notice'] ?? '' ) : (string) $notice;
+		}
+		$errors = array_values( (array) wc_get_notices( 'error' ) );
+		for ( $i = count( $errors ) - 1; $i >= 0; $i-- ) {
+			$text = is_array( $errors[ $i ] ) ? (string) ( $errors[ $i ]['notice'] ?? '' ) : (string) $errors[ $i ];
+			if ( '' === $text || in_array( $text, $seen, true ) ) {
+				continue;
+			}
+			// The widget prints this as text, so WooCommerce's &quot; and &mdash; must arrive decoded.
+			$text = trim( html_entity_decode( wp_strip_all_tags( (string) preg_replace( '#<a\b[^>]*>.*?</a>#is', '', $text ) ), ENT_QUOTES | ENT_HTML5, 'UTF-8' ) );
+			if ( '' !== $text ) {
+				return $text;
+			}
+		}
+		return '';
 	}
 
 	/**
@@ -2204,7 +2409,7 @@ class Cart {
 		if ( ! $product instanceof \WC_Product || ! self::needs_configuration( self::anchor_of( $product ) ) ) {
 			return $text;
 		}
-		return __( 'Select options', 'funnel-builder' );
+		return WooCommerce::translated_or_woo( __( 'Select options', 'funnel-builder' ), 'Select options', 'Select options' );
 	}
 
 	/**
@@ -2219,7 +2424,20 @@ class Cart {
 			return $text;
 		}
 		/* translators: %s: product name */
-		return sprintf( __( 'Select options for &ldquo;%s&rdquo;', 'funnel-builder' ), wp_strip_all_tags( $product->get_name() ) );
+		return sprintf( WooCommerce::translated_or_woo( __( 'Select options for &ldquo;%s&rdquo;', 'funnel-builder' ), 'Select options for &ldquo;%s&rdquo;', 'Select options for &ldquo;%s&rdquo;' ), wp_strip_all_tags( $product->get_name() ) );
+	}
+
+	/**
+	 * The notice for a bundle added without its options, in WooCommerce's words while ours have no translation.
+	 *
+	 * @return string
+	 */
+	private static function choose_options_notice() {
+		return WooCommerce::translated_or_woo(
+			__( 'Choose your bundle options on the product page before adding this to your cart.', 'funnel-builder' ),
+			'Choose your bundle options on the product page before adding this to your cart.',
+			'Please select some product options before adding this product to your cart.'
+		);
 	}
 
 	/**
@@ -2375,11 +2593,22 @@ class Cart {
 	 * Stamp the granting bundle's current fingerprint and the product's base
 	 * price onto a bundle line, once, at add time. `drop_stale_bundles()` compares both.
 	 *
+	 * The pricing zone is stamped on every bundle line, a "Buy 1" anchor with no
+	 * granting bundle too: its unit is a zone price as well, which `rezone_lines()` moves.
+	 *
 	 * @param array $data       Cart item data being built.
 	 * @param int   $product_id Product or variation the line sells.
 	 * @return void
 	 */
 	private static function stamp_pricing_fingerprint( array &$data, $product_id = 0 ) {
+		if ( ! isset( $data['wffn_bundles_bundle'] ) || ! is_array( $data['wffn_bundles_bundle'] ) ) {
+			return;
+		}
+		$product = $product_id ? wc_get_product( $product_id ) : null;
+		if ( ! isset( $data['wffn_bundles_bundle']['zoneAt'] ) && $product instanceof \WC_Product && Layer::is_active() ) {
+			$data['wffn_bundles_bundle']['zoneAt']  = Layer::get_base_price( $product );
+			$data['wffn_bundles_bundle']['zoneCtx'] = Layer::pricing_context();
+		}
 		$bundle_id = (string) ( $data['wffn_bundles_bundle']['bundle'] ?? '' );
 		if ( '' === $bundle_id ) {
 			return;
@@ -2390,9 +2619,103 @@ class Cart {
 				$data['wffn_bundles_bundle']['pricingFingerprint'] = self::pricing_fingerprint( $bundle );
 			}
 		}
-		$product = $product_id ? wc_get_product( $product_id ) : null;
 		if ( ! isset( $data['wffn_bundles_bundle']['baseAt'] ) && $product instanceof \WC_Product ) {
 			$data['wffn_bundles_bundle']['baseAt'] = Layer::raw_base_price( $product );
+		}
+	}
+
+	/**
+	 * Hook the zone-price filters before anything that adjusts prices during the totals pass.
+	 *
+	 * They share priority 10000 with a subscription plugin's plan price, which it
+	 * hooks on this action. Hooked first, a bundle line's zone price (a pack's
+	 * CA$47) is what the plan then discounts, rather than the bundle replacing the
+	 * plan's figure. Currency switchers hook at load, so they still run before.
+	 *
+	 * @param \WC_Cart $cart Cart being recalculated.
+	 * @return void
+	 */
+	public function claim_price_filter_order( $cart ) {
+		if ( $this->ratio_filters_added || ! is_object( $cart ) || ! isset( $cart->cart_contents ) || ! Layer::is_active() ) {
+			return;
+		}
+		foreach ( $cart->cart_contents as $item ) {
+			if ( ! empty( $item['wffn_bundles_bundle'] ) ) {
+				$this->add_ratio_filters();
+				return;
+			}
+		}
+	}
+
+	/**
+	 * Re-base every bundle line priced in another currency zone than the shopper's now.
+	 *
+	 * A line's base figures are its zone's price over that zone's rate (CA$59.97 at
+	 * 1.40 is 42.84), so a shopper who moves zone (a billing country at checkout, a
+	 * currency switch) would otherwise pay the old zone's figure in the new one.
+	 * Each figure is scaled by the product's base price here over its base price
+	 * there. A fixed-amount discount keeps its amount in base ($5 off stays $5,
+	 * CA$7 in Canada); any other keeps its share of the price.
+	 *
+	 * @param \WC_Cart $cart Cart being recalculated.
+	 * @return void
+	 */
+	public function rezone_lines( $cart ) {
+		if ( ( is_admin() && ! wp_doing_ajax() ) || ! is_object( $cart ) || ! isset( $cart->cart_contents ) || self::is_foreign_cart( $cart ) || ! Layer::is_active() ) {
+			return;
+		}
+		$context = Layer::pricing_context();
+		$moved   = array();
+		$fixed   = array();
+		foreach ( $cart->cart_contents as $item ) {
+			$b = is_array( $item['wffn_bundles_bundle'] ?? null ) ? $item['wffn_bundles_bundle'] : null;
+			if ( $b && 'container' === (string) ( $b['role'] ?? '' ) && 'fixed' === (string) ( $b['discountType'] ?? '' ) ) {
+				$fixed[ (string) ( $b['group'] ?? '' ) ] = true;
+			}
+		}
+		foreach ( $cart->cart_contents as $key => $item ) {
+			$b = is_array( $item['wffn_bundles_bundle'] ?? null ) ? $item['wffn_bundles_bundle'] : null;
+			if ( ! $b || ! isset( $b['zoneCtx'] ) || $context === (string) $b['zoneCtx'] ) {
+				continue;
+			}
+			$cart->cart_contents[ $key ]['wffn_bundles_bundle']['zoneCtx'] = $context;
+			if ( 'container' === (string) ( $b['role'] ?? '' ) ) {
+				continue;
+			}
+			$id      = absint( $item['variation_id'] ?? 0 ) ? absint( $item['variation_id'] ) : absint( $item['product_id'] ?? 0 );
+			$product = $id ? wc_get_product( $id ) : null;
+			$was     = (float) ( $b['zoneAt'] ?? 0 );
+			$now     = $product instanceof \WC_Product ? Layer::get_base_price( $product ) : 0.0;
+			if ( $was <= 0 || $now <= 0 ) {
+				continue;
+			}
+			$by_amount = 'fixed' === (string) ( $b['discountType'] ?? '' ) || ( 'child' === (string) ( $b['role'] ?? '' ) && isset( $fixed[ (string) ( $b['group'] ?? '' ) ] ) );
+			$line      = &$cart->cart_contents[ $key ]['wffn_bundles_bundle'];
+			foreach ( array( 'unit', 'pricedUnit', 'pricedShare' ) as $field ) {
+				if ( isset( $line[ $field ] ) && null !== $line[ $field ] && (float) $line[ $field ] > 0 ) {
+					$line[ $field ] = $by_amount ? max( 0.0, (float) $line[ $field ] + $now - $was ) : (float) $line[ $field ] * $now / $was;
+				}
+			}
+			$line['zoneAt'] = $now;
+			if ( 'child' === (string) ( $b['role'] ?? '' ) && '' !== (string) ( $b['group'] ?? '' ) ) {
+				$qty                     = max( 1, (int) ( $b['baseQty'] ?? 1 ) );
+				$moved[ $b['group'] ][0] = ( $moved[ $b['group'] ][0] ?? 0.0 ) + (float) ( $b['pricedShare'] ?? 0 ) * $qty;
+				$moved[ $b['group'] ][1] = ( $moved[ $b['group'] ][1] ?? 0.0 ) + (float) ( $line['pricedShare'] ?? 0 ) * $qty;
+			}
+			unset( $line );
+		}
+		foreach ( $cart->cart_contents as $key => $item ) {
+			$b     = is_array( $item['wffn_bundles_bundle'] ?? null ) ? $item['wffn_bundles_bundle'] : null;
+			$group = $b ? (string) ( $b['group'] ?? '' ) : '';
+			if ( ! $b || 'container' !== (string) ( $b['role'] ?? '' ) || empty( $moved[ $group ][0] ) ) {
+				continue;
+			}
+			// The pack charges its children's shares, so it moves by exactly what they moved.
+			foreach ( array( 'unit', 'pricedUnit' ) as $field ) {
+				if ( isset( $b[ $field ] ) && null !== $b[ $field ] ) {
+					$cart->cart_contents[ $key ]['wffn_bundles_bundle'][ $field ] = (float) $b[ $field ] + $moved[ $group ][1] - $moved[ $group ][0];
+				}
+			}
 		}
 	}
 
@@ -2647,10 +2970,8 @@ class Cart {
 		} elseif ( Bundle_Store::TYPE_FIXED_BUNDLES === $type && count( $members ) > 1 ) {
 			// Only Fixed Bundles group: a container line carries the whole price and
 			// every member nests beneath it as a read-only child priced at 0.
-			// Fail soft rather than create products on the public path.
-			$container_id = self::container_id();
+			$container_id = self::container_for_add();
 			if ( ! $container_id ) {
-				wc_get_logger()->error( 'Bundle container product missing — re-run plugin activation/upgrade.', array( 'source' => 'wffn-bundles' ) );
 				Controller::fail( 'add_failed' );
 			}
 			// No title set: name the pack after the product it is offered on.
@@ -2705,7 +3026,7 @@ class Cart {
 				)
 			);
 			if ( ! $container_key ) {
-				self::fail_add( 'add_failed', $notices );
+				self::fail_add( 'add_failed', $notices, false );
 			}
 			$group_keys[] = $container_key;
 			foreach ( $members as $m ) {
@@ -2760,9 +3081,8 @@ class Cart {
 			$nested = (bool) apply_filters( 'wffn_bundles_cart_nested_group', false, $bundle, $type, $members );
 			$heading_key = '';
 			if ( $nested ) {
-				$container_id = self::container_id();
+				$container_id = self::container_for_add();
 				if ( ! $container_id ) {
-					wc_get_logger()->error( 'Bundle container product missing — re-run plugin activation/upgrade.', array( 'source' => 'wffn-bundles' ) );
 					Controller::fail( 'add_failed' );
 				}
 				$thumb_meta  = self::heading_thumb( $dc, $anchor_id, $members, $offer_meta );
@@ -2796,7 +3116,7 @@ class Cart {
 					)
 				);
 				if ( ! $heading_key ) {
-					self::fail_add( 'add_failed', $notices );
+					self::fail_add( 'add_failed', $notices, false );
 				}
 			}
 			// Ordinary cart lines, each carrying its own discounted price; they share
@@ -2985,7 +3305,7 @@ class Cart {
 		// Grouping only, no discount: `pricedUnit` is the anchor's own price.
 		// `bundle` stays empty, so only the add-ons are attributed.
 		$anchor = wc_get_product( $variation_id ? $variation_id : $product_id );
-		$unit   = $anchor ? Layer::raw_base_price( $anchor ) : 0.0;
+		$unit   = $anchor ? Layer::get_base_price( $anchor ) : 0.0;
 		$group  = uniqid( 'wffn-bundles', false );
 
 		$anchor_key = self::validated_add_to_cart(
@@ -3024,6 +3344,7 @@ class Cart {
 						'baseQty'    => max( 1, (int) $m['qty'] ),
 						'unit'       => $m['unit'],
 						'pricedUnit' => $m['pricedUnit'],
+						'discountType' => (string) ( $m['discountType'] ?? '' ),
 					),
 				)
 			);
@@ -3068,7 +3389,8 @@ class Cart {
 	 * Queue WooCommerce's own "added to cart" notice and render it.
 	 *
 	 * The add is posted over fetch, which leaves WooCommerce no chance to print
-	 * its own confirmation.
+	 * its own confirmation. Notices other code queued during the add are printed
+	 * with it, whether or not the confirmation is.
 	 *
 	 * @return string Rendered notice HTML, '' when there is nothing to say.
 	 */
@@ -3076,8 +3398,23 @@ class Cart {
 		if ( empty( self::$added_lines ) || ! function_exists( 'wc_add_to_cart_message' ) ) {
 			return '';
 		}
-		wc_add_to_cart_message( self::$added_lines, true );
+		$lines             = self::$added_lines;
 		self::$added_lines = array();
+
+		/**
+		 * Filters whether a widget add queues WooCommerce's "added to cart" notice.
+		 *
+		 * A slide-out cart that opens on `added_to_cart` already confirms the add, as
+		 * it does for every other add on the store; its integration answers false.
+		 *
+		 * @since 1.0.1
+		 *
+		 * @param bool  $queue Whether to queue the notice.
+		 * @param array $lines Product or variation id => quantity this add put in the cart.
+		 */
+		if ( apply_filters( 'wffn_bundles_queue_added_notice', true, $lines ) ) {
+			wc_add_to_cart_message( $lines, true );
+		}
 
 		return function_exists( 'wc_print_notices' ) ? (string) wc_print_notices( true ) : '';
 	}
@@ -4134,7 +4471,7 @@ class Cart {
 			if ( ! $variation_id && $resolved->is_type( 'variable' ) ) {
 				return $fail( 'invalid_selection' );
 			}
-			$unit   = Layer::raw_base_price( $resolved );
+			$unit   = Layer::get_base_price( $resolved );
 			$row    = array( 'product_id' => $prod_id, 'variation_id' => $variation_id, 'variation' => $variation, 'qty' => $qty, 'unit' => $unit );
 			if ( $separate ) {
 				// Off the line total, not each unit, matching Skins\Fixed_Bundle::apply
@@ -4196,7 +4533,7 @@ class Cart {
 				'variation_id' => $host_vid,
 				'variation'    => $host_variation,
 				'qty'          => $qty,
-				'unit'         => Layer::raw_base_price( wc_get_product( $host_vid ? $host_vid : $host_id ) ),
+				'unit'         => Layer::get_base_price( wc_get_product( $host_vid ? $host_vid : $host_id ) ),
 				'role'         => 'fbt_host',
 			);
 		}
@@ -4231,7 +4568,7 @@ class Cart {
 				'variation_id' => $vid,
 				'variation'    => $variation,
 				'qty'          => $qty,
-				'unit'         => Layer::raw_base_price( $resolved ),
+				'unit'         => Layer::get_base_price( $resolved ),
 				'role'         => 'fbt_companion',
 			);
 		}
@@ -4387,7 +4724,7 @@ class Cart {
 	 */
 	private static function fbt_label( array $dc ) {
 		$heading = trim( (string) ( $dc['bundleHeading'] ?? '' ) );
-		return '' !== $heading ? $heading : __( 'Frequently bought together', 'funnel-builder' );
+		return '' !== $heading ? $heading : Shopper_Text::get( 'fbtHeading' );
 	}
 
 	/**
@@ -4412,7 +4749,7 @@ class Cart {
 		}
 		list( $host_vid ) = self::fbt_host_variation( $host, $selection );
 		if ( $host_vid ) {
-			$host_min = Layer::raw_base_price( wc_get_product( $host_vid ) );
+			$host_min = Layer::get_base_price( wc_get_product( $host_vid ) );
 			$host_max = $host_min;
 		} else {
 			list( $host_min, $host_max ) = self::unit_range( $host_id, array() );
@@ -4469,7 +4806,7 @@ class Cart {
 		}
 
 		$has_discount = $priced['final'] < $priced['orig'];
-		$total        = '<span class="wffn-bundles-fbt-total-label">' . esc_html__( 'Total:', 'funnel-builder' ) . '</span> ';
+		$total        = '<span class="wffn-bundles-fbt-total-label">' . esc_html( Shopper_Text::get( 'fbtTotal' ) ) . '</span> ';
 		if ( $has_discount ) {
 			$total .= '<span class="wffn-bundles-fbt-price-original">' . self::member_price_html( $priced['orig'], $priced['origMax'] ) . '</span> ';
 		}
@@ -4647,7 +4984,7 @@ class Cart {
 	private static function fbt_live_unit( array $item, $fallback ) {
 		$id      = absint( $item['variation_id'] ?? 0 ) ? absint( $item['variation_id'] ) : absint( $item['product_id'] ?? 0 );
 		$product = $id ? wc_get_product( $id ) : null;
-		return $product instanceof \WC_Product ? Layer::raw_base_price( $product ) : (float) $fallback;
+		return $product instanceof \WC_Product ? Layer::get_base_price( $product ) : (float) $fallback;
 	}
 
 	/**
@@ -5792,8 +6129,10 @@ class Cart {
 			$wanted += Layer::get_display_price( $child['product'], $child['unit'] ) * $child['qty'] * $ratio;
 		}
 
-		// Unitless, so exact under any switcher.
-		$wanted *= $fold_ratio;
+		// Unitless, so exact under any switcher. Then rounded to the shopper's
+		// currency: the block cart truncates an unrounded unit (107.946 shows as
+		// 107.94) while rounding the line total to 107.95.
+		$wanted = round( $wanted * $fold_ratio, Layer::get_decimals() );
 
 		if ( $wanted <= 0 ) {
 			return false;
@@ -6039,7 +6378,11 @@ class Cart {
 	}
 
 	/**
-	 * Decimal places of the store's base currency.
+	 * Decimal places the cart's base-currency arithmetic rounds to.
+	 *
+	 * The base currency's own, or more while a switcher prices the shopper by hand
+	 * in another currency (see Layer::calc_decimals()). Working precision only:
+	 * never format or store a base amount with it.
 	 *
 	 * `wc_get_price_decimals()` answers for the display currency once a switcher
 	 * is filtering it, which is the wrong precision for base-currency arithmetic.
@@ -6047,7 +6390,7 @@ class Cart {
 	 * @return int
 	 */
 	private static function base_decimals() {
-		return Layer::get_decimals( Layer::get_base_currency() );
+		return Layer::calc_decimals();
 	}
 
 	/**
@@ -6065,7 +6408,7 @@ class Cart {
 		// An upsell add-on reads as an ordinary product line; a free gift keeps its label, which explains its price.
 		if ( ! empty( $item['wffn_bundles_bundle']['label'] ) && ! self::is_grouped_role( $role ) && ! $in_fbt && 'upsell' !== $role ) {
 			$data[] = array(
-				'key' => __( 'Offer', 'funnel-builder' ),
+				'key' => _x( 'Offer', 'bundle offer line', 'funnel-builder' ),
 				// Wrapped so the pair can be recognised: WooCommerce prints item meta
 				// as a shared `dl.variation` and only ours should be restyled.
 				'value' => sprintf(

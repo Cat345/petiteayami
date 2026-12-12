@@ -12,6 +12,7 @@ use MailPoet\Cache\TransientCache;
 use MailPoet\Config\AccessControl;
 use MailPoet\Config\Installer;
 use MailPoet\Config\Menu;
+use MailPoet\Config\PremiumInstallState;
 use MailPoet\Config\Renderer;
 use MailPoet\Config\ServicesChecker;
 use MailPoet\Cron\Workers\SubscribersCountCacheRecalculation;
@@ -100,6 +101,8 @@ class PageRenderer {
 
   private AjaxErrorMessages $ajaxErrorMessages;
 
+  private PremiumInstallState $premiumInstallState;
+
   public function __construct(
     Bridge $bridge,
     Renderer $renderer,
@@ -122,7 +125,8 @@ class PageRenderer {
     CapabilitiesManager $capabilitiesManager,
     OverdueCampaignHold $overdueCampaignHold,
     HeldCampaignsResponseBuilder $heldCampaignsResponseBuilder,
-    AjaxErrorMessages $ajaxErrorMessages
+    AjaxErrorMessages $ajaxErrorMessages,
+    PremiumInstallState $premiumInstallState
   ) {
     $this->bridge = $bridge;
     $this->renderer = $renderer;
@@ -146,6 +150,7 @@ class PageRenderer {
     $this->overdueCampaignHold = $overdueCampaignHold;
     $this->heldCampaignsResponseBuilder = $heldCampaignsResponseBuilder;
     $this->ajaxErrorMessages = $ajaxErrorMessages;
+    $this->premiumInstallState = $premiumInstallState;
   }
 
   /**
@@ -198,6 +203,10 @@ class PageRenderer {
       'premium_plugin_installed' => Installer::isPluginInstalled(Installer::PREMIUM_PLUGIN_SLUG),
       'premium_plugin_active' => $this->servicesChecker->isPremiumPluginActive(),
       'premium_plugin_activation_url' => $installer->generatePluginActivationUrl(Installer::PREMIUM_PLUGIN_PATH),
+      'premium_install_blocker' => $this->premiumInstallState->getInstallBlocker(),
+      'premium_managed_by_platform' => $this->premiumInstallState->isPremiumManagedByPlatform(),
+      'premium_plugin_version' => $this->premiumInstallState->getInstalledPremiumVersion(),
+      'premium_plugin_out_of_date' => $this->premiumInstallState->isPremiumOutOfDate(),
       'has_valid_api_key' => $this->subscribersFeature->hasValidApiKey(),
       'has_valid_premium_key' => $this->subscribersFeature->hasValidPremiumKey(),
       'has_premium_support' => $this->subscribersFeature->hasPremiumSupport(),

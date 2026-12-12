@@ -40,7 +40,7 @@ if ( ! function_exists( 'fkmcp_uninstall' ) ) {
 		// never while the standalone connector plugin (same data names) still uses it.
 		if ( ! defined( 'FKAI_VERSION' ) ) {
 			$wpdb->query( 'DROP TABLE IF EXISTS ' . $wpdb->prefix . 'fkai_grants' ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- uninstall; table name from $wpdb->prefix.
-			$wpdb->query( "DELETE FROM {$wpdb->options} WHERE option_name LIKE '\_transient\_fkai\_%' OR option_name LIKE '\_transient\_timeout\_fkai\_%'" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- uninstall, no cache to prime.
+			$wpdb->query( "DELETE FROM {$wpdb->options} WHERE option_name LIKE '\_transient\_fkai\_%' OR option_name LIKE '\_transient\_timeout\_fkai\_%' OR option_name LIKE 'fkai\_code\_%'" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- uninstall, no cache to prime.
 
 			foreach ( array( 'fkai_enabled', 'fkai_db_version', 'fkai_site_id', 'fkai_site_home' ) as $option ) {
 				delete_option( $option );

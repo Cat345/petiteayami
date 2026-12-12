@@ -3,9 +3,13 @@ declare( strict_types = 1 );
 namespace Automattic\WooCommerce\EmailEditor\Integrations\Core\Renderer\Blocks;
 if (!defined('ABSPATH')) exit;
 use Automattic\WooCommerce\EmailEditor\Engine\Renderer\ContentRenderer\Rendering_Context;
+use Automattic\WooCommerce\EmailEditor\Integrations\Utils\Html_Processing_Helper;
 use Automattic\WooCommerce\EmailEditor\Integrations\Utils\Table_Wrapper_Helper;
 class Fallback extends Abstract_Block_Renderer {
 protected function render_content( $block_content, array $parsed_block, Rendering_Context $rendering_context ): string {
+if ( ! Html_Processing_Helper::has_visible_content( $block_content ) ) {
+return $block_content;
+}
 $block_attrs = $parsed_block['attrs'] ?? array();
 $table_attrs = array(
 'style' => 'border-collapse: separate;',

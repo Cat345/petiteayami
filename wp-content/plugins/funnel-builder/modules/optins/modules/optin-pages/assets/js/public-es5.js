@@ -10,6 +10,10 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
 /*global fbq */
 /*global pintrk */
 (function ($) {
+  /* Cloudflare Turnstile data-callback (set by the Simple Cloudflare Turnstile compatibility): the token is ready. */
+  window.wffnOptinTurnstileDone = function () {
+    $(document).trigger('wffn_optin_turnstile_done');
+  };
   var wffnOptin = {
     init: function init() {
       var self = this;
@@ -455,6 +459,7 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
         var bwf_form = FormElem;
         jQuery(bwf_form).find('.bwfac_form_sec').removeClass('bwfac_error');
         jQuery(bwf_form).find('.bwfac_form_sec .error').remove();
+        jQuery(bwf_form).find('.wffn-optin-submit-error').remove();
         var is_admin = jQuery(bwf_form).find('input[name=optin_is_admin]').val();
         var is_ajax = jQuery(bwf_form).find('input[name=optin_is_ajax]').val();
         var is_preview = jQuery(bwf_form).find('input[name=optin_is_preview]').val();
@@ -464,10 +469,15 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
         valid = inst.DoValidation(FormElem);
         e.preventDefault();
         if (valid) {
+          /* Keep the button's own state so a rejected submission can restore it */
+          var $wfopHeading = jQuery(FormElem).find("button.wfop_submit_btn .bwf_heading");
+          var $wfopSubheading = jQuery(FormElem).find("button.wfop_submit_btn .bwf_subheading");
+          var wfopHeadingHtml = $wfopHeading.html();
+          var wfopSubheadingStyle = $wfopSubheading.attr('style');
           jQuery(this).attr('disabled', 'disabled');
           var submitting_text = jQuery(this).attr('data-subitting-text');
-          jQuery(FormElem).find("button.wfop_submit_btn .bwf_heading").html(submitting_text);
-          jQuery(FormElem).find("button.wfop_submit_btn .bwf_subheading").hide();
+          $wfopHeading.html(submitting_text);
+          $wfopSubheading.hide();
           var wfopItiLib = wffnOptin.getItiLib();
           if (wfopItiLib && wfopItiLib.getInstance && undefined !== jQuery(FormElem).find('input[name="wfop_optin_phone"]').get(0)) {
             var iti = wfopItiLib.getInstance(jQuery(FormElem).find('input[name="wfop_optin_phone"]').get(0));
@@ -480,6 +490,35 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
 
           /* Add overlay Class when clicked on the button after validation */
           $this.parents('.wffn-custom-optin-from').addClass("wffn-form-overlay");
+
+          /*
+           * Turnstile with no token yet and no visible widget (Interaction Only, or still loading): the visitor has
+           * nothing to tick, so wait for the token and submit by itself. After 10 s send anyway; the server then
+           * answers with Turnstile's own message.
+           */
+          var $widget = jQuery('.cf-turnstile').first();
+          var tsToken = function tsToken() {
+            return $widget.find('input[name="cf-turnstile-response"]').val() || '';
+          };
+          if (!$this.data('wffnTsWaited') && $widget.length && 0 === $widget.height() && '' === tsToken()) {
+            var waitTimer = 0;
+            var _release = function release() {
+              clearTimeout(waitTimer);
+              jQuery(document).off('wffn_optin_turnstile_done', _release);
+              jQuery(FormElem).removeClass('wffn-form-overlay').find("button.wfop_submit_btn .bwf_heading").html(button_text);
+              $this.data('wffnTsWaited', 1).removeAttr('disabled').trigger('click');
+            };
+            waitTimer = setTimeout(_release, 10000);
+            jQuery(document).on('wffn_optin_turnstile_done', _release);
+            return;
+          }
+          $this.removeData('wffnTsWaited');
+
+          /* The page has one widget for all forms: give this form its token. */
+          if ($widget.length && !jQuery(FormElem).find('.cf-turnstile').length) {
+            jQuery(FormElem).find('input.wffn-ts-token').remove();
+            jQuery('<input type="hidden" class="wffn-ts-token" name="cf-turnstile-response">').val(tsToken()).appendTo(FormElem);
+          }
           inst.handleLeadEvent(FormElem);
           /**
            * XHR synchronous requests on the main threads are deprecated. We need to make it async, and after that trigger the form submission
@@ -488,14 +527,46 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
           if (typeof window.wffnPublicVars !== "undefined" && Object.hasOwnProperty.call(window.wffnfunnelData, 'hash')) {
             wffnHash = window.wffnfunnelData.hash;
           }
+          /*
+           * A rejected submission (reCAPTCHA, an empty or failed response, a server or
+           * network error): stop the loader, restore the button and show the reason.
+           * The message is inserted as text: op_recaptcha_msg is merchant-entered.
+           */
+          var wfopRejectSubmission = function wfopRejectSubmission(message, resp) {
+            $this.parents('.wffn-custom-optin-from').removeClass('wffn-form-overlay');
+            $this.removeAttr('disabled');
+            $wfopHeading.html(wfopHeadingHtml);
+            if (undefined === wfopSubheadingStyle) {
+              $wfopSubheading.removeAttr('style');
+            } else {
+              $wfopSubheading.attr('style', wfopSubheadingStyle);
+            }
+            var $submitSection = $this.closest('.bwfac_form_sec');
+            $submitSection.find('.wffn-optin-submit-error').remove();
+            if (message) {
+              jQuery('<span class="error wffn-optin-submit-error" role="alert"></span>').text(message).appendTo($submitSection);
+              $submitSection.addClass('bwfac_error');
+            }
+            jQuery(document).trigger('wffn_custom_optin_form_rejected', [FormElem, resp]);
+          };
+          var wfopGenericError = typeof window.wfffOptinVars !== 'undefined' && window.wfffOptinVars.op_submit_error ? window.wfffOptinVars.op_submit_error : '';
           jQuery.ajax({
             url: window.wffnfunnelVars.ajaxUrl + '?action=wffn_submit_custom_optin_form&lead_event_id=' + wffnfunnelVars.op_lead_tracking.fb.event_ID + '&wffn-si=' + wffnHash,
             data: jQuery(FormElem).serialize(),
             dataType: 'json',
             type: 'post'
-          }).always(function (resp) {
-            /* Remove overlay Class after succuss  */
-            $this.parents('.wffn-custom-optin-from').addClass("wffn-form-overlay");
+          }).fail(function (xhr) {
+            var failResp = xhr && xhr.responseJSON ? xhr.responseJSON : null;
+            wfopRejectSubmission(failResp && failResp.message ? failResp.message : wfopGenericError, failResp);
+          }).done(function (resp) {
+            /*
+             * A successful submission always carries a non-empty next_url (it falls back to the
+             * home URL); anything else is a rejection. The overlay stays on while navigating away.
+             */
+            if (!resp || 'object' !== _typeof(resp) || 'string' !== typeof resp.next_url || '' === resp.next_url) {
+              wfopRejectSubmission(resp && 'object' === _typeof(resp) && resp.message ? resp.message : wfopGenericError, resp);
+              return;
+            }
             /*
              * Advance to the next configured funnel step (checkout, etc.).
              * next_url falls back to the home URL when the opt-in has no next step or custom
@@ -503,10 +574,28 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
              */
             var hasNextUrl = Object.prototype.hasOwnProperty.call(resp, 'next_url') && '' !== resp.next_url;
             var hasNextStep = hasNextUrl && false !== resp.has_next_step;
-            var wfopGoToNextStep = function wfopGoToNextStep() {
-              if (hasNextUrl) {
-                window.location.href = resp.next_url;
+
+            /* Rejected (e.g. captcha) or failed request: give the form back with the reason. */
+            if (!hasNextUrl && !Object.prototype.hasOwnProperty.call(resp, 'mapped')) {
+              $this.removeAttr('disabled');
+              jQuery(FormElem).removeClass('wffn-form-overlay').find("button.wfop_submit_btn .bwf_heading").html(button_text);
+              jQuery(FormElem).find("button.wfop_submit_btn .bwf_subheading").show();
+              var $error = jQuery('<div class="bwfac_form_sec bwfac_error wffn-optin-submit-error"><span class="error"></span></div>');
+              $error.find('.error').text(resp.message || wfffOptinVars.op_submit_error);
+              $this.closest('.bwf-custom-button').before($error);
+              /* A sent Turnstile token works once: get a new one. With no token yet, let Turnstile finish. */
+              var $turnstile = $widget;
+              if (window.turnstile && $turnstile.length && '' !== tsToken()) {
+                try {
+                  window.turnstile.reset($turnstile.get(0));
+                } catch (e) {
+                  console.log(e);
+                }
               }
+              return;
+            }
+            var wfopGoToNextStep = function wfopGoToNextStep() {
+              window.location.href = resp.next_url;
             };
 
             /*

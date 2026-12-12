@@ -28,10 +28,11 @@ $suppress_h_padding = ! empty( $block['email_attrs']['suppress-horizontal-paddin
 $block_padding_left = $suppress_h_padding ? '0px' : Preset_Variable_Resolver::resolve( $block['attrs']['style']['spacing']['padding']['left'] ?? '0px', $variables_map );
 $block_padding_right = $suppress_h_padding ? '0px' : Preset_Variable_Resolver::resolve( $block['attrs']['style']['spacing']['padding']['right'] ?? '0px', $variables_map );
 $block_border_horizontal = $this->get_block_horizontal_border( $block );
-$width_input = $block['attrs']['width'] ?? '100%';
-$width_input = is_numeric( $width_input ) ? "$width_input%" : $width_input;
-$width_input = is_string( $width_input ) ? $width_input : '100%';
+$width_input = $this->normalize_width_input( $block['email_attrs']['column-width'] ?? $block['attrs']['width'] ?? '100%' );
 $width = $this->convert_width_to_pixels( $width_input, $layout_width );
+if ( 'core/column' !== $block['blockName'] && strpos( $width_input, 'px' ) !== false && $layout_width > 0 ) {
+$width = min( $width, $layout_width );
+}
 if ( 'core/columns' === $block['blockName'] ) {
 $columns_width = $layout_width;
 $columns_width -= $this->parse_number_from_string_with_pixels( $block_padding_left );
@@ -52,6 +53,12 @@ $block['innerBlocks'] = $this->calculate_widths( $block['innerBlocks'], $modifie
 $parsed_blocks[ $key ] = $block;
 }
 return $parsed_blocks;
+}
+private function normalize_width_input( $width ): string {
+if ( is_numeric( $width ) ) {
+return "{$width}%";
+}
+return is_string( $width ) ? $width : '100%';
 }
 private function convert_width_to_pixels( string $current_width, float $layout_width ): float {
 $width = $layout_width;
@@ -79,7 +86,7 @@ $columns_count = count( $columns );
 foreach ( $columns as $column ) {
 if ( isset( $column['attrs']['width'] ) && ! empty( $column['attrs']['width'] ) ) {
 ++$columns_count_with_defined_width;
-$defined_column_width += $this->convert_width_to_pixels( $column['attrs']['width'], $columns_width );
+$defined_column_width += $this->convert_width_to_pixels( $this->normalize_width_input( $column['attrs']['width'] ), $columns_width );
 } else {
 $defined_column_width += $this->parse_number_from_string_with_pixels( Preset_Variable_Resolver::resolve( $column['attrs']['style']['spacing']['padding']['left'] ?? '0px', $variables_map ) );
 $defined_column_width += $this->parse_number_from_string_with_pixels( Preset_Variable_Resolver::resolve( $column['attrs']['style']['spacing']['padding']['right'] ?? '0px', $variables_map ) );
@@ -90,6 +97,9 @@ $defined_column_width += $this->parse_number_from_string_with_pixels( $column['a
 }
 if ( $columns_count - $columns_count_with_defined_width > 0 ) {
 $default_columns_width = round( ( $columns_width - $defined_column_width ) / ( $columns_count - $columns_count_with_defined_width ), 2 );
+if ( $default_columns_width <= 0 ) {
+$default_columns_width = round( $columns_width / $columns_count, 2 );
+}
 foreach ( $columns as $key => $column ) {
 if ( ! isset( $column['attrs']['width'] ) || empty( $column['attrs']['width'] ) ) {
 $column_width = $default_columns_width;
@@ -101,6 +111,22 @@ $column_width += $this->parse_number_from_string_with_pixels( $column['attrs']['
 $columns[ $key ]['attrs']['width'] = "{$column_width}px";
 }
 }
+}
+return $this->shrink_overflowing_columns( $columns, $columns_width );
+}
+private function shrink_overflowing_columns( array $columns, float $columns_width ): array {
+$pixel_widths = array();
+foreach ( $columns as $key => $column ) {
+$pixel_widths[ $key ] = $this->convert_width_to_pixels( $this->normalize_width_input( $column['attrs']['width'] ), $columns_width );
+}
+$total_width = array_sum( $pixel_widths );
+if ( $columns_width <= 0 || $total_width <= $columns_width + count( $columns ) * 0.5 ) {
+return $columns;
+}
+$ratio = $columns_width / $total_width;
+foreach ( $pixel_widths as $key => $pixel_width ) {
+$shrunk_width = floor( $pixel_width * $ratio );
+$columns[ $key ]['email_attrs']['column-width'] = "{$shrunk_width}px";
 }
 return $columns;
 }

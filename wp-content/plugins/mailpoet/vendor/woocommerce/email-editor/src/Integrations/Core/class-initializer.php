@@ -67,6 +67,7 @@ if ( $this->initialized ) {
 return;
 }
 $this->initialized = true;
+add_filter( 'woocommerce_email_editor_theme_json', array( $this, 'add_block_settings' ), 0, 1 );
 add_filter( 'woocommerce_email_editor_theme_json', array( $this, 'adjust_theme_json' ), 10, 1 );
 add_filter( 'safe_style_css', array( $this, 'allow_styles' ) );
 add_action( 'woocommerce_email_editor_render_start', array( $this, 'reset_renderers' ) );
@@ -87,11 +88,23 @@ public function restore_web_image_attributes(): void {
 remove_filter( 'wp_get_loading_optimization_attributes', array( $this, 'get_no_image_attributes' ), PHP_INT_MAX );
 remove_filter( 'wp_calculate_image_srcset_meta', array( $this, 'get_no_image_attributes' ), PHP_INT_MAX );
 }
-public function adjust_theme_json( \WP_Theme_JSON $editor_theme_json ): \WP_Theme_JSON {
-$theme_json = (string) file_get_contents( __DIR__ . '/theme.json' );
-$theme_json = json_decode( $theme_json, true );
-$editor_theme_json->merge( new \WP_Theme_JSON( $theme_json, 'default' ) );
+public function add_block_settings( \WP_Theme_JSON $editor_theme_json ): \WP_Theme_JSON {
+$editor_theme_json->merge( $this->get_theme_json_part( 'settings' ) );
 return $editor_theme_json;
+}
+public function adjust_theme_json( \WP_Theme_JSON $editor_theme_json ): \WP_Theme_JSON {
+$editor_theme_json->merge( $this->get_theme_json_part( 'styles' ) );
+return $editor_theme_json;
+}
+private function get_theme_json_part( string $part ): \WP_Theme_JSON {
+$theme_json = json_decode( (string) file_get_contents( __DIR__ . '/theme.json' ), true );
+return new \WP_Theme_JSON(
+array(
+'version' => $theme_json['version'],
+$part => $theme_json[ $part ],
+),
+'default'
+);
 }
 public function allow_styles( ?array $allowed_styles ): array {
 if ( ! is_array( $allowed_styles ) ) {
@@ -105,6 +118,9 @@ $allowed_styles[] = 'word-break';
 return $allowed_styles;
 }
 public function update_block_settings( array $settings ): array {
+if ( ! isset( $settings['name'] ) ) {
+return $settings;
+}
 if ( in_array( $settings['name'], self::ALLOWED_BLOCK_TYPES, true ) ) {
 $settings['supports']['email'] = true;
 $settings['render_email_callback'] = array( $this, 'render_block' );

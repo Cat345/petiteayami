@@ -375,8 +375,9 @@ if ( ! class_exists( 'WFFN_Public' ) ) {
 
 				$get_step_object = WFFN_Core()->steps->get_integration_object( $current_step['type'] );
 
-				if ( ! empty( $get_data ) ) {
-					if ( is_array( $get_data ) && ! empty( $get_data['events'] ) ) {
+				if ( is_array( $get_data ) && ! empty( $get_data['events'] ) ) {
+					$get_data['events'] = $this->get_valid_tracking_events( $get_data['events'] );
+					if ( ! empty( $get_data['events'] ) ) {
 						$get_step_object->maybe_ecomm_events( $get_data );
 						$response['ecom_event'] = true;
 					}
@@ -436,6 +437,13 @@ if ( ! class_exists( 'WFFN_Public' ) ) {
 			$this->send_tracking_events( $get_data );
 		}
 
+		/**
+		 * Forward visitor ecommerce events to the step's tracking (Conversions API).
+		 *
+		 * @param array $args Request data.
+		 *
+		 * @return bool Whether any event was forwarded.
+		 */
 		public function send_tracking_events( $args = array() ) {
 			/**
 			 * handel case for sitewide events come from api
@@ -445,11 +453,13 @@ if ( ! class_exists( 'WFFN_Public' ) ) {
 			}
 			$is_sitewide = isset( $args['is_sitewide'] ) ? true : false;
 			if ( true === $is_sitewide ) {
-				$get_data = isset( $args['events'] ) ? wffn_clean_tracking_data( $args['events'] ) : ''; //phpcs:ignore WordPress.Security.NonceVerification.Missing
-				if ( ! empty( $get_data ) ) {
-					WFFN_Tracking_SiteWide::get_instance()->maybe_ecomm_events( $get_data );
+				$get_data = isset( $args['events'] ) ? $this->get_valid_tracking_events( wffn_clean_tracking_data( $args['events'] ) ) : array(); //phpcs:ignore WordPress.Security.NonceVerification.Missing
+				if ( empty( $get_data ) ) {
+					return false;
 				}
-				return;
+				WFFN_Tracking_SiteWide::get_instance()->maybe_ecomm_events( $get_data );
+
+				return true;
 			}
 
 			$post_data = isset( $args['data'] ) ? $args['data'] : ''; //phpcs:ignore WordPress.Security.NonceVerification.Missing
@@ -457,29 +467,89 @@ if ( ! class_exists( 'WFFN_Public' ) ) {
 			$post_data = wffn_clean_tracking_data( $post_data );
 
 			$current_step = WFFN_Core()->data->get_current_step();
-			if ( empty( $current_step ) && isset( $post_data['step_data'] ) && isset( $post_data['step_data']['post_type'] ) ) {
-				$current_step = array(
-					'type' => WFFN_Common::get_step_type( $post_data['step_data']['post_type'] ),
-				);
+			if ( empty( $current_step ) && is_array( $post_data ) && isset( $post_data['step_data'] ) ) {
+				$current_step = $this->get_published_step( $post_data['step_data'] );
+			}
+
+			if ( empty( $current_step ) ) {
+				return false;
+			}
+
+			$get_step_object = WFFN_Core()->steps->get_integration_object( $current_step['type'] );
+			$get_data        = isset( $post_data['events_data'] ) ? $this->get_valid_tracking_events( $post_data['events_data'] ) : array(); //phpcs:ignore WordPress.Security.NonceVerification.Missing
+			if ( empty( $get_data ) || empty( $get_step_object ) ) {
+				return false;
+			}
+			$get_step_object->maybe_ecomm_events( $get_data );
+
+			return true;
+		}
+
+		/**
+		 * Without a funnel session the visitor's step is only trusted when it names a published step of that post type.
+		 *
+		 * @param mixed $step_data Client step data: id and post_type.
+		 *
+		 * @return array Step as stored in the session (id, type), empty when it does not match a real step.
+		 */
+		private function get_published_step( $step_data ) {
+			if ( ! is_array( $step_data ) || empty( $step_data['id'] ) || empty( $step_data['post_type'] ) || ! is_string( $step_data['post_type'] ) ) {
+				return array();
+			}
+
+			$step = get_post( absint( $step_data['id'] ) );
+			if ( ! $step instanceof WP_Post || 'publish' !== $step->post_status || $step->post_type !== $step_data['post_type'] ) {
+				return array();
+			}
+
+			$type = WFFN_Common::get_step_type( $step->post_type );
+			if ( empty( WFFN_Core()->steps->get_integration_object( $type ) ) ) {
+				return array();
+			}
+
+			return array(
+				'id'   => $step->ID,
+				'type' => $type,
+			);
+		}
+
+		/**
+		 * Keep only the events the plugin's own tracking scripts send: {event, event_id?, data?} with a supported name.
+		 * The event_id is not checked: pending events can carry an empty one and only the pixel channel sets it.
+		 * An empty name (a page with no custom event of its own) is kept, as nothing is fired for it downstream.
+		 *
+		 * @param mixed $events Client events.
+		 *
+		 * @return array
+		 */
+		private function get_valid_tracking_events( $events ) {
+			if ( ! is_array( $events ) ) {
+				return array();
+			}
+			if ( isset( $events['event'] ) ) {
+				$events = array( $events );
 			}
 
 			/**
-			 * Check if we have valid session to proceed
+			 * Event names the browser may post to the tracking endpoints.
+			 *
+			 * @param string[] $names Supported event names.
 			 */
+			$names = (array) apply_filters( 'wffn_tracking_event_names', array( 'PageView', 'ViewContent', 'AddToCart', 'WooFunnels_Sales', 'WooFunnels_Thankyou', 'WooFunnels_Optin', 'WooFunnels_OptinConfirmation' ) );
 
-			if ( ! empty( $current_step ) ) {
-
-				/**
-				 * Start Running ecomm events
-				 */
-				$get_step_object = WFFN_Core()->steps->get_integration_object( $current_step['type'] );
-				$get_data        = isset( $post_data['events_data'] ) ? $post_data['events_data'] : ''; //phpcs:ignore WordPress.Security.NonceVerification.Missing
-				if ( ! empty( $get_data ) && ! empty( $get_step_object ) ) {
-					if ( is_array( $get_data ) && count( $get_data ) > 0 ) {
-						$get_step_object->maybe_ecomm_events( $get_data );
-					}
+			$valid = array();
+			foreach ( array_slice( $events, 0, 10 ) as $event ) {
+				if ( ! is_array( $event ) || ( isset( $event['data'] ) && ! is_array( $event['data'] ) ) ) {
+					continue;
 				}
+				$name = isset( $event['event'] ) ? $event['event'] : '';
+				if ( '' !== $name && ! in_array( $name, $names, true ) ) {
+					continue;
+				}
+				$valid[] = $event;
 			}
+
+			return $valid;
 		}
 
 		/**
@@ -1125,8 +1195,7 @@ if ( ! class_exists( 'WFFN_Public' ) ) {
 						break;
 
 					case 'wffn_tracking_events':
-						WFFN_Core()->public->send_tracking_events( $params );
-						$resp['ecom_event'] = true;
+						$resp['ecom_event'] = WFFN_Core()->public->send_tracking_events( $params );
 						break;
 				}
 			} catch ( Exception | Error $e ) {
@@ -1180,7 +1249,7 @@ if ( ! class_exists( 'WFFN_Public' ) ) {
 			);
 			$result = WFFN_Core()->public->maybe_setup_funnel( $args['data'] );
 			if ( is_array( $result ) && ! empty( $result['success'] ) ) {
-				if ( ! empty( $args['data']['hash'] ) && ! empty( $result['hash'] ) && $args['data']['hash'] === $result['hash'] ) {
+				if ( ! empty( $args['data']['hash'] ) && ! empty( $result['hash'] ) && is_string( $args['data']['hash'] ) && hash_equals( (string) $result['hash'], $args['data']['hash'] ) ) {
 					$resp['funnel_setup'] = false;
 				} else {
 					$resp['funnel_setup'] = true;

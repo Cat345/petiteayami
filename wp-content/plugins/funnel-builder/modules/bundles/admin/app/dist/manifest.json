@@ -1,6 +1,6 @@
 {
   "admin/app/src/main.tsx": {
-    "file": "assets/main-ff6faa19.js",
+    "file": "assets/main-c24bcbe1.js",
     "name": "main",
     "src": "admin/app/src/main.tsx",
     "isEntry": true,
@@ -9,7 +9,7 @@
     ]
   },
   "admin/app/src/embed/fb-extensions.tsx": {
-    "file": "assets/fb-extensions-10178b63.js",
+    "file": "assets/fb-extensions-7415e91d.js",
     "name": "fb-extensions",
     "src": "admin/app/src/embed/fb-extensions.tsx",
     "isEntry": true,
@@ -51,8 +51,8 @@
   "_shared-0f73eb6c.js": {
     "file": "assets/shared-0f73eb6c.js"
   },
-  "_bundles-83e16221.js": {
-    "file": "assets/bundles-83e16221.js"
+  "_bundles-5886ef68.js": {
+    "file": "assets/bundles-5886ef68.js"
   },
   "_shared-4f6bd7b8.js": {
     "file": "assets/shared-4f6bd7b8.js"

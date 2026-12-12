@@ -30,6 +30,8 @@ class Layer {
 		Woocs::class,
 		Aelia::class,
 		Yaycurrency::class,
+		Woopayments::class,
+		Pboc::class,
 	);
 
 	/** @var Switcher|null|false Resolved adapter; false = not yet resolved. */
@@ -94,6 +96,10 @@ class Layer {
 				return isset( $GLOBALS['woocommerce-aelia-currencyswitcher'] );
 			case Yaycurrency::class:
 				return class_exists( '\Yay_Currency\Helpers\YayCurrencyHelper' );
+			case Woopayments::class:
+				return function_exists( 'WC_Payments_Multi_Currency' );
+			case Pboc::class:
+				return function_exists( 'wcpbc_the_zone' );
 		}
 		return true;
 	}
@@ -230,6 +236,42 @@ class Layer {
 			return $fallback;
 		}
 		return (int) self::dispatch( $adapter, 'get_decimals', array( $currency ), $fallback );
+	}
+
+	/**
+	 * Where the shopper is priced: their currency, plus the switcher's own zone
+	 * when it has one. A cart line stamped with another context was priced elsewhere.
+	 *
+	 * @return string
+	 */
+	public static function pricing_context() {
+		$context = (string) self::get_current_currency();
+		$adapter = self::active_adapter();
+		if ( ! self::$base_only && null !== $adapter && method_exists( $adapter, 'pricing_context' ) ) {
+			$context .= '|' . (string) self::dispatch( $adapter, 'pricing_context', array(), '' );
+		}
+		return $context;
+	}
+
+	/**
+	 * Decimal places the bundle arithmetic keeps in base currency on this request.
+	 *
+	 * The base currency's own, unless the shopper pays in another currency through
+	 * a switcher that sets prices there by hand. A base figure is then the
+	 * equivalent of a manual price (59.97 at 1.40 is 42.8357…): its cents are paid
+	 * by nobody, so rounding them drops a cent from what the shopper sees. Such a
+	 * switcher keeps its own working precision and only the display currency
+	 * rounds. Optional on the interface.
+	 *
+	 * @return int
+	 */
+	public static function calc_decimals() {
+		$base    = self::get_decimals( self::get_base_currency() );
+		$adapter = self::active_adapter();
+		if ( self::$base_only || null === $adapter || ! method_exists( $adapter, 'calc_decimals' ) || self::get_current_currency() === self::get_base_currency() ) {
+			return $base;
+		}
+		return max( $base, (int) self::dispatch( $adapter, 'calc_decimals', array(), $base ) );
 	}
 
 	/**

@@ -5,6 +5,7 @@ namespace MailPoet\Newsletter\Editor;
 if (!defined('ABSPATH')) exit;
 
 
+use MailPoet\Newsletter\Shortcodes\ShortcodesDisabler;
 use MailPoet\WP\Functions as WPFunctions;
 
 class TitleListTransformer {
@@ -43,6 +44,7 @@ class TitleListTransformer {
       $title = $post->post_title; // phpcs:ignore Squiz.NamingConventions.ValidVariableName.MemberNotCamelCaps
       $postId = $post->ID;
     }
+    $title = (new ShortcodesDisabler())->disable((string)$title);
 
     $alignment = $this->args['titleAlignment'];
     $alignment = (in_array($alignment, ['left', 'right', 'center'])) ? $alignment : 'left';

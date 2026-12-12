@@ -2,7 +2,7 @@
 namespace MailPoetVendor\Doctrine\Common;
 if (!defined('ABSPATH')) exit;
 use MailPoetVendor\Doctrine\Deprecations\Deprecation;
-use function spl_object_hash;
+use function spl_object_id;
 class EventManager
 {
 private $listeners = [];
@@ -34,14 +34,14 @@ return !empty($this->listeners[$event]);
 }
 public function addEventListener($events, $listener)
 {
-$hash = spl_object_hash($listener);
+$hash = spl_object_id($listener);
 foreach ((array) $events as $event) {
 $this->listeners[$event][$hash] = $listener;
 }
 }
 public function removeEventListener($events, $listener)
 {
-$hash = spl_object_hash($listener);
+$hash = spl_object_id($listener);
 foreach ((array) $events as $event) {
 unset($this->listeners[$event][$hash]);
 }

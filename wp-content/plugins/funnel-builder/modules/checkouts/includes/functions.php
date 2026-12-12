@@ -86,7 +86,7 @@ if ( ! function_exists( 'wfacp_get_order_meta' ) ) {
 		}
 
 		if ( ! empty( $meta_value ) ) {
-			return maybe_unserialize( $meta_value );
+			return bwf_safe_unserialize( $meta_value );
 		}
 
 		return get_post_meta( $order->get_id(), $key, true );
@@ -260,8 +260,8 @@ if ( ! function_exists( 'wfacp_form_field' ) ) {
 
 				break;
 			case 'checkbox':
-				$field = '<label class="checkbox ' . implode( ' ', $args['label_class'] ) . '" ' . implode( ' ', $custom_attributes ) . '>
-						<input type="' . esc_attr( $args['type'] ) . '" class="input-checkbox ' . esc_attr( implode( ' ', $args['input_class'] ) ) . '" name="' . esc_attr( $key ) . '" id="' . esc_attr( $args['id'] ) . '" value="1" ' . checked( $value, 1, false ) . ' /> ' . $args['label'] . $required . '</label>';
+				$field = '<label class="checkbox ' . esc_attr( implode( ' ', $args['label_class'] ) ) . '" ' . implode( ' ', $custom_attributes ) . '>
+						<input type="' . esc_attr( $args['type'] ) . '" class="input-checkbox ' . esc_attr( implode( ' ', $args['input_class'] ) ) . '" name="' . esc_attr( $key ) . '" id="' . esc_attr( $args['id'] ) . '" value="1" ' . checked( $value, 1, false ) . ' /> ' . wp_kses_post( $args['label'] ) . $required . '</label>';
 
 				break;
 			case 'text':

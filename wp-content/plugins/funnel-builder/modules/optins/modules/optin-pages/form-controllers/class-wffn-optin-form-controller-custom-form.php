@@ -349,6 +349,11 @@ if ( ! class_exists( 'WFFN_Optin_Form_Controller_Custom_Form' ) ) {
 				return '';
 			}
 
+			/** Only propagate an opid the request itself established -- never one lifted from the session (#9926). */
+			if ( empty( $posted_data['opid'] ) ) {
+				return $url_from_filter;
+			}
+
 			return add_query_arg( array( 'opid' => $posted_data['opid'] ), $url_from_filter );
 		}
 
@@ -405,6 +410,9 @@ if ( ! class_exists( 'WFFN_Optin_Form_Controller_Custom_Form' ) ) {
 				WFFN_Core()->data->set( 'source_id', $optin_page_id )->save();
 				WFFN_Core()->logger->log( 'returning : ' . print_r( $result, true ) );  //phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_print_r
 
+			} else {
+				/** Verification failed: tell the visitor why instead of returning an empty response */
+				$result['message'] = ! empty( $response['message'] ) ? $response['message'] : $db_options['op_recaptcha_msg'];
 			}
 
 			wp_send_json( $result );
@@ -528,28 +536,50 @@ if ( ! class_exists( 'WFFN_Optin_Form_Controller_Custom_Form' ) ) {
 				if ( false === WFFN_Core()->data->has_valid_session() ) {
 					return;
 				}
-				$getData = WFFN_Core()->data->get( 'opid' );
 
-				if ( empty( $getData ) ) {
-					return;
-				}
-				$bwf_optin = WFFN_DB_Optin::get_instance();
-				$optin     = $bwf_optin->get_contact_by_opid( $getData );
+				/**
+				 * This route is navigation, not identity.
+				 *
+				 * The next step is resolved from the funnel session, which holds funnel and step
+				 * ids -- plumbing, not personal data. It used to also read `opid` out of that
+				 * session and hand it back in the Location header; because `wffn-si` is accepted
+				 * from the query string by design, anyone presenting a key could ask for the opid
+				 * of whoever last used it, reaching the same contact record as CVE-2026-133358 by
+				 * a longer route (#9926). An opid now travels only when the request already
+				 * carries one, and is re-checked against the database before it is trusted.
+				 *
+				 * Note the shipped JS already rewrites `wffn-next-link` anchors to
+				 * `wffnPublicVars.next_link`, which carries no opid either, so this keeps the
+				 * no-JS fallback consistent with the path nearly every visitor takes.
+				 */
+				$posted_data  = array();
+				$request_opid = sanitize_text_field( filter_input( INPUT_GET, 'opid', FILTER_CALLBACK, array( 'options' => 'sanitize_text_field' ) ) );
 
-				if ( empty( $optin ) || ( $optin->id === 0 && $optin->email !== '' ) ) {
-					return;
+				if ( ! empty( $request_opid ) ) {
+					$bwf_optin = WFFN_DB_Optin::get_instance();
+					$optin     = $bwf_optin->get_contact_by_opid( $request_opid );
+
+					if ( ! empty( $optin ) && ! ( $optin->id === 0 && $optin->email !== '' ) ) {
+						$data = json_decode( $optin->data );
+						if ( ! is_object( $data ) ) {
+							$data = new stdClass();
+						}
+						$data->opid        = $optin->opid;
+						$data->cid         = $optin->cid;
+						$data->optin_email = $optin->email;
+						$posted_data       = json_decode( wp_json_encode( $data ), true );
+
+						/**
+						 * `optin_entry_id` marks the request that created the entry and gates the
+						 * order-received redirect, which carries the WooCommerce order key. It is
+						 * never legitimate here, so drop it rather than trust that the stored blob
+						 * could not contain a key of that name (#9926).
+						 */
+						unset( $posted_data['optin_entry_id'] );
+					}
 				}
 
-				$data = json_decode( $optin->data );
-				if ( ! is_object( $data ) ) {
-					$data = new stdClass();
-				}
-				$data->opid        = $optin->opid;
-				$data->opid        = $optin->opid;
-				$data->cid         = $optin->cid;
-				$data->optin_email = $optin->email;
-				$posted_data       = json_decode( wp_json_encode( $data ), true );
-				$redirect          = $this->get_redirect_to_next_step( $posted_data );
+				$redirect = $this->get_redirect_to_next_step( $posted_data );
 				if ( empty( $redirect ) ) {
 					return;
 				}

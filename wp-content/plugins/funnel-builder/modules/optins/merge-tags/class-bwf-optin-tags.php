@@ -127,10 +127,21 @@ if ( ! class_exists( 'BWF_Optin_Tags' ) ) {
 				$opid = sanitize_text_field( filter_input( INPUT_GET, 'opid', FILTER_CALLBACK, array( 'options' => 'sanitize_text_field' ) ) );
 			}
 
-			if ( empty( $opid ) ) {
-				$opid = WFFN_Core()->data->get( 'opid' );
-			}
-
+			/**
+			 * The opid is the credential for this record -- the funnel session is not.
+			 *
+			 * `wffn-si` is a carrier, not a credential: it is accepted from the query string
+			 * on purpose, so the funnel session survives full-page caching and the loss of the
+			 * `wffn_si` cookie. That means any visitor can present a key of their own choosing,
+			 * so resolving the opid from the session printed the contact record of whoever last
+			 * used that key -- CVE-2026-133358 (#9926).
+			 *
+			 * The opid itself is `md5( bwf_generate_random_bytes( 32 ) )` and only ever reaches
+			 * a browser on the redirect this plugin hands the visitor after their own submit, so
+			 * it is what proves entitlement here -- the same model WooCommerce uses for the order
+			 * key. Accept it from the request, or from the explicit argument the submit handler
+			 * passes on the request that created the record. Never from the session.
+			 */
 			if ( empty( $opid ) ) {
 				return;
 			}

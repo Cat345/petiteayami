@@ -5,8 +5,11 @@ namespace MailPoet\Mailer\Methods;
 if (!defined('ABSPATH')) exit;
 
 
+use MailPoet\Logging\LoggerFactory;
 use MailPoet\Mailer\Mailer;
 use MailPoet\Mailer\Methods\Common\BlacklistCheck;
+use MailPoet\Mailer\Methods\Common\ExtraRecipients;
+use MailPoet\Mailer\Methods\Common\RecipientRefusalSMTP;
 use MailPoet\Mailer\WordPress\PHPMailerLoader;
 use MailPoet\Util\Url;
 use PHPMailer\PHPMailer\PHPMailer;
@@ -52,25 +55,70 @@ abstract class PHPMailerMethod implements MailerMethod {
       $error = $this->errorMapper->getBlacklistError($subscriber);
       return Mailer::formatMailerErrorResult($error);
     }
+    $blacklistedRecipient = ExtraRecipients::findBlacklisted($this->blacklist, $extraParams);
+    if ($blacklistedRecipient !== null) {
+      return Mailer::formatMailerErrorResult($this->errorMapper->getBlacklistError($blacklistedRecipient));
+    }
+    $acceptedCount = 0;
+    $rejectedCount = 0;
+    $originalCallback = $this->mailer->action_function; // phpcs:ignore Squiz.NamingConventions.ValidVariableName.MemberNotCamelCaps
     try {
       $mailer = $this->configureMailerWithMessage($newsletter, $subscriber, $extraParams);
+      // A site can set its own delivery callback through the mailpoet_mailer_smtp_instance filter.
+      $mailer->action_function = function ($isSent, ...$args) use (&$acceptedCount, &$rejectedCount, $originalCallback): void { // phpcs:ignore Squiz.NamingConventions.ValidVariableName.MemberNotCamelCaps
+        if ($isSent) {
+          $acceptedCount++;
+        } else {
+          $rejectedCount++;
+        }
+        if (is_callable($originalCallback)) {
+          call_user_func($originalCallback, $isSent, ...$args);
+        }
+      };
       $result = $mailer->send();
     } catch (\Exception $e) {
-      return Mailer::formatMailerErrorResult($this->errorMapper->getErrorFromException($e, $subscriber));
+      if ($acceptedCount > 0) {
+        return $this->formatPartialDeliveryResult($acceptedCount, $rejectedCount);
+      }
+      return Mailer::formatMailerErrorResult($this->errorMapper->getErrorFromException($e, $subscriber, $this->getRecipientRefusal($subscriber)));
+    } finally {
+      $this->mailer->action_function = $originalCallback; // phpcs:ignore Squiz.NamingConventions.ValidVariableName.MemberNotCamelCaps
     }
     if ($result === true) {
       return Mailer::formatMailerSendSuccessResult();
-    } else {
-      $error = $this->errorMapper->getErrorForSubscriber($subscriber);
-      return Mailer::formatMailerErrorResult($error);
     }
+    if ($acceptedCount > 0) {
+      return $this->formatPartialDeliveryResult($acceptedCount, $rejectedCount);
+    }
+    $error = $this->errorMapper->getErrorForSubscriber($subscriber);
+    return Mailer::formatMailerErrorResult($error);
+  }
+
+  /**
+   * SMTP delivers to the accepted recipients before PHPMailer reports the rejected ones.
+   * Reporting an error would make the WordPress mailer fallback send them a second copy.
+   */
+  private function formatPartialDeliveryResult(int $acceptedCount, int $rejectedCount): array {
+    LoggerFactory::getInstance()->getLogger(LoggerFactory::TOPIC_SENDING)->warning(
+      'Some recipients of an email were rejected by the sending server',
+      ['accepted' => $acceptedCount, 'rejected' => $rejectedCount]
+    );
+    return Mailer::formatMailerSendSuccessResult();
+  }
+
+  private function getRecipientRefusal($subscriber): array {
+    $smtp = $this->mailer->getSMTPInstance();
+    if (!$smtp instanceof RecipientRefusalSMTP) {
+      return [];
+    }
+    return $smtp->getRefusal($this->processSubscriber($subscriber)['email']);
   }
 
   abstract public function buildMailer(): PHPMailer;
 
   public function configureMailerWithMessage($newsletter, $subscriber, $extraParams = []) {
     $mailer = $this->mailer;
-    $mailer->clearAddresses();
+    $mailer->clearAllRecipients();
     $mailer->clearCustomHeaders();
     $mailer->isHTML(!empty($newsletter['body']['html']));
     $mailer->CharSet = 'UTF-8'; // phpcs:ignore Squiz.NamingConventions.ValidVariableName.MemberNotCamelCaps
@@ -78,6 +126,16 @@ abstract class PHPMailerMethod implements MailerMethod {
     $mailer->addReplyTo($this->replyTo['reply_to_email'], $this->replyTo['reply_to_name']);
     $subscriber = $this->processSubscriber($subscriber);
     $mailer->addAddress($subscriber['email'], $subscriber['name']);
+    $extraRecipients = ExtraRecipients::fromExtraParams($extraParams);
+    foreach ($extraRecipients['to'] as $recipient) {
+      $mailer->addAddress($recipient['address'], $recipient['name']);
+    }
+    foreach ($extraRecipients['cc'] as $recipient) {
+      $mailer->addCC($recipient['address'], $recipient['name']);
+    }
+    foreach ($extraRecipients['bcc'] as $recipient) {
+      $mailer->addBCC($recipient['address'], $recipient['name']);
+    }
     $mailer->Subject = (!empty($newsletter['subject'])) ? $newsletter['subject'] : ''; // phpcs:ignore Squiz.NamingConventions.ValidVariableName.MemberNotCamelCaps
     $mailer->Body = (!empty($newsletter['body']['html'])) ? $newsletter['body']['html'] : $newsletter['body']['text']; // phpcs:ignore Squiz.NamingConventions.ValidVariableName.MemberNotCamelCaps
     if ($mailer->ContentType !== 'text/plain') { // phpcs:ignore Squiz.NamingConventions.ValidVariableName.MemberNotCamelCaps

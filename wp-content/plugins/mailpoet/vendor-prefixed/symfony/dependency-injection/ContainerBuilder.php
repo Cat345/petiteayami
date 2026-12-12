@@ -531,7 +531,7 @@ return $this->getDefinition($id);
 }
 private function createService(Definition $definition, array &$inlineServices, bool $isConstructorArgument = \false, ?string $id = null, bool $tryProxy = \true)
 {
-if (null === $id && isset($inlineServices[$h = spl_object_hash($definition)])) {
+if (null === $id && isset($inlineServices[$h = spl_object_id($definition)])) {
 return $inlineServices[$h];
 }
 if ($definition instanceof ChildDefinition) {
@@ -924,7 +924,7 @@ return empty($call[2]) ? $service : $result;
 }
 private function shareService(Definition $definition, $service, ?string $id, array &$inlineServices)
 {
-$inlineServices[$id ?? spl_object_hash($definition)] = $service;
+$inlineServices[$id ?? spl_object_id($definition)] = $service;
 if (null !== $id && $definition->isShared()) {
 if ($definition->isPrivate() && $this->isCompiled()) {
 $this->privates[$id] = $service;

@@ -43,7 +43,7 @@ if ( ! class_exists( 'WFACP_Exporter' ) ) {
 				}
 
 				$meta_value      = $meta_value[0];
-				$json_meta_value = maybe_unserialize( $meta_value );
+				$json_meta_value = is_serialized( $meta_value ) ? unserialize( trim( $meta_value ), array( 'allowed_classes' => array( 'stdClass' ) ) ) : $meta_value; // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.serialize_unserialize -- builder layouts (e.g. Beaver) are stdClass trees; no other class is instantiated
 				if ( $meta_value !== $json_meta_value ) {
 					$meta_data[ $meta_key ] = $json_meta_value;
 				} else {

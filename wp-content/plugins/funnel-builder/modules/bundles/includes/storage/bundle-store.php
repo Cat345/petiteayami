@@ -110,6 +110,29 @@ class Bundle_Store {
 	 * @return int TYPE_* id, or 0 when it matches nothing.
 	 */
 	public static function type_id( $type ) {
+		$slugs = self::type_slugs();
+		$id    = isset( $slugs[ (string) $type ] ) ? $slugs[ (string) $type ] : (int) $type;
+		return in_array( $id, self::accepted_types(), true ) ? $id : 0;
+	}
+
+	/**
+	 * A type's English slug ('quantity_breaks'), '' when no plugin names it. Unlike the
+	 * display name it never changes with the store's language, so a search can match it.
+	 *
+	 * @param mixed $type Type id.
+	 * @return string
+	 */
+	public static function type_slug( $type ) {
+		$slug = array_search( (int) $type, self::type_slugs(), true );
+		return false === $slug ? '' : (string) $slug;
+	}
+
+	/**
+	 * Slug => type id for every type an active plugin names.
+	 *
+	 * @return array<string,int>
+	 */
+	private static function type_slugs() {
 		$slugs = array(
 			'fixed_bundles'              => self::TYPE_FIXED_BUNDLES,
 			'frequently_bought_together' => self::TYPE_FREQUENTLY_BOUGHT_TOGETHER,
@@ -122,9 +145,7 @@ class Bundle_Store {
 		 *
 		 * @param array<string,int> $slugs Slug => type id for the types this plugin renders.
 		 */
-		$slugs = (array) apply_filters( 'wffn_bundles_bundle_type_slugs', $slugs );
-		$id    = isset( $slugs[ (string) $type ] ) ? $slugs[ (string) $type ] : (int) $type;
-		return in_array( $id, self::accepted_types(), true ) ? $id : 0;
+		return array_map( 'intval', (array) apply_filters( 'wffn_bundles_bundle_type_slugs', $slugs ) );
 	}
 
 	/**
@@ -411,6 +432,9 @@ class Bundle_Store {
 			if ( ! $preview && ! self::visible_to_user( $raw ) ) {
 				continue;
 			}
+			if ( ! $preview && self::sells_restricted_item( $raw, (int) $pid ) ) {
+				continue;
+			}
 			$memo[ $key ] = $raw;
 			break;
 		}
@@ -486,7 +510,110 @@ class Bundle_Store {
 		if ( ! self::is_live( $bundle ) ) {
 			return false;
 		}
-		return self::visible_to_user( $bundle );
+		return self::visible_to_user( $bundle ) && ! self::sells_restricted_item( $bundle );
+	}
+
+	/**
+	 * Is any product this bundle sells as an item withheld from the current visitor?
+	 *
+	 * A bundle is offered whole or not at all, so one restricted item drops it,
+	 * for render and for add. Restricted means published and priced yet withheld
+	 * from this visitor by a rule a restriction source reports on
+	 * `wffn_bundles_item_restricted` (a country rule, or a role or membership rule
+	 * vetoing `woocommerce_is_purchasable`). A draft, unpriced or sold-out item is
+	 * not restricted; each type already handles those on its own. Upsell and gift
+	 * rows are optional extras, not items, and keep being dropped one by one.
+	 *
+	 * @param array $bundle    Raw or full bundle config.
+	 * @param int   $anchor_id Product the bundle is shown on; 0 when unknown, as in the cart.
+	 * @return bool
+	 */
+	public static function sells_restricted_item( array $bundle, $anchor_id = 0 ) {
+		// Loading every item costs queries on each listing that resolves bundles, so
+		// it only runs where a restriction source (Compat\Country_Restrictions or a
+		// third party) answers; elsewhere each type's own purchasable check stands.
+		if ( ! has_filter( 'wffn_bundles_item_restricted' ) ) {
+			return false;
+		}
+		// Each item is judged once per request, and a bundle's unjudged items load together.
+		static $verdicts = array();
+		$ids   = self::item_ids( $bundle, (int) $anchor_id );
+		$fresh = array_values( array_diff( $ids, array_keys( $verdicts ) ) );
+		if ( count( $fresh ) > 1 && function_exists( '_prime_post_caches' ) ) {
+			_prime_post_caches( $fresh, true, true );
+		}
+		foreach ( $ids as $id ) {
+			if ( ! isset( $verdicts[ $id ] ) ) {
+				$verdicts[ $id ] = self::is_restricted( wc_get_product( $id ) );
+			}
+			if ( $verdicts[ $id ] ) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	/**
+	 * Is a product withheld from the current visitor by a sales rule?
+	 *
+	 * @param \WC_Product|null|false $product Product to test.
+	 * @return bool
+	 */
+	public static function is_restricted( $product ) {
+		if ( ! $product instanceof \WC_Product || 'publish' !== $product->get_status() || '' === (string) $product->get_price( 'edit' ) ) {
+			return false;
+		}
+		/**
+		 * Filters whether a product is withheld from the current visitor.
+		 *
+		 * True when a rule vetoes the sale through `woocommerce_is_purchasable`. A
+		 * restriction plugin that only hides a product from the catalog answers
+		 * here, from its own rules.
+		 *
+		 * @since 1.0.2
+		 *
+		 * @param bool        $restricted Whether the product is withheld.
+		 * @param \WC_Product $product    Product being tested.
+		 */
+		return (bool) apply_filters( 'wffn_bundles_item_restricted', ! $product->is_purchasable(), $product );
+	}
+
+	/**
+	 * The product ids a bundle sells as its items.
+	 *
+	 * @param array $bundle    Raw or full bundle config.
+	 * @param int   $anchor_id Product the bundle is shown on; 0 when unknown.
+	 * @return int[]
+	 */
+	private static function item_ids( array $bundle, $anchor_id ) {
+		$type = (int) ( $bundle['discountType'] ?? 0 );
+		$dc   = is_array( $bundle['discountConfig'] ?? null ) ? $bundle['discountConfig'] : array();
+		$ids  = array();
+		if ( self::TYPE_FIXED_BUNDLES === $type || self::TYPE_FREQUENTLY_BOUGHT_TOGETHER === $type ) {
+			$list = self::TYPE_FIXED_BUNDLES === $type ? 'fixedBundleItems' : 'fbtItems';
+			foreach ( (array) ( $dc[ $list ] ?? array() ) as $row ) {
+				$product = is_array( $row ) ? ( $row['product'] ?? null ) : null;
+				$ids[]   = is_array( $product ) ? ( $product['id'] ?? 0 ) : $product;
+			}
+			// The viewed product is the set's host, so it is an item of the set.
+			if ( self::TYPE_FREQUENTLY_BOUGHT_TOGETHER === $type ) {
+				$ids[] = $anchor_id;
+			}
+		}
+		/**
+		 * Filters the product ids a bundle sells as its items.
+		 *
+		 * One withheld from the visitor drops the whole bundle. An add-on answers
+		 * for the types it owns; upsell and gift products are not items.
+		 *
+		 * @since 1.0.2
+		 *
+		 * @param array $ids       Product ids so far.
+		 * @param array $bundle    Bundle config.
+		 * @param int   $anchor_id Product the bundle is shown on; 0 when unknown.
+		 */
+		$ids = (array) apply_filters( 'wffn_bundles_bundle_item_ids', $ids, $bundle, $anchor_id );
+		return array_values( array_unique( array_filter( array_map( 'absint', $ids ) ) ) );
 	}
 
 	/**

@@ -54,7 +54,10 @@ class MailPoetMapper {
     return new MailerError(
       MailerError::OPERATION_SEND,
       MailerError::LEVEL_HARD,
-      __('MailPoet API key is invalid!', 'mailpoet')
+      __('MailPoet API key is invalid!', 'mailpoet'),
+      null,
+      [],
+      MailerError::ERROR_TYPE_INVALID_KEY
     );
   }
 
@@ -109,7 +112,7 @@ class MailPoetMapper {
       default:
         $message = $result['message'];
     }
-    return new MailerError($operation, $level, $message, $retryInterval, $subscribersErrors);
+    return new MailerError($operation, $level, $message, $retryInterval, $subscribersErrors, $result['error_type'] ?? null);
   }
 
   private function getSubscribersErrors($resultParsed, $subscribers) {

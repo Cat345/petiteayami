@@ -24,6 +24,8 @@ class FKMCP_Pack_Funnels extends FKMCP_Pack {
 	/** Once a Store Checkout is built: its switch and the ask_user questions put as one question, not one after another. */
 	const STORE_CHECKOUT_ASK = ' Ask that and the ask_user questions in one short message, then wait for their answer.';
 
+	/** Code of the WP_Error watch_template_request() builds when the template service answers with a 5xx status. */
+	const TEMPLATE_SERVICE_STATUS = 'fkmcp_template_service_status';
 
 	const LIST_KEYS = array( 'id', 'title', 'steps', 'draft_steps', 'view_link', 'last_update' );
 
@@ -507,17 +509,8 @@ class FKMCP_Pack_Funnels extends FKMCP_Pack {
 						'step_id' => WFFN_MCP_Schema::int(),
 						'fields'  => WFFN_MCP_Schema::obj(
 							array(
-								'steps'            => WFFN_MCP_Schema::map(
-									WFFN_MCP_Schema::obj(
-										array(
-											'name'   => WFFN_MCP_Schema::str(),
-											'slug'   => WFFN_MCP_Schema::str(),
-											'friendly_name' => WFFN_MCP_Schema::str(),
-											'active' => WFFN_MCP_Schema::enum( array( 'yes', 'no' ), 'Whether this checkout step is in use.' ),
-										)
-									),
-									'Checkout step slug (single_step, two_step, third_step) => step.'
-								),
+								'current_step'     => WFFN_MCP_Schema::str( 'Checkout layout in use: single_step, two_step or third_step.' ),
+								'steps'            => self::checkout_steps_schema(),
 								'fieldsets'        => WFFN_MCP_Schema::map(
 									WFFN_MCP_Schema::arr(
 										WFFN_MCP_Schema::obj(
@@ -543,8 +536,9 @@ class FKMCP_Pack_Funnels extends FKMCP_Pack {
 								'address_order'    => WFFN_MCP_Schema::map( WFFN_MCP_Schema::arr( WFFN_MCP_Schema::any_obj( 'Address field with key, label, required, status.' ) ), 'Address block => field order.' ),
 								'default_products' => WFFN_MCP_Schema::arr( WFFN_MCP_Schema::any( 'Preselected product: its checkout product key, or the product object on older steps.' ) ),
 							),
-							'As stored by the checkout editor.'
+							'Checkout form layout.'
 						),
+						'field_conditions' => WFFN_MCP_Schema::any_obj( 'Conditional-visibility rules for fields, as the editor stored them.' ),
 					)
 				),
 				'permission_callback' => $can_read,
@@ -649,17 +643,7 @@ class FKMCP_Pack_Funnels extends FKMCP_Pack {
 								'form'      => WFFN_MCP_Schema::obj(
 									array(
 										'current_step' => WFFN_MCP_Schema::str( 'Checkout layout in use: single_step, two_step or third_step.' ),
-										'steps'        => WFFN_MCP_Schema::map(
-											WFFN_MCP_Schema::obj(
-												array(
-													'name' => WFFN_MCP_Schema::str(),
-													'slug' => WFFN_MCP_Schema::str(),
-													'friendly_name' => WFFN_MCP_Schema::str(),
-													'active' => WFFN_MCP_Schema::enum( array( 'yes', 'no' ) ),
-												)
-											),
-											'Layout slug => layout.'
-										),
+										'steps'        => self::checkout_steps_schema(),
 									)
 								),
 								'multistep' => WFFN_MCP_Schema::any( 'Multi-step settings; empty when single step.' ),
@@ -2505,12 +2489,143 @@ class FKMCP_Pack_Funnels extends FKMCP_Pack {
 		$data = self::response_data( $endpoint->get_checkout_form_fields( self::rest_request( array( 'step_id' => $step->ID ) ) ) );
 		$data = isset( $data['data'] ) ? (array) $data['data'] : array();
 
-		// The endpoint also ships admin-UI baggage (funnel_data, field type
-		// palette, dependency copy) - the model needs the fields themselves.
-		return array_merge(
-			array( 'step_id' => (int) $step->ID ),
-			WFFN_MCP_Format::pick( $data, array( 'fields', 'fields_data', 'field_conditions' ) )
+		return self::checkout_form_view( (int) $step->ID, $data );
+	}
+
+	/**
+	 * The checkout editor's stored form as the get-checkout-fields output schema declares it.
+	 *
+	 * The endpoint returns the form as the editor saved it (numeric labels, a
+	 * boolean `active`, a string where a list is expected, plus admin-UI
+	 * baggage), which WordPress's output validation refuses for the strict
+	 * types the schema declares. Each declared value is therefore built here
+	 * from what is stored, so the output never depends on how the form was saved.
+	 *
+	 * @param int   $step_id Checkout step id.
+	 * @param array $data    The endpoint's `data` payload.
+	 *
+	 * @return array
+	 */
+	private static function checkout_form_view( $step_id, array $data ) {
+		$layout      = isset( $data['fields'] ) && is_array( $data['fields'] ) ? $data['fields'] : array();
+		$fields_data = isset( $data['fields_data'] ) && is_array( $data['fields_data'] ) ? $data['fields_data'] : array();
+		$fieldsets   = array();
+		$address     = array();
+
+		foreach ( self::checkout_rows( $layout, 'fieldsets' ) as $slug => $sections ) {
+			$fieldsets[ $slug ] = array();
+
+			foreach ( array_values( array_filter( $sections, 'is_array' ) ) as $section ) {
+				$section_fields = array();
+
+				foreach ( self::checkout_rows( $section, 'fields' ) as $field ) {
+					$out = array(
+						'id'    => self::checkout_text( $field, 'id' ),
+						'label' => self::checkout_text( $field, 'label' ),
+						'type'  => self::checkout_text( $field, 'type' ),
+					);
+
+					if ( array_key_exists( 'required', $field ) ) {
+						$out['required'] = $field['required'];
+					}
+
+					if ( isset( $field['placeholder'] ) && is_scalar( $field['placeholder'] ) ) {
+						$out['placeholder'] = (string) $field['placeholder'];
+					}
+
+					$section_fields[] = $out;
+				}
+
+				$fieldsets[ $slug ][] = array(
+					'id'     => self::checkout_text( $section, 'id' ),
+					'name'   => self::checkout_text( $section, 'name' ),
+					'fields' => $section_fields,
+				);
+			}
+		}
+
+		foreach ( self::checkout_rows( $fields_data, 'address_order' ) as $block => $entries ) {
+			$address[ $block ] = array_values( array_filter( $entries, 'is_array' ) );
+		}
+
+		$default_products = isset( $layout['product_fields']['default_products'] ) && is_array( $layout['product_fields']['default_products'] ) ? array_values( $layout['product_fields']['default_products'] ) : array();
+
+		return array(
+			'step_id'          => $step_id,
+			'fields'           => array(
+				'current_step'     => self::checkout_text( $layout, 'current_step' ),
+				'steps'            => self::checkout_steps( $layout ),
+				'fieldsets'        => $fieldsets,
+				'address_order'    => $address,
+				'default_products' => $default_products,
+			),
+			'field_conditions' => isset( $data['field_conditions'] ) && is_array( $data['field_conditions'] ) ? $data['field_conditions'] : array(),
 		);
+	}
+
+	/**
+	 * The checkout layouts (single, two, three step) from a stored page layout, as checkout_steps_schema() declares them.
+	 *
+	 * @param array $layout Stored page layout.
+	 *
+	 * @return array[]
+	 */
+	private static function checkout_steps( array $layout ) {
+		$steps = array();
+
+		foreach ( self::checkout_rows( $layout, 'steps' ) as $slug => $row ) {
+			$steps[ $slug ] = array(
+				'name'          => self::checkout_text( $row, 'name' ),
+				'slug'          => '' !== self::checkout_text( $row, 'slug' ) ? self::checkout_text( $row, 'slug' ) : (string) $slug,
+				'friendly_name' => self::checkout_text( $row, 'friendly_name' ),
+				'active'        => isset( $row['active'] ) && is_scalar( $row['active'] ) && wc_string_to_bool( $row['active'] ) ? 'yes' : 'no',
+			);
+		}
+
+		return $steps;
+	}
+
+	/** Checkout layout slug => layout, shared by every ability that reads the stored page layout. */
+	private static function checkout_steps_schema() {
+		return WFFN_MCP_Schema::map(
+			WFFN_MCP_Schema::obj(
+				array(
+					'name'          => WFFN_MCP_Schema::str(),
+					'slug'          => WFFN_MCP_Schema::str(),
+					'friendly_name' => WFFN_MCP_Schema::str(),
+					'active'        => WFFN_MCP_Schema::enum( array( 'yes', 'no' ), 'Whether this checkout step is in use.' ),
+				)
+			),
+			'Checkout step slug (single_step, two_step, third_step) => step.'
+		);
+	}
+
+	/**
+	 * The array rows stored under $key (a map of arrays), or none when it is not one.
+	 *
+	 * @param array  $source Stored array.
+	 * @param string $key    Key holding the rows.
+	 *
+	 * @return array[]
+	 */
+	private static function checkout_rows( array $source, $key ) {
+		if ( ! isset( $source[ $key ] ) || ! is_array( $source[ $key ] ) ) {
+			return array();
+		}
+
+		return array_filter( $source[ $key ], 'is_array' );
+	}
+
+	/**
+	 * A stored scalar as a string; anything else (missing, null, array) as ''.
+	 *
+	 * @param array  $row Stored row.
+	 * @param string $key Key to read.
+	 *
+	 * @return string
+	 */
+	private static function checkout_text( array $row, $key ) {
+		return isset( $row[ $key ] ) && is_scalar( $row[ $key ] ) ? (string) $row[ $key ] : '';
 	}
 
 	/**
@@ -4629,10 +4744,11 @@ class FKMCP_Pack_Funnels extends FKMCP_Pack {
 
 	/**
 	 * Runs a call that may download from the template service, and returns what it returned with the
-	 * request to that service that failed on the store's side, if one did. The importer passes such a
-	 * failure on as bare text, or as nothing, so it is read from WordPress's HTTP API instead: any
-	 * WP_Error for a request to the template service URL, from the transport or from a pre_http_request
-	 * filter. With reject_unsafe_urls, core swaps a URL that does not resolve to a public address for
+	 * request to that service that failed, if one did: on the store's side, or because the service itself
+	 * answered with a 5xx, 408 or 429 status (a gateway timeout, say). The importer passes such a failure
+	 * on as bare text, or as nothing, so it is read from WordPress's HTTP API instead: any WP_Error for a
+	 * request to the template service URL, from the transport or from a pre_http_request filter, and any
+	 * such response, as a WP_Error coded TEMPLATE_SERVICE_STATUS. With reject_unsafe_urls, core swaps a URL that does not resolve to a public address for
 	 * false before it reports the failure, so a failure with no URL counts when it follows a template
 	 * service request that pre_http_request let through.
 	 *
@@ -4647,17 +4763,27 @@ class FKMCP_Pack_Funnels extends FKMCP_Pack {
 		$is_ours  = static function ( $url ) use ( $endpoint ) {
 			return '' !== $endpoint && rtrim( (string) $url, '/' ) === $endpoint;
 		};
-		$on_pre   = static function ( $pre, $args, $url ) use ( $is_ours, &$failed, &$pending ) {
+		$on_status = static function ( $response ) use ( &$failed ) {
+			$status = (int) wp_remote_retrieve_response_code( $response );
+			if ( $status >= 500 || in_array( $status, array( 408, 429 ), true ) ) {
+				$failed = new WP_Error( self::TEMPLATE_SERVICE_STATUS, 'The template service answered with an error status.', array( 'http_status' => $status ) );
+			}
+		};
+		$on_pre   = static function ( $pre, $args, $url ) use ( $is_ours, $on_status, &$failed, &$pending ) {
 			$pending = $is_ours( $url ) && false === $pre;
 			if ( is_wp_error( $pre ) && $is_ours( $url ) ) {
 				$failed = $pre;
+			} elseif ( is_array( $pre ) && $is_ours( $url ) ) {
+				$on_status( $pre );
 			}
 
 			return $pre;
 		};
-		$on_debug = static function ( $response, $context, $transport, $args, $url ) use ( $is_ours, &$failed, &$pending ) {
+		$on_debug = static function ( $response, $context, $transport, $args, $url ) use ( $is_ours, $on_status, &$failed, &$pending ) {
 			if ( is_wp_error( $response ) && ( $is_ours( $url ) || ( $pending && empty( $url ) ) ) ) {
 				$failed = $response;
+			} elseif ( is_array( $response ) && $is_ours( $url ) ) {
+				$on_status( $response );
 			}
 			$pending = false;
 		};
@@ -4682,10 +4808,13 @@ class FKMCP_Pack_Funnels extends FKMCP_Pack {
 	}
 
 	/**
-	 * Why the template service gave no template. Its own answer (licence, no such template, an error
-	 * status) is passed on. A request that failed on the store's side, or no answer at all, is the
-	 * store's connection to the service, which a retry does not fix: an *_unavailable code would be
-	 * classed plugin_incompatible, so it gets its own code, the gateway's internal_error class and a 504.
+	 * Why the template service gave no template. Its own refusal (licence, no such template) is passed
+	 * on. A service that answered with a 5xx status failed on its side. A request that failed on the
+	 * store's side, or no answer at all, is the store's connection to the service: a connection that
+	 * cannot be made (DNS, refused, TLS, blocked) will not mend on a retry; a timeout is the service
+	 * being slow and may, so only the first says not to retry. None of these is an incompatible plugin,
+	 * so each sets the gateway's class itself (fkai_code) instead of leaving it to the code's name: an
+	 * *_unavailable code is classed plugin_incompatible.
 	 *
 	 * @param mixed         $remote What get_remote_template() returned.
 	 * @param WP_Error|null $failed The request that failed, from watch_template_request().
@@ -4695,18 +4824,51 @@ class FKMCP_Pack_Funnels extends FKMCP_Pack {
 	private static function template_service_error( $remote, $failed = null ) {
 		$reason = is_array( $remote ) && isset( $remote['error'] ) && is_string( $remote['error'] ) ? wp_strip_all_tags( $remote['error'] ) : '';
 
+		if ( is_wp_error( $failed ) && self::TEMPLATE_SERVICE_STATUS === $failed->get_error_code() ) {
+			$data    = (array) $failed->get_error_data();
+			$http    = isset( $data['http_status'] ) ? (int) $data['http_status'] : 502;
+			$service = (string) wp_parse_url( self::template_api_url(), PHP_URL_HOST );
+			$service = '' !== $service ? $service : 'the FunnelKit template service';
+
+			return new WP_Error(
+				'fkmcp_template_service_error',
+				sprintf( 'The FunnelKit template service (%1$s) answered with an error (HTTP %2$d), so no template was downloaded. The fault is on the service\'s side, not in the plugin or this store\'s connection. Tell the user the template library is not responding and to try again in a few minutes; do not retry in a loop.', $service, $http ),
+				array(
+					'status'       => 504 === $http ? 504 : 502,
+					'fkai_code'    => 'internal_error',
+					'fkai_message' => sprintf( 'The FunnelKit template service answered with HTTP %d.', $http ),
+				)
+			);
+		}
+
 		if ( ! is_wp_error( $failed ) && '' !== $reason ) {
-			return new WP_Error( 'fkmcp_template_unavailable', $reason );
+			return new WP_Error( 'fkmcp_template_unavailable', $reason, array( 'fkai_code' => 'plugin_incompatible' ) );
 		}
 
 		$reason = is_wp_error( $failed ) ? wp_strip_all_tags( (string) $failed->get_error_message() ) : '';
 		$host   = (string) wp_parse_url( self::template_api_url(), PHP_URL_HOST );
 		$host   = '' !== $host ? $host : 'the FunnelKit template service';
 		$curl   = 1 === preg_match( '/^cURL error \d+/', $reason, $match ) ? ' (' . $match[0] . ')' : '';
+		$detail = '' !== $reason ? ' (' . $reason . ')' : '';
+
+		// A cURL error other than 28 is a connection that was not made, even when its text says "timed out".
+		$timed_out = 1 === preg_match( '/^cURL error 28\b/', $reason ) || ( '' === $curl && 1 === preg_match( '/timed out/i', $reason ) );
+
+		if ( $timed_out ) {
+			return new WP_Error(
+				'fkmcp_template_service_unreachable',
+				sprintf( 'The FunnelKit template service did not answer in time%1$s, so no template was downloaded. The service was slow, which is often temporary: calling again may work. If it times out again, tell the user, and suggest they try later or ask their host or site administrator to check outbound HTTPS from the store to %2$s.', $detail, $host ),
+				array(
+					'status'       => 504,
+					'fkai_code'    => 'internal_error',
+					'fkai_message' => 'The FunnelKit template service timed out' . $curl . '.',
+				)
+			);
+		}
 
 		return new WP_Error(
 			'fkmcp_template_service_unreachable',
-			sprintf( 'This store could not connect to the FunnelKit template service%1$s, so no template was downloaded. This is the store\'s own connection to %2$s, not a plugin problem, and calling again now will fail the same way: do not retry. Tell the user, and suggest they ask their host or site administrator to allow outbound HTTPS from the store to %2$s.', '' !== $reason ? ' (' . $reason . ')' : '', $host ),
+			sprintf( 'This store could not connect to the FunnelKit template service%1$s, so no template was downloaded. This is the store\'s own connection to %2$s, not a plugin problem, and calling again now will fail the same way: do not retry. Tell the user, and suggest they ask their host or site administrator to allow outbound HTTPS from the store to %2$s.', $detail, $host ),
 			array(
 				'status'       => 504,
 				'fkai_code'    => 'internal_error',
@@ -7100,6 +7262,14 @@ class FKMCP_Pack_Funnels extends FKMCP_Pack {
 			$page = (array) WFACP_Common::get_page_layout( $step_id );
 
 			$layout['form'] = WFFN_MCP_Format::pick( $page, array( 'current_step', 'layout', 'steps', 'multistep' ) );
+
+			if ( isset( $layout['form']['steps'] ) ) {
+				$layout['form']['steps'] = self::checkout_steps( $page );
+			}
+
+			if ( isset( $layout['form']['current_step'] ) ) {
+				$layout['form']['current_step'] = self::checkout_text( $page, 'current_step' );
+			}
 		}
 
 		// The design tab is the editor's model: of its ~200 keys only the

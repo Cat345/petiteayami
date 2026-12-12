@@ -101,18 +101,6 @@ $css_blocks .= $this->get_theme()->get_styles_for_block( $block_metadata );
 }
 $css_blocks = Css_Selector_Normalizer::normalize( $css_blocks );
 $elements_styles = $this->get_theme()->get_raw_data()['styles']['elements'] ?? array();
-if ( $template && $template->wp_id ) {
-$template_theme = (array) get_post_meta( $template->wp_id, Email_Editor::WOOCOMMERCE_EMAIL_META_THEME_TYPE, true );
-$template_styles = (array) ( $template_theme['styles'] ?? array() );
-$template_elements = $template_styles['elements'] ?? array();
-$elements_styles = array_replace_recursive( (array) $elements_styles, (array) $template_elements );
-}
-if ( $post ) {
-$post_theme = (array) get_post_meta( $post->ID, 'woocommerce_email_theme', true );
-$post_styles = (array) ( $post_theme['styles'] ?? array() );
-$post_elements = $post_styles['elements'] ?? array();
-$elements_styles = array_replace_recursive( (array) $elements_styles, (array) $post_elements );
-}
 $css_elements = '';
 foreach ( $elements_styles as $key => $elements_style ) {
 $selector = $key;
@@ -153,14 +141,6 @@ public function translate_slug_to_color( string $color_slug ): string {
 return Styles_Helper::resolve_color_from_palette( $this->get_settings(), $color_slug );
 }
 public function get_variables_values_map(): array {
-$variables_css = $this->get_theme()->get_stylesheet( array( 'variables' ) );
-$map = array();
-$pattern = '/--(.*?):\s*(.*?);/';
-if ( preg_match_all( $pattern, $variables_css, $matches, PREG_SET_ORDER ) ) {
-foreach ( $matches as $match ) {
-$map[ '--' . $match[1] ] = $match[2];
-}
-}
-return $map;
+return Preset_Variable_Resolver::get_variables_map( $this->get_theme() );
 }
 }

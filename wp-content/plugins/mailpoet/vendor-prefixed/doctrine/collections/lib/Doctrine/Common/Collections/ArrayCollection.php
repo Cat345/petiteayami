@@ -21,7 +21,7 @@ use function in_array;
 use function key;
 use function next;
 use function reset;
-use function spl_object_hash;
+use function spl_object_id;
 use function uasort;
 use const ARRAY_FILTER_USE_BOTH;
 class ArrayCollection implements Collection, Selectable
@@ -188,7 +188,7 @@ return [$this->createFrom($matches), $this->createFrom($noMatches)];
 }
 public function __toString()
 {
-return self::class . '@' . spl_object_hash($this);
+return self::class . '@' . spl_object_id($this);
 }
 public function clear()
 {

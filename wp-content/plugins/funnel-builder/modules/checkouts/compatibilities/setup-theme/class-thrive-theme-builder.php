@@ -123,7 +123,7 @@ if ( ! class_exists( 'WFACP_Compatibility_With_Thrive_Theme_builder' ) ) {
 			$meta = get_post_meta( $post_id );
 			foreach ( $meta as $key => $value ) {
 				if ( false !== strpos( $key, 'tcb_' ) || false !== strpos( $key, 'tve' ) || false !== strpos( $key, 'thrive' ) || false !== strpos( $key, 'tcb2' ) ) {
-					$meta_data = maybe_unserialize( $value[0] );
+					$meta_data = is_serialized( $value[0] ) ? unserialize( trim( $value[0] ), array( 'allowed_classes' => array( 'stdClass' ) ) ) : $value[0]; // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.serialize_unserialize -- only stdClass is instantiated
 					update_post_meta( $new_post_id, $key, $meta_data );
 				}
 

@@ -7,6 +7,7 @@ use Automattic\WooCommerce\EmailEditor\Engine\Renderer\Css_Inliner;
 use Automattic\WooCommerce\EmailEditor\Engine\Theme_Controller;
 use Automattic\WooCommerce\EmailEditor\Integrations\Core\Renderer\Blocks\Fallback;
 use Automattic\WooCommerce\EmailEditor\Integrations\Core\Renderer\Blocks\Post_Content;
+use Automattic\WooCommerce\EmailEditor\Integrations\Utils\Html_Processing_Helper;
 use Automattic\WooCommerce\EmailEditor\Integrations\Utils\Table_Wrapper_Helper;
 use WP_Block_Template;
 use WP_Block_Type_Registry;
@@ -91,7 +92,7 @@ do_action( 'woocommerce_email_editor_render_end' );
 }
 return array(
 'html' => $rendered_html,
-'styles' => $this->collect_styles( $post, $template ),
+'styles' => $this->collect_styles( $post ),
 );
 }
 public function block_parser() {
@@ -192,6 +193,9 @@ $result = $this->fallback_renderer->render( $block_content, $parsed_block, $cont
 return $this->add_root_horizontal_padding( $result, $parsed_block['email_attrs'] ?? array() );
 }
 private function add_root_horizontal_padding( string $content, array $email_attrs ): string {
+if ( ! Html_Processing_Helper::has_visible_content( $content ) ) {
+return $content;
+}
 $padding_left = $this->sum_padding_values(
 $email_attrs['root-padding-left'] ?? null,
 $email_attrs['container-padding-left'] ?? null
@@ -293,7 +297,7 @@ $email_context = array();
 }
 return new Rendering_Context( $this->theme_controller->get_theme(), $email_context, $language );
 }
-private function collect_styles( WP_Post $post, $template = null ): string {
+private function collect_styles( WP_Post $post ): string {
 $styles = (string) file_get_contents( __DIR__ . '/' . self::CONTENT_STYLES_FILE );
 $styles .= (string) file_get_contents( __DIR__ . '/../../content-shared.css' );
 $layout = $this->theme_controller->get_layout_settings();
@@ -313,7 +317,11 @@ $styles .= sprintf(
 $layout['contentSize'],
 $layout['wideSize'] ?? $layout['contentSize']
 );
-$styles .= $this->theme_controller->get_stylesheet_for_rendering( $post, $template );
+$block_gap = Html_Processing_Helper::sanitize_dimension_value( $this->theme_controller->get_styles()['spacing']['blockGap'] ?? null );
+if ( '' !== $block_gap ) {
+$styles .= sprintf( 'p + p { margin-top: %s; }', $block_gap );
+}
+$styles .= $this->theme_controller->get_stylesheet_for_rendering();
 $block_support_styles = $this->theme_controller->get_stylesheet_from_context( 'block-supports', array() );
 $block_support_styles = str_replace(
 ':where(:not(.alignleft):not(.alignright):not(.alignfull))',

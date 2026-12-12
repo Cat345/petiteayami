@@ -1184,8 +1184,12 @@ if ( ! class_exists( 'WFFN_Optin_Pages' ) ) {
 			$localized = array();
 			if ( $this->is_wfop_page() ) {
 				global $post;
-				$db_options                  = $this->setup_custom_options( $post->ID );
-				$localized['op_valid_phone'] = $db_options['op_valid_phone'];
+				$db_options                   = $this->setup_custom_options( $post->ID );
+				$localized['op_valid_phone']  = $db_options['op_valid_phone'];
+				$localized['op_submit_error'] = __( 'Something went wrong. Please try again.', 'funnel-builder' );
+
+				/** Shown when a submission is rejected without a message of its own (empty or failed response) */
+				$localized['op_submit_error'] = __( 'Something went wrong. Please try again.', 'funnel-builder' );
 
 				if ( isset( $db_options['op_valid_enable'] ) && $db_options['op_valid_enable'] === 'true' ) {
 					$localized['op_valid_text']  = $db_options['op_valid_text'];

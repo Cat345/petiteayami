@@ -159,7 +159,7 @@ class DateTimeFilter implements Filter {
 
     $number = $filterValue['number'];
     $unit = $filterValue['unit'];
-    if (!is_integer($number) || !in_array($unit, ['days', 'weeks', 'months'], true)) {
+    if (!is_int($number) || !in_array($unit, ['days', 'weeks', 'months'], true)) {
       return false;
     }
 
@@ -178,7 +178,7 @@ class DateTimeFilter implements Filter {
       return false;
     }
     foreach ($filterValue as $day) {
-      if (!is_integer($day) || $day < 0 || $day > 6) {
+      if (!is_int($day) || $day < 0 || $day > 6) {
         return false;
       }
     }

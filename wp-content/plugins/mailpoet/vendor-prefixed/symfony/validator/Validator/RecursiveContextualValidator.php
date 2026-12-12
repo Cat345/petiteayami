@@ -341,7 +341,7 @@ private function generateCacheKey(object $object, bool $dependsOnPropertyPath = 
 if ($this->context instanceof ExecutionContext) {
 $cacheKey = $this->context->generateCacheKey($object);
 } else {
-$cacheKey = spl_object_hash($object);
+$cacheKey = spl_object_id($object);
 }
 if ($dependsOnPropertyPath) {
 $cacheKey .= $this->context->getPropertyPath();

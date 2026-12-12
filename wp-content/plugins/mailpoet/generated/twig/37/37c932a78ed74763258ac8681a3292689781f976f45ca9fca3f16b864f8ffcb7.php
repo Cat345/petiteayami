@@ -61,11 +61,11 @@ class __TwigTemplate_8af1b0123e44e0dbc01ef4376ab3d01514a0306b6a607ad264d10a53f47
   <input type=\"hidden\" name=\"data[segments]\" value=\"\" />
   <input type=\"hidden\" name=\"mailpoet_redirect\" value=\"";
         // line 5
-        yield $this->env->getRuntime('MailPoetVendor\Twig\Runtime\EscaperRuntime')->escape(($context["redirectUrl"] ?? null));
+        yield MailPoet\Util\Helpers::encodeSquareBrackets($this->env->getRuntime('MailPoetVendor\Twig\Runtime\EscaperRuntime')->escape(($context["redirectUrl"] ?? null)));
         yield "\"/>
   <input type=\"hidden\" name=\"data[email]\" value=\"";
         // line 6
-        yield $this->env->getRuntime('MailPoetVendor\Twig\Runtime\EscaperRuntime')->escape(($context["email"] ?? null));
+        yield MailPoet\Util\Helpers::encodeSquareBrackets($this->env->getRuntime('MailPoetVendor\Twig\Runtime\EscaperRuntime')->escape(($context["email"] ?? null)));
         yield "\" />
   <input type=\"hidden\" name=\"token\" value=\"";
         // line 7
@@ -115,7 +115,7 @@ class __TwigTemplate_8af1b0123e44e0dbc01ef4376ab3d01514a0306b6a607ad264d10a53f47
             yield "</span>
       <strong>";
             // line 25
-            yield $this->env->getRuntime('MailPoetVendor\Twig\Runtime\EscaperRuntime')->escape(($context["email"] ?? null));
+            yield MailPoet\Util\Helpers::encodeSquareBrackets($this->env->getRuntime('MailPoetVendor\Twig\Runtime\EscaperRuntime')->escape(($context["email"] ?? null)));
             yield "</strong>
       <span class=\"mailpoet-change-email-info\">
         ";
@@ -166,7 +166,7 @@ class __TwigTemplate_8af1b0123e44e0dbc01ef4376ab3d01514a0306b6a607ad264d10a53f47
             // line 45
             yield $this->extensions['MailPoet\Twig\I18n']->translate("Email", "mailpoet");
             yield "<br /><strong>";
-            yield $this->env->getRuntime('MailPoetVendor\Twig\Runtime\EscaperRuntime')->escape(($context["email"] ?? null));
+            yield MailPoet\Util\Helpers::encodeSquareBrackets($this->env->getRuntime('MailPoetVendor\Twig\Runtime\EscaperRuntime')->escape(($context["email"] ?? null)));
             yield "</strong></label>
     <br />
     <span class=\"mailpoet-change-email-info\">

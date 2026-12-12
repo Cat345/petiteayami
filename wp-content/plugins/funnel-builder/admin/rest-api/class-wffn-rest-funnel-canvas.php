@@ -574,10 +574,9 @@ if ( ! class_exists( 'WFFN_REST_Funnel_Canvas' ) ) {
 		 */
 		public function get_optin_stats( $step_id ) {
 			global $wpdb;
-			$ids            = array();
-			$date_query     = '';
-			$con_date_query = '';
-			$view_type      = 8;
+			$ids        = array();
+			$date_query = '';
+			$view_type  = 8;
 
 			$data = array(
 				'views'           => 0,
@@ -603,10 +602,15 @@ if ( ! class_exists( 'WFFN_REST_Funnel_Canvas' ) ) {
 
 			$ids[] = $step_id;
 
-			$step_ids = implode( ',', $ids );
+			$ids = array_map( 'absint', $ids );
 
-			$optin_sql        = 'SELECT COUNT(id) as cn FROM ' . $wpdb->prefix . 'bwf_optin_entries' . ' WHERE step_id IN(' . $step_ids . ') ' . $con_date_query . ' ORDER BY step_id ASC';
-			$get_optin_record = $wpdb->get_row( $optin_sql, ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared,WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- direct operation on the plugin's own custom table; WordPress provides no CRUD or object-cache API for it.
+			$get_optin_record = $wpdb->get_row(
+				$wpdb->prepare(
+					'SELECT COUNT(id) as cn FROM ' . $wpdb->prefix . 'bwf_optin_entries WHERE step_id IN ( ' . implode( ', ', array_fill( 0, count( $ids ), '%d' ) ) . ' ) ORDER BY step_id ASC',
+					$ids
+				),
+				ARRAY_A
+			); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared,WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- table name from $wpdb->prefix, ids bound via %d; direct operation on the plugin's own custom table; WordPress provides no CRUD or object-cache API for it.
 			if ( method_exists( 'WFFN_Common', 'maybe_wpdb_error' ) ) {
 				$db_error = WFFN_Common::maybe_wpdb_error( $wpdb );
 				if ( true === $db_error['db_error'] ) {
@@ -766,9 +770,8 @@ if ( ! class_exists( 'WFFN_REST_Funnel_Canvas' ) ) {
 				'revenue'         => 0,
 			);
 
-			$date_query     = '';
-			$con_date_query = '';
-			$view_type      = 4;
+			$date_query = '';
+			$view_type  = 4;
 
 			if ( 0 === intval( $step_id ) ) {
 				return $data;
@@ -786,11 +789,15 @@ if ( ! class_exists( 'WFFN_REST_Funnel_Canvas' ) ) {
 			}
 			$ids[] = $step_id;
 
-			$step_ids = implode( ',', $ids );
+			$ids = array_map( 'absint', $ids );
 
-			$aero_sql = "SELECT SUM(total_revenue) as 'total_revenue',COUNT(ID) as cn FROM " . $wpdb->prefix . 'wfacp_stats' . ' WHERE wfacp_id IN(' . $step_ids . ') ' . $con_date_query . '  ORDER BY wfacp_id ASC';
-
-			$get_all_checkout_records = $wpdb->get_row( $aero_sql, ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared,WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- direct operation on the plugin's own custom table; WordPress provides no CRUD or object-cache API for it.
+			$get_all_checkout_records = $wpdb->get_row(
+				$wpdb->prepare(
+					"SELECT SUM(total_revenue) as 'total_revenue',COUNT(ID) as cn FROM " . $wpdb->prefix . 'wfacp_stats WHERE wfacp_id IN ( ' . implode( ', ', array_fill( 0, count( $ids ), '%d' ) ) . ' ) ORDER BY wfacp_id ASC',
+					$ids
+				),
+				ARRAY_A
+			); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared,WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- table name from $wpdb->prefix, ids bound via %d; direct operation on the plugin's own custom table; WordPress provides no CRUD or object-cache API for it.
 			if ( method_exists( 'WFFN_Common', 'maybe_wpdb_error' ) ) {
 				$db_error = WFFN_Common::maybe_wpdb_error( $wpdb );
 				if ( true === $db_error['db_error'] ) {
@@ -847,8 +854,7 @@ if ( ! class_exists( 'WFFN_REST_Funnel_Canvas' ) ) {
 				return $data;
 			}
 
-			$get_query = "SELECT COUNT(CASE WHEN action_type_id = 4 THEN 1 END) AS `converted`, COUNT(CASE WHEN action_type_id = 2 THEN 1 END) AS `viewed`, object_id  as 'offer', action_type_id, SUM(value) as revenue FROM " . $wpdb->prefix . 'wfocu_event' . ' WHERE object_id = ' . $step_id . " AND (action_type_id = '2' OR action_type_id = '4' ) GROUP BY object_id";
-			$get_data  = $wpdb->get_row( $get_query, ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared,WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- direct operation on the plugin's own custom table; WordPress provides no CRUD or object-cache API for it.
+			$get_data = $wpdb->get_row( $wpdb->prepare( "SELECT COUNT(CASE WHEN action_type_id = 4 THEN 1 END) AS `converted`, COUNT(CASE WHEN action_type_id = 2 THEN 1 END) AS `viewed`, object_id  as 'offer', action_type_id, SUM(value) as revenue FROM " . $wpdb->prefix . "wfocu_event WHERE object_id = %d AND (action_type_id = '2' OR action_type_id = '4' ) GROUP BY object_id", absint( $step_id ) ), ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared,WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- table name from $wpdb->prefix, ids bound via %d; direct operation on the plugin's own custom table; WordPress provides no CRUD or object-cache API for it.
 			if ( method_exists( 'WFFN_Common', 'maybe_wpdb_error' ) ) {
 				$db_error = WFFN_Common::maybe_wpdb_error( $wpdb );
 				if ( true === $db_error['db_error'] ) {

@@ -8,7 +8,9 @@ use Automattic\WooCommerce\EmailEditor\Engine\Renderer\ContentRenderer\Process_M
 use Automattic\WooCommerce\EmailEditor\Engine\Renderer\ContentRenderer\Rendering_Context;
 use Automattic\WooCommerce\EmailEditor\Engine\Templates\Templates;
 use Automattic\WooCommerce\EmailEditor\Engine\Theme_Controller;
+use Automattic\WooCommerce\EmailEditor\Engine\Theme_Json_Cache;
 use Automattic\WooCommerce\EmailEditor\Engine\PersonalizationTags\Personalization_Tags_Registry;
+use Automattic\WooCommerce\EmailEditor\Engine\Personalizer;
 use WP_Style_Engine;
 class Renderer {
 private Theme_Controller $theme_controller;
@@ -92,6 +94,9 @@ return array(
 );
 } finally {
 $this->content_renderer->restore_rendering_context( $previous_rendering_context );
+if ( is_multisite() && ms_is_switched() ) {
+Theme_Json_Cache::clean_on_next_blog_switch();
+}
 }
 }
 public function render_from_content( string $content, string $template_slug, string $subject, string $pre_header, string $language = 'en', string $meta_robots = '' ): array {
@@ -143,7 +148,7 @@ private function preserve_personalization_tags( string $template ): string {
 $this->personalization_tag_placeholders = array();
 $counter = 0;
 $template = preg_replace_callback(
-'/<!--\[[a-zA-Z0-9\-\/]+(?:\s+[^\]]*)?\]-->/',
+'/<!--\[[a-zA-Z0-9\-\/]+' . Personalizer::TAG_ARGUMENTS_PATTERN . '\]-->/',
 function ( $matches ) use ( &$counter ) {
 $placeholder = 'PERSONALIZATION_TAG_PLACEHOLDER_' . $counter;
 $this->personalization_tag_placeholders[ $placeholder ] = $matches[0];

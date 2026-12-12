@@ -6,6 +6,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+use WFFN\Bundles\Includes\Compat\Currency\Layer;
 use WFFN\Bundles\Includes\Frontend\Cart;
 use WFFN\Bundles\Includes\Storage\Bundle_Rules;
 use WFFN\Bundles\Includes\Storage\Bundle_Store;
@@ -61,6 +62,8 @@ class Frequently_Bought_Together {
 		}
 		$ratio_min = $qualifies ? Cart::discount_ratio( $disc_min, (string) $mode, (float) $value ) : 1.0;
 		$decimals  = function_exists( 'wc_get_price_decimals' ) ? wc_get_price_decimals() : 2;
+		// A switcher keeping base figures past their cents keeps them here too.
+		$decimals  = Layer::calc_decimals() > Layer::get_decimals( Layer::get_base_currency() ) ? Layer::calc_decimals() : $decimals;
 		$ratio_max = $qualifies ? Cart::discount_ratio( $disc_max, (string) $mode, (float) $value ) : 1.0;
 
 		$out = array(
@@ -253,8 +256,7 @@ class Frequently_Bought_Together {
 		if ( $priced['qualifies'] && $priced['final'] < $priced['orig'] ) {
 			return array(
 				'saveShow' => true,
-				/* translators: %s: the amount saved on the set. */
-				'saveText' => sprintf( __( 'You save %s', 'funnel-builder' ), $saved ),
+				'saveText' => sprintf( Shopper_Text::get( 'fbtSave' ), $saved ),
 				'ruleShow' => false,
 				'ruleText' => '',
 			);
@@ -348,7 +350,7 @@ class Frequently_Bought_Together {
 		}
 		$priced = self::price_set( $lines, $rule['scope'], $rule['mode'], $rule['value'], $rule['min'], array_filter( $products ) );
 
-		$this_label = __( 'This item:', 'funnel-builder' );
+		$this_label = Shopper_Text::get( 'fbtThis' );
 		$rows       = array();
 		$sources    = array_merge( array( $host ), $items_in );
 		foreach ( $sources as $i => $src ) {
@@ -376,7 +378,7 @@ class Frequently_Bought_Together {
 					'priceFinal'    => $fmt( $strike ? $final['final'] : $line['min'], $strike ? $final['finalMax'] : $line['max'] ),
 					'showStrike'    => $strike,
 					'inCart'        => $in_cart,
-					'inCartLabel'   => __( 'Already in your cart', 'funnel-builder' ),
+					'inCartLabel'   => Shopper_Text::get( 'fbtInCart' ),
 				),
 				Variants::picker( $src )
 			);
@@ -397,7 +399,7 @@ class Frequently_Bought_Together {
 				'subheading'      => $subheading,
 				'subheadingShow'  => '' !== trim( $subheading ),
 				'rows'            => $rows,
-				'totalLabel'      => __( 'Total:', 'funnel-builder' ),
+				'totalLabel'      => Shopper_Text::get( 'fbtTotal' ),
 				'totalOriginal'   => $fmt( $priced['orig'], $priced['origMax'] ),
 				'totalFinal'      => $fmt( $priced['final'], $priced['finalMax'] ),
 				'totalShowStrike' => $has_discount,
@@ -419,7 +421,7 @@ class Frequently_Bought_Together {
 	public static function defaults() {
 		return array(
 			'design'        => array(),
-			'heading'       => __( 'Frequently bought together', 'funnel-builder' ),
+			'heading'       => Shopper_Text::get( 'fbtHeading' ),
 			'scope'         => 'companions',
 			'mode'          => 'percentage',
 			'value'         => 10,

@@ -19,6 +19,7 @@ use WFFN\Bundles\Includes\Ajax\Controller;
 use WFFN\Bundles\Includes\Products\Repository;
 use WFFN\Bundles\Includes\Helpers\Request_Context;
 use WFFN\Bundles\Includes\Helpers\Markup;
+use WFFN\Bundles\Includes\Helpers\WooCommerce;
 
 /**
  * A bundle offer, sold as its own row on an Aero Checkout page.
@@ -223,7 +224,7 @@ class Adapter implements Integration {
 			if ( ! $product instanceof \WC_Product ) {
 				continue;
 			}
-			$unit = Layer::raw_base_price( $product );
+			$unit = Layer::get_base_price( $product );
 			if ( $unit > 0 ) {
 				$cart->cart_contents[ $key ]['wffn_bundles_bundle']['unit'] = $unit;
 			}
@@ -1280,7 +1281,7 @@ class Adapter implements Integration {
 		printf(
 			'<input type="checkbox" class="wffn-bundles-aero-set-check" aria-label="%s"%s />',
 			/* translators: %s: companion product name. */
-			esc_attr( sprintf( __( 'Add %s', 'funnel-builder' ), (string) ( $hydrated['name'] ?? '' ) ) ),
+			esc_attr( sprintf( _x( 'Add %s', 'bundle item checkbox', 'funnel-builder' ), (string) ( $hydrated['name'] ?? '' ) ) ),
 			checked( $on, true, false )
 		);
 		if ( '' !== (string) ( $hydrated['image'] ?? '' ) ) {
@@ -1964,7 +1965,7 @@ class Adapter implements Integration {
 		foreach ( $product->get_children() as $child_id ) {
 			$child = wc_get_product( $child_id );
 			if ( $child instanceof \WC_Product && $child->is_purchasable() && $child->is_in_stock() ) {
-				$priced[] = array( Layer::raw_base_price( $child ), $child );
+				$priced[] = array( Layer::get_base_price( $child ), $child );
 			}
 		}
 		if ( empty( $priced ) ) {
@@ -2827,7 +2828,7 @@ class Adapter implements Integration {
 	 */
 	public function name_row_choice( $text ) {
 		if ( self::$row_units_present ) {
-			return __( 'Choose an option', 'funnel-builder' );
+			return WooCommerce::translated_or_woo( __( 'Choose an option', 'funnel-builder' ), 'Choose an option', 'Choose an option' );
 		}
 
 		// class-wfacp-common-helper.php:955 raises the same filter with the unchosen
@@ -3243,7 +3244,7 @@ class Adapter implements Integration {
 	 */
 	public static function price_range( \WC_Product $product ) {
 		if ( ! $product->is_type( 'variable' ) ) {
-			$base = Layer::raw_base_price( $product );
+			$base = Layer::get_base_price( $product );
 
 			return array( $base, $base );
 		}
@@ -3254,7 +3255,7 @@ class Adapter implements Integration {
 			if ( ! $child instanceof \WC_Product || ! $child->is_purchasable() ) {
 				continue;
 			}
-			$price = Layer::raw_base_price( $child );
+			$price = Layer::get_base_price( $child );
 			if ( $price <= 0 ) {
 				continue;
 			}

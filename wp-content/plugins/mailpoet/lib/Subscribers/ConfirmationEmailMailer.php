@@ -148,7 +148,8 @@ class ConfirmationEmailMailer {
 
     $renderedNewsletter = $this->confirmationEmailCustomizer->render($newsletter);
 
-    $stringBody = Helpers::joinObject($renderedNewsletter);
+    $divider = Helpers::createDivider();
+    $stringBody = Helpers::joinObject($renderedNewsletter, $divider);
 
     // replace list of segments shortcode
     $body = (string)str_replace(
@@ -171,7 +172,7 @@ class ConfirmationEmailMailer {
       $html,
       $text,
       $subject,
-    ] = Helpers::splitObject($body);
+    ] = Helpers::splitObject($body, $divider);
     $subject = Shortcodes::process($subject, $html, $newsletter, $subscriber, null, $isPlainText = true);
     $text = Shortcodes::process($text, $html, $newsletter, $subscriber, null, $isPlainText = true);
     $html = Shortcodes::process($html, null, $newsletter, $subscriber, null);

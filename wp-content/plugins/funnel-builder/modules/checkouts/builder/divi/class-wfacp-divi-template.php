@@ -639,8 +639,8 @@ if ( ! class_exists( 'WFACP_Divi_Template' ) ) {
 									step="<?php echo esc_attr( $steps_count_here ); ?>">
 									<div class="wfacp-order2StepNumber"><?php echo esc_html( $count ); ?></div>
 									<div class="wfacp-order2StepHeaderText">
-										<div class="wfacp-order2StepTitle wfacp-order2StepTitleS1 wfacp_tcolor"><?php echo esc_html( $value['heading'] ); ?></div>
-										<div class="wfacp-order2StepSubTitle wfacp-order2StepSubTitleS1 wfacp_tcolor"><?php echo esc_html( $value['subheading'] ); ?></div>
+										<div class="wfacp-order2StepTitle wfacp-order2StepTitleS1 wfacp_tcolor"><?php echo esc_html( isset( $value['heading'] ) ? $value['heading'] : '' ); ?></div>
+										<div class="wfacp-order2StepSubTitle wfacp-order2StepSubTitleS1 wfacp_tcolor"><?php echo esc_html( isset( $value['subheading'] ) ? $value['subheading'] : '' ); ?></div>
 									</div>
 								</div>
 								<?php
@@ -1039,13 +1039,13 @@ if ( ! class_exists( 'WFACP_Divi_Template' ) ) {
 					echo '<style>';
 					// Escaped inline below with core functions only: sanitize_html_class() for the selector fragment, sanitize_key() for the before/after, left/right and icon tokens, and wp_kses( ..., array() ) for the sub-heading text. esc_html()/esc_attr() are wrong here -- <style> is raw text, so the entities they emit are never decoded.
 					// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Dynamic CSS output, variables sanitized from form data
-					echo 'body #wfacp-e-form .' . sanitize_html_class( $current ) . ' #place_order:' . sanitize_key( $content ) . "{content:'" . wp_kses( str_replace( array( "'", '"' ), '', $icon ), array() ) . "';font-family: 'bwf-icons' !important; display: inline-block !important;margin-" . sanitize_key( $margin ) . ":10px;position: relative;text-transform: none;}";
+					echo 'body #wfacp-e-form .' . sanitize_html_class( $current ) . ' #place_order:' . sanitize_key( $content ) . "{content:'" . wp_kses( str_replace( array( "'", '"' ), '', $icon ), array() ) . "';font-family: 'bwf-icons' !important; display: inline-block !important;margin-" . sanitize_key( $margin ) . ':10px;position: relative;text-transform: none;}';
 					echo '</style>';
 				} else {
 					echo '<style>';
 					// Escaped inline below with core functions only: sanitize_html_class() for the selector fragment, sanitize_key() for the before/after, left/right and icon tokens, and wp_kses( ..., array() ) for the sub-heading text. esc_html()/esc_attr() are wrong here -- <style> is raw text, so the entities they emit are never decoded.
 					// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Dynamic CSS output, variables sanitized from form data
-					echo 'body #wfacp-e-form .' . sanitize_html_class( $current ) . ' .wfacp-next-btn-wrap button:' . sanitize_key( $content ) . "{content:'" . wp_kses( str_replace( array( "'", '"' ), '', $icon ), array() ) . "'; font-family: 'bwf-icons' !important; display: inline-block !important;margin-" . sanitize_key( $margin ) . ":10px;position: relative;text-transform: none;}";
+					echo 'body #wfacp-e-form .' . sanitize_html_class( $current ) . ' .wfacp-next-btn-wrap button:' . sanitize_key( $content ) . "{content:'" . wp_kses( str_replace( array( "'", '"' ), '', $icon ), array() ) . "'; font-family: 'bwf-icons' !important; display: inline-block !important;margin-" . sanitize_key( $margin ) . ':10px;position: relative;text-transform: none;}';
 					echo '</style>';
 				}
 			}
@@ -1063,7 +1063,7 @@ if ( ! class_exists( 'WFACP_Divi_Template' ) ) {
 					// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Dynamic CSS output, variables sanitized from form data
 					echo '#wfacp-e-form .' . sanitize_html_class( $current ) . ' #place_order:' . sanitize_key( $content1 ) . '{top:3px;}';
 					// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Dynamic CSS output, variables sanitized from form data
-					echo '#wfacp-e-form .' . sanitize_html_class( $current ) . ' #place_order:' . sanitize_key( $content ) . "{content:\"" . str_replace( array( '"', '\\', '<', '>' ), '', $button_subheading ) . "\" !important; display: inline-block !important;position: relative;}"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- breakout characters are removed inline; no core escaper can be used here because they all encode & to &amp;, and <style> is raw text so the entity would be printed to the customer.
+					echo '#wfacp-e-form .' . sanitize_html_class( $current ) . ' #place_order:' . sanitize_key( $content ) . '{content:"' . str_replace( array( '"', '\\', '<', '>' ), '', $button_subheading ) . '" !important; display: inline-block !important;position: relative;}'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- breakout characters are removed inline; no core escaper can be used here because they all encode & to &amp;, and <style> is raw text so the entity would be printed to the customer.
 					// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Dynamic CSS output, variables sanitized from form data
 					echo '#wfacp-e-form .' . sanitize_html_class( $current ) . ' button#place_order' . '{display:inline-block;}';
 					// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Dynamic CSS output, variables sanitized from form data
@@ -1076,7 +1076,7 @@ if ( ! class_exists( 'WFACP_Divi_Template' ) ) {
 					// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Dynamic CSS output, variables sanitized from form data
 					echo '#wfacp-e-form .' . sanitize_html_class( $current ) . ' .wfacp-next-btn-wrap button:' . sanitize_key( $content1 ) . '{top:3px;}';
 					// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Dynamic CSS output, variables sanitized from form data
-					echo '#wfacp-e-form .' . sanitize_html_class( $current ) . ' .wfacp-next-btn-wrap button:' . sanitize_key( $content ) . "{content:\"" . str_replace( array( '"', '\\', '<', '>' ), '', $button_subheading ) . "\" !important;  display: inline-block !important;position: relative;}"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- breakout characters are removed inline; no core escaper can be used here because they all encode & to &amp;, and <style> is raw text so the entity would be printed to the customer.
+					echo '#wfacp-e-form .' . sanitize_html_class( $current ) . ' .wfacp-next-btn-wrap button:' . sanitize_key( $content ) . '{content:"' . str_replace( array( '"', '\\', '<', '>' ), '', $button_subheading ) . '" !important;  display: inline-block !important;position: relative;}'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- breakout characters are removed inline; no core escaper can be used here because they all encode & to &amp;, and <style> is raw text so the entity would be printed to the customer.
 					// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Dynamic CSS output, variables sanitized from form data
 					echo '#wfacp-e-form .' . sanitize_html_class( $current ) . ' .wfacp-next-btn-wrap button' . '{display:inline-block;}';
 					// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Dynamic CSS output, variables sanitized from form data

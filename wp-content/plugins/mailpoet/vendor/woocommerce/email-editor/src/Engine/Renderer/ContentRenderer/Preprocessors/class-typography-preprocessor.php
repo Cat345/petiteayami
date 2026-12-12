@@ -45,6 +45,12 @@ $email_attrs['color'] = $text_color;
 }
 }
 if ( isset( $block['attrs']['fontSize'] ) && is_string( $block['attrs']['fontSize'] ) ) {
+if ( isset( $block['attrs']['style'] ) && ! is_array( $block['attrs']['style'] ) ) {
+$block['attrs']['style'] = array();
+}
+if ( isset( $block['attrs']['style']['typography'] ) && ! is_array( $block['attrs']['style']['typography'] ) ) {
+$block['attrs']['style']['typography'] = array();
+}
 $block['attrs']['style']['typography']['fontSize'] = $this->settings_controller->translate_slug_to_font_size( $block['attrs']['fontSize'] );
 }
 if ( isset( $block['attrs']['style']['typography']['fontSize'] ) ) {

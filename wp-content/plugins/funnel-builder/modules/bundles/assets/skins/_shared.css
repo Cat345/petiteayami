@@ -699,6 +699,21 @@ body.wffn-bundles-has-bundle.wffn-bundles-has-bundle :is(form.cart, .single_vari
   background: #e7f6ec;
   border: 1px solid #b6e2c6;
   border-radius: 8px;
+  transition: opacity 0.4s ease, max-height 0.4s ease, margin-top 0.4s ease, padding 0.4s ease, border-width 0.4s ease;
+}
+/* core.js fades the confirmation out 5 seconds after it appears, closing its space as it goes. */
+.wffn-bundles-success.wffn-bundles-success--leaving {
+  opacity: 0;
+  overflow: hidden;
+  margin-top: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+  border-width: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .wffn-bundles-success.wffn-bundles-success {
+    transition: none;
+  }
 }
 .wffn-bundles-success-link.wffn-bundles-success-link {
   color: inherit;

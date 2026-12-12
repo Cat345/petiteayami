@@ -4,6 +4,7 @@ namespace Automattic\WooCommerce\EmailEditor\Integrations\Core\Renderer\Blocks;
 if (!defined('ABSPATH')) exit;
 use Automattic\WooCommerce\EmailEditor\Engine\Renderer\ContentRenderer\Rendering_Context;
 use Automattic\WooCommerce\EmailEditor\Integrations\Utils\Dom_Document_Helper;
+use Automattic\WooCommerce\EmailEditor\Integrations\Utils\Html_Processing_Helper;
 use Automattic\WooCommerce\EmailEditor\Integrations\Utils\Styles_Helper;
 use Automattic\WooCommerce\EmailEditor\Integrations\Utils\Table_Wrapper_Helper;
 class Image extends Abstract_Block_Renderer {
@@ -19,7 +20,13 @@ $class = $parsed_html['class'];
 $anchor_tag_href = $parsed_html['anchor_tag_href'];
 $anchor_data_link_href = $parsed_html['anchor_data_link_href'];
 $parsed_block = $this->add_image_size_when_missing( $parsed_block, $image_url );
+$saved_width = $parsed_block['attrs']['width'];
+$parsed_block = $this->cap_width_at_available_width( $parsed_block );
 $image = $this->add_image_dimensions( $image, $parsed_block );
+if ( $parsed_block['attrs']['width'] !== $saved_width ) {
+$image = $this->scale_style_size( $image, Styles_Helper::parse_value( $saved_width ), Styles_Helper::parse_value( $parsed_block['attrs']['width'] ) );
+}
+$image = $this->apply_server_crop( $image, $parsed_block );
 $image_with_wrapper = str_replace(
 array( '{image_content}', '{caption_content}' ),
 array( $image, $caption ),
@@ -98,6 +105,17 @@ $width = isset( $image_size ) ? min( $image_size, $max_width ) : $max_width;
 $parsed_block['attrs']['width'] = "{$width}px";
 return $parsed_block;
 }
+private function cap_width_at_available_width( array $parsed_block ): array {
+$block_width = is_scalar( $parsed_block['attrs']['width'] ?? null ) ? trim( (string) $parsed_block['attrs']['width'] ) : '';
+if ( ! isset( $parsed_block['email_attrs']['width'] ) || ! preg_match( '/^\d+(?:\.\d+)?px$/', $block_width ) ) {
+return $parsed_block;
+}
+$max_width = Styles_Helper::parse_value( $parsed_block['email_attrs']['width'] );
+if ( $max_width >= 1 && Styles_Helper::parse_value( $block_width ) > $max_width ) {
+$parsed_block['attrs']['width'] = floor( $max_width ) . 'px';
+}
+return $parsed_block;
+}
 private function get_local_image_width( string $image_url ): ?int {
 $upload_dir = wp_upload_dir();
 $base_url = trailingslashit( $upload_dir['baseurl'] );
@@ -105,7 +123,8 @@ if ( ! str_starts_with( $image_url, $base_url ) ) {
 return null;
 }
 $base_dir = realpath( $upload_dir['basedir'] );
-$image_path = realpath( $upload_dir['basedir'] . '/' . substr( $image_url, strlen( $base_url ) ) );
+$relative = (string) strtok( substr( $image_url, strlen( $base_url ) ), '?#' );
+$image_path = realpath( $upload_dir['basedir'] . '/' . $relative );
 if ( false === $base_dir || false === $image_path ) {
 return null;
 }
@@ -211,7 +230,7 @@ if ( isset( $parsed_block['attrs']['width'] ) ) {
 $block_width = (string) $parsed_block['attrs']['width'];
 $width = Styles_Helper::parse_value( $block_width );
 if ( ! $has_fixed_height && strpos( $block_width, '%' ) === false ) {
-$this->scale_height_attribute( $html, $width );
+Html_Processing_Helper::scale_height_attribute( $html, $width );
 }
 $html->set_attribute( 'width', esc_attr( $width ) );
 }
@@ -219,17 +238,67 @@ $block_content = $html->get_updated_html();
 }
 return $block_content;
 }
-private function scale_height_attribute( \WP_HTML_Tag_Processor $html, float $new_width ): void {
-$saved_width = $html->get_attribute( 'width' );
-$saved_height = $html->get_attribute( 'height' );
-if ( ! is_string( $saved_width ) || ! is_numeric( $saved_width ) || ! is_string( $saved_height ) || ! is_numeric( $saved_height ) ) {
-return;
+private function scale_style_size( string $block_content, float $saved_width, float $width ): string {
+$html = new \WP_HTML_Tag_Processor( $block_content );
+if ( ! $html->next_tag( array( 'tag_name' => 'img' ) ) ) {
+return $block_content;
 }
-if ( (float) $saved_width <= 0 ) {
-return;
+$style = $html->get_attribute( 'style' ) ?? '';
+$styles = Styles_Helper::parse_styles_to_array( $style );
+$style_height = $styles['height'] ?? '';
+if ( ! is_string( $style_height ) || ! str_ends_with( trim( $style_height ), 'px' ) ) {
+unset( $styles['width'], $styles['max-width'], $styles['height'] );
+$styles['width'] = '100%';
+$styles['max-width'] = $saved_width . 'px';
+$styles['height'] = 'auto';
+$fluid_style = '';
+foreach ( $styles as $property => $value ) {
+$fluid_style .= $property . ':' . $value . ';';
 }
-$scaled_height = max( 1, (int) round( (float) $saved_height * ( $new_width / (float) $saved_width ) ) );
-$html->set_attribute( 'height', esc_attr( (string) $scaled_height ) );
+$html->set_attribute( 'style', esc_attr( $fluid_style ) );
+return $html->get_updated_html();
+}
+$height = max( 1, (int) round( Styles_Helper::parse_value( $style_height ) * $width / $saved_width ) );
+$html->set_attribute( 'height', (string) $height );
+$sizes = array( 'height' => $height );
+$style_width = $styles['width'] ?? '';
+if ( is_string( $style_width ) && str_ends_with( trim( $style_width ), 'px' ) ) {
+$sizes['width'] = (int) $width;
+}
+foreach ( $sizes as $property => $value ) {
+$style = (string) preg_replace( '/(^|;)(\s*)' . $property . '\s*:[^;]*/i', '${1}${2}' . $property . ':' . $value . 'px', $style );
+}
+$html->set_attribute( 'style', esc_attr( $style ) );
+return $html->get_updated_html();
+}
+private function apply_server_crop( string $block_content, array $parsed_block ): string {
+$attrs = $parsed_block['attrs'] ?? array();
+$aspect_ratio = isset( $attrs['aspectRatio'] ) && is_string( $attrs['aspectRatio'] ) ? trim( $attrs['aspectRatio'] ) : '';
+$ratio_value = Html_Processing_Helper::parse_aspect_ratio( $aspect_ratio );
+$block_width = isset( $attrs['width'] ) && is_scalar( $attrs['width'] ) ? trim( (string) $attrs['width'] ) : '';
+if ( null === $ratio_value || 'cover' !== ( $attrs['scale'] ?? null ) || ! preg_match( '/^\d+(?:\.\d+)?(?:px)?$/', $block_width ) ) {
+return $block_content;
+}
+$html = new \WP_HTML_Tag_Processor( $block_content );
+if ( ! $html->next_tag( array( 'tag_name' => 'img' ) ) ) {
+return $block_content;
+}
+$src = $html->get_attribute( 'src' );
+$image_url = is_string( $src ) ? $src : '';
+$width = (int) round( Styles_Helper::parse_value( $block_width ) );
+if ( '' === $image_url || $width <= 0 ) {
+return $block_content;
+}
+$height = Html_Processing_Helper::get_crop_height( $width, $ratio_value );
+$filtered_url = apply_filters( 'woocommerce_email_editor_image_cropped_image_url', $image_url, $aspect_ratio, $width, $height, $attrs );
+$cropped_url = Html_Processing_Helper::get_server_cropped_url( $filtered_url, $image_url );
+if ( '' === $cropped_url ) {
+return $block_content;
+}
+$html->set_attribute( 'src', $cropped_url );
+$html->set_attribute( 'width', (string) $width );
+$html->set_attribute( 'height', (string) $height );
+return $html->get_updated_html();
 }
 private function add_caption_class( string $caption_html ): string {
 if ( '' === $caption_html ) {

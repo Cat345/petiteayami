@@ -53,7 +53,20 @@ class Render_Api {
 		// plugin.php skips Product_Display on admin requests, which the editor render is.
 		$html = Product_Display::get_instance()->render_product( $product, $args );
 		if ( '' === $html ) {
-			return $editor ? self::notice( __( 'No active bundle for this product. The widget stays hidden on the storefront.', 'funnel-builder' ) ) : '';
+			if ( $editor ) {
+				return self::notice( __( 'No active bundle for this product. The widget stays hidden on the storefront.', 'funnel-builder' ) );
+			}
+			// A cached page may still need a place, and a form, for the widget another visitor gets; the form shows no lone button.
+			$area = empty( $args['lock_offer'] ) ? Product_Display::get_instance()->page_widget( '', $product, 'bundle' ) : '';
+			if ( '' === $area ) {
+				return '';
+			}
+			$guard = Assets::inline_style_markup( 'wffn-bundles-standalone-empty', 'form.wffn-bundles-standalone-form:not(:has(.wffn-bundles)) .wffn-bundles-standalone-submit{display:none}' );
+			return $guard . self::wffn_bundles_cart_fallback() . self::wrap( $area, $product, $mode );
+		}
+		// Same as a hook placement, so a page cache can swap it per visitor; a pinned offer is not the product page's.
+		if ( ! $editor && empty( $args['lock_offer'] ) ) {
+			$html = Product_Display::get_instance()->page_widget( $html, $product, 'bundle' );
 		}
 
 		return self::wffn_bundles_cart_fallback() . self::wrap( $html, $product, $mode );

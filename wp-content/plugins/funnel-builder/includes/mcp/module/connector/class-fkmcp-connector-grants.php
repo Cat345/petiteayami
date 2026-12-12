@@ -308,6 +308,8 @@ final class FKMCP_Connector_Grants {
 	public static function purge_expired( $now ) {
 		global $wpdb;
 
+		self::purge_codes( $now );
+
 		$clients = array_keys( FKMCP_Connector_Clients::all() );
 
 		if ( empty( $clients ) ) {
@@ -319,6 +321,21 @@ final class FKMCP_Connector_Grants {
 		$in = implode( ', ', array_fill( 0, count( $clients ), '%s' ) );
 
 		$wpdb->query( $wpdb->prepare( "DELETE FROM %i WHERE refresh_expires_at <= %d OR client_id NOT IN ( $in )", array_merge( array( self::table(), (int) $now ), $clients ) ) ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber -- $in is one %s per client, passed in the array.
+	}
+
+	/** Authorization codes nobody redeemed: FKMCP_Connector_Authorize keeps each as an option row until the token endpoint takes it. */
+	private static function purge_codes( $now ) {
+		global $wpdb;
+
+		$names = (array) $wpdb->get_col( $wpdb->prepare( 'SELECT option_name FROM %i WHERE option_name LIKE %s', $wpdb->options, $wpdb->esc_like( 'fkai_code_' ) . '%' ) );
+
+		foreach ( $names as $name ) {
+			$record = get_option( $name, null );
+
+			if ( ! is_array( $record ) || ! isset( $record['expires'] ) || (int) $record['expires'] <= (int) $now ) {
+				delete_option( $name );
+			}
+		}
 	}
 
 	/**

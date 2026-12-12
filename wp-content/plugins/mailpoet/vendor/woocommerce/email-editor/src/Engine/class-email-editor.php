@@ -39,7 +39,6 @@ $this->assets_manager = $assets_manager;
 public function initialize(): void {
 $this->logger->info( 'Initializing email editor' );
 do_action( 'woocommerce_email_editor_initialized' );
-add_filter( 'woocommerce_email_editor_rendering_theme_styles', array( $this, 'extend_email_theme_styles' ), 10, 2 );
 $this->register_block_patterns();
 $this->register_email_post_types();
 $this->register_block_templates();
@@ -143,6 +142,7 @@ return array(
 'show_in_rest' => true,
 'default_rendering_mode' => 'template-locked',
 'publicly_queryable' => true,
+'randomable' => false,
 );
 }
 private function register_email_post_sent_status(): void {
@@ -223,6 +223,7 @@ return current_user_can( 'edit_posts' );
 );
 }
 public function extend_email_theme_styles( WP_Theme_JSON $theme, WP_Post $post ): WP_Theme_JSON {
+_deprecated_function( __METHOD__, '3.0.0' );
 $email_theme = get_post_meta( $post->ID, self::WOOCOMMERCE_EMAIL_META_THEME_TYPE, true );
 if ( $email_theme && is_array( $email_theme ) ) {
 $theme->merge( new WP_Theme_JSON( $email_theme ) );

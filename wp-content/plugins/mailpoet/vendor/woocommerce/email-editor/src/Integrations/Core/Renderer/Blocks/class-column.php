@@ -35,7 +35,7 @@ $cell_styles = Styles_Helper::extend_block_styles(
 $cell_styles,
 array_filter(
 array(
-'background-size' => ! empty( $cell_styles['background-image'] ) && empty( $cell_styles['background-size'] ) ? 'cover' : null,
+'background-size' => ! empty( $cell_styles['declarations']['background-image'] ) && empty( $cell_styles['declarations']['background-size'] ) ? 'cover' : null,
 )
 )
 );
@@ -72,7 +72,7 @@ $wrapper_styles = Styles_Helper::extend_block_styles( $wrapper_styles, $gap_padd
 $wrapper_cell_attrs = array(
 'class' => $wrapper_classname,
 'style' => $wrapper_styles['css'],
-'width' => $this->get_width_attribute_value( $block_attributes['width'] ),
+'width' => $this->get_width_attribute_value( $parsed_block['email_attrs']['column-width'] ?? $block_attributes['width'] ),
 );
 return Table_Wrapper_Helper::render_table_cell( $inner_table, $wrapper_cell_attrs );
 }

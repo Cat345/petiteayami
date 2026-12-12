@@ -40,6 +40,21 @@
 		} );
 	}
 
+	/**
+	 * The "+%d more" format for a count: PHP sends one per count up to 30, already
+	 * through the store's plural rules. Above 30 a count takes the form of the one in
+	 * 10–30 with the same last digit and the same teen-ness (112 like 12, 122 like 22).
+	 */
+	function moreUnits( forms, n ) {
+		if ( typeof forms === 'string' ) {
+			return forms;
+		}
+		forms = forms || {};
+		var teen = n % 100 >= 10 && n % 100 <= 19;
+		var key = n > 30 ? ( teen ? 10 : 20 ) + ( n % 10 ) : n;
+		return forms[ key ] || forms[ 2 ] || '+%d more';
+	}
+
 	function trimNum( n ) {
 		return String( Math.round( ( Number( n ) || 0 ) * 100 ) / 100 );
 	}
@@ -1571,7 +1586,7 @@
 			rows.push( '<div class="wffn-bundles-pt__pv-unit"><span class="wffn-bundles-pt__pv-unit-no">#' + ( i + 1 ) + '</span>' + variantSelects( c.product, i ) + '</div>' );
 		}
 		if ( qty > UNITS_SHOWN ) {
-			rows.push( '<div class="wffn-bundles-pt__pv-sub">' + esc( fmt( c.T.moreUnits, qty - UNITS_SHOWN ) ) + '</div>' );
+			rows.push( '<div class="wffn-bundles-pt__pv-sub">' + esc( fmt( moreUnits( c.T.moreUnits, qty - UNITS_SHOWN ), qty - UNITS_SHOWN ) ) + '</div>' );
 		}
 		return (
 			'<div class="wffn-bundles-pt__pv-units"><span class="wffn-bundles-pt__pv-sub">' + esc( axes.map( function ( a ) {

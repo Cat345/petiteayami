@@ -18,7 +18,10 @@ if ( ! class_exists( 'WFFN_Optin_HTML_Block_Oxy' ) ) {
 			$wrapper_class                  = '';
 			$show_labels                    = ( isset( $settings['show_labels'] ) && $settings['show_labels'] === 'on' );
 			$input_size                     = isset( $settings['input_size'] ) ? $settings['input_size'] : '12px';
-			$wrapper_class                 .= $show_labels ? '' : ' wfop_hide_label';
+			if ( ! array_key_exists( $input_size, self::get_input_fields_sizes() ) ) {
+				$input_size = '12px';
+			}
+			$wrapper_class .= $show_labels ? '' : ' wfop_hide_label';
 
 			$optinPageId    = WFOPP_Core()->optin_pages->get_optin_id();
 			$optin_fields   = WFOPP_Core()->optin_pages->form_builder->get_optin_layout( $optinPageId );
@@ -35,7 +38,7 @@ if ( ! class_exists( 'WFFN_Optin_HTML_Block_Oxy' ) ) {
 				$custom_form->_output_form( $wrapper_class, $optin_fields, $optinPageId, $optin_settings, 'inline', $settings );
 			}
 
-			if ( isset( $_REQUEST['action'] ) && $_REQUEST['action'] === 'oxy_render_oxy-optin-form' ) {//phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			if ( isset( $_REQUEST['action'] ) && $_REQUEST['action'] === 'oxy_render_oxy-optin-form' ) {//phpcs:ignore WordPress.Security.NonceVerification.Recommended,FunnelBuilder.CodeAnalysis.FunnelBuilderSpecific.MissingCapabilityCheck -- only compares the builder's render action to print a field reload script; no data is processed
 				?>
 			<script>
 				jQuery(document).trigger('wffn_reload_phone_field');
@@ -47,7 +50,7 @@ if ( ! class_exists( 'WFFN_Optin_HTML_Block_Oxy' ) ) {
 				?>
 				<style>
 					.bwfac_forms_outer[data-field-size="small"] .bwfac_form_sec input:not(.wfop_submit_btn) {
-                        padding: <?php echo $input_size;//phpcs:ignore ?> 15px;
+                        padding: <?php echo esc_html( $input_size ); ?> 15px;
 					}
 				</style>
 				<?php

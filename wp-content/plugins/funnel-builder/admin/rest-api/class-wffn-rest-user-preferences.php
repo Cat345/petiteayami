@@ -178,7 +178,7 @@ if ( ! class_exists( 'WFFN_REST_Global_Settings' ) ) {
 
 		public function notice_close( WP_REST_Request $request ) {
 			$key     = $request->get_param( 'key' );
-			$user_id = $request->get_param( 'user_id' );
+			$user_id = get_current_user_id();
 			if ( ! empty( $key ) ) {
 				$userdata   = get_user_meta( $user_id, '_bwf_notifications_close', true );
 				$userdata   = empty( $userdata ) && ! is_array( $userdata ) ? array() : $userdata;

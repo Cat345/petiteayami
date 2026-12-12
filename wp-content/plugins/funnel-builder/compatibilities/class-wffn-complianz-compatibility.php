@@ -20,6 +20,7 @@ if ( ! class_exists( 'WFFN_Complianz_Compatibility' ) ) {
 
 		public function __construct() {
 			add_filter( 'cmplz_known_script_tags', array( $this, 'add_script_tags' ) );
+			add_filter( 'bwf_conversion_api_has_consent', array( $this, 'conversion_api_consent' ) );
 		}
 
 		/**
@@ -27,6 +28,29 @@ if ( ! class_exists( 'WFFN_Complianz_Compatibility' ) ) {
 		 */
 		public function is_enable() {
 			return class_exists( 'COMPLIANZ' );
+		}
+
+		/**
+		 * Send Conversions API events only with Complianz marketing consent. cmplz_has_consent() handles opt-in,
+		 * opt-out and regions without consent management.
+		 * While Complianz is active, an event is blocked when its consent cannot be read.
+		 *
+		 * @param bool $consent
+		 *
+		 * @return bool
+		 */
+		public function conversion_api_consent( $consent ) {
+			if ( ! $this->is_enable() ) {
+				return $consent;
+			}
+
+			try {
+				return function_exists( 'cmplz_has_consent' ) && cmplz_has_consent( 'marketing' );
+			} catch ( \Throwable $e ) {
+				WFFN_Core()->logger->log( 'Complianz consent check failed: ' . $e->getMessage() );
+			}
+
+			return false;
 		}
 
 		/**

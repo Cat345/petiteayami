@@ -24,12 +24,18 @@ class Charge_Probe extends \WC_Order {
 	/**
 	 * Start empty, priced like the order the offer is charged on.
 	 *
+	 * The order's meta comes along, so a currency switcher's stored rate converts
+	 * the probe's lines exactly as it converts the order's.
+	 *
 	 * @param \WC_Order $order The order the offer is charged on.
 	 */
 	public function __construct( $order ) {
 		parent::__construct( 0 );
 		$this->set_currency( $order->get_currency() );
 		$this->set_prices_include_tax( $order->get_prices_include_tax() );
+		foreach ( $order->get_meta_data() as $meta ) {
+			$this->add_meta_data( $meta->key, $meta->value );
+		}
 	}
 
 	/**

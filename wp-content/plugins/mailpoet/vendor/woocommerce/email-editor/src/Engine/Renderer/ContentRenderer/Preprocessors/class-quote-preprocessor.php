@@ -14,6 +14,7 @@ continue;
 if ( 'core/quote' === $block['blockName'] ) {
 $quote_align = $block['attrs']['textAlign'] ?? null;
 $quote_typography = $block['attrs']['style']['typography'] ?? array();
+$quote_typography = is_array( $quote_typography ) ? $quote_typography : array();
 $block['innerBlocks'] = $this->apply_alignment_to_children( $block['innerBlocks'], $quote_align );
 $block['innerBlocks'] = $this->apply_typography_to_children( $block['innerBlocks'], $quote_typography, $styles );
 }
@@ -49,10 +50,10 @@ if ( 'core/paragraph' === $block['blockName'] ) {
 if ( ! isset( $block['attrs'] ) ) {
 $block['attrs'] = array();
 }
-if ( ! isset( $block['attrs']['style'] ) ) {
+if ( ! isset( $block['attrs']['style'] ) || ! is_array( $block['attrs']['style'] ) ) {
 $block['attrs']['style'] = array();
 }
-if ( ! isset( $block['attrs']['style']['typography'] ) ) {
+if ( ! isset( $block['attrs']['style']['typography'] ) || ! is_array( $block['attrs']['style']['typography'] ) ) {
 $block['attrs']['style']['typography'] = array();
 }
 $block['attrs']['style']['typography'] = array_merge(

@@ -64,6 +64,10 @@ if ( ! class_exists( 'WFACP_AJAX_Controller' ) ) {
 				'prep_fees',
 			);
 
+			if ( is_array( $input_data ) && isset( $input_data['wfacp_id'] ) && absint( $input_data['wfacp_id'] ) > 0 && ! self::is_viewable_checkout( $input_data['wfacp_id'] ) ) {
+				$action = '';
+			}
+
 			if ( 'apply_coupon_field' == $action || 'apply_coupon_main' == $action ) {
 				self::$output_resp = self::apply_coupon( $bump_action_data );
 			} elseif ( 'remove_coupon_field' == $action || 'remove_coupon_main' == $action ) {
@@ -81,6 +85,23 @@ if ( ! class_exists( 'WFACP_AJAX_Controller' ) ) {
 			add_filter( 'woocommerce_update_order_review_fragments', array( __CLASS__, 'merge_fragments' ), 999 );
 		}
 
+
+		/**
+		 * A checkout id from the browser may only name a checkout page the visitor could open:
+		 * a published one, or one the current user can edit (a draft being previewed).
+		 *
+		 * @param mixed $wfacp_id Checkout page id from the request.
+		 *
+		 * @return bool
+		 */
+		private static function is_viewable_checkout( $wfacp_id ) {
+			$post = get_post( absint( $wfacp_id ) );
+			if ( ! $post instanceof WP_Post || WFACP_Common::get_post_type_slug() !== $post->post_type ) {
+				return false;
+			}
+
+			return 'publish' === $post->post_status || current_user_can( 'edit_post', $post->ID );
+		}
 
 		public static function merge_fragments( $fragments ) {
 

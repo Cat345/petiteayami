@@ -4,6 +4,7 @@ namespace Automattic\WooCommerce\EmailEditor\Engine\Renderer\ContentRenderer\Pre
 if (!defined('ABSPATH')) exit;
 use Automattic\WooCommerce\EmailEditor\Engine\Renderer\ContentRenderer\Preset_Variable_Resolver;
 use Automattic\WooCommerce\EmailEditor\Engine\Renderer\ContentRenderer\Rendering_Context;
+use Automattic\WooCommerce\EmailEditor\Integrations\Utils\Html_Processing_Helper;
 class Spacing_Preprocessor implements Context_Aware_Preprocessor {
 private ?array $post_content_block_names = null;
 public function preprocess( array $parsed_blocks, array $layout, array $styles ): array {
@@ -50,13 +51,15 @@ return array(
 }
 private const CONTAINER_BLOCKS = array( 'core/group', 'core/post-content' );
 private function add_block_gaps( array $parsed_blocks, string $gap = '', $parent_block = null, array $root_padding = array(), bool $apply_root_padding = false, array $container_padding = array(), array $variables_map = array(), string $gap_padding_side = 'padding-left' ): array {
+$follows_visible_block = false;
 foreach ( $parsed_blocks as $key => $block ) {
 $block_name = $block['blockName'] ?? '';
 $parent_block_name = $parent_block['blockName'] ?? '';
 $block['email_attrs'] = $block['email_attrs'] ?? array();
-if ( 0 !== $key && $gap && 'core/buttons' !== $parent_block_name ) {
+if ( $follows_visible_block && $gap && 'core/buttons' !== $parent_block_name ) {
 $block['email_attrs']['margin-top'] = $gap;
 }
+$follows_visible_block = $follows_visible_block || ! $this->is_html_without_visible_content( $block );
 if ( 'core/columns' === $parent_block_name && 0 !== $key && null !== $parent_block ) {
 $columns_gap = $this->get_columns_block_gap( $parent_block );
 if ( $columns_gap ) {
@@ -99,6 +102,10 @@ $block['innerBlocks'] = $this->add_block_gaps( $block['innerBlocks'] ?? array(),
 $parsed_blocks[ $key ] = $block;
 }
 return $parsed_blocks;
+}
+private function is_html_without_visible_content( array $block ): bool {
+return in_array( $block['blockName'] ?? null, array( null, 'core/html' ), true )
+&& ! Html_Processing_Helper::has_visible_content( $block['innerHTML'] ?? '' );
 }
 private function get_post_content_block_names(): array {
 if ( null === $this->post_content_block_names ) {

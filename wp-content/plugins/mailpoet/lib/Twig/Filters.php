@@ -25,6 +25,11 @@ class Filters extends AbstractExtension {
         'MailPoet\Util\Helpers::replaceLinkTags'
       ),
       new TwigFilter(
+        'encodeSquareBrackets',
+        'MailPoet\Util\Helpers::encodeSquareBrackets',
+        ['pre_escape' => 'html', 'is_safe' => ['html']]
+      ),
+      new TwigFilter(
         'wpKses',
         [$this, 'wpKses'],
         ['is_safe' => ['html']]
