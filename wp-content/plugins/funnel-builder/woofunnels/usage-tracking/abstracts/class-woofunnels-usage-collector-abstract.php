@@ -93,6 +93,11 @@ if ( ! class_exists( 'WooFunnels_Usage_Collector_Abstract' ) ) {
 		public function should_collect() {
 			// Lite: Check opt-in using wrapper method
 			if ( 'lite' === $this->module ) {
+				/** Same seam as WooFunnels_OptIn_Manager::should_track() -- see the note there. */
+				if ( true === apply_filters( 'woofunnels_force_usage_tracking', false ) ) {
+					return true;
+				}
+
 				return ( true === WooFunnels_OptIn_Manager::is_optin_allowed()
 						 && 'yes' === WooFunnels_OptIn_Manager::get_optIn_state() );
 			}

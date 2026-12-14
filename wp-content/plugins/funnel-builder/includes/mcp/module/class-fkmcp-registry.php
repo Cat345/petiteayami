@@ -34,6 +34,15 @@ class FKMCP_Registry {
 	/** @var array ability name => array( pack, capability ) for gated abilities */
 	private static $gates = array();
 
+	/**
+	 * Ability name => the WP_Ability this registry registered under it. Not cleared by reset(): it
+	 * records what the Abilities API holds, which a reset does not unregister. The connector reads it
+	 * (serves()) to tell the family's abilities from another plugin's under the same name.
+	 *
+	 * @var WP_Ability[]
+	 */
+	private static $served = array();
+
 	/** @var array spl_object_id( pack ) => the pack's derived license (array or null), built once per request */
 	private static $pack_licenses = array();
 
@@ -179,6 +188,20 @@ class FKMCP_Registry {
 	}
 
 	/**
+	 * Whether an ability is the very one this registry registered from a host's pack: the family's.
+	 * Another plugin's ability under the same namespace, or one that took a family name first, is not.
+	 *
+	 * @param WP_Ability $ability The ability.
+	 *
+	 * @return bool
+	 */
+	public static function serves( $ability ) {
+		$name = is_object( $ability ) && method_exists( $ability, 'get_name' ) ? (string) $ability->get_name() : '';
+
+		return isset( self::$served[ $name ] ) && self::$served[ $name ] === $ability;
+	}
+
+	/**
 	 * Registers the category the abilities are filed under.
 	 *
 	 * @return void
@@ -301,7 +324,12 @@ class FKMCP_Registry {
 				$args['output_schema'] = $definition['output_schema'];
 			}
 
-			wp_register_ability( $name, $args );
+			$registered = wp_register_ability( $name, $args );
+
+			// Refused (another plugin took the name first): that ability is not the family's.
+			if ( $registered instanceof WP_Ability ) {
+				self::$served[ $name ] = $registered;
+			}
 		}
 
 		do_action( 'fkmcp_abilities_registered' );
@@ -408,7 +436,7 @@ class FKMCP_Registry {
 	public static function is_hidden( $slug, $definition, $can_write = null ) {
 		$can_write  = null === $can_write ? self::writes_allowed() : (bool) $can_write;
 		$definition = (array) $definition;
-		$write      = empty( $definition['annotations']['readonly'] );
+		$write      = ! ( isset( $definition['annotations']['readonly'] ) && true === $definition['annotations']['readonly'] );
 
 		return ( $write && ! $can_write ) || ! self::user_may( self::PREFIX . $slug );
 	}
@@ -750,6 +778,45 @@ class FKMCP_Registry {
 		$host = FKMCP_Hosts::primary();
 
 		return $host ? $host->wrap_ability( $name, $callback ) : $callback;
+	}
+
+	/**
+	 * The callback to run an ability another plugin registered on the road a pack's own ability
+	 * takes. From the outside in: the result shaped as the output schema says, the module's own
+	 * rate limit and audit (FKMCP_Log::guard()), the host's wrapper (result scrubbing and error
+	 * sanitising), the input typed as the input schema says, then the callback.
+	 *
+	 * The rate limit and the audit are the module's, not the host's: the wrapper that runs is the
+	 * highest-priority host's, and a host with its own log and rate-limit classes may skip a name
+	 * outside funnelkit/. When the module's runtime cannot give them (a copy older than this one
+	 * loaded first), the call is refused, not run unmetered.
+	 *
+	 * @param WP_Ability $ability  The ability.
+	 * @param callable   $callback Runs the ability for an input.
+	 *
+	 * @return callable
+	 */
+	public static function wrap_external( $ability, $callback ) {
+		if ( ! class_exists( 'FKMCP_Log' ) && function_exists( 'fkmcp_load_runtime' ) ) {
+			fkmcp_load_runtime();
+		}
+
+		if ( ! class_exists( 'FKMCP_Log' ) || ! method_exists( 'FKMCP_Log', 'guard' ) ) {
+			return static function () {
+				return new WP_Error(
+					'fkmcp_registry_unavailable',
+					__( 'The FunnelKit tools could not be loaded. Try again shortly.', 'funnel-builder' ),
+					array( 'status' => 500 )
+				);
+			};
+		}
+
+		$name = $ability->get_name();
+
+		return self::conform(
+			FKMCP_Log::guard( $name, self::wrap( $name, self::with_types( $callback, $ability->get_input_schema() ) ) ),
+			$ability->get_output_schema()
+		);
 	}
 
 	/* ------------------------------------------------- link templates */

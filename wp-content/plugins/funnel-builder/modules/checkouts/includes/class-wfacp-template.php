@@ -301,6 +301,8 @@ if ( ! class_exists( 'WFACP_Template_Common' ) ) {
 			 * Handle Process Fields for Address 2 number validation
 			 */
 			add_action( 'woocommerce_checkout_process', array( $this, 'process_fields' ) );
+			add_filter( 'woocommerce_checkout_posted_data', array( $this, 'trim_invisible_characters' ), 20 );
+			add_action( 'woocommerce_after_checkout_validation', array( $this, 'validate_field_characters' ), 10, 2 );
 			add_filter( 'woocommerce_form_field_args', array( 'WFACP_Common_Helper', 're_map_field_options_if_utf_encode' ), 9, 2 );
 		}
 
@@ -620,6 +622,17 @@ if ( ! class_exists( 'WFACP_Template_Common' ) ) {
 
 			}
 
+			// Same rules as validate_field_characters(), written for a JavaScript RegExp with the u flag.
+			$js_rules = array();
+			foreach ( WFACP_Common::get_field_character_rules() as $suffix => $rule ) {
+				$js_rules[ $suffix ] = str_replace( array( '\x{', "\\'" ), array( '\u{', "'" ), preg_replace( '#^/(.*)/u$#s', '$1', $rule ) );
+			}
+			$data['field_character_rules'] = array(
+				'rules'   => $js_rules,
+				/* translators: %s: field label */
+				'message' => __( 'Please enter a valid %s.', 'funnel-builder' ),
+			);
+
 			return apply_filters( 'wfacp_template_localize_data', $data, $this );
 		}
 
@@ -653,6 +666,7 @@ if ( ! class_exists( 'WFACP_Template_Common' ) ) {
 				$do_tracking = false;
 			}
 			$final['shouldRender'] = apply_filters( 'wfacp_do_tracking', $do_tracking );
+
 
 			$final['conversion_api'] = 'false';
 			$admin_general           = BWF_Admin_General_Settings::get_instance();
@@ -1497,6 +1511,106 @@ if ( ! class_exists( 'WFACP_Template_Common' ) ) {
 			}
 		}
 
+		/**
+		 * Trim Unicode blanks (NBSP, zero-width and other invisible characters) that wc_clean() leaves,
+		 * so a field holding only those counts as empty in WooCommerce's required check.
+		 *
+		 * @param array $posted_data Posted checkout data.
+		 *
+		 * @return array
+		 */
+		public function trim_invisible_characters( $posted_data ) {
+			if ( ! is_array( $posted_data ) ) {
+				return $posted_data;
+			}
+
+			foreach ( WC()->checkout()->get_checkout_fields() as $fields ) {
+				if ( ! is_array( $fields ) ) {
+					continue;
+				}
+				foreach ( $fields as $key => $field ) {
+					$type = isset( $field['type'] ) ? $field['type'] : 'text';
+					if ( ! isset( $posted_data[ $key ] ) || ! is_string( $posted_data[ $key ] ) || ! in_array( $type, array( 'text', 'textarea', 'email', 'tel' ), true ) ) {
+						continue;
+					}
+					$posted_data[ $key ] = WFACP_Common::trim_invisible_characters( $posted_data[ $key ] );
+				}
+			}
+
+			return $posted_data;
+		}
+
+		/**
+		 * Reject billing and shipping values with characters the field never needs, such as ? [ ] < > in a name.
+		 *
+		 * @param array    $data Posted checkout data.
+		 * @param WP_Error $errors Checkout errors.
+		 *
+		 * @return void
+		 */
+		public function validate_field_characters( $data, $errors ) {
+			$rules = WFACP_Common::get_field_character_rules();
+			if ( empty( $rules ) || ! is_array( $data ) ) {
+				return;
+			}
+
+			// WooCommerce skips the shipping fieldset when it is not used; its values are then copied from billing.
+			$check_shipping = ! empty( $data['ship_to_different_address'] ) && WC()->cart->needs_shipping_address();
+
+			foreach ( WC()->checkout()->get_checkout_fields() as $fieldset_key => $fields ) {
+				if ( ! in_array( $fieldset_key, array( 'billing', 'shipping' ), true ) || ! is_array( $fields ) ) {
+					continue;
+				}
+				if ( 'shipping' === $fieldset_key && ! $check_shipping ) {
+					continue;
+				}
+				foreach ( $fields as $key => $field ) {
+					$type = isset( $field['type'] ) ? $field['type'] : 'text';
+					if ( ! isset( $data[ $key ] ) || ! is_string( $data[ $key ] ) || '' === $data[ $key ] || ! in_array( $type, array( 'text', 'tel' ), true ) ) {
+						continue;
+					}
+					if ( $this->is_copied_address_value( $key, $data, $check_shipping ) ) {
+						continue;
+					}
+					$rule = WFACP_Common::get_field_character_rule( $key, $rules );
+					if ( '' === $rule || 1 === preg_match( $rule, $data[ $key ] ) ) {
+						continue;
+					}
+					$label = isset( $field['label'] ) && '' !== $field['label'] ? $field['label'] : $key;
+					/* translators: %s: field label */
+					$label = 'shipping' === $fieldset_key ? sprintf( __( 'Shipping %s', 'funnel-builder' ), $label ) : sprintf( __( 'Billing %s', 'funnel-builder' ), $label );
+					/* translators: %s: field label */
+					$errors->add( $key . '_validation', sprintf( __( 'Please enter a valid %s.', 'funnel-builder' ), '<strong>' . esc_html( $label ) . '</strong>' ), array( 'id' => $key ) );
+				}
+			}
+		}
+
+		/**
+		 * Whether a value is a copy the checkout made, so one bad value is reported once, on the field the
+		 * shopper sees: names are copied from billing to shipping, and the address from shipping to billing
+		 * (a form without a billing address, or "billing same as shipping").
+		 *
+		 * @param string $key Field key.
+		 * @param array  $data Posted checkout data.
+		 * @param bool   $check_shipping Whether the shipping fieldset is validated.
+		 *
+		 * @return bool
+		 */
+		protected function is_copied_address_value( $key, $data, $check_shipping ) {
+			if ( ! $check_shipping || ! preg_match( '/^(billing|shipping)_(.+)$/', $key, $match ) ) {
+				return false;
+			}
+			$other_key = ( 'billing' === $match[1] ? 'shipping_' : 'billing_' ) . $match[2];
+			if ( ! isset( $data[ $other_key ] ) || $data[ $other_key ] !== $data[ $key ] ) {
+				return false;
+			}
+			if ( in_array( $match[2], array( 'first_name', 'last_name' ), true ) ) {
+				return 'shipping' === $match[1];
+			}
+
+			return 'billing' === $match[1];
+		}
+
 		public function update_custom_fields( $order_id, $posted_data, $order ) {
 			WFACP_Common::update_aero_custom_fields( $order, $posted_data, true );
 		}
@@ -1694,7 +1808,27 @@ if ( ! class_exists( 'WFACP_Template_Common' ) ) {
 					$new_value = sanitize_text_field( urldecode( $_REQUEST[ $key ] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended, FunnelBuilder.CodeAnalysis.FunnelBuilderSpecific.MissingCapabilityCheck, WordPress.Security.ValidatedSanitizedInput.MissingUnslash, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- decoded THEN sanitize_text_field()d (reversing would undo the sanitization); WPCS only sees the inner urldecode.
 				}
 			} elseif ( isset( $field['default'] ) && '' !== $field['default'] ) {
-				$new_value = $field['default'];
+				/**
+				 * Default Value is authored in the checkout field editor by an administrator,
+				 * so the shortcodes we support there -- [wf_get_cookie], [wf_get_url_parameter]
+				 * and the merge tags -- are resolved here, on the default branch, never on the
+				 * $_REQUEST branch above. This used to happen at render time instead, inside
+				 * WFACP_Common::woocommerce_form_field_hidden(); the renderer cannot tell an
+				 * admin default from a value echoed straight back out of $_REQUEST, so it ran
+				 * do_shortcode() on both and any visitor could execute shortcodes by naming a
+				 * hidden field in the query string (#10165).
+				 *
+				 * $field['default'] is not only the saved value, though: wfacp_forms_field
+				 * callbacks can replace it, and one that copies customer data in -- the SDEK
+				 * compat writes the customer's chosen city -- must strip square brackets from
+				 * that data first, or the customer chooses the tag.
+				 *
+				 * Resolving before the sanitize block below means what the tag returns is
+				 * sanitized, rather than the shortcode string being sanitized and its output
+				 * not. That also makes these tags work in a billing_email default, where
+				 * sanitize_email() previously mangled the unresolved shortcode into garbage.
+				 */
+				$new_value = is_string( $field['default'] ) ? do_shortcode( $field['default'] ) : $field['default'];
 			} elseif ( isset( $field['type'] ) && 'select' == $field['type'] && ! empty( $field['options'] ) && ! isset( $field['org_type'] ) ) {
 				$options   = array_keys( $field['options'] );
 				$new_value = $options[0];

@@ -18,9 +18,19 @@ if ( ! class_exists( 'WFACP_Compatibility_With_Active_WCJ' ) ) {
 			return class_exists( 'WC_Jetpack' );
 		}
 
+		/**
+		 * Booster renders its invoice templates with the order id in the request. That id
+		 * is visitor-controlled, so it gets the same entitlement check as the shortcode's
+		 * own order_id (#10165).
+		 *
+		 * @param int $order_id Order id resolved by the shortcode.
+		 *
+		 * @return int
+		 */
 		public function add_invoice_field( $order_id ) {
-			if ( isset( $_REQUEST['create_invoice_for_order_id'] ) && $_REQUEST['create_invoice_for_order_id'] > 0 ) {
-				$order_id = absint( $_REQUEST['create_invoice_for_order_id'] );
+			$invoice_order_id = isset( $_REQUEST['create_invoice_for_order_id'] ) ? absint( wp_unslash( $_REQUEST['create_invoice_for_order_id'] ) ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, FunnelBuilder.CodeAnalysis.FunnelBuilderSpecific.MissingCapabilityCheck, FunnelBuilder.CodeAnalysis.FunnelBuilderSpecific.MissingNonceCheck -- absint() is the sanitization; the shortcode renders for logged-out customers, so entitlement is verified below instead of a nonce.
+			if ( $invoice_order_id > 0 && WFACP_Common::current_request_can_view_order( $invoice_order_id ) ) {
+				$order_id = $invoice_order_id;
 			}
 
 			return $order_id;

@@ -222,6 +222,7 @@ if ( ! class_exists( 'BWF_Admin_General_Settings' ) ) {
 					'gad_key'                             => '',
 					'gad_conversion_label'                => '',
 					'gad_merchant_id'                     => '',
+					'gad_feed_country'                    => '0',
 					'gad_lead_conversion_label'           => '',
 					'gad_addtocart_checkout_conversion_label' => '',
 					'gad_addtocart_bump_conversion_label' => '',
@@ -491,6 +492,12 @@ if ( ! class_exists( 'BWF_Admin_General_Settings' ) ) {
 			if ( isset( $options['gad_merchant_id'] ) ) {
 				$merchant_id                = preg_replace( '/\s+/', '', (string) $options['gad_merchant_id'] );
 				$options['gad_merchant_id'] = ctype_digit( $merchant_id ) ? $merchant_id : '';
+			}
+
+			/* A two letter country code, or '0' for the store country. */
+			if ( isset( $options['gad_feed_country'] ) ) {
+				$feed_country                = is_string( $options['gad_feed_country'] ) ? strtoupper( trim( $options['gad_feed_country'] ) ) : '';
+				$options['gad_feed_country'] = preg_match( '/^[A-Z]{2}$/', $feed_country ) ? $feed_country : '0';
 			}
 
 			if ( $options !== 0 ) {

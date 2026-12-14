@@ -35,6 +35,8 @@ class ComposerStaticInit650878c90ee20c620a98aaaf94881467
         'MailPoet\\Premium\\API\\JSON\\v1\\ResponseBuilders\\SubscriberDetailedStatsResponseBuilder' => __DIR__ . '/../..' . '/lib/API/JSON/v1/ResponseBuilders/SubscriberDetailedStatsResponseBuilder.php',
         'MailPoet\\Premium\\API\\JSON\\v1\\Stats' => __DIR__ . '/../..' . '/lib/API/JSON/v1/Stats.php',
         'MailPoet\\Premium\\API\\JSON\\v1\\SubscriberDetailedStats' => __DIR__ . '/../..' . '/lib/API/JSON/v1/SubscriberDetailedStats.php',
+        'MailPoet\\Premium\\Abilities\\AbilitiesRegistrar' => __DIR__ . '/../..' . '/lib/Abilities/AbilitiesRegistrar.php',
+        'MailPoet\\Premium\\Abilities\\NewsletterReportAbility' => __DIR__ . '/../..' . '/lib/Abilities/NewsletterReportAbility.php',
         'MailPoet\\Premium\\Automation\\Engine\\AutomationAuthorization' => __DIR__ . '/../..' . '/lib/Automation/Engine/AutomationAuthorization.php',
         'MailPoet\\Premium\\Automation\\Engine\\Builder\\CreateAutomationController' => __DIR__ . '/../..' . '/lib/Automation/Engine/Builder/CreateAutomationController.php',
         'MailPoet\\Premium\\Automation\\Engine\\Builder\\UpdateAutomationController' => __DIR__ . '/../..' . '/lib/Automation/Engine/Builder/UpdateAutomationController.php',

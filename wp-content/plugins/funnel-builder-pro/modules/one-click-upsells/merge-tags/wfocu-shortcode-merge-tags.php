@@ -107,6 +107,7 @@ if ( ! class_exists( 'WFOCU_ShortCode_Merge_Tags' ) ) {
 			add_shortcode( 'wfocu_product_single_unit_price', array( __CLASS__, 'product_single_unit_price' ) );
 			add_shortcode( 'wfocu_product_original_sale_price', array( __CLASS__, 'product_original_sale_price' ) );
 			add_shortcode( 'wfocu_product_original_sale_price_raw', array( __CLASS__, 'product_original_sale_price_raw' ) );
+			add_shortcode( 'wfocu_free_shipping_message', array( __CLASS__, 'free_shipping_message' ) );
 		}
 
 		public static function process_date( $shortcode_attrs ) {
@@ -922,6 +923,160 @@ if ( ! class_exists( 'WFOCU_ShortCode_Merge_Tags' ) ) {
 			}
 
 			return $price;
+		}
+
+		/**
+		 * Free-shipping message for a Dynamic Shipping offer: how much more the order needs for
+		 * free shipping, or that accepting this offer reaches it.
+		 *
+		 * Shown only when the offer uses Dynamic Shipping and upsells are merged into the
+		 * parent order, because only then does order + offer decide the shipping charge.
+		 *
+		 * @param array $attr Shortcode attributes.
+		 *
+		 * @return string
+		 */
+		public static function free_shipping_message( $attr ) {
+			$attr = shortcode_atts(
+				array(
+					'key'            => 1,
+					/* translators: {amount} is the amount still needed for free shipping. Keep {amount} as it is. */
+					'text_remaining' => __( 'Only {amount} more to unlock FREE SHIPPING.', 'woofunnels-upstroke-one-click-upsell' ),
+					/* translators: {shipping} is the shipping amount already paid on the original order. Keep {shipping} as it is. */
+					'text_unlocked'  => __( 'Add this offer and your order ships FREE. The {shipping} you paid for shipping is taken off the offer price.', 'woofunnels-upstroke-one-click-upsell' ),
+					'text_free'      => __( 'Your order already ships FREE.', 'woofunnels-upstroke-one-click-upsell' ),
+				),
+				$attr,
+				'wfocu_free_shipping_message'
+			);
+
+			try {
+				$data  = WFOCU_Core()->data->get( '_current_offer_data' );
+				$order = WFOCU_Core()->data->get_parent_order();
+
+				if ( ! isset( $data->products ) || ! $order instanceof WC_Order || ! isset( $data->shipping_preferece ) || 'dynamic' !== $data->shipping_preferece || 'batching' !== WFOCU_Core()->funnels->get_funnel_option( 'order_behavior' ) ) {
+					return '';
+				}
+
+				$shipping_lines = $order->get_shipping_methods();
+				if ( empty( $shipping_lines ) ) {
+					return '';
+				}
+
+				foreach ( $shipping_lines as $shipping_line ) {
+					if ( WFOCU_Core()->shipping->is_free_shipping( $shipping_line->get_method_id() ) && true === apply_filters( 'wfocu_skip_shipping_if_free_shipping', true ) ) {
+						return self::free_shipping_message_html( 'free', esc_html( $attr['text_free'] ) );
+					}
+				}
+
+				$incl_tax      = 'incl' === get_option( 'woocommerce_tax_display_cart' );
+				$shipping_paid = (float) $order->get_shipping_total() + ( $incl_tax ? (float) $order->get_shipping_tax() : 0 );
+				if ( $shipping_paid <= 0 ) {
+					return '';
+				}
+
+				$threshold = apply_filters( 'wfocu_free_shipping_message_threshold', self::get_free_shipping_threshold( $order ), $order, $data );
+				if ( ! is_array( $threshold ) || empty( $threshold['amount'] ) || (float) $threshold['amount'] <= 0 ) {
+					return '';
+				}
+				$min_amount = (float) $threshold['amount'];
+
+				// Dynamic Shipping prices the parent items at their line totals (after discounts, no coupons).
+				$order_total = 0;
+				foreach ( $order->get_items() as $item ) {
+					$order_total += (float) $item->get_total() + ( $incl_tax ? (float) $item->get_total_tax() : 0 );
+				}
+
+				$key = self::get_possible_key( $attr['key'] );
+				if ( empty( $key ) || ! isset( $data->products->{$key}, $data->fields->{$key} ) ) {
+					return '';
+				}
+				$product = $data->products->{$key};
+				// Dynamic Shipping skips offers that need no shipping, so nothing would be deducted.
+				if ( isset( $product->needs_shipping ) && false === $product->needs_shipping ) {
+					return '';
+				}
+
+				$product_id = isset( $product->id ) ? $product->id : 0;
+				if ( isset( $product->variations_data ) ) {
+					$product_id = isset( $product->variations_data['default'] ) ? $product->variations_data['default'] : 0;
+				}
+				if ( empty( $product_id ) ) {
+					return '';
+				}
+				// The price the accept-time shipping calculation uses, for the offer quantity.
+				$offer_price = (float) WFOCU_Core()->offers->get_product_price( $product_id, $data->fields->{$key}, $incl_tax, $data->fields );
+
+				$decimals    = wc_get_price_decimals();
+				$order_total = round( $order_total, $decimals );
+				$remaining   = round( $min_amount - $order_total, $decimals );
+				if ( $remaining <= 0 ) {
+					return '';
+				}
+
+				if ( round( $order_total + $offer_price, $decimals ) >= $min_amount ) {
+					// When the offer costs no more than the shipping already paid, the offer page decides on a
+					// browser-side tax estimate whether free shipping is offered at all, so promise nothing.
+					if ( $offer_price <= $shipping_paid ) {
+						return '';
+					}
+
+					return self::free_shipping_message_html( 'unlocked', str_replace( '{shipping}', wc_price( $shipping_paid ), esc_html( $attr['text_unlocked'] ) ) );
+				}
+
+				// What is still missing once this offer is added, not the gap on the original order alone.
+				$remaining_after_offer = round( $min_amount - $order_total - $offer_price, $decimals );
+
+				return self::free_shipping_message_html( 'remaining', str_replace( '{amount}', wc_price( $remaining_after_offer ), esc_html( $attr['text_remaining'] ) ) );
+			} catch ( \Throwable $e ) {
+				WFOCU_Core()->log->log( 'Free shipping message skipped: ' . $e->getMessage() );
+
+				return '';
+			}
+		}
+
+		/**
+		 * The WooCommerce Free shipping minimum for the zone the parent order ships to.
+		 *
+		 * @param WC_Order $order Parent order.
+		 *
+		 * @return array|null { amount: float }, or null when the zone has no minimum.
+		 */
+		protected static function get_free_shipping_threshold( $order ) {
+			$package = array(
+				'destination' => array(
+					'country'   => $order->get_shipping_country() ? $order->get_shipping_country() : $order->get_billing_country(),
+					'state'     => $order->get_shipping_country() ? $order->get_shipping_state() : $order->get_billing_state(),
+					'postcode'  => $order->get_shipping_country() ? $order->get_shipping_postcode() : $order->get_billing_postcode(),
+					'city'      => $order->get_shipping_country() ? $order->get_shipping_city() : $order->get_billing_city(),
+					'address'   => '',
+					'address_2' => '',
+				),
+			);
+
+			$threshold = null;
+			foreach ( WC_Shipping_Zones::get_zone_matching_package( $package )->get_shipping_methods( true ) as $method ) {
+				if ( ! $method instanceof WC_Shipping_Free_Shipping || ! in_array( $method->requires, array( 'min_amount', 'either' ), true ) || (float) $method->min_amount <= 0 ) {
+					continue;
+				}
+				if ( null === $threshold || (float) $method->min_amount < $threshold['amount'] ) {
+					$threshold = array( 'amount' => (float) $method->min_amount );
+				}
+			}
+
+			return $threshold;
+		}
+
+		/**
+		 * Wrap a free-shipping message in its state container.
+		 *
+		 * @param string $state   remaining|unlocked|free.
+		 * @param string $message Escaped message; may contain wc_price() markup.
+		 *
+		 * @return string
+		 */
+		protected static function free_shipping_message_html( $state, $message ) {
+			return '<div class="wfocu-free-shipping-message wfocu-free-shipping-message--' . esc_attr( $state ) . '">' . wp_kses_post( $message ) . '</div>';
 		}
 	}
 

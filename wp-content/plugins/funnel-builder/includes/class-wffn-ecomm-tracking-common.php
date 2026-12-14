@@ -604,6 +604,7 @@ if ( ! class_exists( 'WFFN_Ecomm_Tracking_Common' ) ) {
 				}
 			};
 
+
 			gtag('js', new Date());
 		} catch (error) {
 			console.log('Google Analytics initialization error:', error);
@@ -1029,9 +1030,15 @@ if ( ! class_exists( 'WFFN_Ecomm_Tracking_Common' ) ) {
 				return array();
 			}
 
+			// '0' or empty means the store country.
+			$feed_country = (string) $this->admin_general_settings->get_option( 'gad_feed_country' );
+			if ( ! preg_match( '/^[A-Z]{2}$/', $feed_country ) ) {
+				$feed_country = WC()->countries->get_base_country();
+			}
+
 			return array(
 				'aw_merchant_id'   => $merchant_id,
-				'aw_feed_country'  => apply_filters( 'wffn_gad_feed_country', WC()->countries->get_base_country() ),
+				'aw_feed_country'  => apply_filters( 'wffn_gad_feed_country', $feed_country ),
 				'aw_feed_language' => apply_filters( 'wffn_gad_feed_language', strtoupper( substr( get_locale(), 0, 2 ) ) ),
 				'discount'         => (float) $discount,
 			);

@@ -140,13 +140,13 @@ if ( ! class_exists( 'FK_Checkout_Redirect_Admin' ) ) {
 					</p>
 				</div>
 
-				<div class="options_group fk-redirect-to-checkout-wrap" style="<?php echo $step_id > 0 ? '' : 'display:none;'; ?>">
+				<div class="options_group fk-redirect-to-checkout-wrap">
 					<?php
 					woocommerce_wp_checkbox(
 						array(
 							'id'          => '_fk_redirect_to_checkout',
-							'label'       => __( 'Redirect to dedicated checkout page', 'funnel-builder' ),
-							'description' => __( 'Redirect shoppers directly to the checkout page when they click Add to Cart.', 'funnel-builder' ),
+							'label'       => __( 'Redirect to checkout', 'funnel-builder' ),
+							'description' => __( 'Skip the cart and send shoppers to checkout when they click Add to Cart. Uses the selected checkout, or the store checkout if none is selected.', 'funnel-builder' ),
 							'value'       => $redirect_enabled,
 							'cbvalue'     => 'yes',
 						)
@@ -214,12 +214,9 @@ if ( ! class_exists( 'FK_Checkout_Redirect_Admin' ) ) {
 						var data = e.params.data;
 						$('#_fk_checkout_funnel_id').val(data.funnel_id || '');
 						$('#_fk_checkout_step_id').val(data.step_id || '');
-						$('.fk-redirect-to-checkout-wrap').show();
 					}).on('select2:unselect', function () {
 						$('#_fk_checkout_funnel_id').val('');
 						$('#_fk_checkout_step_id').val('');
-						$('.fk-redirect-to-checkout-wrap').hide();
-						$('#_fk_redirect_to_checkout').prop('checked', false);
 					});
 				});
 			</script>

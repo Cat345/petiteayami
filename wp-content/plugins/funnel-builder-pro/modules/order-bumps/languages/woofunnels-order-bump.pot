@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-07T11:40:49+00:00\n"
+"POT-Creation-Date: 2026-12-11T08:01:03+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: woofunnels-order-bump\n"
@@ -286,7 +286,7 @@ msgid " Regular Price"
 msgstr ""
 
 #: admin/view/products/table.php:42
-#: includes/skins-classes/bump.php:2977
+#: includes/skins-classes/bump.php:2986
 msgid "Sale Price"
 msgstr ""
 
@@ -758,7 +758,7 @@ msgid "Regular Price Color"
 msgstr ""
 
 #: includes/class-wfob-common.php:853
-#: includes/skins-classes/bump.php:2926
+#: includes/skins-classes/bump.php:2935
 msgid "Enable Price"
 msgstr ""
 
@@ -776,7 +776,7 @@ msgid "Font Size (px)"
 msgstr ""
 
 #: includes/class-wfob-common.php:857
-#: includes/skins-classes/bump.php:2825
+#: includes/skins-classes/bump.php:2834
 msgid "Text Color"
 msgstr ""
 
@@ -804,25 +804,25 @@ msgid "Padding (px)"
 msgstr ""
 
 #: includes/class-wfob-common.php:863
-#: includes/skins-classes/bump.php:2518
-#: includes/skins-classes/bump.php:3194
-#: includes/skins-classes/bump.php:3266
-#: includes/skins-classes/bump.php:3314
+#: includes/skins-classes/bump.php:2527
+#: includes/skins-classes/bump.php:3203
+#: includes/skins-classes/bump.php:3275
+#: includes/skins-classes/bump.php:3323
 msgid "Background"
 msgstr ""
 
 #: includes/class-wfob-common.php:864
-#: includes/skins-classes/bump.php:2529
+#: includes/skins-classes/bump.php:2538
 msgid "Background Hover"
 msgstr ""
 
 #: includes/class-wfob-common.php:865
 #: includes/class-wfob-common.php:866
-#: includes/skins-classes/bump.php:2541
-#: includes/skins-classes/bump.php:2964
-#: includes/skins-classes/bump.php:3004
-#: includes/skins-classes/bump.php:3222
-#: includes/skins-classes/bump.php:3513
+#: includes/skins-classes/bump.php:2550
+#: includes/skins-classes/bump.php:2973
+#: includes/skins-classes/bump.php:3013
+#: includes/skins-classes/bump.php:3231
+#: includes/skins-classes/bump.php:3522
 msgid "Text"
 msgstr ""
 
@@ -841,12 +841,12 @@ msgid "Width (px)"
 msgstr ""
 
 #: includes/class-wfob-common.php:872
-#: includes/skins-classes/bump.php:3293
-#: includes/skins-classes/bump.php:3341
-#: includes/skins-classes/bump.php:3419
-#: includes/skins-classes/bump.php:3433
-#: includes/skins-classes/bump.php:3463
-#: includes/skins-classes/bump.php:3695
+#: includes/skins-classes/bump.php:3302
+#: includes/skins-classes/bump.php:3350
+#: includes/skins-classes/bump.php:3428
+#: includes/skins-classes/bump.php:3442
+#: includes/skins-classes/bump.php:3472
+#: includes/skins-classes/bump.php:3704
 msgid "Color"
 msgstr ""
 
@@ -863,7 +863,7 @@ msgid "Leave blank for full width"
 msgstr ""
 
 #: includes/class-wfob-common.php:876
-#: includes/skins-classes/bump.php:2679
+#: includes/skins-classes/bump.php:2688
 msgid "Arrow Animation"
 msgstr ""
 
@@ -877,7 +877,7 @@ msgid "Add To Cart Button"
 msgstr ""
 
 #: includes/class-wfob-common.php:879
-#: includes/skins-classes/bump.php:3652
+#: includes/skins-classes/bump.php:3661
 msgid "Added To Cart Button"
 msgstr ""
 
@@ -1729,180 +1729,180 @@ msgstr ""
 msgid "Next products"
 msgstr ""
 
-#: includes/skins-classes/bump.php:2553
+#: includes/skins-classes/bump.php:2562
 msgid "Text Hover Color"
 msgstr ""
 
-#: includes/skins-classes/bump.php:2564
-#: includes/skins-classes/bump.php:2800
-#: includes/skins-classes/bump.php:2949
-#: includes/skins-classes/bump.php:2989
-#: includes/skins-classes/bump.php:3206
-#: includes/skins-classes/bump.php:3278
-#: includes/skins-classes/bump.php:3326
-#: includes/skins-classes/bump.php:3404
-#: includes/skins-classes/bump.php:3449
-#: includes/skins-classes/bump.php:3540
+#: includes/skins-classes/bump.php:2573
+#: includes/skins-classes/bump.php:2809
+#: includes/skins-classes/bump.php:2958
+#: includes/skins-classes/bump.php:2998
+#: includes/skins-classes/bump.php:3215
+#: includes/skins-classes/bump.php:3287
+#: includes/skins-classes/bump.php:3335
+#: includes/skins-classes/bump.php:3413
+#: includes/skins-classes/bump.php:3458
+#: includes/skins-classes/bump.php:3549
 msgid "Font Size"
 msgstr ""
 
-#: includes/skins-classes/bump.php:2581
-#: includes/skins-classes/bump.php:2868
-#: includes/skins-classes/bump.php:3039
-#: includes/skins-classes/bump.php:3554
+#: includes/skins-classes/bump.php:2590
+#: includes/skins-classes/bump.php:2877
+#: includes/skins-classes/bump.php:3048
+#: includes/skins-classes/bump.php:3563
 msgid "Padding"
 msgstr ""
 
-#: includes/skins-classes/bump.php:2594
-#: includes/skins-classes/bump.php:2724
-#: includes/skins-classes/bump.php:3065
-#: includes/skins-classes/bump.php:3579
+#: includes/skins-classes/bump.php:2603
+#: includes/skins-classes/bump.php:2733
+#: includes/skins-classes/bump.php:3074
+#: includes/skins-classes/bump.php:3588
 msgid "Border Style"
 msgstr ""
 
-#: includes/skins-classes/bump.php:2629
-#: includes/skins-classes/bump.php:2760
-#: includes/skins-classes/bump.php:3101
-#: includes/skins-classes/bump.php:3614
+#: includes/skins-classes/bump.php:2638
+#: includes/skins-classes/bump.php:2769
+#: includes/skins-classes/bump.php:3110
+#: includes/skins-classes/bump.php:3623
 msgid "Border Color"
 msgstr ""
 
-#: includes/skins-classes/bump.php:2642
-#: includes/skins-classes/bump.php:2772
-#: includes/skins-classes/bump.php:3114
-#: includes/skins-classes/bump.php:3626
+#: includes/skins-classes/bump.php:2651
+#: includes/skins-classes/bump.php:2781
+#: includes/skins-classes/bump.php:3123
+#: includes/skins-classes/bump.php:3635
 msgid "Border Width"
 msgstr ""
 
-#: includes/skins-classes/bump.php:2654
-#: includes/skins-classes/bump.php:2785
-#: includes/skins-classes/bump.php:3128
-#: includes/skins-classes/bump.php:3567
+#: includes/skins-classes/bump.php:2663
+#: includes/skins-classes/bump.php:2794
+#: includes/skins-classes/bump.php:3137
+#: includes/skins-classes/bump.php:3576
 msgid "Corner Radius"
 msgstr ""
 
-#: includes/skins-classes/bump.php:2667
+#: includes/skins-classes/bump.php:2676
 msgid "Enable Arrow"
 msgstr ""
 
-#: includes/skins-classes/bump.php:2695
+#: includes/skins-classes/bump.php:2704
 msgid "Pointer Animation color"
 msgstr ""
 
-#: includes/skins-classes/bump.php:2712
+#: includes/skins-classes/bump.php:2721
 msgid "Enable Image Border"
 msgstr ""
 
-#: includes/skins-classes/bump.php:2848
+#: includes/skins-classes/bump.php:2857
 msgid "Variant Link"
 msgstr ""
 
-#: includes/skins-classes/bump.php:2858
+#: includes/skins-classes/bump.php:2867
 msgid "Link Hover Color"
 msgstr ""
 
-#: includes/skins-classes/bump.php:2937
+#: includes/skins-classes/bump.php:2946
 msgid "Regular Price"
 msgstr ""
 
-#: includes/skins-classes/bump.php:3019
-#: includes/skins-classes/bump.php:3483
-#: includes/skins-classes/bump.php:3673
-#: includes/skins-classes/bump.php:3708
+#: includes/skins-classes/bump.php:3028
+#: includes/skins-classes/bump.php:3492
+#: includes/skins-classes/bump.php:3682
+#: includes/skins-classes/bump.php:3717
 msgid "Background Color"
 msgstr ""
 
-#: includes/skins-classes/bump.php:3029
-#: includes/skins-classes/bump.php:3496
+#: includes/skins-classes/bump.php:3038
+#: includes/skins-classes/bump.php:3505
 msgid "Background Hover Color"
 msgstr ""
 
-#: includes/skins-classes/bump.php:3050
+#: includes/skins-classes/bump.php:3059
 msgid "Enable Box Border"
 msgstr ""
 
-#: includes/skins-classes/bump.php:3140
-#: includes/skins-classes/bump.php:3639
+#: includes/skins-classes/bump.php:3149
+#: includes/skins-classes/bump.php:3648
 msgid "Width"
 msgstr ""
 
-#: includes/skins-classes/bump.php:3157
+#: includes/skins-classes/bump.php:3166
 msgid "Outside - Top Left"
 msgstr ""
 
-#: includes/skins-classes/bump.php:3162
+#: includes/skins-classes/bump.php:3171
 msgid "Outside - Top Right"
 msgstr ""
 
-#: includes/skins-classes/bump.php:3167
+#: includes/skins-classes/bump.php:3176
 msgid "Inside - Above Description"
 msgstr ""
 
-#: includes/skins-classes/bump.php:3172
+#: includes/skins-classes/bump.php:3181
 msgid "Inside - Below Description"
 msgstr ""
 
-#: includes/skins-classes/bump.php:3236
+#: includes/skins-classes/bump.php:3245
 msgid "Exclusive Content Position"
 msgstr ""
 
-#: includes/skins-classes/bump.php:3258
+#: includes/skins-classes/bump.php:3267
 msgid "Layout"
 msgstr ""
 
-#: includes/skins-classes/bump.php:3306
+#: includes/skins-classes/bump.php:3315
 msgid "Heading"
 msgstr ""
 
-#: includes/skins-classes/bump.php:3372
+#: includes/skins-classes/bump.php:3381
 msgid "Show Arrows on Desktop"
 msgstr ""
 
-#: includes/skins-classes/bump.php:3381
+#: includes/skins-classes/bump.php:3390
 msgid "Arrows only show when the products overflow the slider. Dragging and swiping keep working either way."
 msgstr ""
 
-#: includes/skins-classes/bump.php:3384
+#: includes/skins-classes/bump.php:3393
 msgid "Show Arrows on Mobile"
 msgstr ""
 
-#: includes/skins-classes/bump.php:3393
+#: includes/skins-classes/bump.php:3402
 msgid "Applies below 768px."
 msgstr ""
 
-#: includes/skins-classes/bump.php:3526
+#: includes/skins-classes/bump.php:3535
 msgid "Hover Color"
 msgstr ""
 
-#: includes/skins-classes/bump.php:3660
+#: includes/skins-classes/bump.php:3669
 msgid "Added Button Color"
 msgstr ""
 
-#: includes/skins-classes/bump.php:3687
+#: includes/skins-classes/bump.php:3696
 msgid "Removed from Cart Button"
 msgstr ""
 
-#: includes/skins-classes/bump.php:3721
+#: includes/skins-classes/bump.php:3730
 msgid "Show Icon"
 msgstr ""
 
-#: includes/skins-classes/bump.php:3765
+#: includes/skins-classes/bump.php:3774
 msgid "Line Color (Inactive)"
 msgstr ""
 
-#: includes/skins-classes/bump.php:3777
+#: includes/skins-classes/bump.php:3786
 msgid "Line Color (Active)"
 msgstr ""
 
-#: includes/skins-classes/bump.php:3788
+#: includes/skins-classes/bump.php:3797
 msgid "Switch Color"
 msgstr ""
 
-#: includes/skins-classes/bump.php:3796
+#: includes/skins-classes/bump.php:3805
 msgid "Circle Color (Inactive)"
 msgstr ""
 
-#: includes/skins-classes/bump.php:3808
+#: includes/skins-classes/bump.php:3817
 msgid "Circle Color (Active)"
 msgstr ""
 

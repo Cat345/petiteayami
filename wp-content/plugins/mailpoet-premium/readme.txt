@@ -1,10 +1,10 @@
 === MailPoet - Premium ===
 Contributors: mailpoet
 Tags: newsletter, email, welcome email, post notification, autoresponder, mailchimp, signup, smtp
-Requires at least: 7.0
-Tested up to: 7.1
+Requires at least: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 5.47.0
+Stable tag: 5.48.0
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -60,6 +60,12 @@ Our [support site](https://kb.mailpoet.com/) has plenty of articles. You can wri
 5. Importing subscribers with a CSV or from MailChimp.
 
 == Changelog ==
+
+= 5.48.0 - 2026-12-08 =
+* Added: Ability for AI agents to read the report of one newsletter, including clicked links and products sold;
+* Updated: Bump the minimum required WordPress version to 7.1 and tested up to version to 7.2;
+* Improved: Email stats tabs load data only for a valid email ID;
+* Fixed: Checkbox labels with special characters in the Update subscriber automation step.
 
 = 5.47.0 - 2026-11-30 =
 * Added: Delivery time zone column and filter in subscriber engagement stats, and time zone columns in the recipient export, for emails sent in each subscriber’s time zone;

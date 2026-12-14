@@ -135,7 +135,12 @@ if ( ! class_exists( 'WFACP_Compatibility_With_SDEK_Edostavka_Pickup_Point' ) ) 
 				$value = empty( $field['options'] ) ? $handler->get_region() : '';
 			}
 
-			if ( $value ) {
+			/**
+			 * The city comes from the visitor's posted wfacp_sdek_city[], and Aero resolves
+			 * shortcodes in every default, so brackets never reach it (#10165).
+			 */
+			$value = is_string( $value ) ? str_replace( array( '[', ']' ), '', $value ) : '';
+			if ( '' !== $value ) {
 				$field['default'] = $value;
 			}
 

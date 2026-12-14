@@ -275,12 +275,20 @@ if ( ! class_exists( 'WFTY_Data' ) ) {
 				$atts
 			);
 
+			/**
+			 * maybe_get_order_id() guards the id that arrives in the URL, but an id given as
+			 * a shortcode attribute used to skip it, on the reasoning that attributes come
+			 * from administrator-authored page content. #10165 showed that is not guaranteed,
+			 * so the attribute is checked the same way.
+			 */
 			$order_id = absint( $atts['order_id'] );
-			if ( $order_id === 0 ) {
+			if ( 0 === $order_id ) {
 				$order_id = $this->maybe_get_order_id( $order_id );
+			} elseif ( ! WFFN_Common::current_request_can_view_order( $order_id ) ) {
+				$order_id = 0;
 			}
-			$order_id = apply_filters( 'wfty_custom_field_order_id', $order_id );
-			if ( absint( $order_id ) === 0 ) {
+			$order_id = $this->filter_custom_field_order_id( $order_id );
+			if ( 0 === $order_id ) {
 				return '';
 			}
 
@@ -290,7 +298,8 @@ if ( ! class_exists( 'WFTY_Data' ) ) {
 			 * read returns null and the shortcode printed nothing. get_total() is the
 			 * storage-agnostic accessor and returns the same raw numeric string the
 			 * meta read used to give on legacy post-based orders, so non-HPOS output
-			 * is unchanged. Entitlement is already enforced above via maybe_get_order_id().
+			 * is unchanged. Entitlement is already enforced above, for both the URL id (via
+			 * maybe_get_order_id()) and the shortcode attribute.
 			 */
 			$order = wc_get_order( $order_id );
 			if ( ! $order instanceof WC_Order ) {
@@ -312,20 +321,38 @@ if ( ! class_exists( 'WFTY_Data' ) ) {
 				$key = $atts;
 			}
 
-			if ( empty( $key ) ) {
+			if ( empty( $key ) || ! WFFN_Common::is_order_meta_key_readable( $key ) ) {
 				return '';
 			}
-			$order_id = $this->maybe_get_order_id( 0 );
-			$order_id = apply_filters( 'wfty_custom_field_order_id', $order_id );
-			if ( absint( $order_id ) === 0 ) {
+			$order_id = $this->filter_custom_field_order_id( $this->maybe_get_order_id( 0 ) );
+			if ( 0 === $order_id ) {
 				return '';
 			}
 			$metadata = BWF_WC_Compatibility::get_order_meta( wc_get_order( $order_id ), $key );
 			if ( is_string( $metadata ) ) {
-				return esc_html( $metadata );
+				return esc_html( WFFN_Common::encode_shortcode_brackets( $metadata ) );
 			}
 
 			return '';
+		}
+
+		/**
+		 * Runs wfty_custom_field_order_id. The id going in has already passed the entitlement
+		 * check; one a callback substitutes has not, and callbacks take it from the request,
+		 * so it is checked the same way before anything prints from it.
+		 *
+		 * @param int $order_id Entitled order id, or 0.
+		 *
+		 * @return int Order id, or 0 when the substituted one is not the requester's to see.
+		 */
+		private function filter_custom_field_order_id( $order_id ) {
+			$order_id    = absint( $order_id );
+			$filtered_id = absint( apply_filters( 'wfty_custom_field_order_id', $order_id ) );
+			if ( $filtered_id !== $order_id && $filtered_id > 0 && ! WFFN_Common::current_request_can_view_order( $filtered_id ) ) {
+				return 0;
+			}
+
+			return $filtered_id;
 		}
 
 		public function maybe_get_order_id( $order_id ) {

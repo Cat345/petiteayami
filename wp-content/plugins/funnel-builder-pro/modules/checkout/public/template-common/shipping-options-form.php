@@ -36,6 +36,8 @@ if ( false == $instance->have_shipping_method() ) {
 	$class .= ' wfacp_no_shipping_method_field_used';
 }
 
+// Without the Shipping Method field the <th> below already carries the package name.
+$package_name_in_cell = $display_package_name && $instance->have_shipping_method();
 
 ?>
 <tr class="shipping <?php echo esc_attr( $class ); ?> <?php echo $display_package_name ? 'wfacp_package_name_display' : ''; ?>">
@@ -46,9 +48,9 @@ if ( false == $instance->have_shipping_method() ) {
 		<?php
 	}
 	?>
-	<td class="<?php echo $display_package_name ? 'wfacp_shipping_package_name' : ''; ?>" data-title="<?php echo esc_attr( $package_name ); ?>" <?php echo $colspan; ?>>
+	<td class="<?php echo $package_name_in_cell ? 'wfacp_shipping_package_name' : ''; ?>" data-title="<?php echo esc_attr( $package_name ); ?>" <?php echo $colspan; ?>>
 		<?php
-		if ( $display_package_name ) {
+		if ( $package_name_in_cell ) {
 			?>
 			<p><?php echo wp_kses_post( $package_name ); ?></p>
 			<?php

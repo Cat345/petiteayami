@@ -93,6 +93,11 @@ class Media extends Root {
 		// Hook to attachment delete action (PR#844, Issue#841) for AJAX del compatibility.
 		add_action( 'delete_attachment', [ $this, 'delete_attachment' ], 11, 2 );
 
+		// Keep uploads out of the `<image>.webp` / `<image>.avif` names used for optimized copies.
+		add_filter( 'sanitize_file_name', function ( $name ) {
+			return preg_replace( '/\.(jpe?g|png|gif)(\.(?:webp|avif))$/i', '.$1_$2', $name );
+		} );
+
 		// For big images, allow to replace original with scaled image.
 		if ( $this->conf( Base::O_MEDIA_AUTO_RESCALE_ORI ) ) {
 			// Added priority 9 to happen before other functions added.
@@ -1450,7 +1455,7 @@ class Media extends Root {
 		$slide_depth = 0;
 		$result      = Utility::html_tokens( $content, function ( $token ) use ( &$slide_tag, &$slide_depth, $replace_srcset ) {
 			$html = $token[0];
-			if ( $slide_depth && preg_match( '~\A</' . $slide_tag . '(?=[\s/>])~i', $html ) ) {
+			if ( $slide_depth && preg_match( '~\A</' . $slide_tag . '(?=[' . Utility::HTML_WS . '/>])~i', $html ) ) {
 				--$slide_depth;
 			}
 
@@ -1471,14 +1476,14 @@ class Media extends Root {
 				if ( $tag === $slide_tag && ( $slide_depth || $attributes ) ) {
 					++$slide_depth;
 				}
-			} elseif ( 1 === $slide_depth && 'a' === $tag ) {
+			} elseif ( $slide_depth && 'a' === $tag ) {
 				$attributes = [ 'href' ];
-			} elseif ( 1 === $slide_depth && 'img' === $tag ) {
+			} elseif ( $slide_depth && 'img' === $tag ) {
 				$attributes = [ 'src', 'data-src', 'data-large_image' ];
 			}
 
 			foreach ( $attributes as $attribute ) {
-				$pattern = '~\A(<[a-z]+' . Utility::HTML_ATTR_PREFIX . '\s+' . $attribute . '\s*=\s*)([\'"])(.*?)\2~is';
+				$pattern = '~\A(<[a-z]+' . Utility::HTML_ATTR_PREFIX . '[' . Utility::HTML_WS . ']+' . $attribute . '[' . Utility::HTML_WS . ']*=[' . Utility::HTML_WS . ']*)([\'"])(.*?)\2~is';
 				$updated = preg_replace_callback( $pattern, function ( $matches ) {
 					$url = $this->replace_webp( $matches[3] );
 					return $url ? $matches[1] . $matches[2] . $url . $matches[2] : $matches[0];

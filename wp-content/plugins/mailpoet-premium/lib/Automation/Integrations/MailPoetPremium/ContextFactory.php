@@ -11,6 +11,7 @@ use MailPoet\Entities\NewsletterEntity;
 use MailPoet\Entities\TagEntity;
 use MailPoet\Newsletter\NewslettersRepository;
 use MailPoet\Tags\TagRepository;
+use MailPoet\WP\Functions as WPFunctions;
 
 class ContextFactory {
   /** @var CustomFieldsRepository */
@@ -22,14 +23,19 @@ class ContextFactory {
   /** @var TagRepository  */
   private $tagRepository;
 
+  /** @var WPFunctions */
+  private $wp;
+
   public function __construct(
     CustomFieldsRepository $customFieldsRepository,
     NewslettersRepository $newslettersRepository,
-    TagRepository $tagRepository
+    TagRepository $tagRepository,
+    WPFunctions $wp
   ) {
     $this->customFieldsRepository = $customFieldsRepository;
     $this->newslettersRepository = $newslettersRepository;
     $this->tagRepository = $tagRepository;
+    $this->wp = $wp;
   }
 
   /** @return mixed[] */
@@ -81,9 +87,14 @@ class ContextFactory {
     }
 
     if (isset($params['values'])) {
-      $data['params']['values'] = array_map(function (array $value) {
+      // A checkbox value is a label stored as HTML, and the editor shows it as plain text.
+      // Radio and select values are plain text and get saved to the subscriber, so they stay as stored.
+      $isCheckbox = $customField->getType() === CustomFieldEntity::TYPE_CHECKBOX;
+      $data['params']['values'] = array_map(function (array $value) use ($isCheckbox) {
         return [
-          'value' => $value['value'],
+          'value' => $isCheckbox
+            ? html_entity_decode($this->wp->wpStripAllTags((string)$value['value']), ENT_QUOTES | ENT_HTML5, 'UTF-8')
+            : $value['value'],
           'is_checked' => (bool)($value['is_checked'] ?? false),
         ];
       }, $params['values']);

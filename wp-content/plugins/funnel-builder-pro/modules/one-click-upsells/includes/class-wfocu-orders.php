@@ -1020,8 +1020,14 @@ if ( ! class_exists( 'WFOCU_Orders' ) ) {
 
 					$order->save();
 
-					$order->set_address( $order_to_inherit->get_address( 'billing' ), 'billing' );
-					$order->set_address( $order_to_inherit->get_address( 'shipping' ), 'shipping' );
+					// CRUD setters keep addresses in the order store only (legacy set_address() also writes _billing_*/_shipping_* postmeta on HPOS).
+					$address_props = array();
+					foreach ( array( 'billing', 'shipping' ) as $address_type ) {
+						foreach ( $order_to_inherit->get_address( $address_type ) as $address_key => $address_value ) {
+							$address_props[ $address_type . '_' . $address_key ] = $address_value;
+						}
+					}
+					$order->set_props( $address_props );
 					$order->set_created_via( 'upstroke' );
 
 					// set shipping

@@ -136,20 +136,27 @@ if ( ! class_exists( 'BWF_Facebook_Sdk' ) ) {
 		}
 
 		public function get_user_data() {
-			$normalized_payload                      = array();
-			$normalized_payload['em']                = self::hash( $this->getEmail() );
-			$normalized_payload['ph']                = self::hash( $this->getPhone() );
-			$normalized_payload['ge']                = self::hash( $this->getGender() );
-			$normalized_payload['db']                = self::hash( $this->getDateOfBirth() );
-			$normalized_payload['ln']                = self::hash( $this->getLastName() );
-			$normalized_payload['fn']                = self::hash( $this->getFirstName() );
-			$normalized_payload['ct']                = self::hash( $this->getCity() );
-			$normalized_payload['st']                = self::hash( $this->getState() );
-			$normalized_payload['zp']                = self::hash( $this->getZipCode() );
-			$normalized_payload['country']           = self::hash( $this->getCountryCode() );
-			$normalized_payload['dobd']              = self::hash( $this->getDobd() );
-			$normalized_payload['dobm']              = self::hash( $this->getDobm() );
-			$normalized_payload['doby']              = self::hash( $this->getDoby() );
+			$country_code = $this->getCountryCode();
+			$pii          = array(
+				'em'      => $this->getEmail(),
+				'ph'      => $this->getPhone(),
+				'ge'      => $this->getGender(),
+				'db'      => $this->getDateOfBirth(),
+				'ln'      => $this->getLastName(),
+				'fn'      => $this->getFirstName(),
+				'ct'      => $this->getCity(),
+				'st'      => $this->getState(),
+				'zp'      => $this->getZipCode(),
+				'country' => $country_code,
+				'dobd'    => $this->getDobd(),
+				'dobm'    => $this->getDobm(),
+				'doby'    => $this->getDoby(),
+			);
+
+			$normalized_payload = array();
+			foreach ( $pii as $key => $value ) {
+				$normalized_payload[ $key ] = self::hash( self::normalize( $key, $value, $country_code ) );
+			}
 			$normalized_payload['client_ip_address'] = $this->getIpAddress();
 			$normalized_payload['client_user_agent'] = $this->getHttpUserAgent();
 			$normalized_payload['fbc']               = $this->getFbc();
@@ -171,6 +178,132 @@ if ( ! class_exists( 'BWF_Facebook_Sdk' ) ) {
 			}
 
 			return hash( 'sha256', $data, false );
+		}
+
+		/**
+		 * Normalize a customer information parameter the way Meta expects it before hashing.
+		 * Values that are already hashed are returned untouched.
+		 *
+		 * @see https://developers.facebook.com/docs/marketing-api/conversions-api/parameters/customer-information-parameters
+		 *
+		 * @param string $key Meta parameter key (em, ph, fn, ln, ct, st, zp, country, ge, db, dobd, dobm, doby).
+		 * @param mixed  $value Raw value.
+		 * @param string $country_code Billing country, used to complete phone numbers and zip codes.
+		 *
+		 * @return string
+		 */
+		public static function normalize( $key, $value, $country_code = '' ) {
+			if ( ! is_scalar( $value ) ) {
+				return '';
+			}
+			$value = trim( (string) $value );
+			if ( '' === $value || self::isHashed( $value ) ) {
+				return $value;
+			}
+			$lower = function_exists( 'mb_strtolower' ) ? mb_strtolower( $value, 'UTF-8' ) : strtolower( $value );
+
+			switch ( $key ) {
+				case 'em':
+					return $lower;
+				case 'ph':
+					return self::normalize_phone( $value, $country_code );
+				case 'fn':
+				case 'ln':
+					// Meta: "Lowercase only with no punctuation" (the punctuation set of Meta's pixel and
+					// Parameter Builder). A space inside a compound name (Maria Grazia) is kept.
+					return trim( (string) preg_replace( '/\s+/u', ' ', (string) preg_replace( '/[!"#$%&\'()*+,\-.\/:;<=>?@\[\\\\\]^_`{|}~]+/u', '', $lower ) ) );
+				case 'ct':
+				case 'st':
+					return (string) preg_replace( '/[^\p{L}\p{N}]+/u', '', $lower );
+				case 'country':
+					return (string) preg_replace( '/[^a-z]+/', '', $lower );
+				case 'zp':
+					if ( 'US' === strtoupper( (string) $country_code ) ) {
+						return substr( (string) preg_replace( '/\D+/', '', $value ), 0, 5 );
+					}
+
+					return (string) preg_replace( '/[\s\-]+/', '', $lower );
+				case 'ge':
+					$initial = substr( $lower, 0, 1 );
+
+					return in_array( $initial, array( 'f', 'm' ), true ) ? $initial : '';
+				case 'db':
+				case 'dobd':
+				case 'dobm':
+				case 'doby':
+					return (string) preg_replace( '/\D+/', '', $value );
+			}
+
+			return $value;
+		}
+
+		/**
+		 * Digits only, with the country calling code and without a leading +.
+		 * A number starting with + or 00 is taken as international; any other number is national and
+		 * gets the calling code of the billing country (store base country when unknown).
+		 *
+		 * @param string $phone Raw phone.
+		 * @param string $country_code ISO 3166-1 alpha-2 billing country.
+		 *
+		 * @return string
+		 */
+		public static function normalize_phone( $phone, $country_code = '' ) {
+			$digits = (string) preg_replace( '/\D+/', '', $phone );
+			if ( '' === $digits ) {
+				return '';
+			}
+			if ( 0 === strpos( $phone, '+' ) ) {
+				return $digits;
+			}
+			if ( 0 === strpos( $digits, '00' ) ) {
+				return substr( $digits, 2 );
+			}
+			if ( ! function_exists( 'WC' ) || ! WC()->countries instanceof WC_Countries ) {
+				return $digits;
+			}
+
+			$country_code = strtoupper( (string) $country_code );
+			if ( 2 !== strlen( $country_code ) ) {
+				$country_code = WC()->countries->get_base_country();
+			}
+			$calling_code = WC()->countries->get_country_calling_code( $country_code );
+			$calling_code = (string) preg_replace( '/\D+/', '', is_array( $calling_code ) ? reset( $calling_code ) : $calling_code );
+			if ( '' === $calling_code ) {
+				return $digits;
+			}
+
+			// Italy, San Marino and Vatican City keep the leading 0 after the country code; elsewhere it is a trunk prefix.
+			if ( ! in_array( $country_code, array( 'IT', 'SM', 'VA' ), true ) ) {
+				$digits = ltrim( $digits, '0' );
+			}
+
+			// A number under 6 digits is not a phone number to complete (as in Meta's pixel).
+			if ( strlen( $digits ) < 6 ) {
+				return $digits;
+			}
+
+			/*
+			 * As Meta's pixel does, digits already starting with the calling code are taken as international
+			 * (WFFN_Common::sanitize_advanced_matching_param() strips the +). Where a national number has a
+			 * fixed length, a number of exactly that length is national even when it starts with the calling
+			 * code: an Italian 393 mobile, an Indian 91 mobile, a French 03 33 landline.
+			 */
+			$national_length = array(
+				'US' => 10,
+				'CA' => 10,
+				'IN' => 10,
+				'IT' => 10,
+				'GB' => 10,
+				'FR' => 9,
+				'ES' => 9,
+				'PT' => 9,
+			);
+			$is_national     = isset( $national_length[ $country_code ] ) && strlen( $digits ) === $national_length[ $country_code ];
+			if ( ! $is_national && 0 === strpos( $digits, $calling_code ) ) {
+				return $digits;
+			}
+
+			return $calling_code . $digits;
 		}
 
 		/**
@@ -350,19 +483,19 @@ if ( ! class_exists( 'BWF_Facebook_Sdk' ) ) {
 		}
 
 		public function set_user_data( $data = array() ) {
-			$this->container['email']             = isset( $data['email'] ) ? $data['email'] : ( isset( $data['em'] ) ? $data['em'] : null );
-			$this->container['phone']             = isset( $data['phone'] ) ? $data['phone'] : ( isset( $data['ph'] ) ? $data['ph'] : null );
+			$this->container['email']             = ! empty( $data['email'] ) ? $data['email'] : ( isset( $data['em'] ) ? $data['em'] : null );
+			$this->container['phone']             = ! empty( $data['phone'] ) ? $data['phone'] : ( isset( $data['ph'] ) ? $data['ph'] : null );
 			$this->container['gender']            = isset( $data['gender'] ) ? $data['gender'] : null;
 			$this->container['date_of_birth']     = isset( $data['date_of_birth'] ) ? $data['date_of_birth'] : null;
-			$this->container['last_name']         = isset( $data['last_name'] ) ? $data['last_name'] : ( isset( $data['ln'] ) ? $data['ln'] : null );
-			$this->container['first_name']        = isset( $data['first_name'] ) ? $data['first_name'] : ( isset( $data['fn'] ) ? $data['fn'] : null );
-			$this->container['city']              = isset( $data['city'] ) ? $data['city'] : ( isset( $data['ct'] ) ? $data['ct'] : null );
-			$this->container['state']             = isset( $data['state'] ) ? $data['state'] : ( isset( $data['st'] ) ? $data['st'] : null );
+			$this->container['last_name']         = ! empty( $data['last_name'] ) ? $data['last_name'] : ( isset( $data['ln'] ) ? $data['ln'] : null );
+			$this->container['first_name']        = ! empty( $data['first_name'] ) ? $data['first_name'] : ( isset( $data['fn'] ) ? $data['fn'] : null );
+			$this->container['city']              = ! empty( $data['city'] ) ? $data['city'] : ( isset( $data['ct'] ) ? $data['ct'] : null );
+			$this->container['state']             = ! empty( $data['state'] ) ? $data['state'] : ( isset( $data['st'] ) ? $data['st'] : null );
 			$this->container['dobd']              = isset( $data['dobd'] ) ? $data['dobd'] : null;
 			$this->container['dobm']              = isset( $data['dobm'] ) ? $data['dobm'] : null;
 			$this->container['doby']              = isset( $data['doby'] ) ? $data['doby'] : null;
-			$this->container['country_code']      = isset( $data['country_code'] ) ? $data['country_code'] : ( isset( $data['country'] ) ? $data['country'] : null );
-			$this->container['zip_code']          = isset( $data['zip_code'] ) ? $data['zip_code'] : null;
+			$this->container['country_code']      = ! empty( $data['country_code'] ) ? $data['country_code'] : ( isset( $data['country'] ) ? $data['country'] : null );
+			$this->container['zip_code']          = ! empty( $data['zip_code'] ) ? $data['zip_code'] : ( isset( $data['zp'] ) ? $data['zp'] : null );
 			$this->container['client_user_agent'] = isset( $data['client_user_agent'] ) ? $data['client_user_agent'] : null;
 			$this->container['client_ip_address'] = isset( $data['client_ip_address'] ) ? $data['client_ip_address'] : null;
 			$this->container['fbp']               = isset( $data['fbp'] ) ? $data['fbp'] : null;

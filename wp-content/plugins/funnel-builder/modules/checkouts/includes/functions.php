@@ -159,7 +159,19 @@ if ( ! function_exists( 'wfacp_form_field' ) ) {
 		}
 
 		if ( is_null( $value ) ) {
-			$value = $args['default'];
+			/**
+			 * Resolved the same way as the default branch of
+			 * WFACP_Template::pre_populate_from_get_parameter(). $args['default'] is what the
+			 * checkout field editor saved, or what the code registering the field or a
+			 * wfacp_forms_field callback put there. The URL prefill never reaches here (it
+			 * arrives as a non-null $value), but a callback can copy customer data into a
+			 * default -- the SDEK compat writes the customer's city -- and must strip square
+			 * brackets from it first. Call sites that build the value themselves, rather than
+			 * through the wfacp_default_values filter -- the third-party field register and
+			 * account.php -- land here, and Default Value shortcodes have to keep working for
+			 * them too (#10165).
+			 */
+			$value = is_string( $args['default'] ) ? do_shortcode( $args['default'] ) : $args['default'];
 		}
 
 		// Custom attribute handling.

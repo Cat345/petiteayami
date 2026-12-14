@@ -107,7 +107,7 @@ final class FKMCP_Connector_Authorize {
 			return __( 'Log in as a store administrator to approve this connection', 'funnel-builder' );
 		}
 
-		if ( count( FKMCP_Connector_Mcp::tools_for_user() ) < 1 ) {
+		if ( count( FKMCP_Connector_Mcp::tools_for_user( true ) ) < 1 ) {
 			self::log( 'CONNECTOR_AUTHORIZE_REFUSED reason=no_tools' );
 
 			return __( "This account can't use FunnelKit AI: it has no FunnelKit tools. Sign in with an account that manages FunnelKit.", 'funnel-builder' );
@@ -184,7 +184,7 @@ final class FKMCP_Connector_Authorize {
 			return self::deny( $pending['redirect_uri'], 'access_denied', $state );
 		}
 
-		if ( count( FKMCP_Connector_Mcp::tools_for_user() ) < 1 ) {
+		if ( count( FKMCP_Connector_Mcp::tools_for_user( true ) ) < 1 ) {
 			self::log( 'CONNECTOR_CONSENT_DENIED reason=no_tools' );
 
 			return self::deny( $pending['redirect_uri'], 'access_denied', $state );

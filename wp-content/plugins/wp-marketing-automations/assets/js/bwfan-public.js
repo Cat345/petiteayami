@@ -1567,9 +1567,12 @@ var BWFAN_Public;
                 $('#bwfan_unsubscribe').data('bwfan_auto_click', 1).click();
             }
 
+            var cookieLifetime = (typeof bwfanParamspublic !== 'undefined') ? parseInt(bwfanParamspublic.contact_uid_cookie_lifetime, 10) : 0;
+            if (!(cookieLifetime > 0)) {
+                cookieLifetime = 31536000; // 1 year, when the localized value is missing (cached page)
+            }
             if (uid !== '' && uid !== null) {
-                var cookieExpireDate = new Date();
-                cookieExpireDate.setFullYear(cookieExpireDate.getFullYear() + 1);
+                var cookieExpireDate = new Date(Date.now() + (cookieLifetime * 1000));
                 document.cookie = '_fk_contact_uid=' + uid + '; expires=' + cookieExpireDate.toUTCString() + ';';
             }
         }

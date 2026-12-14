@@ -209,6 +209,21 @@ if ( ! class_exists( 'WooFunnels_DB_Updater' ) ) {
 			header( 'Last-Modified: false' );
 		}
 
+		/**
+		 * Expiry timestamp for the _fk_contact_uid cookie, filterable with bwf_contact_uid_cookie_lifetime (seconds)
+		 *
+		 * FunnelKit plugins apply the same filter wherever they set this cookie.
+		 * A value of zero or less falls back to the default, as it would expire the cookie the moment it is set.
+		 *
+		 * @return int
+		 */
+		public static function get_contact_uid_cookie_expiry() {
+			$lifetime = (int) apply_filters( 'bwf_contact_uid_cookie_lifetime', YEAR_IN_SECONDS );
+
+			/** Capped at 10 years: setcookie() throws on an expiry past the int range or the year 9999 */
+			return time() + ( ( $lifetime > 0 ) ? min( $lifetime, 10 * YEAR_IN_SECONDS ) : YEAR_IN_SECONDS );
+		}
+
 		public function woofunnels_handle_db_upgrade_actions() {
 			if ( isset( $_GET['_bwf_remove_updated_db_notice'] ) && isset( $_GET['_bwf_updated_nonce'] ) ) {
 				if ( ! wp_verify_nonce( sanitize_key( wp_unslash( $_GET['_bwf_updated_nonce'] ) ), '_bwf_hide_updated_nonce' ) ) {
@@ -450,7 +465,7 @@ if ( ! class_exists( 'WooFunnels_DB_Updater' ) ) {
 
 				/** Save uid as cookie */
 				if ( ! empty( $bwf_contact->get_uid() ) && ! headers_sent() ) {
-					setcookie( '_fk_contact_uid', $bwf_contact->get_uid(), time() + ( 10 * YEAR_IN_SECONDS ), ( COOKIEPATH ? COOKIEPATH : '/' ), COOKIE_DOMAIN, is_ssl(), false );
+					setcookie( '_fk_contact_uid', $bwf_contact->get_uid(), self::get_contact_uid_cookie_expiry(), ( COOKIEPATH ? COOKIEPATH : '/' ), COOKIE_DOMAIN, is_ssl(), false );
 				}
 
 				$order->update_meta_data( '_woofunnel_cid', $bwf_contact->get_id() );
@@ -478,7 +493,7 @@ if ( ! class_exists( 'WooFunnels_DB_Updater' ) ) {
 
 			/** Save uid as cookie */
 			if ( ! empty( $bwf_contact->get_uid() ) && ! headers_sent() ) {
-				setcookie( '_fk_contact_uid', $bwf_contact->get_uid(), time() + ( 10 * YEAR_IN_SECONDS ), ( COOKIEPATH ? COOKIEPATH : '/' ), COOKIE_DOMAIN, is_ssl(), false );
+				setcookie( '_fk_contact_uid', $bwf_contact->get_uid(), self::get_contact_uid_cookie_expiry(), ( COOKIEPATH ? COOKIEPATH : '/' ), COOKIE_DOMAIN, is_ssl(), false );
 			}
 
 			$order->update_meta_data( '_woofunnel_cid', $bwf_contact->get_id() );

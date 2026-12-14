@@ -47,10 +47,15 @@ abstract class FKMCP_Host {
 	}
 
 	/**
-	 * Wraps every ability callback before registration - the host's place for
-	 * auditing, rate limiting and scrubbing what an agent gets back.
+	 * Wraps the callback of every ability the connector serves - the host's place for
+	 * auditing, rate limiting and scrubbing what an agent gets back. Where it runs differs:
+	 * a pack's ability is registered with the wrapper as its execute callback, so core calls
+	 * it after validating the input and asking the permission callback, and a refused call
+	 * never reaches it. Another plugin's ability is wrapped per call
+	 * (FKMCP_Registry::wrap_external()) with its execute() inside, so the rate limit and the
+	 * audit come before anything of the ability and a call it refuses still counts.
 	 *
-	 * @param string   $ability_name funnelkit/<slug>
+	 * @param string   $ability_name The ability's registered name, e.g. funnelkit/<slug> or woocommerce/<slug>
 	 * @param callable $callback
 	 *
 	 * @return callable

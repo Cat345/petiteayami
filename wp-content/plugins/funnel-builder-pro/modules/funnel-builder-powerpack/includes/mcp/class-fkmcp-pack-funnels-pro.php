@@ -178,7 +178,7 @@ class FKMCP_Pack_Funnels_Pro extends FKMCP_Pack {
 			'get-ab-test-results'             => array(
 				'capability'          => array( 'analytics', 'read' ),
 				'label'               => __( 'Get A/B Test Results', 'funnel-builder-powerpack' ),
-				'description'         => 'How an A/B Test is performing: views, conversions, conversion rate and revenue in total, per interval and per variant, for a date window. Defaults to the last 7 days; overall=true for all-time. Read-only.',
+				'description'         => 'How an A/B Test is performing: views, conversions, conversion rate and revenue in total, per interval and per variant, for a date window. Name the test with experiment_id, the id list-ab-tests and get-ab-test return for it. Defaults to the last 7 days; overall=true for all-time. Read-only.',
 				'input_schema'        => WFFN_MCP_Schema::input(
 					array_merge(
 						array(
@@ -418,7 +418,7 @@ class FKMCP_Pack_Funnels_Pro extends FKMCP_Pack {
 			'list-funnel-orders'              => array(
 				'capability'          => array( 'analytics', 'read' ),
 				'label'               => __( 'List Funnel Orders', 'funnel-builder-powerpack' ),
-				'description'         => 'WooCommerce Orders attributed to Funnels, newest first: order id and link, buyer, totals, UTM attribution and device. The same orders get-dashboard-overview, get-funnel-performance and get-top-funnels count - pass their after/before (and funnel_id) to list the orders behind a count; total then matches it. No after/before: every Funnel order. `search` matches buyer name, email or order number. 20 orders per call; limit is 1-50 at most, so page with next_page, the page to ask for next, absent on the last page. fields keeps only the named row keys (order_id is always kept), which makes each page smaller. For the pages buyers visited before ordering, call get-customer-order-journey with up to 50 of these order ids at once. Read-only.',
+				'description'         => 'WooCommerce Orders attributed to Funnels, newest first: order id and link, buyer, totals, UTM attribution and device. The same orders get-dashboard-overview, get-funnel-performance and get-top-funnels count - pass their after/before (and funnel_id) to list the orders behind a count; total then matches it. No after/before: every Funnel order. `search` matches buyer name, email or order number. 20 orders per call; limit is 1-50 at most. A reply is also capped in size, so a page can come back with fewer rows than limit: continue with next_page when it is present, or with offset=next_offset when that is present instead (page is ignored when offset is given); neither is present on the last page. fields keeps only the named row keys (order_id is always kept), which makes each page smaller and fits more orders in one reply. For the pages buyers visited before ordering, call get-customer-order-journey with up to 50 of these order ids at once. Read-only.',
 				'input_schema'        => WFFN_MCP_Schema::input(
 					array_merge(
 						array(
@@ -442,6 +442,10 @@ class FKMCP_Pack_Funnels_Pro extends FKMCP_Pack {
 									'default' => 1,
 								)
 							),
+							'offset' => WFFN_MCP_Schema::in_int(
+								'Orders to skip. Pass the previous reply\'s next_offset when it has one; page is then ignored.',
+								array( 'minimum' => 0 )
+							),
 							'fields' => WFFN_MCP_Schema::in_arr(
 								WFFN_MCP_Schema::in_enum( self::ORDER_ROW_FIELDS ),
 								'Row keys to return; omit for every key. order_id is always returned.',
@@ -458,7 +462,7 @@ class FKMCP_Pack_Funnels_Pro extends FKMCP_Pack {
 
 			'list-funnel-leads'               => array(
 				'label'               => __( 'List Funnel Leads', 'funnel-builder-powerpack' ),
-				'description'         => 'Optin submissions captured by Funnels: email, submitted fields and capture time. Filter with funnel_id; `search` matches the email or submitted data. Read-only.',
+				'description'         => 'Optin submissions captured by Funnels: email, submitted fields and capture time. Filter with funnel_id; `search` matches the email or submitted data. A reply is capped in size, so a page can come back with fewer rows than limit: continue with next_page when it is present, or with offset=next_offset when that is present instead (page is ignored when offset is given); neither is present on the last page. Read-only.',
 				'input_schema'        => WFFN_MCP_Schema::input(
 					array(
 						'funnel_id' => WFFN_MCP_Schema::in_id( 'Limit to one Funnel; omit for all Funnels.' ),
@@ -472,11 +476,15 @@ class FKMCP_Pack_Funnels_Pro extends FKMCP_Pack {
 							)
 						),
 						'page'      => WFFN_MCP_Schema::in_int(
-							'',
+							'Page of limit rows, from 1; next_page in the reply names the next one.',
 							array(
 								'minimum' => 1,
 								'default' => 1,
 							)
+						),
+						'offset'    => WFFN_MCP_Schema::in_int(
+							'Rows to skip. Pass the previous reply\'s next_offset when it has one; page is then ignored.',
+							array( 'minimum' => 0 )
 						),
 					)
 				),
@@ -523,7 +531,7 @@ class FKMCP_Pack_Funnels_Pro extends FKMCP_Pack {
 
 			'get-upsell-offers'               => array(
 				'label'               => __( 'Get Upsell Offers', 'funnel-builder-powerpack' ),
-				'description'         => 'Upsell and downsell Offers on one Upsell Step: each Offer\'s products with pricing, status, page builder, and where accepting or rejecting it leads next; builder_inactive means the Offer\'s page builder plugin is off - tell the user that first. They play as one accept/decline sequence to the audience the Step\'s display rules admit - not as alternatives picked by rule. Find the Step with get-funnel (type wc_upsells). Take rates: get-offer-performance. Read-only.',
+				'description'         => 'Upsell and downsell Offers on one Upsell Step: each Offer\'s products with pricing, status, page builder, and where accepting or rejecting it leads next (flow, with jump_targets: the later Offers it can lead to - none on the last Offer); builder_inactive means the Offer\'s page builder plugin is off - tell the user that first. They play as one accept/decline sequence to the audience the Step\'s display rules admit - not as alternatives picked by rule. Find the Step with get-funnel (type wc_upsells). Take rates: get-offer-performance. Read-only.',
 				'input_schema'        => WFFN_MCP_Schema::input(
 					array(
 						'step_id' => WFFN_MCP_Schema::in_id(),
@@ -704,7 +712,7 @@ class FKMCP_Pack_Funnels_Pro extends FKMCP_Pack {
 			'update-bump-products'            => array(
 				'capability'          => array( 'funnel', 'write' ),
 				'label'               => __( 'Update Order Bump Products', 'funnel-builder-powerpack' ),
-				'description'         => 'Change the products an Order Bump offers (PATCH): add products (find ids with search-products for=bump; a variable product lets the shopper choose its variation in a popup, or pass a variation id), update a product\'s quantity or discount, remove products. Read the current list with get-order-bump first. Discount types: ' . implode( ', ', FKMCP_Pack_Funnels::DISCOUNT_TYPES ) . '. Write.',
+				'description'         => 'Change the products an Order Bump offers (PATCH): add products (find ids with search-products for=bump; a variable product lets the shopper choose its variation in a popup, or pass a variation id), update a product\'s quantity or discount, remove products. settings: optional, Products tab key => new value (bump_action_type, bump_replace_type, selected_replace_product). Read the current list with get-order-bump first. Discount types: ' . implode( ', ', FKMCP_Pack_Funnels::DISCOUNT_TYPES ) . '. Write.',
 				'input_schema'        => FKMCP_Pack_Funnels::products_patch_schema(
 					'bump_id',
 					array(
@@ -735,11 +743,11 @@ class FKMCP_Pack_Funnels_Pro extends FKMCP_Pack {
 			'update-offer-products'           => array(
 				'capability'          => array( 'funnel', 'write' ),
 				'label'               => __( 'Update Upsell Offer Products', 'funnel-builder-powerpack' ),
-				'description'         => 'Change the products an Upsell Offer sells (PATCH): add products (find ids with search-products for=offer; a variable product is added without a default variation, or pass a variation id), update a product\'s quantity or discount, remove products. Read the current offers with get-upsell-offers first. Do not run it in parallel with update-offer-template on the same Offer: each saves the whole Offer, so wait for one to finish before the other. Discount types: ' . implode( ', ', self::OFFER_DISCOUNT_TYPES ) . '. Write.',
+				'description'         => 'Change the products an Upsell Offer sells (PATCH): add products (find ids with search-products for=offer; a variable product is added without a default variation, or pass a variation id), update a product\'s quantity or discount, remove products. settings: optional, Products tab key => new value (jump_on_accepted, jump_to_offer_on_accepted, skip_exist, qty_selector ...). Read the current offers with get-upsell-offers first. settings can also route the buyer (jump_on_accepted / jump_on_rejected with jump_to_offer_on_accepted / jump_to_offer_on_rejected), but only on an Offer that has a later Offer in its Step - get-upsell-offers lists them as flow.jump_targets; the last Offer always ends at the thank you page, so add a later Offer with create-offer first. Do not run it in parallel with update-offer-template on the same Offer: each saves the whole Offer, so wait for one to finish before the other. Discount types: ' . implode( ', ', self::OFFER_DISCOUNT_TYPES ) . '. Write.',
 				'input_schema'        => FKMCP_Pack_Funnels::products_patch_schema(
 					'offer_id',
 					array(
-						'settings' => WFFN_MCP_Schema::in_map( array( 'type' => array( 'string', 'boolean', 'integer', 'number' ) ), 'Product-tab settings (PATCH): jump_on_accepted / jump_on_rejected (true/false) with jump_to_offer_on_accepted / jump_to_offer_on_rejected (automatic, terminate = thank you page, or the id of a later Offer), skip_exist, skip_purchased, qty_selector (true/false) with qty_max, ship_dynamic.' ),
+						'settings' => WFFN_MCP_Schema::in_map( array( 'type' => array( 'string', 'boolean', 'integer', 'number' ) ), 'Product-tab settings (PATCH): jump_on_accepted / jump_on_rejected (true/false) with jump_to_offer_on_accepted / jump_to_offer_on_rejected (automatic, terminate = thank you page, or an id from flow.jump_targets) - only on an Offer that has a later Offer in its Step, otherwise refused; skip_exist, skip_purchased, qty_selector (true/false) with qty_max, ship_dynamic.' ),
 					),
 					self::OFFER_DISCOUNT_TYPES
 				),
@@ -768,7 +776,7 @@ class FKMCP_Pack_Funnels_Pro extends FKMCP_Pack {
 			'create-offer'                    => array(
 				'capability'          => array( 'funnel', 'write' ),
 				'label'               => __( 'Create Upsell Offer', 'funnel-builder-powerpack' ),
-				'description'         => 'Add an Offer to an Upsell Step. First say what the funnel\'s Upsell Steps sell (get-upsell-offers) and ask: edit an Offer, add one to an existing Upsell Step, or add a new Upsell Step? Then ask for the template: list-funnel-templates type=upsell for the site\'s page builder (the user\'s look words as search), suggest about 3 (one line each; none marked pro unless pro_active), and let the user pick one or start blank - skip this when they already named a template or asked for a blank page. ARCHITECTURE: display rules gate the whole Upsell Step, and its Offers play as one accept/decline sequence to that same audience - Offers for different audiences (rule-based offers) need one Upsell Step each: create-step type=wc_upsells, then update-upsell-rules per Step. A NEW Upsell Step already contains one default Offer (get-upsell-offers): configure that one first and use create-offer only for a follow-up offer or downsell in the same sequence. type: upsell (shown after the checkout, default) or downsell (shown when the previous offer is declined). template (a slug from that list, plus its builder) imports the page from the FunnelKit cloud; without it the offer page is blank and needs update-offer-template or the admin designer. The new Offer has no products: add them with update-offer-products. Find Upsell Step ids with get-funnel (type wc_upsells). Each call adds another Offer. Write.',
+				'description'         => 'Add an Offer to an Upsell Step. First say what the funnel\'s Upsell Steps sell (get-upsell-offers) and ask: edit an Offer, add one to an existing Upsell Step, or add a new Upsell Step? Then ask for the template: list-funnel-templates type=upsell for the site\'s page builder (the user\'s look words as search), suggest about 3 (one line each; none marked pro unless pro_active), and let the user pick one or start blank - skip this when they already named a template or asked for a blank page. ARCHITECTURE: display rules gate the whole Upsell Step, and its Offers play as one accept/decline sequence to that same audience - Offers for different audiences (rule-based offers) need one Upsell Step each: create-step type=wc_upsells, then update-upsell-rules per Step. A NEW Upsell Step already contains one default Offer (get-upsell-offers): configure that one first and use create-offer only for a follow-up offer or downsell in the same sequence. type: upsell (shown after the checkout, default) or downsell (shown when the previous offer is declined). template (a slug from that list) imports the page from the FunnelKit cloud; builder (default: the site\'s page builder) names the builder that template is listed under and is only accepted together with template - sent alone the call is refused; without template the offer page is blank and needs update-offer-template or the admin designer. The new Offer has no products: add them with update-offer-products. Find Upsell Step ids with get-funnel (type wc_upsells). Each call adds another Offer. Write.',
 				'input_schema'        => array(
 					'type'                 => 'object',
 					'additionalProperties' => false,
@@ -789,14 +797,16 @@ class FKMCP_Pack_Funnels_Pro extends FKMCP_Pack {
 							'default' => 'upsell',
 						),
 						'template' => array(
-							'type'      => 'string',
-							'pattern'   => '^[a-z0-9_-]+$',
-							'maxLength' => 100,
+							'type'        => 'string',
+							'description' => 'A slug from list-funnel-templates (type upsell). Omit it for a blank offer page.',
+							'pattern'     => '^[a-z0-9_-]+$',
+							'maxLength'   => 100,
 						),
 						'builder'  => array(
-							'type'      => 'string',
-							'pattern'   => '^[a-z0-9_-]+$',
-							'maxLength' => 40,
+							'type'        => 'string',
+							'description' => 'Page builder the template is listed under (default: the site\'s page builder). Only accepted together with template: sent without it the call is refused, so omit it for a blank offer page.',
+							'pattern'     => '^[a-z0-9_-]+$',
+							'maxLength'   => 40,
 						),
 					),
 				),
@@ -876,7 +886,7 @@ class FKMCP_Pack_Funnels_Pro extends FKMCP_Pack {
 			'update-upsell-settings'          => array(
 				'capability'          => array( 'funnel', 'write' ),
 				'label'               => __( 'Update Upsell Settings', 'funnel-builder-powerpack' ),
-				'description'         => 'Change one Upsell Step\'s settings - keys and options are what get-upsell-settings shows under settings: order_behavior (batching = each accepted Offer is merged into the main order, the default; create_order = each accepted Offer is a new order), is_cancel_order (yes/no, only with create_order), is_tax_included (yes/no), the accepted/failed/wait messages, failed-payment recovery texts, funnel_success_script (stored verbatim). To REPLACE what the customer bought with the Offer: order_behavior=create_order and is_cancel_order=yes. Then accepting the Step\'s first Offer (not a downsell) cancels the whole main order, every item in it. Payment: a one-product Offer priced at or above the main order total is charged only the difference; otherwise the Offer is charged in full and the main order is refunded through its gateway, or, if that gateway cannot refund, only marked cancelled and the refund is manual. Tell the user this. PATCH: only the keys passed change. Write.',
+				'description'         => 'Change one Upsell Step\'s settings - keys and options are what get-upsell-settings shows under settings. Send the keys inside settings: { key: value }. Keys: order_behavior (batching = each accepted Offer is merged into the main order, the default; create_order = each accepted Offer is a new order), is_cancel_order (yes/no, only with create_order), is_tax_included (yes/no), the accepted/failed/wait messages, failed-payment recovery texts, funnel_success_script (stored verbatim). To REPLACE what the customer bought with the Offer: order_behavior=create_order and is_cancel_order=yes. Then accepting the Step\'s first Offer (not a downsell) cancels the whole main order, every item in it. Payment: a one-product Offer priced at or above the main order total is charged only the difference; otherwise the Offer is charged in full and the main order is refunded through its gateway, or, if that gateway cannot refund, only marked cancelled and the refund is manual. Tell the user this. PATCH: only the keys passed change. Write.',
 				'input_schema'        => WFFN_MCP_Schema::input(
 					array(
 						'step_id'  => WFFN_MCP_Schema::in_id(),
@@ -907,7 +917,7 @@ class FKMCP_Pack_Funnels_Pro extends FKMCP_Pack {
 			'update-offer-settings'           => array(
 				'capability'          => array( 'funnel', 'write' ),
 				'label'               => __( 'Update Offer Settings', 'funnel-builder-powerpack' ),
-				'description'         => 'Change one Upsell Offer\'s settings (ask for confirmation before accepting; tracking code on view and on purchase) - keys are what get-upsell-settings shows per offer under settings. Switching an Offer on/off is update-step-status (draft = off). offer_id: from get-upsell-offers. PATCH: only the keys passed change. On/off keys (ask_confirmation, check_add_offer_script, check_add_offer_purchase) as true/false; the code keys are stored verbatim. Write.',
+				'description'         => 'Change one Upsell Offer\'s settings (ask for confirmation before accepting; tracking code on view and on purchase) - keys are what get-upsell-settings shows per offer under settings. Send the keys inside settings: { key: value }. Switching an Offer on/off is update-step-status (draft = off). offer_id: from get-upsell-offers. PATCH: only the keys passed change. On/off keys (ask_confirmation, check_add_offer_script, check_add_offer_purchase) as true/false; the code keys are stored verbatim. Write.',
 				'input_schema'        => WFFN_MCP_Schema::input(
 					array(
 						'offer_id' => WFFN_MCP_Schema::in_id(),
@@ -939,11 +949,11 @@ class FKMCP_Pack_Funnels_Pro extends FKMCP_Pack {
 			'update-bump-settings'            => array(
 				'capability'          => array( 'funnel', 'write' ),
 				'label'               => __( 'Update Order Bump Settings', 'funnel-builder-powerpack' ),
-				'description'         => 'Change where and how one Order Bump attaches to its checkout: order_bump_position_hooks (desktop) and order_bump_position_hooks_mobile both take any position id from get-order-bump\'s display_position options - offer every one, Above/Below The Order Summary included, and relay its caveat if it has one. order_bump_auto_added (pre-checked) and order_bump_auto_hide (hide once added). bump_id: from get-funnel (sub-steps of the checkout) or get-order-bump. PATCH: only the keys passed change. Booleans as true/false. Texts, image and colours: update-bump-design. Write.',
+				'description'         => 'Change where and how one Order Bump attaches to its checkout. Send the keys inside settings: { key: value }, e.g. {"bump_id": 12, "settings": {"order_bump_position_hooks": "..."}}; they are the field keys of get-order-bump\'s display_position. order_bump_position_hooks (desktop) and order_bump_position_hooks_mobile both take any position id from get-order-bump\'s display_position options - offer every one, Above/Below The Order Summary included, and relay its caveat if it has one. order_bump_auto_added (pre-checked) and order_bump_auto_hide (hide once added). bump_id: from get-funnel (sub-steps of the checkout) or get-order-bump. PATCH: only the keys passed change. Booleans as true/false. Texts, image and colours: update-bump-design. Write.',
 				'input_schema'        => WFFN_MCP_Schema::input(
 					array(
 						'bump_id'  => WFFN_MCP_Schema::in_id(),
-						'settings' => WFFN_MCP_Schema::in_map( array( 'type' => array( 'string', 'boolean' ) ), 'Setting key => new value.', array( 'minProperties' => 1 ) ),
+						'settings' => WFFN_MCP_Schema::in_map( array( 'type' => array( 'string', 'boolean' ) ), 'Setting key => new value, e.g. {"order_bump_auto_added": true}. Keys: ' . implode( ', ', self::BUMP_SETTING_KEYS ) . '.', array( 'minProperties' => 1 ) ),
 					),
 					array( 'bump_id', 'settings' )
 				),
@@ -971,13 +981,13 @@ class FKMCP_Pack_Funnels_Pro extends FKMCP_Pack {
 			'update-bump-design'              => array(
 				'capability'          => array( 'funnel', 'write' ),
 				'label'               => __( 'Update Order Bump Design', 'funnel-builder-powerpack' ),
-				'description'         => 'Change one Order Bump\'s design values (PATCH): the texts shoppers read - checkbox line, description, badge, button labels, per product as product_[product key]_[field] - plus toggles and style tokens. Keys, types and current values come from get-order-bump\'s design.groups. Product image: product_[key]_featured_image shows/hides it; product_[key]_featured_image_options is an object patch {type: product|custom, custom_url: http(s) image URL, width: px, position: left|right|top}; its read-only image_url may come back unchanged. null resets a key to the skin\'s default (refused for a key the skin has none for - pass "" to clear). Texts may use the merge tags get-order-bump lists; an unknown or malformed tag is refused because it would print literally at checkout. The skin itself changes with update-bump-skin. Write.',
+				'description'         => 'Change one Order Bump\'s design values (PATCH). Send the keys inside design: { key: value }; the same object as a JSON string is accepted. Keys, types and current values come from get-order-bump\'s design.groups. A product\'s texts and image are product_[product key]_[field]: the product key is the id of that product\'s row in get-order-bump\'s products (wfob_..., also listed in design.product_fields.products), not the WooCommerce product id and not the row\'s key. Names with no product key - product_title, product_description, product_featured_image and the like - are the skin\'s defaults for products added later and are refused. The texts shoppers read are the checkbox line, description, badge and button labels; toggles take true or false. Product image: product_[product key]_featured_image shows/hides it; product_[product key]_featured_image_options is an object patch {type: product|custom, custom_url: http(s) image URL, width: px, position: left|right|top}; its read-only image_url may come back unchanged. null resets a key to the skin\'s default (refused for a key the skin has none for - pass "" to clear). Texts may use the merge tags get-order-bump lists; an unknown or malformed tag is refused because it would print literally at checkout. The whole patch is checked at once: when anything is refused nothing is saved, and the error text lists the problems (up to six) and data.errors gives the field, expected and allowed values of each. The skin itself changes with update-bump-skin. Write.',
 				'input_schema'        => WFFN_MCP_Schema::input(
 					array(
 						'bump_id' => WFFN_MCP_Schema::in_id(),
 						// The handler checks every key and value and names the one it refuses; a schema refusal reaches the gateway without one.
 						'design'  => array_merge(
-							WFFN_MCP_Schema::in_map( array( 'type' => array( 'string', 'boolean', 'integer', 'number', 'object', 'null' ) ), 'Design key => new value (an object; the same object as a JSON string is accepted). Booleans for true/false toggles; an object only for *_featured_image_options; null resets a key to the skin\'s default; the rest is stored as text.', array( 'minProperties' => 1 ) ),
+							WFFN_MCP_Schema::in_map( array( 'type' => array( 'string', 'boolean', 'integer', 'number', 'object', 'null' ) ), 'Design key => new value (an object; the same object as a JSON string is accepted). Per-product keys are product_[product key]_[field], the product key being the id of the product\'s row in get-order-bump\'s products. Booleans for true/false toggles; an object only for *_featured_image_options; null resets a key to the skin\'s default; the rest is stored as text. Every key is checked and all problems come back together.', array( 'minProperties' => 1 ) ),
 							array( 'type' => array( 'object', 'string' ) )
 						),
 					),
@@ -1870,11 +1880,15 @@ class FKMCP_Pack_Funnels_Pro extends FKMCP_Pack {
 	const LIST_MAX     = 100;
 
 	/**
-	 * list-funnel-orders' most: a fully filled order row is about 1 KB, sent
-	 * twice (text and structuredContent), so 100 rows reached the FunnelKit
-	 * AI gateway's 200 KB reply limit; 50 stays near half of it.
+	 * list-funnel-orders' most. A row count does not bound a reply: the
+	 * referrer and UTM columns are visitor-supplied text of up to 255 characters
+	 * each, so a row runs from about 0.5 KB to over 2 KB and a page of 50 can
+	 * pass the gateway's 200 KB. LIST_BYTES is the bound that holds.
 	 */
 	const ORDERS_LIST_MAX = 50;
+
+	/** JSON bytes of rows one list reply carries; the gateway reads 200 KB per reply and every result is sent twice. */
+	const LIST_BYTES = 80000;
 
 	/** The keys of a list-funnel-orders row, what its fields input may name. */
 	const ORDER_ROW_FIELDS = array( 'order_id', 'order_number', 'order_url', 'email', 'name', 'phone', 'date', 'referrers', 'device', 'utm_campaign', 'utm_source', 'utm_medium', 'utm_term', 'utm_content', 'total_spent', 'customer_id', 'funnel_title', 'fid', 'convert_time', 'step_id', 'checkout_total', 'bump_total', 'bump_accepted', 'bump_rejected', 'offer_total', 'offer_accepted', 'offer_rejected' );
@@ -1898,6 +1912,9 @@ class FKMCP_Pack_Funnels_Pro extends FKMCP_Pack {
 
 	/** Design keys one patch may carry. */
 	const DESIGN_KEYS_MAX = 60;
+
+	/** Problems one refused design patch lists; the rest are counted. */
+	const BUMP_DESIGN_PROBLEMS_MAX = 6;
 
 	const AB_TITLE_MAX    = 200;
 	const AB_DESC_MAX     = 500;
@@ -2696,9 +2713,10 @@ class FKMCP_Pack_Funnels_Pro extends FKMCP_Pack {
 			return new WP_Error( 'fkmcp_orders_unavailable', 'The orders provider is not loaded on this request.' );
 		}
 
-		$input  = (array) $input;
-		$args   = self::list_args( $input, self::ORDERS_LIST_MAX );
-		$window = array();
+		$input          = (array) $input;
+		$args           = self::list_args( $input, self::ORDERS_LIST_MAX );
+		$args['offset'] = self::list_offset( $input );
+		$window         = array();
 
 		// The controller is a singleton that keeps the last call's filters
 		// unless handed new ones, so every call names all of its own.
@@ -2762,14 +2780,15 @@ class FKMCP_Pack_Funnels_Pro extends FKMCP_Pack {
 			$rows[] = $fields ? array_intersect_key( $row, $fields ) : $row;
 		}
 
-		$out = array(
+		$total   = self::list_total( $data, $rows );
+		$fetched = count( $rows );
+		$rows    = self::fit_rows( $rows );
+		$out     = array(
 			'items' => $rows,
-			'total' => self::list_total( $data, $rows ),
+			'total' => $total,
 		);
 
-		if ( $args['page_no'] * $args['limit'] < $out['total'] ) {
-			$out['next_page'] = $args['page_no'] + 1;
-		}
+		$out += self::next_cursor( $args, $fetched, count( $rows ), $total );
 
 		if ( $window ) {
 			$out['window'] = $window;
@@ -2820,17 +2839,23 @@ class FKMCP_Pack_Funnels_Pro extends FKMCP_Pack {
 			return new WP_Error( 'fkmcp_orders_unavailable', 'The orders provider is not loaded on this request.' );
 		}
 
-		$data = FKMCP_Pack_Funnels::response_data( $orders->get_leads( self::list_args( $input ), true ) );
-		$rows = array();
+		$args           = self::list_args( $input );
+		$args['offset'] = self::list_offset( (array) $input );
+		$data           = FKMCP_Pack_Funnels::response_data( $orders->get_leads( $args, true ) );
+		$rows           = array();
 
 		foreach ( (array) ( isset( $data['records'] ) && is_array( $data['records'] ) ? $data['records'] : array() ) as $row ) {
 			$rows[] = self::untrust( (array) $row );
 		}
 
+		$total   = self::list_total( $data, $rows );
+		$fetched = count( $rows );
+		$rows    = self::fit_rows( $rows );
+
 		return array(
 			'items' => $rows,
-			'total' => self::list_total( $data, $rows ),
-		);
+			'total' => $total,
+		) + self::next_cursor( $args, $fetched, count( $rows ), $total );
 	}
 
 	/**
@@ -2990,8 +3015,8 @@ class FKMCP_Pack_Funnels_Pro extends FKMCP_Pack {
 				'enabled'  => null === $state ? null : in_array( $state, array( '1', 1, true ), true ),
 				'type'     => (string) get_post_meta( $offer_post->ID, '_offer_type', true ),
 				'products' => $products,
-				'settings' => WFFN_MCP_Format::pick( (array) ( isset( $config['settings'] ) ? $config['settings'] : array() ), array( 'skip_exist', 'skip_purchased', 'qty_selector', 'qty_max', 'ship_dynamic' ) ),
-				'flow'     => WFFN_MCP_Format::pick( (array) ( isset( $config['settings'] ) ? $config['settings'] : array() ), array( 'jump_on_accepted', 'jump_on_rejected', 'jump_to_offer_on_accepted', 'jump_to_offer_on_rejected' ) ),
+				'settings' => WFFN_MCP_Format::pick( (array) ( isset( $config['settings'] ) ? $config['settings'] : array() ), array_values( array_diff( self::OFFER_PRODUCT_SETTING_KEYS, self::OFFER_FLOW_KEYS ) ) ),
+				'flow'     => self::offer_flow( (array) ( isset( $config['settings'] ) ? $config['settings'] : array() ), $step->ID, $offer_post->ID ),
 			) + self::offer_builder( $offer_post->ID );
 		}
 
@@ -3000,6 +3025,60 @@ class FKMCP_Pack_Funnels_Pro extends FKMCP_Pack {
 			'items'   => $items,
 			'total'   => count( $items ),
 		);
+	}
+
+	/**
+	 * Where the buyer goes after an Offer. An Offer with no later Offer takes none of
+	 * the jump keys, so its untouched defaults are left out rather than offered back
+	 * as settings the write refuses; a value stored there earlier is still shown.
+	 *
+	 * @param array $settings The Offer's stored settings.
+	 * @param int   $step_id  Upsell Step id.
+	 * @param int   $offer_id Offer id.
+	 *
+	 * @return array
+	 */
+	private static function offer_flow( array $settings, $step_id, $offer_id ) {
+		$flow    = WFFN_MCP_Format::pick( $settings, self::OFFER_FLOW_KEYS );
+		$targets = self::offer_jump_targets( $step_id, $offer_id );
+
+		if ( isset( $targets['jump_targets'] ) && empty( $targets['jump_targets'] ) ) {
+			foreach ( $flow as $key => $value ) {
+				if ( false === $value || 'automatic' === $value ) {
+					unset( $flow[ $key ] );
+				}
+			}
+		}
+
+		return $flow + $targets;
+	}
+
+	/**
+	 * The later Offers of the Step this Offer can send the buyer to, from the same
+	 * list the admin builds its Dynamic Offer Path from. Empty on the last Offer,
+	 * which always ends at the thank you page and takes none of the flow keys.
+	 *
+	 * @param int $step_id  Upsell Step id.
+	 * @param int $offer_id Offer id.
+	 *
+	 * @return array jump_targets => list of Offer ids; empty when the Upsells module cannot say.
+	 */
+	private static function offer_jump_targets( $step_id, $offer_id ) {
+		if ( ! class_exists( 'WFFN_REST_UPSELL_API_EndPoint' ) || ! method_exists( 'WFFN_REST_UPSELL_API_EndPoint', 'get_on_jump_offer' ) ) {
+			return array();
+		}
+
+		$targets = array();
+
+		foreach ( (array) WFFN_REST_UPSELL_API_EndPoint::get_instance()->get_on_jump_offer( (int) $step_id, (int) $offer_id ) as $option ) {
+			$value = is_array( $option ) && isset( $option['value'] ) ? (string) $option['value'] : '';
+
+			if ( ctype_digit( $value ) ) {
+				$targets[] = (int) $value;
+			}
+		}
+
+		return array( 'jump_targets' => $targets );
 	}
 
 	/**
@@ -3073,6 +3152,16 @@ class FKMCP_Pack_Funnels_Pro extends FKMCP_Pack {
 	 */
 	private static function bump_product_row( $row ) {
 		$row = (array) $row;
+
+		// id is the module's product key and key the WooCommerce product id; the design key prefix names the one update-bump-design takes.
+		if ( isset( $row['id'] ) && is_string( $row['id'] ) && '' !== $row['id'] ) {
+			$row['design_key_prefix'] = 'product_' . $row['id'] . '_';
+		}
+
+		// `id` is the bump's own row hash and `key` the product id; the products tool takes the product id as product_id.
+		if ( isset( $row['key'] ) ) {
+			$row['product_id'] = (int) $row['key'];
+		}
 
 		if ( ! method_exists( 'WFOB_Common', 'calculate_discount' ) ) {
 			return $row;
@@ -3993,6 +4082,20 @@ class FKMCP_Pack_Funnels_Pro extends FKMCP_Pack {
 				}
 			}
 
+			$flow_sent = array_values( array_intersect( array_map( 'strval', array_keys( $settings_in ) ), self::OFFER_FLOW_KEYS ) );
+
+			if ( ! empty( $flow_sent ) && empty( array_intersect( self::OFFER_FLOW_KEYS, $writable ) ) ) {
+				return new WP_Error(
+					'fkmcp_invalid_input',
+					sprintf( 'Offer %1$d is the last Offer of its Upsell Step, so there is no later Offer to jump to and %2$s cannot be set, because it always ends at the thank you page. Add a later Offer with create-offer first (get-upsell-offers then lists it in flow.jump_targets), or leave these keys out. Nothing was saved.', $offer->ID, implode( ', ', $flow_sent ) ),
+					array(
+						'field'    => 'settings',
+						'expected' => 'jump_* keys only on an Offer that has a later Offer in its Step',
+						'rejected' => $flow_sent,
+					)
+				);
+			}
+
 			$settings_patch = FKMCP_Pack_Funnels::step_patch( array( 'products' => $tab ), $settings_in, $writable, array_merge( $blocked, array_diff( array_keys( $settings ), $writable ) ) );
 
 			if ( is_wp_error( $settings_patch ) ) {
@@ -4739,7 +4842,10 @@ class FKMCP_Pack_Funnels_Pro extends FKMCP_Pack {
 	/** The product-tab settings of a bump (saved beside its products); the position store is update-bump-settings'. */
 	const BUMP_PRODUCT_SETTING_KEYS = array( 'bump_action_type', 'bump_replace_type', 'selected_replace_product' );
 
-	/** The product-tab settings of an offer this tool writes; subscription, free-trial and Sublium keys stay admin-only. */
+	/** The offer settings that route the buyer after the offer; the admin shows them only on an Offer that has a later Offer in its Step. */
+	const OFFER_FLOW_KEYS = array( 'jump_on_accepted', 'jump_on_rejected', 'jump_to_offer_on_accepted', 'jump_to_offer_on_rejected' );
+
+	/** The product-tab settings of an offer this tool writes, and get-upsell-offers reads back (settings and flow); subscription, free-trial and Sublium keys stay admin-only. */
 	const OFFER_PRODUCT_SETTING_KEYS = array( 'jump_on_accepted', 'jump_on_rejected', 'jump_to_offer_on_accepted', 'jump_to_offer_on_rejected', 'skip_exist', 'skip_purchased', 'qty_selector', 'qty_max', 'ship_dynamic' );
 
 	/** The position and auto-switch keys of a bump's settings store; the rest of that store (priority, design) is not this tool's. */
@@ -5000,6 +5106,35 @@ class FKMCP_Pack_Funnels_Pro extends FKMCP_Pack {
 	/** Per-product design fields: stored as product_<product key>_<suffix>. */
 	const BUMP_PRODUCT_KEY_SUFFIXES = array( 'title', 'sub_title', 'description', 'small_description', 'add_btn_text', 'added_btn_text', 'remove_btn_text', 'featured_image', 'featured_image_options', 'read_more', 'exclusive_content_enable', 'exclusive_content', 'social_proof_enable', 'social_proof_heading', 'social_proof_content' );
 
+	/** Product keys a refusal names before it points at design.product_fields.products for the rest. */
+	const BUMP_PRODUCT_KEYS_HINT_MAX = 10;
+
+	/**
+	 * The bump's product keys: the module's own id for each product row (wfob_...), which is the id of the row in
+	 * get-order-bump's products and the <product key> in product_<product key>_<field>. Not the WooCommerce product id.
+	 *
+	 * @param int $bump_id Order Bump id.
+	 *
+	 * @return string[]
+	 */
+	private static function bump_product_keys( $bump_id ) {
+		return method_exists( 'WFOB_Common', 'get_prepared_products' ) ? array_map( 'strval', array_keys( (array) WFOB_Common::get_prepared_products( $bump_id ) ) ) : array();
+	}
+
+	/** The sentence a design-key refusal ends with, so the retry can name the key without another read. */
+	private static function bump_product_keys_hint( $bump_id ) {
+		$keys = self::bump_product_keys( $bump_id );
+
+		if ( empty( $keys ) ) {
+			return ' This bump has no products yet: add one with update-bump-products first.';
+		}
+
+		$shown = array_slice( $keys, 0, self::BUMP_PRODUCT_KEYS_HINT_MAX );
+		$more  = count( $keys ) - count( $shown );
+
+		return sprintf( ' This bump\'s product keys: %1$s%2$s (the id of each row in get-order-bump\'s products, not the WooCommerce product id).', implode( ', ', $shown ), $more > 0 ? sprintf( ' and %d more in design.product_fields.products', $more ) : '' );
+	}
+
 	/** The stored design map, or the default skin's model when the bump was never designed (get_design_data()'s own fallback). */
 	private static function bump_design_map( $bump_id ) {
 		$stored = method_exists( 'WFOB_Common', 'get_design_data_meta' ) ? WFOB_Common::get_design_data_meta( $bump_id ) : get_post_meta( $bump_id, '_wfob_design_data', true );
@@ -5223,7 +5358,14 @@ class FKMCP_Pack_Funnels_Pro extends FKMCP_Pack {
 		$grouped = array_fill_keys( array_keys( $schema['groups'] ), array() );
 		$other   = array();
 
+		$products = method_exists( 'WFOB_Common', 'get_prepared_products' ) ? array_map( 'strval', array_keys( (array) WFOB_Common::get_prepared_products( $bump_id ) ) ) : null;
+
 		foreach ( array_diff( array_unique( array_merge( array_keys( $defs ), array_keys( $defaults ), array_keys( $stored ) ) ), self::bump_design_unlisted_keys() ) as $key ) {
+			// The store keeps a removed product's keys; they style nothing, and the write cannot validate them without the product's field.
+			if ( null !== $products && preg_match( '/^product_(wfob_[a-z0-9]+)_/', (string) $key, $m ) && ! in_array( $m[1], $products, true ) ) {
+				continue;
+			}
+
 			$def    = isset( $defs[ $key ] ) ? (array) $defs[ $key ] : array();
 			$value  = array_key_exists( $key, $stored ) && is_scalar( $stored[ $key ] ) ? $stored[ $key ] : ( isset( $defaults[ $key ] ) && is_scalar( $defaults[ $key ] ) ? $defaults[ $key ] : '' );
 			$sample = isset( $defaults[ $key ] ) && is_scalar( $defaults[ $key ] ) && '' !== (string) $defaults[ $key ] ? $defaults[ $key ] : $value;
@@ -5236,6 +5378,11 @@ class FKMCP_Pack_Funnels_Pro extends FKMCP_Pack {
 			if ( self::bump_is_image_key( $key ) ) {
 				$field['type']  = 'image';
 				$field['value'] = isset( $stored[ $key ] ) && is_array( $stored[ $key ] ) ? $stored[ $key ] : array();
+			}
+
+			// The store keeps a toggle as 'true'/'false' or '1'/'0' depending on the key; the read is one form, the one the write takes.
+			if ( 'toggle' === $field['type'] ) {
+				$field['value'] = wc_string_to_bool( $field['value'] );
 			}
 
 			if ( isset( $def['label'] ) && is_string( $def['label'] ) && '' !== $def['label'] ) {
@@ -5294,12 +5441,10 @@ class FKMCP_Pack_Funnels_Pro extends FKMCP_Pack {
 			);
 		}
 
-		$products = method_exists( 'WFOB_Common', 'get_prepared_products' ) ? array_map( 'strval', array_keys( (array) WFOB_Common::get_prepared_products( $bump_id ) ) ) : array();
-
 		return array(
 			'groups'         => $groups,
 			'product_fields' => array(
-				'products' => $products,
+				'products' => (array) $products,
 				'suffixes' => self::BUMP_PRODUCT_KEY_SUFFIXES,
 				'pattern'  => 'product_<product key>_<suffix>',
 			),
@@ -5489,21 +5634,29 @@ class FKMCP_Pack_Funnels_Pro extends FKMCP_Pack {
 		$allowed  = array_values( array_unique( array_merge( $allowed, array_diff( array_keys( $defs_map ), self::bump_design_unlisted_keys() ) ) ) );
 		$tags     = self::bump_merge_tag_names();
 		$patch    = array();
+		$problems = array();
+		$toggles  = array();
 		$seed     = null;
 
 		foreach ( $design as $key => $value ) {
 			$key = (string) $key;
 
 			if ( in_array( $key, self::BUMP_DESIGN_LOCKED, true ) ) {
-				return new WP_Error( 'fkmcp_invalid_input', sprintf( '%s is the skin identity - change skins with update-bump-skin.', $key ) );
+				$problems[] = self::bump_design_problem( $key, sprintf( '%s is the skin identity - change skins with update-bump-skin.', $key ) );
+
+				continue;
 			}
 
 			if ( isset( self::BUMP_SKIN_PRODUCT_DEFAULTS[ $key ] ) ) {
-				return new WP_Error( 'fkmcp_invalid_input', sprintf( '%1$s is the skin\'s default for products added later and does not change this bump\'s products: use product_<product key>_%2$s.', $key, implode( ' and product_<product key>_', self::BUMP_SKIN_PRODUCT_DEFAULTS[ $key ] ) ) );
+				$problems[] = self::bump_design_problem( $key, sprintf( '%1$s is the skin\'s default for products added later and does not change this bump\'s products: use product_<product key>_%2$s.%3$s', $key, implode( ' and product_<product key>_', self::BUMP_SKIN_PRODUCT_DEFAULTS[ $key ] ), self::bump_product_keys_hint( $bump->ID ) ) );
+
+				continue;
 			}
 
 			if ( ! preg_match( '/^[a-z0-9_]{1,100}$/', $key ) || ! in_array( $key, $allowed, true ) ) {
-				return new WP_Error( 'fkmcp_invalid_input', sprintf( 'Unknown design key %s. Valid keys are the ones get-order-bump lists under design.groups, plus product_<product key>_<field> for the bump\'s products (fields: %s).', $key, implode( ', ', self::BUMP_PRODUCT_KEY_SUFFIXES ) ) );
+				$problems[] = self::bump_design_problem( $key, sprintf( 'Unknown design key %1$s. Valid keys are the ones get-order-bump lists under design.groups, plus product_<product key>_<field> for the bump\'s products (fields: %2$s).%3$s', $key, implode( ', ', self::BUMP_PRODUCT_KEY_SUFFIXES ), 0 === strpos( $key, 'product_' ) ? self::bump_product_keys_hint( $bump->ID ) : '' ), 'a key from get-order-bump design.groups' );
+
+				continue;
 			}
 
 			$image_key = self::bump_is_image_key( $key );
@@ -5521,7 +5674,9 @@ class FKMCP_Pack_Funnels_Pro extends FKMCP_Pack {
 				}
 
 				if ( ! isset( $seed[ $key ] ) || ! is_scalar( $seed[ $key ] ) ) {
-					return new WP_Error( 'fkmcp_invalid_input', sprintf( '%s has no skin default to reset to - pass "" to clear it.', $key ) );
+					$problems[] = self::bump_design_problem( $key, sprintf( '%s has no skin default to reset to - pass "" to clear it.', $key ) );
+
+					continue;
 				}
 
 				$value = (string) $seed[ $key ];
@@ -5532,13 +5687,11 @@ class FKMCP_Pack_Funnels_Pro extends FKMCP_Pack {
 					$base = isset( $seed[ $key ] ) ? (array) $seed[ $key ] : array();
 				}
 
-				$image = self::bump_image_patch( $key, $value, $base, isset( $defs_map[ $key ] ) ? (array) $defs_map[ $key ] : array() );
+				$image = self::bump_image_patch( $key, $value, $base, isset( $defs_map[ $key ] ) ? (array) $defs_map[ $key ] : array(), $problems );
 
-				if ( is_wp_error( $image ) ) {
-					return $image;
+				if ( null !== $image ) {
+					$patch[ $key ] = $image;
 				}
-
-				$patch[ $key ] = $image;
 
 				continue;
 			}
@@ -5548,16 +5701,22 @@ class FKMCP_Pack_Funnels_Pro extends FKMCP_Pack {
 			$type   = isset( $def['type'] ) && 'bwf-label' !== $def['type'] ? self::bump_schema_type( (string) $def['type'] ) : self::bump_field_type( $key, $sample );
 
 			if ( 'toggle' === $type && ! is_bool( $value ) && ! in_array( $value, array( 'true', 'false', '1', '0', 1, 0 ), true ) ) {
-				return new WP_Error( 'fkmcp_invalid_input', sprintf( '%s is a toggle: pass true or false (1 or 0 as get-order-bump shows it for some skins).', $key ) );
+				$problems[] = self::bump_design_problem( $key, sprintf( '%s is a toggle: pass true or false.', $key ), 'true or false', array( 'true', 'false', '1', '0' ) );
+
+				continue;
 			}
 
 			if ( 'number' === $type && ! is_bool( $value ) && '' !== $value && ! is_numeric( $value ) ) {
-				return new WP_Error( 'fkmcp_invalid_input', sprintf( '%s is a number, as get-order-bump\'s design.groups shows.', $key ) );
+				$problems[] = self::bump_design_problem( $key, sprintf( '%s is a number, as get-order-bump\'s design.groups shows.', $key ), 'a number' );
+
+				continue;
 			}
 
 			// Colours are printed into the bump's stylesheet unescaped.
 			if ( 'color' === $type && '' !== $value && ! preg_match( '/^(#[0-9a-f]{3,8}|(rgb|rgba|hsl|hsla)\([0-9.,%\s\/]+\)|transparent|var\(--[\w-]+\))$/i', trim( (string) $value ) ) ) {
-				return new WP_Error( 'fkmcp_invalid_input', sprintf( '%s is a colour: pass #1a2b3c, rgb(a), hsl(a), transparent or var(--name).', $key ) );
+				$problems[] = self::bump_design_problem( $key, sprintf( '%s is a colour: pass #1a2b3c, rgb(a), hsl(a), transparent or var(--name).', $key ), 'a colour' );
+
+				continue;
 			}
 
 			if ( 'select' === $type && ! empty( $def['options'] ) && is_array( $def['options'] ) ) {
@@ -5578,8 +5737,14 @@ class FKMCP_Pack_Funnels_Pro extends FKMCP_Pack {
 				);
 
 				if ( ! empty( $choices ) && ! in_array( (string) $value, $choices, true ) ) {
-					return new WP_Error( 'fkmcp_invalid_input', sprintf( '%s must be one of: %s.', $key, implode( ', ', $choices ) ) );
+					$problems[] = self::bump_design_problem( $key, sprintf( '%s must be one of: %s.', $key, implode( ', ', $choices ) ), 'one of the listed values', $choices );
+
+					continue;
 				}
+			}
+
+			if ( 'toggle' === $type ) {
+				$value = self::bump_toggle_store_value( wc_string_to_bool( $value ), isset( $defaults[ $key ] ) ? $defaults[ $key ] : null, isset( $stored[ $key ] ) ? $stored[ $key ] : null );
 			}
 
 			if ( is_bool( $value ) ) {
@@ -5589,23 +5754,37 @@ class FKMCP_Pack_Funnels_Pro extends FKMCP_Pack {
 			}
 
 			if ( ! is_string( $value ) ) {
-				return new WP_Error( 'fkmcp_invalid_input', sprintf( '%s must be a string, number or boolean - the design store is a flat map.', $key ) );
+				$problems[] = self::bump_design_problem( $key, sprintf( '%s must be a string, number or boolean - the design store is a flat map.', $key ), 'a string, number or boolean' );
+
+				continue;
 			}
 
 			if ( strlen( $value ) > 5000 ) {
-				return new WP_Error( 'fkmcp_invalid_input', sprintf( '%s is longer than 5000 bytes.', $key ) );
+				$problems[] = self::bump_design_problem( $key, sprintf( '%s is longer than 5000 bytes.', $key ), 'at most 5000 bytes' );
+
+				continue;
 			}
 
 			// Same guard the admin save gives every design value.
 			$value = (string) wp_kses_post( $value );
 
-			$tag_error = self::bump_check_merge_tags( $key, $value, $tags );
+			$tag_problems = self::bump_check_merge_tags( $key, $value, $tags );
 
-			if ( is_wp_error( $tag_error ) ) {
-				return $tag_error;
+			if ( ! empty( $tag_problems ) ) {
+				$problems = array_merge( $problems, $tag_problems );
+
+				continue;
 			}
 
 			$patch[ $key ] = $value;
+
+			if ( 'toggle' === $type ) {
+				$toggles[] = $key;
+			}
+		}
+
+		if ( ! empty( $problems ) ) {
+			return self::bump_design_refusal( $problems );
 		}
 
 		WFOB_Common::update_design_data( $bump->ID, array_merge( $stored, $patch ) );
@@ -5616,30 +5795,131 @@ class FKMCP_Pack_Funnels_Pro extends FKMCP_Pack {
 
 		return array(
 			'bump_id' => (int) $bump->ID,
-			'changed' => $patch,
+			'changed' => array_merge( $patch, array_map( 'wc_string_to_bool', array_intersect_key( $patch, array_flip( $toggles ) ) ) ),
 		);
+	}
+
+	/**
+	 * A toggle's value in the form the bump renders it from. The skins test some keys against '1'
+	 * (point_animation) and the rest against 'true', so 'true' written to a '1'/'0' key reads as off.
+	 * The skin's own default decides; the stored value only when the skin has none.
+	 *
+	 * @param bool        $on      The new state.
+	 * @param mixed       $default The skin model's value for the key.
+	 * @param mixed       $stored  The bump's stored value for the key.
+	 *
+	 * @return string
+	 */
+	private static function bump_toggle_store_value( $on, $default, $stored ) {
+		foreach ( array( $default, $stored ) as $form ) {
+			if ( is_scalar( $form ) && in_array( (string) $form, array( '1', '0' ), true ) ) {
+				return $on ? '1' : '0';
+			}
+
+			if ( is_scalar( $form ) && in_array( (string) $form, array( 'true', 'false' ), true ) ) {
+				break;
+			}
+		}
+
+		return $on ? 'true' : 'false';
 	}
 
 	/**
 	 * Render replaces merge tags by exact string match, so {{ product_name }} or a
 	 * misspelled tag prints literally to shoppers - refuse both before they persist.
+	 *
+	 * @return array[] One problem row per bad tag; empty when the value is fine.
 	 */
 	private static function bump_check_merge_tags( $key, $value, array $tags ) {
+		$problems = array();
+
 		if ( ! preg_match_all( '/\{\{[^{}]*\}\}/', $value, $found ) ) {
-			return null;
+			return $problems;
 		}
 
 		foreach ( array_unique( $found[0] ) as $token ) {
 			if ( ! preg_match( '/^\{\{([a-z0-9_]+)\}\}$/', $token, $m ) ) {
-				return new WP_Error( 'fkmcp_invalid_input', sprintf( '%s holds a malformed merge tag %s - tags are lowercase with no spaces, e.g. {{product_name}}.', $key, $token ) );
+				$problems[] = self::bump_design_problem( $key, sprintf( '%s holds a malformed merge tag %s - tags are lowercase with no spaces, e.g. {{product_name}}.', $key, $token ), 'a lowercase merge tag with no spaces' );
+
+				continue;
 			}
 
 			if ( ! empty( $tags ) && ! in_array( $m[1], $tags, true ) ) {
-				return new WP_Error( 'fkmcp_invalid_input', sprintf( '%s holds an unknown merge tag {{%s}} - it would print literally on the live checkout. Known tags: {{%s}}.', $key, $m[1], implode( '}}, {{', $tags ) ) );
+				$problems[] = self::bump_design_problem( $key, sprintf( '%s holds an unknown merge tag {{%s}} - it would print literally on the live checkout. Known tags: {{%s}}.', $key, $m[1], implode( '}}, {{', $tags ) ), 'a merge tag get-order-bump lists', $tags );
 			}
 		}
 
-		return null;
+		return $problems;
+	}
+
+	/**
+	 * One refused design value. field names the key; expected and allowed say what it takes, when they can be said.
+	 *
+	 * @param string   $field    Design key.
+	 * @param string   $message  Why it was refused.
+	 * @param string   $expected What the key takes.
+	 * @param string[] $allowed  The values it allows, when they can be listed.
+	 *
+	 * @return array
+	 */
+	private static function bump_design_problem( $field, $message, $expected = '', array $allowed = array() ) {
+		$row = array(
+			'field'   => (string) $field,
+			'message' => (string) $message,
+		);
+
+		if ( '' !== $expected ) {
+			$row['expected'] = (string) $expected;
+		}
+
+		if ( ! empty( $allowed ) ) {
+			$row['allowed'] = array_values( array_map( 'strval', $allowed ) );
+		}
+
+		return $row;
+	}
+
+	/**
+	 * The problems of one design patch (the first six) as a single refusal, so the caller fixes the patch in its next call.
+	 * The agent reads every message in the text, which leads with the count: the FunnelKit AI gateway reads the data and
+	 * the message only up to its first colon, so the first problem sits at the top level of the data and all rows under
+	 * errors, without their message (it echoes what the caller typed), as FKMCP_Funnel_Widgets does.
+	 *
+	 * @param array[] $problems Rows from bump_design_problem().
+	 *
+	 * @return WP_Error
+	 */
+	private static function bump_design_refusal( array $problems ) {
+		$problems = array_values( $problems );
+		$total    = count( $problems );
+		$shown    = array_slice( $problems, 0, self::BUMP_DESIGN_PROBLEMS_MAX );
+
+		if ( 1 === $total ) {
+			$message = $shown[0]['message'];
+		} else {
+			$lines = array();
+
+			foreach ( $shown as $i => $problem ) {
+				$lines[] = sprintf( '(%1$d) %2$s', $i + 1, $problem['message'] );
+			}
+
+			$message = sprintf( '%d problems in this design patch, nothing was saved: %s', $total, implode( ' ', $lines ) );
+
+			if ( $total > count( $shown ) ) {
+				$message .= sprintf( ' And %d more: fix these and send the patch again.', $total - count( $shown ) );
+			}
+		}
+
+		$rows = array_map(
+			static function ( $problem ) {
+				unset( $problem['message'] );
+
+				return $problem;
+			},
+			$shown
+		);
+
+		return new WP_Error( 'fkmcp_invalid_input', $message, $rows[0] + array( 'errors' => $rows ) );
 	}
 
 	/** product_<key>_featured_image_options: an array {type, custom_url, image_url, width, position}, not text. */
@@ -5650,36 +5930,60 @@ class FKMCP_Pack_Funnels_Pro extends FKMCP_Pack {
 	/**
 	 * An image options patch (object or its JSON) merged over the stored options.
 	 *
-	 * @param string $key   Design key.
-	 * @param mixed  $value The patch.
-	 * @param array  $base  The stored options.
-	 * @param array  $def   The skin's image field: its alignmentClassList keys are the positions.
+	 * @param string $key      Design key.
+	 * @param mixed  $value    The patch.
+	 * @param array  $base     The stored options.
+	 * @param array  $def      The skin's image field: its alignmentClassList keys are the positions.
+	 * @param array  $problems Collects one row per refused field; the caller reports them with the rest of the patch.
 	 *
-	 * @return array|WP_Error
+	 * @return array|null The merged options; null when something was refused.
 	 */
-	private static function bump_image_patch( $key, $value, array $base, array $def ) {
+	private static function bump_image_patch( $key, $value, array $base, array $def, array &$problems ) {
 		$value     = is_string( $value ) ? json_decode( $value, true ) : $value;
 		$positions = isset( $def['alignmentClassList'] ) ? array_keys( (array) $def['alignmentClassList'] ) : array();
+		$before    = count( $problems );
+		$shape     = sprintf( '%s is an object with any of: type (product|custom), custom_url (http(s) image URL), width (px), position (%s).', $key, implode( '|', $positions ) );
 
 		// get-order-bump reads image_url back (the product's own image): the object may come back with it, unchanged.
 		if ( is_array( $value ) && array_key_exists( 'image_url', $value ) ) {
 			if ( (string) $value['image_url'] !== ( isset( $base['image_url'] ) ? (string) $base['image_url'] : '' ) ) {
-				return new WP_Error( 'fkmcp_invalid_input', sprintf( '%s image_url is read-only (the product\'s own image) - for another image pass type custom with custom_url.', $key ) );
+				$problems[] = self::bump_design_problem( $key, sprintf( '%s image_url is read-only (the product\'s own image) - for another image pass type custom with custom_url.', $key ), 'image_url left out, or unchanged as get-order-bump shows it' );
 			}
 
 			unset( $value['image_url'] );
 		}
 
-		if ( ! is_array( $value ) || empty( $value ) || array_diff( array_keys( $value ), array( 'type', 'custom_url', 'width', 'position' ) )
-			|| ( isset( $value['type'] ) && ! in_array( $value['type'], array( 'product', 'custom' ), true ) )
-			|| ( isset( $value['width'] ) && ! is_numeric( $value['width'] ) )
-			|| ( isset( $value['position'] ) && ! in_array( $value['position'], $positions, true ) ) ) {
-			return new WP_Error( 'fkmcp_invalid_input', sprintf( '%s is an object with any of: type (product|custom), custom_url (http(s) image URL), width (px), position (%s).', $key, implode( '|', $positions ) ) );
+		if ( ! is_array( $value ) || empty( $value ) ) {
+			if ( count( $problems ) === $before ) {
+				$problems[] = self::bump_design_problem( $key, $shape, 'an object of type, custom_url, width, position' );
+			}
+
+			return null;
+		}
+
+		if ( array_diff( array_keys( $value ), array( 'type', 'custom_url', 'width', 'position' ) ) ) {
+			$problems[] = self::bump_design_problem( $key, $shape, 'an object of type, custom_url, width, position' );
+		}
+
+		if ( isset( $value['type'] ) && ! in_array( $value['type'], array( 'product', 'custom' ), true ) ) {
+			$problems[] = self::bump_design_problem( $key, sprintf( '%s type must be product or custom.', $key ), 'product or custom', array( 'product', 'custom' ) );
+		}
+
+		if ( isset( $value['width'] ) && ! is_numeric( $value['width'] ) ) {
+			$problems[] = self::bump_design_problem( $key, sprintf( '%s width must be a number of pixels.', $key ), 'a number of pixels' );
+		}
+
+		if ( isset( $value['position'] ) && ! in_array( $value['position'], $positions, true ) ) {
+			$problems[] = self::bump_design_problem( $key, sprintf( '%1$s position must be one of: %2$s.', $key, implode( '|', $positions ) ), 'a position the skin offers', $positions );
 		}
 
 		// The module prints custom_url into an unescaped src attribute: only a plain http(s) URL may pass.
 		if ( isset( $value['custom_url'] ) && '' !== $value['custom_url'] && ( ! is_string( $value['custom_url'] ) || ! preg_match( '#^https?://[^\s\'"<>]+$#i', $value['custom_url'] ) || sanitize_url( $value['custom_url'] ) !== $value['custom_url'] ) ) {
-			return new WP_Error( 'fkmcp_invalid_input', sprintf( '%s custom_url must be a plain http(s) image URL.', $key ) );
+			$problems[] = self::bump_design_problem( $key, sprintf( '%s custom_url must be a plain http(s) image URL.', $key ), 'a plain http(s) image URL' );
+		}
+
+		if ( count( $problems ) > $before ) {
+			return null;
 		}
 
 		if ( isset( $value['width'] ) ) {
@@ -5704,11 +6008,9 @@ class FKMCP_Pack_Funnels_Pro extends FKMCP_Pack {
 			$allowed = array_merge( $allowed, array_keys( (array) $models[ $layout ] ) );
 		}
 
-		if ( method_exists( 'WFOB_Common', 'get_prepared_products' ) ) {
-			foreach ( array_keys( (array) WFOB_Common::get_prepared_products( $bump_id ) ) as $product_key ) {
-				foreach ( self::BUMP_PRODUCT_KEY_SUFFIXES as $suffix ) {
-					$allowed[] = 'product_' . $product_key . '_' . $suffix;
-				}
+		foreach ( self::bump_product_keys( $bump_id ) as $product_key ) {
+			foreach ( self::BUMP_PRODUCT_KEY_SUFFIXES as $suffix ) {
+				$allowed[] = 'product_' . $product_key . '_' . $suffix;
 			}
 		}
 
@@ -7052,6 +7354,63 @@ class FKMCP_Pack_Funnels_Pro extends FKMCP_Pack {
 		);
 	}
 
+	/** Rows a list call skips: the offset the previous reply named, or 0 to start from page. */
+	private static function list_offset( array $input ) {
+		return isset( $input['offset'] ) ? absint( $input['offset'] ) : 0;
+	}
+
+	/**
+	 * The leading rows of a page that fit LIST_BYTES. A page is never empty: a
+	 * first row larger than the budget is still returned, so a continuation
+	 * always moves forward.
+	 *
+	 * @param array[] $rows
+	 *
+	 * @return array[]
+	 */
+	private static function fit_rows( array $rows ) {
+		$kept  = array();
+		$bytes = 0;
+
+		foreach ( $rows as $row ) {
+			$size = strlen( (string) wp_json_encode( $row ) );
+
+			if ( $kept && $bytes + $size > self::LIST_BYTES ) {
+				break;
+			}
+
+			$bytes += $size;
+			$kept[] = $row;
+		}
+
+		return $kept;
+	}
+
+	/**
+	 * Where the next call continues. next_page when this page is a whole page
+	 * counted from page (so the next one starts where this one ends);
+	 * next_offset when rows were cut to fit LIST_BYTES, or the call itself
+	 * named an offset, because then a page number no longer lands on the next
+	 * unread row. Neither on the last page.
+	 *
+	 * @param array $args    list_args() with offset set.
+	 * @param int   $fetched Rows the page held before any were cut.
+	 * @param int   $kept    Rows the reply carries.
+	 * @param int   $total   Rows matching, ignoring paging.
+	 *
+	 * @return array
+	 */
+	private static function next_cursor( array $args, $fetched, $kept, $total ) {
+		if ( $kept === $fetched && 0 === $args['offset'] ) {
+			return $args['page_no'] * $args['limit'] < $total ? array( 'next_page' => $args['page_no'] + 1 ) : array();
+		}
+
+		$start = $args['offset'] > 0 ? $args['offset'] : ( $args['page_no'] - 1 ) * $args['limit'];
+		$next  = $start + $kept;
+
+		return $next < $total ? array( 'next_offset' => $next ) : array();
+	}
+
 	/** Row count as the list controllers report it: total_count (orders, leads) or total_records (contacts). */
 	private static function list_total( array $data, array $rows ) {
 		foreach ( array( 'total_count', 'total_records' ) as $key ) {
@@ -7733,12 +8092,14 @@ class FKMCP_Pack_Funnels_Pro extends FKMCP_Pack {
 						'bump_rejected'  => $s::str( 'JSON-encoded list of rejected bump ids.' ),
 						'offer_total'    => $s::num( 'Upsell part of the total.' ),
 						'offer_accepted' => $s::str( 'JSON-encoded list of accepted offer ids.' ),
-						'offer_rejected' => $s::str( 'JSON-encoded list of rejected offer ids.' ),					)
+						'offer_rejected' => $s::str( 'JSON-encoded list of rejected offer ids.' ),
+					)
 				),
 				'Orders attributed to Funnels. A field with no value is left out of its row.',
 				array(
-					'window'    => $s::any_obj( 'The after/before applied, whole days resolved; absent when listing every order.' ),
-					'next_page' => $s::int( 'The page to ask for next; absent on the last page.' ),
+					'window'      => $s::any_obj( 'The after/before applied, whole days resolved; absent when listing every order.' ),
+					'next_page'   => $s::int( 'The page to ask for next; absent on the last page, and when next_offset is given instead.' ),
+					'next_offset' => $s::int( 'Rows to skip to read on from where this reply stopped, given when the reply was cut to fit its size limit or the call used offset; absent on the last page.' ),
 				)
 			)
 		);
@@ -7772,7 +8133,11 @@ class FKMCP_Pack_Funnels_Pro extends FKMCP_Pack {
 						'convert_time' => $s::str( 'Human-readable time from first click to optin.' ),
 					)
 				),
-				'Optin submissions.'
+				'Optin submissions.',
+				array(
+					'next_page'   => $s::int( 'The page to ask for next; absent on the last page, and when next_offset is given instead.' ),
+					'next_offset' => $s::int( 'Rows to skip to read on from where this reply stopped, given when the reply was cut to fit its size limit or the call used offset; absent on the last page.' ),
+				)
 			)
 		);
 	}
@@ -7866,6 +8231,7 @@ class FKMCP_Pack_Funnels_Pro extends FKMCP_Pack {
 										'jump_on_rejected' => $s::any(),
 										'jump_to_offer_on_accepted' => $s::any( 'automatic or an offer id.' ),
 										'jump_to_offer_on_rejected' => $s::any(),
+										'jump_targets'              => $s::arr( $s::int(), 'Ids of the later Offers of this Step that jump_to_offer_on_accepted / jump_to_offer_on_rejected can name (besides automatic and terminate). Empty on the last Offer: it always ends at the thank you page and update-offer-products refuses the jump_* keys on it - add a later Offer with create-offer first.' ),
 									),
 									'Where the customer goes after this offer.'
 								),
@@ -7914,7 +8280,7 @@ class FKMCP_Pack_Funnels_Pro extends FKMCP_Pack {
 			$s::obj(
 				array(
 					'bump_id'          => $s::int(),
-					'products'         => $s::arr( $s::any_obj( 'Product row: title, id, discount_type, discount_amount, quantity, regular_price, sale_price, discount_price (the unit price the shopper pays after the discount, computed live), stock, product_status.' ), 'Products the bump sells.' ),
+					'products'         => $s::arr( $s::any_obj( 'Product row: title, product_id (the WooCommerce product id: what update-bump-products takes as add/update product_id and in remove), id, key, design_key_prefix, discount_type, discount_amount, quantity, regular_price, sale_price, discount_price (the unit price the shopper pays after the discount, computed live), stock, product_status. The row\'s id is the product key design keys use (product_<id>_title, update-bump-design) and design_key_prefix is that prefix ready to append a field to (design_key_prefix + title); the row\'s key is the WooCommerce product id, which design keys never use.' ), 'Products the bump sells.' ),
 					'active_layout'    => $s::str( 'Skin/layout key; null until one is chosen.', true ),
 					'skin'             => $s::obj(
 						array(
@@ -7937,7 +8303,7 @@ class FKMCP_Pack_Funnels_Pro extends FKMCP_Pack {
 													'key'  => $s::str( 'Design key update-bump-design takes.' ),
 													'label' => $s::str( 'Admin designer label; absent for keys the designer does not surface.' ),
 													'type' => $s::enum( array( 'text', 'toggle', 'color', 'number', 'select', 'dimension', 'image' ), 'dimension: space-separated CSS box values, e.g. "10 12 10 12".' ),
-													'value' => $s::any( 'Current value; toggles are the strings true/false.' ),
+													'value' => $s::any( 'Current value; a toggle is true or false, as update-bump-design takes it.' ),
 													'hint' => $s::str(),
 													'options' => $s::arr(
 														$s::obj(
@@ -7966,14 +8332,14 @@ class FKMCP_Pack_Funnels_Pro extends FKMCP_Pack {
 							),
 							'product_fields' => $s::obj(
 								array(
-									'products' => $s::arr( $s::str( 'Product key.' ) ),
+									'products' => $s::arr( $s::str( 'Product key: the id of a row in products, e.g. wfob_6b049df30101c.' ) ),
 									'suffixes' => $s::arr( $s::str() ),
 									'pattern'  => $s::str(),
 								),
-								'Per-product text keys: product_[product key]_[suffix].'
+								'Per-product text keys: product_[product key]_[suffix], the product key being the id of the matching products row.'
 							),
 						),
-						'The design field by field; patch values with update-bump-design.'
+						'The design field by field; send a field\'s key and new value to update-bump-design as design: { key: value }.'
 					),
 					'merge_tags'       => $s::arr(
 						$s::obj(
@@ -8016,7 +8382,7 @@ class FKMCP_Pack_Funnels_Pro extends FKMCP_Pack {
 								)
 							),
 						),
-						'The Settings tab: where the bump renders and its auto switches. update-bump-settings patches these keys.'
+						'The Settings tab: where the bump renders and its auto switches. Send a field\'s key and new value to update-bump-settings as settings: { key: value }.'
 					),
 					'product_settings' => $s::obj(
 						array(

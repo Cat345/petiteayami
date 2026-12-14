@@ -282,10 +282,17 @@ if ( ! class_exists( 'WooFunnels_AS_DS' ) ) {
 				return;
 			}
 
-			if ( ! isset( $argv[1] ) || 'woofunnels-actions' !== $argv[1] ) {
+			/**
+			 * Global flags may come first (`wp --path=/var/www woofunnels-actions run`, as a system cron
+			 * line often has it), so look at the first two positional arguments, not at argv[1] and argv[2].
+			 */
+			$positional = array_values( array_filter( array_slice( $argv, 1 ), function ( $arg ) {
+				return is_string( $arg ) && 0 !== strpos( $arg, '-' );
+			} ) );
+			if ( ! isset( $positional[0] ) || 'woofunnels-actions' !== $positional[0] ) {
 				return;
 			}
-			if ( ! isset( $argv[2] ) || 'run' !== $argv[2] ) {
+			if ( ! isset( $positional[1] ) || 'run' !== $positional[1] ) {
 				return;
 			}
 

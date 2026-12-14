@@ -101,6 +101,8 @@ if ( ! class_exists( 'WFACP_Public' ) ) {
 			add_filter( 'woocommerce_before_order_itemmeta', array( $this, 'change_order_item_name_edit_screen' ), 9, 2 );
 
 			add_filter( 'wfacp_default_product', array( $this, 'merge_default_product' ), 10, 3 );
+			// Store API checkout (blocks and direct requests) skips the FunnelKit checkout template.
+			add_action( 'woocommerce_checkout_validate_order_before_payment', array( $this, 'validate_store_api_address_fields' ), 10, 2 );
 
 			/**
 			 * Change woocommerce ajax endpoint only for our checkout pages only
@@ -236,6 +238,48 @@ if ( ! class_exists( 'WFACP_Public' ) ) {
 			}
 
 			return false;
+		}
+
+		/**
+		 * Apply the FunnelKit checkout field rules to an order placed through the WooCommerce Store API,
+		 * which never loads the FunnelKit checkout: a field holding only blanks is required, and a
+		 * value with characters the field never needs is refused.
+		 *
+		 * @param WC_Order $order Order being placed.
+		 * @param WP_Error $errors Validation errors.
+		 *
+		 * @return void
+		 */
+		public function validate_store_api_address_fields( $order, $errors ) {
+			if ( ! $order instanceof WC_Order || ! is_wp_error( $errors ) ) {
+				return;
+			}
+
+			$rules  = WFACP_Common::get_field_character_rules();
+			$labels = WC()->countries->get_default_address_fields();
+			foreach ( array( 'billing', 'shipping' ) as $type ) {
+				foreach ( $rules as $suffix => $rule ) {
+					$getter = 'get_' . $type . '_' . $suffix;
+					if ( empty( $rule ) || ! is_callable( array( $order, $getter ) ) ) {
+						continue;
+					}
+					$value = (string) $order->$getter();
+					if ( '' === $value ) {
+						continue;
+					}
+					$label = isset( $labels[ $suffix ]['label'] ) ? $labels[ $suffix ]['label'] : ( 'phone' === $suffix ? __( 'Phone', 'woocommerce' ) : $suffix );
+					/* translators: %s: field label */
+					$label   = 'shipping' === $type ? sprintf( __( 'Shipping %s', 'woofunnels-aero-checkout' ), $label ) : sprintf( __( 'Billing %s', 'woofunnels-aero-checkout' ), $label );
+					$trimmed = WFACP_Common::trim_invisible_characters( $value );
+					if ( '' === $trimmed ) {
+						/* translators: %s: field label */
+						$errors->add( $type . '_' . $suffix . '_required', sprintf( __( '%s is a required field.', 'woofunnels-aero-checkout' ), $label ) );
+					} elseif ( 1 !== preg_match( $rule, $trimmed ) ) {
+						/* translators: %s: field label */
+						$errors->add( $type . '_' . $suffix . '_validation', sprintf( __( 'Please enter a valid %s.', 'woofunnels-aero-checkout' ), $label ) );
+					}
+				}
+			}
 		}
 
 		public static function get_instance() {
@@ -1869,6 +1913,7 @@ if ( ! class_exists( 'WFACP_Public' ) ) {
 				$do_tracking = false;
 			}
 			$final['shouldRender'] = apply_filters( 'wfacp_do_tracking', $do_tracking );
+
 
 			$final['conversion_api'] = 'false';
 			$admin_general           = BWF_Admin_General_Settings::get_instance();

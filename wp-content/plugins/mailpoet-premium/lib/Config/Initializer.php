@@ -8,6 +8,7 @@ if (!defined('ABSPATH')) exit;
 use MailPoet\Cron\Workers\StatsNotifications\Worker;
 use MailPoet\EmailEditor\Integrations\MailPoet\PersonalizationTagManager as FreePersonalizationTagManager;
 use MailPoet\Newsletter\Statistics\Export\StatisticsExporter;
+use MailPoet\Premium\Abilities\AbilitiesRegistrar;
 use MailPoet\Premium\Automation\Engine\Engine;
 use MailPoet\Premium\Config\Hooks as ConfigHooks;
 use MailPoet\Premium\EmailEditor\Integrations\MailPoet\PersonalizationTagManager;
@@ -49,6 +50,9 @@ class Initializer {
   /** @var RecipientsExporter */
   private $recipientsExporter;
 
+  /** @var AbilitiesRegistrar */
+  private $abilitiesRegistrar;
+
   const INITIALIZED = 'MAILPOET_PREMIUM_INITIALIZED';
 
   public function __construct(
@@ -61,7 +65,8 @@ class Initializer {
     Subscribers $subscribers,
     PersonalizationTagManager $personalizationTagManager,
     FreePersonalizationTagManager $freePersonalizationTagManager,
-    RecipientsExporter $recipientsExporter
+    RecipientsExporter $recipientsExporter,
+    AbilitiesRegistrar $abilitiesRegistrar
   ) {
     $this->wp = $wp;
     $this->hooks = $hooks;
@@ -73,6 +78,7 @@ class Initializer {
     $this->personalizationTagManager = $personalizationTagManager;
     $this->freePersonalizationTagManager = $freePersonalizationTagManager;
     $this->recipientsExporter = $recipientsExporter;
+    $this->abilitiesRegistrar = $abilitiesRegistrar;
   }
 
   public function init(
@@ -92,6 +98,9 @@ class Initializer {
       $this,
       'setupAutomations',
     ], 1);
+
+    // Abilities register while WordPress sets up its registry, which can happen before MailPoet initializes.
+    $this->abilitiesRegistrar->init();
   }
 
   public function setup() {

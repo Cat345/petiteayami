@@ -51,7 +51,30 @@ if ( ! class_exists( 'WFFN_Pro_React_App' ) ) {
 				$data['lite_handshake'] = array( 'held' => $held );
 			}
 
+			$data['pro_step_suggestion_img_path'] = WFFN_PRO_PLUGIN_URL . '/admin/assets/img/step-suggestions/';
+			$data['upsell_gateway_ready']         = $this->is_upsell_gateway_ready();
+
 			return $data;
+		}
+
+		/**
+		 * The Steps screen suggests an upsell whenever WooCommerce has a payment gateway enabled that
+		 * One Click Upsells supports, ticked in its gateway settings or not: an unticked one is what
+		 * the skipped-gateways notice points the merchant to. With none, no upsell could ever run,
+		 * and nothing is suggested.
+		 *
+		 * @return bool
+		 */
+		private function is_upsell_gateway_ready() {
+			if ( ! function_exists( 'WFOCU_Core' ) || ! function_exists( 'WC' ) || ! WC()->payment_gateways ) {
+				return false;
+			}
+
+			try {
+				return ! empty( WFOCU_Core()->gateways->get_gateways_list() );
+			} catch ( Throwable $e ) {
+				return false;
+			}
 		}
 
 		/**
@@ -60,7 +83,7 @@ if ( ! class_exists( 'WFFN_Pro_React_App' ) ) {
 		 * plain 'main'.
 		 */
 		public function get_app_name() {
-			$app_name = 'main-20261207114029'; //phpcs:ignore WordPressVIPMinimum.Security.Mustache.OutputNotation
+			$app_name = 'main-20261211080040'; //phpcs:ignore WordPressVIPMinimum.Security.Mustache.OutputNotation
 
 			return str_replace( '-{{{APP_VERSION}}}', '', $app_name ); //phpcs:ignore WordPressVIPMinimum.Security.Mustache.OutputNotation
 		}

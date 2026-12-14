@@ -58,41 +58,33 @@ if ( ! class_exists( 'WFACP_Analytics_GADS' ) ) {
 			}
 			$product_id = $this->get_cart_item_id( $cart_item );
 			$content_id = $this->get_product_content_id( $product_id );
-			$name       = $product->get_title();
-			if ( isset( $cart_item['variation_id'] ) && $cart_item['variation_id'] ) {
-				$variation = wc_get_product( $cart_item['variation_id'] );
-				if ( $variation->get_type() === 'variation' ) {
-					$variation_name = implode( "/", $variation->get_variation_attributes() );
-					$categories     = implode( '/', $this->get_object_terms( 'product_cat', $variation->get_parent_id() ) );
-				} else {
-					$variation_name = null;
-					$categories     = implode( '/', $this->get_object_terms( 'product_cat', $product_id ) );
-				}
-			} else {
-				$variation_name = null;
-				$categories     = implode( '/', $this->get_object_terms( 'product_cat', $product_id ) );
-			}
 
-
-			$price = isset( $cart_item['line_subtotal'] ) ? $cart_item['line_subtotal'] : 0;
+			// Line total after discounts. Google takes the unit price and the quantity separately.
+			$price = isset( $cart_item['line_total'] ) ? $cart_item['line_total'] : 0;
 			if ( ! wc_string_to_bool( $this->exclude_tax ) ) {
-				$price += isset( $cart_item['line_subtotal_tax'] ) ? $cart_item['line_subtotal_tax'] : 0;
+				$price += isset( $cart_item['line_tax'] ) ? $cart_item['line_tax'] : 0;
 			}
-			$sub_total  = $this->number_format( $price );
+			$quantity = ! empty( $cart_item['quantity'] ) ? (float) $cart_item['quantity'] : 1;
+
+			/**
+			 * Google Ads groups every item under one of its fixed business verticals
+			 * (retail, education, hotels, ...). WooCommerce carts are general retail unless
+			 * told otherwise.
+			 *
+			 * @param string $vertical
+			 */
+			$vertical = apply_filters( 'wfacp_gad_business_vertical', 'retail' );
+
 			$event_data = [
 				'value'        => $price,
-				'content_name' => $name,
 				'content_type' => 'product',
 				'currency'     => get_woocommerce_currency(),
-				'content_ids'  => [ $content_id ],
-				'contents'     => [
+				'items'        => [
 					[
-						'id'         => $content_id,
-						'item_price' => $sub_total,
-						'quantity'   => 1,
-						'value'      => $price,
-						'category'   => $categories,
-						'variant'    => $variation_name,
+						'id'                       => $content_id,
+						'google_business_vertical' => $vertical,
+						'quantity'                 => $quantity,
+						'price'                    => $this->number_format( $price / $quantity ),
 					],
 				],
 				'user_roles'   => WFACP_Common::get_current_user_role(),

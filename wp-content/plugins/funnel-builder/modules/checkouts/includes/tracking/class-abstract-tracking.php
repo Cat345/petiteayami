@@ -273,6 +273,16 @@ if ( ! class_exists( 'WFACP_Analytics' ) ) {
 			if ( empty( $pixel_id ) || true == self::$tag_manager_enqueued ) {
 				return;
 			}
+
+			/**
+			 * This prints before consent is known (wp_head, ahead of any JS consent
+			 * check), so when a consent plugin is present, skip it here - the
+			 * checkout tracking script itself loads gtag.js once consent is granted.
+			 */
+			if ( function_exists( 'cmplz_has_consent' ) && ! cmplz_has_consent( 'marketing' ) ) {
+				return;
+			}
+
 			self::$tag_manager_enqueued = true;
 			$ga_ids                     = explode( ',', $pixel_id );
 			if ( is_array( $ga_ids ) && count( $ga_ids ) > 0 ) {

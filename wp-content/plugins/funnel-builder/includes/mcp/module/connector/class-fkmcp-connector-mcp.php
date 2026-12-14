@@ -9,9 +9,14 @@ defined( 'ABSPATH' ) || exit;
 
 final class FKMCP_Connector_Mcp {
 	const PROTOCOL    = '2025-06-18';
-	const PREFIX      = 'funnelkit/';
+	const PREFIX      = 'funnelkit/'; // the namespace the module's registry registers the family under
+	const NAME_MAX    = 256; // longest name from the wire looked at: bounds the matching, far above any name WordPress registers in practice
+	const TOOL_MAX    = 64; // longest tool name a client accepts; a longer one may make it drop the server's whole list
 	const PAGE_BYTES  = 120000; // JSON bytes of tool items per tools/list page; the gateway reads 200 KB per reply
 	const MESSAGE_MAX = 1000; // characters of structuredContent.error.message; the longest message we author is ~330
+
+	/** The WordPress capability every third-party ability needs, whatever the ability's own check says. */
+	const THIRD_PARTY_CAP = 'manage_options';
 
 	/** The error classes structuredContent.error.code may hold - the FunnelKit AI gateway counts failed calls by them. */
 	const ERROR_CLASSES = array(
@@ -54,6 +59,7 @@ final class FKMCP_Connector_Mcp {
 		'fkmcp_controller_exit'       => 'internal_error',
 		'fkmcp_exception'             => 'internal_error',
 		'fkmcp_registry_unavailable'  => 'internal_error',
+		'source_fault'                => 'internal_error', // another plugin's fault: its own status must not choose the class (FKMCP_Connector_Router::fault())
 	);
 
 	/** Any other refusal code, by what its name ends in. */
@@ -336,17 +342,89 @@ final class FKMCP_Connector_Mcp {
 		return 1 === preg_match( '/^[A-Za-z0-9.+_-]{1,32}$/D', (string) $version ) ? (string) $version : '';
 	}
 
-	/** Every funnelkit/* ability the current user may run. */
-	public static function tools_for_user() {
+	/**
+	 * Every ability the current user may run through the connector: the family's (funnelkit/*, sublium/*)
+	 * the way each one's own check says, and every other registered ability for a user with
+	 * THIRD_PARTY_CAP - when it is a write, only while writes are admitted. A third-party ability's
+	 * own permission check is asked at call time with the call's input, not here: WooCommerce's
+	 * order-notes-query and order-add-note answer false without an order id, which would hide
+	 * two of the five abilities reviewed.
+	 *
+	 * @param bool $family_only Only the family's, as the consent screen counts them.
+	 *
+	 * @return WP_Ability[]
+	 */
+	public static function tools_for_user( $family_only = false ) {
 		$out = array();
 
 		foreach ( wp_get_abilities() as $ability ) {
-			if ( 0 === strpos( $ability->get_name(), self::PREFIX ) && true === $ability->check_permissions() ) {
+			if ( self::is_family( $ability ) ) {
+				if ( true === $ability->check_permissions() ) {
+					$out[] = $ability;
+				}
+
+				continue;
+			}
+
+			if ( ! $family_only && self::third_party_open( $ability ) ) {
 				$out[] = $ability;
 			}
 		}
 
 		return $out;
+	}
+
+	/** The namespace of an ability name: woocommerce for woocommerce/product-create. */
+	public static function namespace_of( $ability_name ) {
+		return (string) strstr( (string) $ability_name, '/', true );
+	}
+
+	/**
+	 * Whether an ability is the FunnelKit family's: the very ability the module's own registry
+	 * registered from a host's pack (FKMCP_Registry::serves()). A namespace is not an author - any
+	 * plugin can register under funnelkit/ or sublium/ - so the name decides nothing: an ability the
+	 * registry did not register takes the third-party road (the floor, the write switch, the host's
+	 * wrapper, fkai_source, no licence), whatever it is called.
+	 *
+	 * @param WP_Ability|string $ability The ability, or its registered name.
+	 *
+	 * @return bool
+	 */
+	public static function is_family( $ability ) {
+		if ( is_string( $ability ) ) {
+			$ability = wp_has_ability( $ability ) ? wp_get_ability( $ability ) : null;
+		}
+
+		if ( ! is_object( $ability ) ) {
+			return false;
+		}
+
+		if ( self::registry() ) {
+			return FKMCP_Registry::serves( $ability );
+		}
+
+		// No module at all, only the connector (its own unit tests): nothing registered the family, the namespace stands in.
+		return ! class_exists( 'FKMCP_Module', false ) && 0 === strpos( $ability->get_name(), self::PREFIX );
+	}
+
+	/** Whether an ability changes anything: whatever does not say it is read-only is a write. */
+	public static function is_write( $ability ) {
+		$annotations = $ability->get_meta_item( 'annotations', array() );
+
+		// Strictly true, as the abilities list reports read_only: a "false" string or a 1 is not a promise.
+		return ! ( is_array( $annotations ) && isset( $annotations['readonly'] ) && true === $annotations['readonly'] );
+	}
+
+	/**
+	 * The floor for an ability of another plugin: the user holds THIRD_PARTY_CAP, and for a write the
+	 * hosts admit writes. The ability's own permission check comes after, with the call's input.
+	 */
+	public static function third_party_open( $ability ) {
+		if ( ! current_user_can( self::THIRD_PARTY_CAP ) ) {
+			return false;
+		}
+
+		return ! self::is_write( $ability ) || ! class_exists( 'FKMCP_Registry', false ) || FKMCP_Registry::writes_allowed();
 	}
 
 	/** One page of tools, stopping under PAGE_BYTES (a real store lists 144 tools ≈ 360 KB); cursor = next offset. */
@@ -357,7 +435,15 @@ final class FKMCP_Connector_Mcp {
 			return self::error( $id, -32602, 'Invalid params: cursor' );
 		}
 
-		$all   = self::tools_for_user();
+		$all = array_values(
+			array_filter(
+				self::tools_for_user(),
+				static function ( $ability ) {
+					return self::is_family( $ability ) || strlen( self::tool_name( $ability ) ) <= self::TOOL_MAX;
+				}
+			)
+		);
+
 		$total = count( $all );
 		$items = array();
 		$bytes = 0;
@@ -383,28 +469,65 @@ final class FKMCP_Connector_Mcp {
 		return self::result( $id, $result );
 	}
 
-	public static function tool_name( $ability_name ) {
-		return 'funnelkit-' . substr( (string) $ability_name, strlen( self::PREFIX ) );
+	/**
+	 * The name a tool is listed under. The family keeps funnelkit-<slug>. Any other ability is
+	 * <namespace>__<slug>: an MCP tool name cannot hold the "/" of the ability name, and WordPress
+	 * ability names hold lowercase letters, digits and dashes only, so a double underscore cannot
+	 * occur in one and ability_for() reads the name back without a guess.
+	 *
+	 * @param WP_Ability|string $ability The ability, or its registered name.
+	 *
+	 * @return string
+	 */
+	public static function tool_name( $ability ) {
+		$ability_name = is_object( $ability ) ? (string) $ability->get_name() : (string) $ability;
+		$namespace    = self::namespace_of( $ability_name );
+		$slug         = substr( $ability_name, strlen( $namespace ) + 1 );
+
+		return $namespace . ( self::is_family( $ability ) ? '-' : '__' ) . $slug;
 	}
 
-	/** The ability behind a tool name: its own name (funnelkit/x), or the MCP spelling with - or _ after "funnelkit". */
+	/**
+	 * The ability behind a tool name: its own registered name (woocommerce/product-create, which is
+	 * what the gateway sends), the listed spelling (woocommerce__product-create), or for the family
+	 * the older spellings with - or _ after the namespace (funnelkit-get-funnels, funnelkit_get_funnels).
+	 * A name that is none of them, or an ability that is not registered, is null.
+	 */
 	public static function ability_for( $tool_name ) {
-		if ( ! is_string( $tool_name ) || 1 !== preg_match( '#^funnelkit[-_/]([a-z0-9_-]{1,64})$#', $tool_name, $m ) ) {
+		if ( ! is_string( $tool_name ) ) {
 			return null;
 		}
 
-		$name = self::PREFIX . $m[1];
-		if ( wp_has_ability( $name ) ) {
-			return wp_get_ability( $name );
+		// What WordPress allows in each half of an ability name (WP_Abilities_Registry::register()).
+		$wp_name = '[a-z0-9-]+';
+
+		if ( strlen( $tool_name ) > self::NAME_MAX ) {
+			return null;
 		}
 
-		$alt = self::PREFIX . str_replace( '_', '-', $m[1] );
-		return wp_has_ability( $alt ) ? wp_get_ability( $alt ) : null;
+		if ( 1 === preg_match( '#^(' . $wp_name . ')/(' . $wp_name . ')$#', $tool_name, $m ) || 1 === preg_match( '#^(' . $wp_name . ')__(' . $wp_name . ')$#', $tool_name, $m ) ) {
+			$name = $m[1] . '/' . $m[2];
+
+			return wp_has_ability( $name ) ? wp_get_ability( $name ) : null;
+		}
+
+		// The family's older spellings. They only find the ability; which road it takes is is_family()'s.
+		if ( 1 !== preg_match( '#^funnelkit[-_/]([a-z0-9_-]+)$#', $tool_name, $m ) ) {
+			return null;
+		}
+
+		foreach ( array( self::PREFIX . $m[1], self::PREFIX . str_replace( '_', '-', $m[1] ) ) as $name ) {
+			if ( wp_has_ability( $name ) ) {
+				return wp_get_ability( $name );
+			}
+		}
+
+		return null;
 	}
 
 	public static function tool_item( $ability ) {
 		$item = array(
-			'name'        => self::tool_name( $ability->get_name() ),
+			'name'        => self::tool_name( $ability ),
 			'title'       => (string) $ability->get_label(),
 			'description' => trim( (string) $ability->get_description() ),
 			'inputSchema' => self::object_schema( $ability->get_input_schema() ),
@@ -431,12 +554,42 @@ final class FKMCP_Connector_Mcp {
 
 		$item['annotations'] = $annotations;
 
-		$license = $ability->get_meta_item( 'fkai_license', null );
-		if ( is_array( $license ) ) {
-			$item['_meta'] = array( 'fkai_license' => $license );
+		$meta = self::ability_meta( $ability );
+
+		if ( array() !== $meta ) {
+			$item['_meta'] = $meta;
 		}
 
 		return $item;
+	}
+
+	/**
+	 * What the gateway reads beside an ability: for the family its licence, for any other ability the
+	 * plugin that registered it and that plugin's version (fkai_source) and no licence at all - a
+	 * third-party ability is free, and a licence it declares itself is not believed.
+	 *
+	 * @return array
+	 */
+	public static function ability_meta( $ability ) {
+		$meta = array();
+
+		if ( self::is_family( $ability ) ) {
+			$license = $ability->get_meta_item( 'fkai_license', null );
+
+			if ( is_array( $license ) ) {
+				$meta['fkai_license'] = $license;
+			}
+
+			return $meta;
+		}
+
+		$source = FKMCP_Connector_Source::of( $ability );
+
+		if ( null !== $source ) {
+			$meta['fkai_source'] = $source;
+		}
+
+		return $meta;
 	}
 
 	/** MCP input schemas must describe an object; anything else is wrapped under "input". */
@@ -479,17 +632,55 @@ final class FKMCP_Connector_Mcp {
 	 * A schema root the way Claude and ChatGPT accept it: `type: object` with
 	 * `properties` and no composition keyword - one at the root makes a client
 	 * drop every tool of the server. Root alternatives (contact_id or email, the
-	 * Pro notice) fold into one object: the root's own properties win, then each
-	 * branch's in order; their `required` lists go. Nothing is checked less: the
-	 * Abilities API still validates input against the ability's own schema.
+	 * Pro notice, one branch per product type) fold into one object: the root's
+	 * own properties win, then each branch's in order. A property the branches
+	 * pin to a value each (`enum`) lists every value, and `required` keeps what
+	 * every alternative requires (all of them, for allOf), so the listed schema
+	 * still says what a call must carry and what a property may be. Nothing is
+	 * checked less: the Abilities API still validates input against the
+	 * ability's own schema.
 	 */
 	private static function plain_root( array $schema ) {
 		foreach ( array( 'anyOf', 'oneOf', 'allOf' ) as $key ) {
-			foreach ( ( isset( $schema[ $key ] ) && is_array( $schema[ $key ] ) ) ? $schema[ $key ] : array() as $branch ) {
-				if ( is_array( $branch ) && ! empty( $branch['properties'] ) && is_array( $branch['properties'] ) ) {
-					$own                  = ( isset( $schema['properties'] ) && is_array( $schema['properties'] ) ) ? $schema['properties'] : array();
-					$schema['properties'] = $own + $branch['properties'];
+			$branches = ( isset( $schema[ $key ] ) && is_array( $schema[ $key ] ) ) ? array_values( array_filter( $schema[ $key ], 'is_array' ) ) : array();
+			$root     = ( isset( $schema['properties'] ) && is_array( $schema['properties'] ) ) ? $schema['properties'] : array();
+			$folded   = $root;
+			$required = null;
+			$declared = array();
+
+			foreach ( $branches as $branch ) {
+				$props = ( ! empty( $branch['properties'] ) && is_array( $branch['properties'] ) ) ? $branch['properties'] : array();
+
+				foreach ( $props as $name => $property ) {
+					if ( array_key_exists( $name, $root ) ) {
+						continue;
+					}
+
+					$declared[ $name ] = isset( $declared[ $name ] ) ? $declared[ $name ] + 1 : 1;
+
+					$folded[ $name ] = array_key_exists( $name, $folded ) ? self::merge_enum( $folded[ $name ], $property ) : $property;
 				}
+
+				$list     = ( isset( $branch['required'] ) && is_array( $branch['required'] ) ) ? $branch['required'] : array();
+				$required = null === $required ? $list : ( 'allOf' === $key ? array_merge( $required, $list ) : array_intersect( $required, $list ) );
+			}
+
+			// An alternative that does not mention a property accepts any value for it, so one alternative's pin does not hold for the object (allOf's alternatives all apply).
+			if ( 'allOf' !== $key ) {
+				foreach ( $declared as $name => $count ) {
+					if ( $count < count( $branches ) && is_array( $folded[ $name ] ) ) {
+						unset( $folded[ $name ]['enum'], $folded[ $name ]['const'] );
+					}
+				}
+			}
+
+			if ( array() !== $folded ) {
+				$schema['properties'] = $folded;
+			}
+
+			if ( ! empty( $required ) ) {
+				$own                = ( isset( $schema['required'] ) && is_array( $schema['required'] ) ) ? $schema['required'] : array();
+				$schema['required'] = array_values( array_unique( array_merge( $own, $required ) ) );
 			}
 
 			unset( $schema[ $key ] );
@@ -503,6 +694,45 @@ final class FKMCP_Connector_Mcp {
 		}
 
 		return $schema;
+	}
+
+	/**
+	 * One property seen in two alternatives: the first one's definition, limited to the values of
+	 * both when each limits it (an `enum`, or a single `const`), and open when either leaves it
+	 * open - the listed schema must not be narrower than what the ability accepts.
+	 *
+	 * @param mixed $kept  The property as already folded.
+	 * @param mixed $other The same property in the next alternative.
+	 *
+	 * @return mixed
+	 */
+	private static function merge_enum( $kept, $other ) {
+		if ( ! is_array( $kept ) || ! is_array( $other ) ) {
+			return $kept;
+		}
+
+		$values = static function ( $property ) {
+			if ( isset( $property['enum'] ) && is_array( $property['enum'] ) ) {
+				return $property['enum'];
+			}
+
+			return array_key_exists( 'const', $property ) ? array( $property['const'] ) : null;
+		};
+
+		$mine   = $values( $kept );
+		$theirs = $values( $other );
+
+		unset( $kept['const'] );
+
+		if ( null === $mine || null === $theirs ) {
+			unset( $kept['enum'] );
+
+			return $kept;
+		}
+
+		$kept['enum'] = array_values( array_unique( array_merge( $mine, $theirs ), SORT_REGULAR ) );
+
+		return $kept;
 	}
 
 	private static function is_wrapped( $ability ) {
@@ -529,8 +759,11 @@ final class FKMCP_Connector_Mcp {
 				return self::error( $id, -32601, 'Tool not found' );
 			}
 
+			$third_party = ! self::is_family( $ability );
+
 			// Withheld, not missing: "not found" would send the agent looking for another tool.
-			if ( true !== $ability->check_permissions() ) {
+			// A third-party ability's own check needs the call's input, so it runs inside execute(), after validation.
+			if ( $third_party ? ! self::third_party_open( $ability ) : true !== $ability->check_permissions() ) {
 				return self::result( $id, self::error_result( self::withheld( $ability ), $ability->get_name() ) );
 			}
 
@@ -540,7 +773,8 @@ final class FKMCP_Connector_Mcp {
 			if ( ! self::is_wrapped( $ability ) && empty( $args ) && empty( $ability->get_input_schema() ) ) {
 				$input = null;
 			}
-			$value = $ability->execute( $input );
+
+			$value = $third_party ? FKMCP_Connector_Router::run( $ability, $input ) : $ability->execute( $input );
 		} catch ( Throwable $e ) {
 			// The tool failed, not the protocol: isError, so the gateway gets the cause and the agent can say so.
 			$tool = substr( preg_replace( '/[^a-z0-9_-]/i', '', $params['name'] ), 0, 80 );
@@ -558,7 +792,7 @@ final class FKMCP_Connector_Mcp {
 		}
 
 		if ( is_wp_error( $value ) ) {
-			if ( 'ability_invalid_input' === $value->get_error_code() ) {
+			if ( FKMCP_Connector_Router::is_invalid_input( $value ) ) {
 				$value = new WP_Error( 'ability_invalid_input', self::invalid_input_reason( $ability, $input, $value ), $value->get_error_data() );
 
 				return self::result( $id, self::input_refusal( $value, $ability ) );
@@ -694,10 +928,10 @@ final class FKMCP_Connector_Mcp {
 	 * @return WP_Error
 	 */
 	public static function withheld( $ability ) {
-		$annotations = $ability->get_meta_item( 'annotations', array() );
-		$write       = ! ( is_array( $annotations ) && ! empty( $annotations['readonly'] ) );
+		// Below the floor a third-party ability is simply forbidden: the pause is no news to a user who could not run it anyway.
+		$floor = self::is_family( $ability ) || current_user_can( self::THIRD_PARTY_CAP );
 
-		if ( $write && class_exists( 'FKMCP_Registry', false ) && ! FKMCP_Registry::writes_allowed() ) {
+		if ( $floor && self::is_write( $ability ) && class_exists( 'FKMCP_Registry', false ) && ! FKMCP_Registry::writes_allowed() ) {
 			return new WP_Error( 'writes_paused', __( 'Changes by AI are paused for this user in FunnelKit settings. Tell the user; do not try another tool to make the change.', 'funnel-builder' ), array( 'status' => 403 ) );
 		}
 

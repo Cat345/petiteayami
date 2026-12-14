@@ -13,9 +13,20 @@ if ( ! class_exists( 'WFACP_Compatibility_With_Active_WCJ' ) ) {
 			add_filter( 'wfacp_custom_field_order_id', [ $this, 'add_invoice_field' ] );
 		}
 
+		/**
+		 * Booster renders its invoice templates for the order named in the request. That id runs
+		 * through wfacp_custom_field_order_id after [wfacp_order_custom_field]'s own entitlement
+		 * check, so it has to pass the same check here, or any visitor could add it to a public
+		 * page URL and read another customer's order.
+		 *
+		 * @param int $order_id Order id resolved so far.
+		 *
+		 * @return int
+		 */
 		public function add_invoice_field( $order_id ) {
-			if ( isset( $_REQUEST['create_invoice_for_order_id'] ) && $_REQUEST['create_invoice_for_order_id'] > 0 ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Order id supplied by the WC Booster invoice flow; absint()'d and used read-only to resolve the invoice field.
-				$order_id = absint( $_REQUEST['create_invoice_for_order_id'] ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Order id supplied by the WC Booster invoice flow; absint()'d and used read-only to resolve the invoice field.
+			$requested = isset( $_REQUEST['create_invoice_for_order_id'] ) ? absint( wp_unslash( $_REQUEST['create_invoice_for_order_id'] ) ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Booster verifies its own nonce; absint() is the sanitization and entitlement is checked on the next line.
+			if ( $requested > 0 && WFFN_Common::current_request_can_view_order( $requested ) ) {
+				$order_id = $requested;
 			}
 
 			return $order_id;

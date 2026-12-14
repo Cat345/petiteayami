@@ -174,6 +174,15 @@
             // events — the template's keyup-based floating-label logic misses those, so keep the
             // wrapper's anim state in sync here (v17 never hit this: it blocked autofill entirely)
             billing_input.addEventListener("input", function () {
+                // Typing "+" is blocked, but a pasted number whose dial code is not a selling country keeps
+                // its "+" and clears the selected country. Remove the "+" and select the checkout country again.
+                if (this.value.indexOf('+') > -1) {
+                    this.value = this.value.replace(/\+/g, '');
+                    let selected = self.intl_inputs[type] ? wfacpGetCountry(self.intl_inputs[type]) : null;
+                    if (!selected || !selected.dialCode) {
+                        self.setCountry(type, $(`#${type}_country`).val() || self.getInitialCountry(type));
+                    }
+                }
                 let parent = $(this).parents('.wfacp-form-control-wrapper');
                 if ('' === this.value) {
                     if ($('.wfacp-modern-label').length > 0) {

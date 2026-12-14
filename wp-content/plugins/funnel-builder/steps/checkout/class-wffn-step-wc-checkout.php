@@ -44,6 +44,7 @@ if ( ! class_exists( 'WFFN_Step_WC_Checkout' ) ) {
 			add_filter( 'woocommerce_product_add_to_cart_text', array( $this, 'fk_checkout_redirect_cart_text' ), 10, 2 );
 			add_filter( 'woocommerce_product_single_add_to_cart_text', array( $this, 'fk_checkout_redirect_cart_text' ), 10, 2 );
 			add_action( 'woocommerce_after_add_to_cart_form', array( $this, 'fk_checkout_redirect_to_dedicated_page' ) );
+			add_filter( 'woocommerce_add_to_cart_redirect', array( $this, 'fk_checkout_redirect_after_add_to_cart' ), 10, 2 );
 		}
 
 		/**
@@ -1063,6 +1064,19 @@ if ( ! class_exists( 'WFFN_Step_WC_Checkout' ) ) {
 			require_once WFFN_PLUGIN_DIR . '/includes/class-fk-checkout-redirect.php';
 
 			FK_Checkout_Redirect::get_instance()->maybe_redirect_add_to_cart();
+		}
+
+		/**
+		 * Proxy: lazy-load FK_Checkout_Redirect and open the store checkout after Add to Cart.
+		 *
+		 * @param string|false    $url
+		 * @param WC_Product|null $adding_to_cart
+		 * @return string|false
+		 */
+		public function fk_checkout_redirect_after_add_to_cart( $url, $adding_to_cart = null ) {
+			require_once WFFN_PLUGIN_DIR . '/includes/class-fk-checkout-redirect.php';
+
+			return FK_Checkout_Redirect::get_instance()->maybe_redirect_to_store_checkout( $url, $adding_to_cart );
 		}
 	}
 

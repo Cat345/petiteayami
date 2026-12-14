@@ -76,7 +76,7 @@ class Core extends Root {
 		$this->cls( 'Conf' )->init();
 
 		if ( defined( 'LITESPEED_ON' ) ) {
-			$this->_drop_query_strings();
+			$this->cls( 'Router' )->drop_qs();
 		}
 
 		/**
@@ -110,21 +110,15 @@ class Core extends Root {
 		register_deactivation_hook( $plugin_file, [ __NAMESPACE__ . '\Activation', 'register_deactivation' ] );
 
 		if ( defined( 'LITESPEED_ON' ) ) {
-			// Register purge_all actions
-			$purge_all_events = $this->conf( Base::O_PURGE_HOOK_ALL );
-
-			// Purge all on upgrade
-			if ( $this->conf( Base::O_PURGE_ON_UPGRADE ) ) {
-				$purge_all_events[] = 'automatic_updates_complete';
-				$purge_all_events[] = 'upgrader_process_complete';
-				$purge_all_events[] = 'admin_action_do-plugin-upgrade';
-			}
-			foreach ( $purge_all_events as $event ) {
+			// Register purge_all actions, including purge all on upgrade
+			$upgrade_events = $this->conf( Base::O_PURGE_ON_UPGRADE ) ? [ 'automatic_updates_complete', 'upgrader_process_complete' ] : [];
+			foreach ( array_unique( array_merge( $this->conf( Base::O_PURGE_HOOK_ALL ), $upgrade_events ) ) as $event ) {
 				// Don't allow hook to update_option because purge_all will cause infinite loop of update_option
 				if ( in_array( $event, [ 'update_option' ], true ) ) {
 					continue;
 				}
-				add_action( $event, __NAMESPACE__ . '\Purge::purge_all' );
+				// Only a finished upgrade always gets the full purge.
+				add_action( $event, __NAMESPACE__ . '\Purge::' . ( in_array( $event, $upgrade_events, true ) ? 'purge_all' : 'purge_all_by_hook' ) );
 			}
 
 			// Add headers to site health check for full page cache
@@ -143,7 +137,10 @@ class Core extends Root {
 		add_action( 'after_setup_theme', [ $this, 'init' ] );
 
 		// Check if there is a purge request in queue
-		if ( ! defined( 'LITESPEED_CLI' ) ) {
+		if ( ! defined( 'LITESPEED_CLI' ) && headers_sent() && wp_doing_cron() ) {
+			// HTTP cron after litespeed_finish_request can't send headers: deliver an earlier queue now, before this run's purges overwrite it
+			self::kick_purge_queue();
+		} elseif ( ! defined( 'LITESPEED_CLI' ) ) {
 			$purge_queue = Purge::get_option( Purge::DB_QUEUE );
 			if ( $purge_queue && '-1' !== $purge_queue ) {
 				$this->http_header( $purge_queue );
@@ -208,6 +205,8 @@ class Core extends Root {
 		// In `after_setup_theme`, before `init` hook
 		$this->cls( 'Activation' )->auto_update();
 
+		FPO::hooks();
+
 		if ( is_admin() && ! wp_doing_ajax() ) {
 			$this->cls( 'Admin' );
 		}
@@ -224,6 +223,9 @@ class Core extends Root {
 		// CLI: send_headers() runs once and may fire early on an output flush, so purges queued later in the command (e.g. by upgrader hooks) need their own last-moment kick.
 		if ( defined( 'LITESPEED_CLI' ) ) {
 			add_action( 'shutdown', [ __CLASS__, 'kick_cli_purge_queues' ], PHP_INT_MAX );
+		} elseif ( defined( 'LITESPEED_ON' ) ) {
+			// HTTP cron can't always send purge headers either (e.g. wp-cron.php after litespeed_finish_request). Registered for every request since ALTERNATE_WP_CRON starts cron later in a page request; the callback checks for cron.
+			add_action( 'shutdown', [ __CLASS__, 'kick_cron_purge_queue' ], PHP_INT_MAX );
 		}
 		add_action( 'wp_footer', [ $this, 'footer_hook' ] );
 
@@ -507,12 +509,12 @@ class Core extends Root {
 		 * CDN
 		 */
 		if ( ! defined( 'LITESPEED_NO_OPTM' ) || ! LITESPEED_NO_OPTM ) {
-			// Optimax: first priority check — skip all hooks if ox HTML is cached. Checked here: building Optimax reads its summary option.
-			$ox_html = $this->conf( Base::O_OPTIMAX ) ? $this->cls( 'Optimax' )->serve() : false;
-			if ( false !== $ox_html ) {
-				Debug2::debug( '[Core] Optimax served, skip litespeed_buffer_finalize' );
-				define( 'LITESPEED_OX_SERVED', true );
-				$buffer = $ox_html;
+			// FPO: first priority check — skip all hooks if FPO HTML is cached. Checked here: building FPO reads its summary option.
+			$fpo_html = $this->conf( Base::O_FPO ) ? $this->cls( 'FPO' )->serve( $buffer ) : false;
+			if ( false !== $fpo_html ) {
+				Debug2::debug( '[Core] FPO served, skip litespeed_buffer_finalize' );
+				define( 'LITESPEED_FPO_SERVED', true );
+				$buffer = $fpo_html;
 			} else {
 				Debug2::debug( '[Core] run hook litespeed_buffer_finalize' );
 				$buffer = apply_filters( 'litespeed_buffer_finalize', $buffer );
@@ -590,63 +592,6 @@ class Core extends Root {
 	}
 
 	/**
-	 * Remove Drop Query String arguments from the request before WordPress reads it.
-	 *
-	 * The server drops them from the cache key, so the page must not be generated from them either, whatever form a component reflects the URL in.
-	 *
-	 * @since 7.9.4
-	 * @return void
-	 */
-	private function _drop_query_strings() {
-		$method = isset( $_SERVER['REQUEST_METHOD'] ) ? strtoupper( sanitize_text_field( wp_unslash( $_SERVER['REQUEST_METHOD'] ) ) ) : '';
-		if ( is_admin() || ! in_array( $method, [ 'GET', 'HEAD' ], true ) || empty( $_SERVER['REQUEST_URI'] ) ) {
-			return;
-		}
-		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.ValidatedSanitizedInput.MissingUnslash -- Raw URL kept as is; only arguments are removed.
-		$uri = explode( '?', $_SERVER['REQUEST_URI'], 2 );
-		if ( ! isset( $uri[1] ) || '' === $uri[1] ) {
-			return;
-		}
-		// Use the same option values as the cache-key rules.
-		$options  = $this->get_options();
-		$patterns = [];
-		foreach ( (array) $options[ Base::O_CACHE_DROP_QS ] as $rule ) {
-			if ( ! is_string( $rule ) ) {
-				continue;
-			}
-			$rule = trim( $rule );
-			if ( '' === $rule ) {
-				continue;
-			}
-			// CacheKeyModify uses case-sensitive names and a trailing '*' prefix.
-			$prefix     = '*' === substr( $rule, -1 );
-			$patterns[] = preg_quote( $prefix ? substr( $rule, 0, -1 ) : $rule, '/' ) . ( $prefix ? '' : '(?:=|&|\z)' );
-		}
-		if ( ! $patterns ) {
-			return;
-		}
-		$pattern = '/\A(?:' . implode( '|', $patterns ) . ')/';
-		$parts   = preg_split( '/(?<=&)/', $uri[1], -1, PREG_SPLIT_NO_EMPTY );
-		$kept    = [];
-		foreach ( $parts as $part ) {
-			if ( ! preg_match( $pattern, $part ) ) {
-				$kept[] = $part;
-				continue;
-			}
-			// PHP keys `utm[x]=1` as `utm` and `utm.x` as `utm_x`, so unset the name the way PHP parsed it.
-			$name = strtr( explode( '[', urldecode( explode( '=', rtrim( $part, '&' ), 2 )[0] ), 2 )[0], ' .', '__' );
-			unset( $_GET[ $name ], $_REQUEST[ $name ] );
-		}
-		$query = implode( '', $kept );
-		if ( $query === $uri[1] ) {
-			return;
-		}
-		$query                   = rtrim( $query, '&' );
-		$_SERVER['QUERY_STRING'] = $query;
-		$_SERVER['REQUEST_URI']  = $uri[0] . ( '' !== $query ? '?' . $query : '' );
-	}
-
-	/**
 	 * Sends the headers out at the end of processing the request.
 	 *
 	 * This will send out all LiteSpeed Cache related response headers needed for the post.
@@ -664,6 +609,10 @@ class Core extends Root {
 		// Avoid PHP warning for headers sent out already
 		if ( headers_sent() ) {
 			self::debug( '❌ !!! Err: Header sent out already' );
+			// CLI or cron whose response already finished: still run purge finalize hooks so their tags get queued for the shutdown kick
+			if ( defined( 'LITESPEED_CLI' ) || ( defined( 'LITESPEED_ON' ) && wp_doing_cron() ) ) {
+				Purge::output();
+			}
 			return;
 		}
 
@@ -787,12 +736,16 @@ class Core extends Root {
 	}
 
 	/**
-	 * At CLI shutdown, kick the current blog's queue and, on multisite, the queue of every other blog this process stored a purge for.
+	 * At CLI or cron shutdown, kick the current blog's queue and, on multisite, the queue of every other blog this process stored a purge for.
 	 *
 	 * Each blog's queue is only consumed by a request to that blog, so a purge stored after switch_to_blog() needs its own kick.
+	 *
+	 * @param bool $skip_current Skip the current blog, e.g. when its purge header still goes out with this response.
 	 */
-	public static function kick_cli_purge_queues() {
-		self::kick_purge_queue();
+	public static function kick_cli_purge_queues( $skip_current = false ) {
+		if ( ! $skip_current ) {
+			self::kick_purge_queue();
+		}
 		if ( ! is_multisite() ) {
 			return;
 		}
@@ -804,6 +757,15 @@ class Core extends Root {
 			switch_to_blog( $blog_id );
 			self::kick_purge_queue();
 			restore_current_blog();
+		}
+	}
+
+	/**
+	 * At HTTP cron shutdown, kick the stored queues that this response can't deliver: all of them once the response already finished, otherwise only other blogs' since the current blog's purge header still goes out.
+	 */
+	public static function kick_cron_purge_queue() {
+		if ( wp_doing_cron() ) {
+			self::kick_cli_purge_queues( ! headers_sent() );
 		}
 	}
 
@@ -822,6 +784,10 @@ class Core extends Root {
 		}
 		// A WP_Error yields code 0.
 		$code = (int) wp_remote_retrieve_response_code( wp_safe_remote_get( admin_url( 'admin-ajax.php' ) ) );
+		// That request resets the queue rows, so drop this process's cached copies; otherwise storing the same header again is skipped as unchanged.
+		wp_cache_delete( 'alloptions', 'options' );
+		wp_cache_delete( Purge::name( Purge::DB_QUEUE ), 'options' );
+		wp_cache_delete( Purge::name( Purge::DB_QUEUE2 ), 'options' );
 		if ( ! $code || $code >= 500 ) {
 			self::debug( 'Failed to kick the current blog purge queue.' );
 			return false;

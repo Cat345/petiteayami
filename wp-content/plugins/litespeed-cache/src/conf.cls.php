@@ -94,6 +94,9 @@ class Conf extends Base {
 		add_action( 'litespeed_conf_append', [ $this, 'option_append' ], 10, 2 );
 		add_action( 'litespeed_conf_force', [ $this, 'force_option' ], 10, 2 );
 
+		// FPO turns on the settings it needs; before define_cache(), which reads Cache.
+		FPO::force_required( $this );
+
 		$this->define_cache();
 	}
 
@@ -283,22 +286,25 @@ class Conf extends Base {
 	/**
 	 * Check authority to change settings that feed shared runtime files and cookies.
 	 *
+	 * On multisite only a super admin or CLI may change them, from the owner network or the installation primary site; per-site installs never read network settings.
+	 *
 	 * @param string $id      Option ID.
 	 * @param bool   $network Whether the caller is saving network settings.
 	 * @return bool
 	 */
 	public function can_update_shared( $id, $network = false ) {
-		if ( ! self::shares_network_settings() || ! in_array( $id, self::SHARED_OPTIONS, true ) ) {
+		if ( ! is_multisite() || ! in_array( $id, self::SHARED_OPTIONS, true ) ) {
 			return true;
 		}
-		$owner = get_main_network_id();
+		$owner  = get_main_network_id();
+		$shared = self::shares_network_settings();
 		if ( $network ) {
-			$owns_settings = get_current_network_id() === $owner;
+			$owns_settings = $shared && get_current_network_id() === $owner;
 		} else {
 			// Existing network settings remain authoritative; their site-level copies must not pretend to save.
-			$owns_settings = get_current_blog_id() === get_main_site_id( $owner ) && null === get_network_option( $owner, self::name( $id ), null );
+			$owns_settings = get_current_blog_id() === get_main_site_id( $owner ) && ( ! $shared || null === get_network_option( $owner, self::name( $id ), null ) );
 		}
-		return $owns_settings && ( defined( 'LITESPEED_CLI' ) || current_user_can( 'manage_network_options' ) );
+		return $owns_settings && ( defined( 'LITESPEED_CLI' ) || is_super_admin() );
 	}
 
 	/**
@@ -754,6 +760,13 @@ class Conf extends Base {
 
 		// Validate type
 		$val = $this->type_casting( $val, $id );
+		// The role simulator's address and users are a network decision.
+		if ( in_array( $id, [ self::O_SERVER_IP, self::O_CRAWLER_ROLES ], true ) && is_multisite() && ! defined( 'LITESPEED_CLI' ) && ! current_user_can( 'manage_network_options' ) ) {
+			if ( $val !== $this->type_casting( $this->conf( $id, true ), $id ) ) {
+				Admin_Display::error( __( 'This action requires network administrator permission.', 'litespeed-cache' ) );
+			}
+			return;
+		}
 		if ( self::O_CDN_MAPPING === $id ) {
 			if ( is_multisite() && ! defined( 'LITESPEED_CLI' ) && $val !== $this->type_casting( $this->conf( $id ), $id ) && ! current_user_can( 'unfiltered_html' ) && ! current_user_can( 'manage_network_options' ) ) {
 				Admin_Display::error( __( 'Changing CDN mappings requires permission to manage network options or unfiltered HTML.', 'litespeed-cache' ) );
@@ -783,7 +796,14 @@ class Conf extends Base {
 		}
 
 		// Handle purge if setting changed
-		if ( $this->conf( $id ) !== $val ) {
+		$was = $this->conf( $id );
+		$now = $val;
+		// A setting FPO forces on is compared as the mode in effect (define_cache()): an OFF reads as ON.
+		if ( $this->conf( self::O_FPO ) && in_array( $id, FPO::REQUIRED, true ) ) {
+			$was = $was ? (int) $was : 1;
+			$now = $now ? (int) $now : 1;
+		}
+		if ( $was !== $now ) {
 			$this->_updated_ids[] = $id;
 
 			// Check if need to fire a purge or not (Here has to stay inside `update()` bcos need comparing old value)

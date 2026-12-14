@@ -1692,6 +1692,15 @@ if ( ! class_exists( 'WFOB_Bump' ) ) {
 			$bump_id      = $this->get_id();
 			$preview_bump = false;
 
+			/** Front end: process shortcodes (e.g. [wpml-string]) in every text a shopper reads, as the title and description already do */
+			if ( true === $print_bump && is_array( $this->design_data ) ) {
+				foreach ( $this->design_data as $key => $value ) {
+					if ( is_string( $value ) && 1 === preg_match( '/^(product_(.+_)?)?(title|preview_title|sub_title|description|small_title|small_description|read_more|add_btn_text|added_btn_text|remove_btn_text|add_button_text|added_button_text|remove_button_text|exclusive_content|social_proof_heading|social_proof_content)$/', $key ) ) {
+						$this->design_data[ $key ] = do_shortcode( $value );
+					}
+				}
+			}
+
 			$design_data = $this->get_design_data();
 
 			$this->wfob_default_model['exclusive_content_color'] = '#002565';

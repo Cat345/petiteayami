@@ -816,7 +816,7 @@ if ( ! class_exists( 'BWFAN_Email_Conversations' ) && BWFAN_Common::is_pro_3_0()
 
             /** Set cookie */
             if ( $type === 'click' && is_object( $contact ) && ! empty( $contact->uid ) ) {
-                BWFAN_Common::set_cookie( '_fk_contact_uid', $contact->uid, time() + 10 * 365 * 24 * 60 * 60 );
+                BWFAN_Common::set_cookie( '_fk_contact_uid', $contact->uid, BWFAN_Common::get_contact_uid_cookie_expiry() );
             }
 
             /** Set last open & click custom field */

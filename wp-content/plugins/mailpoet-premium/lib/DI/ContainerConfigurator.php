@@ -50,6 +50,8 @@ class ContainerConfigurator implements IContainerConfigurator {
     $this->registerFreeService($container, \MailPoet\Features\FeaturesController::class);
     $this->registerFreeService($container, \MailPoet\Listing\Handler::class);
     $this->registerFreeService($container, \MailPoet\Listing\PageLimit::class);
+    $this->registerFreeService($container, \MailPoet\Abilities\NewsletterReportSummary::class);
+    $this->registerFreeService($container, \MailPoet\DI\ContainerWrapper::class);
     $this->registerFreeService($container, \MailPoet\Newsletter\NewslettersRepository::class);
     $this->registerFreeService($container, \MailPoet\Newsletter\NewsletterSaveController::class);
     $this->registerFreeService($container, \MailPoet\Newsletter\Options\NewsletterOptionsRepository::class);
@@ -204,6 +206,9 @@ class ContainerConfigurator implements IContainerConfigurator {
     $container->autowire(\MailPoet\Premium\EmailEditor\Integrations\MailPoet\PersonalizationTags\WooCommerceBooking::class)->setPublic(true);
     $container->autowire(\MailPoet\Premium\EmailEditor\Integrations\MailPoet\PersonalizationTagManager::class)->setPublic(true);
 
+    // Abilities
+    $container->autowire(\MailPoet\Premium\Abilities\AbilitiesRegistrar::class)->setPublic(true);
+    $container->autowire(\MailPoet\Premium\Abilities\NewsletterReportAbility::class)->setPublic(true);
     // Config
     $container->autowire(\MailPoet\Premium\Config\Hooks::class);
     $container->autowire(\MailPoet\Premium\Config\Initializer::class)->setPublic(true);

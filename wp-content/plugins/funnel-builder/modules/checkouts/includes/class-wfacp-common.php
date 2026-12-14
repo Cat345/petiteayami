@@ -42,7 +42,7 @@ if ( ! class_exists( 'WFACP_Common' ) ) {
 			add_shortcode(
 				'wfacp_order_custom_field',
 				static function ( $atts = array() ) {
-					return esc_html( (string) self::wfacp_order_custom_field( $atts ) );
+					return esc_html( WFFN_Common::encode_shortcode_brackets( self::wfacp_order_custom_field( $atts ) ) );
 				}
 			);
 			add_action( 'wfacp_get_fragments', array( __CLASS__, 'initializeTemplate' ) );
@@ -868,8 +868,18 @@ if ( ! class_exists( 'WFACP_Common' ) ) {
 		 * @return string
 		 */
 		public static function woocommerce_form_field_hidden( $field, $key, $args, $value ) {
+			/**
+			 * No do_shortcode() here. $value reaches this renderer after
+			 * WFACP_Template::pre_populate_from_get_parameter(), which fills it from
+			 * $_REQUEST when the query string names this field -- the documented URL
+			 * prefill. Running a shortcode parser over it handed every unauthenticated
+			 * visitor arbitrary shortcode execution on the checkout page (#10165), and
+			 * nothing here can distinguish that value from an administrator's default.
+			 * Shortcodes in Default Value are resolved at the source instead, on the
+			 * default branch of that method, and still arrive here fully resolved.
+			 */
 			$args['input_class'][] = 'wfacp_hidden_field';
-			$field                 = '<input type="' . esc_attr( $args['type'] ) . '" class="input-hidden ' . esc_attr( implode( ' ', $args['input_class'] ) ) . '" name="' . esc_attr( $key ) . '" id="' . esc_attr( $args['id'] ) . '" placeholder="' . esc_attr( $args['placeholder'] ) . '"  value="' . esc_attr( is_string( $value ) && ! empty( $value ) ? do_shortcode( $value ) : '' ) . '"  />';
+			$field                 = '<input type="' . esc_attr( $args['type'] ) . '" class="input-hidden ' . esc_attr( implode( ' ', $args['input_class'] ) ) . '" name="' . esc_attr( $key ) . '" id="' . esc_attr( $args['id'] ) . '" placeholder="' . esc_attr( $args['placeholder'] ) . '"  value="' . esc_attr( is_string( $value ) && ! empty( $value ) ? $value : '' ) . '"  />';
 
 			return $field;
 		}
@@ -2073,6 +2083,62 @@ if ( ! class_exists( 'WFACP_Common' ) ) {
 			return WFFN_Common::current_request_can_view_order( $order_id );
 		}
 
+		/**
+		 * Characters a checkout field must not hold, by field key suffix. The rules refuse markup and
+		 * shortcode syntax (< > [ ] { } =) and symbols no name or address needs, and require a letter
+		 * (or a letter or digit), so a value of only punctuation fails. Every other character is allowed.
+		 *
+		 * @return array Field key suffix => PCRE pattern with the u modifier.
+		 */
+		public static function get_field_character_rules() {
+			$refused = '<>\[\]{}=;|\\\\`^~$%?*\p{Cc}';
+			$name    = '/^(?=.*\p{L})[^' . $refused . '@]+$/u';
+			$address = '/^(?=.*[\p{L}\p{N}])[^' . $refused . ']+$/u';
+
+			$rules = array(
+				'first_name' => $name,
+				'last_name'  => $name,
+				'company'    => '/^(?=.*[\p{L}\p{N}])[^<>\[\]{}=;|\\\\`^~$%?\p{Cc}]+$/u',
+				'address_1'  => $address,
+				'address_2'  => $address,
+				'city'       => '/^(?=.*\p{L})[^' . $refused . '@]+$/u',
+				'state'      => $address,
+				'phone'      => '/^(?=(?:\D*\d){5})[\p{Zs}\d#_\-+\/().]+$/u',
+			);
+
+			return apply_filters( 'wfacp_field_character_rules', $rules );
+		}
+
+		/**
+		 * Pattern for a billing or shipping field key, or an empty string when the field has none.
+		 *
+		 * @param string $key Field key such as billing_first_name.
+		 * @param array  $rules Rules from get_field_character_rules().
+		 *
+		 * @return string
+		 */
+		public static function get_field_character_rule( $key, $rules ) {
+			if ( ! preg_match( '/^(billing|shipping)_(.+)$/', $key, $match ) || empty( $rules[ $match[2] ] ) ) {
+				return '';
+			}
+
+			return $rules[ $match[2] ];
+		}
+
+		/**
+		 * Trim Unicode blanks that wc_clean() and trim() leave: non-breaking and other Unicode spaces,
+		 * zero-width and other invisible format characters, control characters and Hangul fillers.
+		 *
+		 * @param string $value Field value.
+		 *
+		 * @return string
+		 */
+		public static function trim_invisible_characters( $value ) {
+			$trimmed = preg_replace( '/^[\p{Z}\p{Cc}\p{Cf}\x{115F}\x{1160}\x{3164}\x{FFA0}]+|[\p{Z}\p{Cc}\p{Cf}\x{115F}\x{1160}\x{3164}\x{FFA0}]+$/u', '', (string) $value );
+
+			return null === $trimmed ? (string) $value : $trimmed;
+		}
+
 		public static function wfacp_order_custom_field( $atts ) {
 
 			$atts = shortcode_atts(
@@ -2089,23 +2155,29 @@ if ( ! class_exists( 'WFACP_Common' ) ) {
 				return '';
 			}
 
-			$order_id = absint( $atts['order_id'] );
-
 			/**
-			 * An order id supplied in the shortcode attribute comes from page content, so it is
-			 * as trusted as the author who wrote it. One arriving in the URL is not: this
-			 * shortcode prints billing and shipping details -- name, email, phone, full address
-			 * -- so without an entitlement check any visitor could walk order ids and read
-			 * other customers' data. Verify before accepting it.
+			 * This shortcode prints billing and shipping details -- name, email, phone, full
+			 * address -- so the request has to prove it is entitled to the order whatever
+			 * route the id arrived by. The attribute was previously exempt, on the reasoning
+			 * that it could only come from page content an administrator wrote. #10165 broke
+			 * that assumption: a visitor could inject the whole shortcode, attribute included,
+			 * through the checkout's URL prefill, and walk order ids. Both sources are checked
+			 * now, and so is an id that a wfacp_custom_field_order_id callback substitutes:
+			 * those take theirs from the request too (the WC Booster compat does).
 			 */
-			if ( 0 === $order_id ) {
-				$requested_order_id = isset( $_REQUEST['order_id'] ) ? absint( wp_unslash( $_REQUEST['order_id'] ) ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- a nonce cannot apply to a shortcode rendered for logged-out customers; entitlement is verified on the next line instead.
-				if ( $requested_order_id > 0 && self::current_request_can_view_order( $requested_order_id ) ) {
-					$order_id = $requested_order_id;
-				}
+			$order_id = absint( $atts['order_id'] );
+			if ( 0 === $order_id && isset( $_REQUEST['order_id'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- a nonce cannot apply to a shortcode rendered for logged-out customers; entitlement is verified below instead.
+				$order_id = absint( wp_unslash( $_REQUEST['order_id'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- absint() is the sanitization; entitlement is verified below.
+			}
+			if ( $order_id > 0 && ! self::current_request_can_view_order( $order_id ) ) {
+				$order_id = 0;
 			}
 
-			$order_id = apply_filters( 'wfacp_custom_field_order_id', $order_id );
+			$filtered_id = absint( apply_filters( 'wfacp_custom_field_order_id', $order_id ) );
+			if ( $filtered_id !== $order_id && $filtered_id > 0 && ! self::current_request_can_view_order( $filtered_id ) ) {
+				return '';
+			}
+			$order_id = $filtered_id;
 			if ( empty( $order_id ) ) {
 				return '';
 			}
@@ -2137,6 +2209,9 @@ if ( ! class_exists( 'WFACP_Common' ) ) {
 			if ( $atts['type'] == 'value' ) {
 				if ( in_array( $field, $meta_keys ) ) {
 					$field = '_' . $field;
+				}
+				if ( ! WFFN_Common::is_order_meta_key_readable( $field ) ) {
+					return '';
 				}
 
 				$metadata = wfacp_get_order_meta( $order, $field );

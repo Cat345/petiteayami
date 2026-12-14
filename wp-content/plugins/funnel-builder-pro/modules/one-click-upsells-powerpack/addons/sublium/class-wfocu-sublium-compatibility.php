@@ -239,6 +239,14 @@ if ( ! class_exists( 'WFOCU_Sublium_Compatibility' ) ) {
 
 		public function append_plan_name_on_get( $product_data, $product ) {
 			if ( empty( $product_data['plan_id'] ) ) {
+				// No plan attached: re-append the "- One Time Purchase" label on reload for rows the
+				// admin picked as one-time (append_plan_name() sets force_one_time at add-time). Without
+				// this the add-time label is dropped on every GET/reload and the row reverts to the bare
+				// product title, unlike plan rows below. Mirrors append_plan_name_on_offer_get().
+				if ( ! empty( $product_data['force_one_time'] ) || ! empty( $product_data['products_meta_data'][1]['sublium_one_time'] ) ) {
+					$product_data['title']          = $product_data['title'] . ' - ' . $this->get_one_time_purchase_label();
+					$product_data['force_one_time'] = true;
+				}
 				return $product_data;
 			}
 

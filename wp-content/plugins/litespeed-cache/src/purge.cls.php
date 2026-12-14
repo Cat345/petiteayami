@@ -19,23 +19,23 @@ class Purge extends Base {
 	const LOG_TAG = '🧹';
 
 	/**
-	 * Public purge tags for X-LiteSpeed-Purge.
+	 * Public purge tags for X-LiteSpeed-Purge, grouped by blog in multisite CLI.
 	 *
-	 * @var array<int,string>
+	 * @var array<int,string|array<int,string>>
 	 */
 	protected $_pub_purge = [];
 
 	/**
-	 * Public purge tags for X-LiteSpeed-Purge2.
+	 * Public purge tags for X-LiteSpeed-Purge2, grouped by blog in multisite CLI.
 	 *
-	 * @var array<int,string>
+	 * @var array<int,string|array<int,string>>
 	 */
 	protected $_pub_purge2 = [];
 
 	/**
-	 * Private purge tags for X-LiteSpeed-Purge (private section).
+	 * Private purge tags for X-LiteSpeed-Purge, grouped by blog in multisite CLI.
 	 *
-	 * @var array<int,string>
+	 * @var array<int,string|array<int,string>>
 	 */
 	protected $_priv_purge = [];
 
@@ -47,7 +47,7 @@ class Purge extends Base {
 	protected $_purge_single = false;
 
 	/**
-	 * Blog IDs whose purge queues this CLI process stored, so shutdown can kick each one; per blog and queue name, true once a Purge All was saved there.
+	 * CLI or cron queues to kick at shutdown, true once that blog's queue has stored a Purge All.
 	 *
 	 * @var array<int,array<string,bool>>
 	 */
@@ -60,12 +60,29 @@ class Purge extends Base {
 	const UPGRADE_PURGE_HEADER = 'X-LiteSpeed-Purge2: public,*';
 
 	/**
-	 * Blog IDs whose purge queue this CLI process stored.
+	 * Blog IDs whose purge queue this CLI or cron process stored.
 	 *
 	 * @return array<int,int>
 	 */
 	public static function cli_queued_blogs() {
 		return array_keys( self::$_cli_queued_blogs );
+	}
+
+	/**
+	 * A multisite CLI command can build headers for several blogs. Keep even an unprefixed '*' local to its blog.
+	 *
+	 * @param array $lists In-memory tags for one header section.
+	 * @return array The active blog's tags, or the ordinary request list.
+	 */
+	private function &_blog_tags( &$lists ) {
+		if ( defined( 'LITESPEED_CLI' ) && is_multisite() ) {
+			$blog_id = get_current_blog_id();
+			if ( ! isset( $lists[ $blog_id ] ) ) {
+				$lists[ $blog_id ] = [];
+			}
+			return $lists[ $blog_id ];
+		}
+		return $lists;
 	}
 
 	/**
@@ -94,7 +111,7 @@ class Purge extends Base {
 	const TYPE_PURGE_ALL_LQIP     = 'purge_all_lqip';
 	const TYPE_PURGE_ALL_VPI      = 'purge_all_vpi';
 	const TYPE_PURGE_ALL_AVATAR   = 'purge_all_avatar';
-	const TYPE_PURGE_ALL_OPTIMAX  = 'purge_all_optimax';
+	const TYPE_PURGE_ALL_FPO      = 'purge_all_fpo';
 	const TYPE_PURGE_ALL_OBJECT   = 'purge_all_object';
 	const TYPE_PURGE_ALL_OPCACHE  = 'purge_all_opcache';
 
@@ -198,8 +215,8 @@ class Purge extends Base {
 				$this->_purge_all_avatar();
 				break;
 
-			case self::TYPE_PURGE_ALL_OPTIMAX:
-				$this->_purge_all_optimax();
+			case self::TYPE_PURGE_ALL_FPO:
+				$this->_purge_all_fpo();
 				break;
 
 			case self::TYPE_PURGE_ALL_OBJECT:
@@ -246,6 +263,20 @@ class Purge extends Base {
 	 */
 	public static function purge_all( $reason = false ) {
 		self::cls()->_purge_all( $reason );
+	}
+
+	/**
+	 * Purge All for a configured hook: only an administrator, cron or CLI also purges the generated files, object cache and OPcache.
+	 *
+	 * @since 7.9.5
+	 * @return void
+	 */
+	public static function purge_all_by_hook() {
+		if ( defined( 'LITESPEED_CLI' ) || wp_doing_cron() || ( did_action( 'plugins_loaded' ) && current_user_can( 'manage_options' ) ) ) {
+			self::purge_all();
+		} else {
+			self::purge_all_lscache();
+		}
 	}
 
 	/**
@@ -367,21 +398,21 @@ class Purge extends Base {
 	}
 
 	/**
-	 * Purge all Optimax cached files and DB mappings.
+	 * Purge all FPO cached files and DB mappings.
 	 *
-	 * @since 8.0
+	 * @since 7.9.5
 	 * @param bool $silence If true, don't show admin notice.
 	 * @return void
 	 */
-	private function _purge_all_optimax( $silence = false ) {
-		do_action( 'litespeed_purged_all_optimax' );
+	private function _purge_all_fpo( $silence = false ) {
+		$this->_purge_all_lscache( true ); // Cached pages link the builds' JS and CSS files: purge them too to avoid 404
 
-		$this->cls( 'Optimax' )->rm_cache_folder( 'optimax' );
-		$this->cls( 'Data' )->url_file_clean( 'optimax' );
-		$this->clear_q( 'optimax', true );
+		do_action( 'litespeed_purged_all_fpo' );
+
+		$this->cls( 'FPO_Pages' )->purge_builds();
 
 		if ( ! $silence ) {
-			$msg = __( 'Cleaned all Optimax files.', 'litespeed-cache' );
+			$msg = __( 'Cleaned all FPO files.', 'litespeed-cache' );
 			if ( ! defined( 'LITESPEED_PURGE_SILENT' ) ) {
 				Admin_Display::success( $msg );
 			}
@@ -616,6 +647,30 @@ class Purge extends Base {
 	}
 
 	/**
+	 * Whether to show the Purge action of a cache folder: the folder exists and `litespeed_purgeable_folder` allows it.
+	 *
+	 * FPO hides the UCSS, CCSS and VPI purges while it is on: it reuses those files in its builds.
+	 *
+	 * @since 7.9.5
+	 * @param string $type Cache folder: ccss, ucss, vpi...
+	 * @return bool
+	 */
+	public static function has_purgeable_folder( $type ) {
+		return (bool) apply_filters( 'litespeed_purgeable_folder', self::cls()->has_cache_folder( $type ), $type );
+	}
+
+	/**
+	 * Purge all FPO files, URL mappings and queue (public wrapper).
+	 *
+	 * @since 7.9.5
+	 * @param bool $silence If true, don't show admin notice.
+	 * @return void
+	 */
+	public static function purge_all_fpo( $silence = true ) {
+		self::cls()->_purge_all_fpo( $silence );
+	}
+
+	/**
 	 * Purge object cache (public wrapper).
 	 *
 	 * @since 3.4
@@ -692,17 +747,21 @@ class Purge extends Base {
 
 		$tags = $this->_prepend_bid( $tags );
 
-		// In CLI, '*' carries no blog ID, so a Purge All after switch_to_blog() must still store that blog's own queue, once per queue.
-		$queue            = $purge2 ? self::DB_QUEUE2 : self::DB_QUEUE;
-		$is_cli_purge_all = defined( 'LITESPEED_CLI' ) && is_multisite() && in_array( '*', $tags, true ) && empty( self::$_cli_queued_blogs[ get_current_blog_id() ][ $queue ] );
-		if ( ! $is_cli_purge_all && ! array_diff( $tags, $purge2 ? $this->_pub_purge2 : $this->_pub_purge ) ) {
+		if ( $purge2 ) {
+			$pending = &$this->_blog_tags( $this->_pub_purge2 );
+		} else {
+			$pending = &$this->_blog_tags( $this->_pub_purge );
+		}
+		$queue  = $purge2 ? self::DB_QUEUE2 : self::DB_QUEUE;
+		$queued = self::$_cli_queued_blogs[ get_current_blog_id() ][ $queue ] ?? null;
+		// A failed multisite CLI Purge All remains eligible on the next explicit call. HTTP cron keeps one tag list for all blogs and '*' carries no blog ID, so there a Purge All after switch_to_blog() must still store that blog's own queue, once per queue.
+		$retry = [ '*' ] === $tags && is_multisite() && ( defined( 'LITESPEED_CLI' ) ? false === $queued : wp_doing_cron() && ! $queued );
+		if ( ! $retry && ! array_diff( $tags, $pending ) ) {
 			return;
 		}
-
-		if ( $purge2 ) {
-			$this->_pub_purge2 = array_unique( array_merge( $this->_pub_purge2, $tags ) );
-		} else {
-			$this->_pub_purge = array_unique( array_merge( $this->_pub_purge, $tags ) );
+		$pending = array_unique( array_merge( $pending, $tags ) );
+		if ( $retry ) {
+			unset( self::$_cli_queued_blogs[ get_current_blog_id() ][ $queue ] );
 		}
 
 		self::debug( 'added ' . implode( ',', $tags ) . ( $purge2 ? ' [Purge2]' : '' ), 8 );
@@ -722,19 +781,35 @@ class Purge extends Base {
 		if ( defined( 'LITESPEED_CLI' ) ) {
 			// Can't send, already has output, need to save and wait for next run
 			$saved = self::update_option( $queue, $curr_built );
-			// Only a saved Purge All stops later ones on this blog and queue; a failed save or a tag-only queue does not.
-			self::$_cli_queued_blogs[ get_current_blog_id() ][ $queue ] = ! empty( self::$_cli_queued_blogs[ get_current_blog_id() ][ $queue ] ) || ( $saved && in_array( '*', $tags, true ) );
+			self::_track_queued_blog( $queue, $saved, $pending );
 			self::debug( 'CLI request, queue stored: ' . $curr_built );
 		} else {
 			if ( ! headers_sent() ) {
 				header( $curr_built );
 			}
 			if ( wp_doing_cron() || defined( 'LITESPEED_DID_send_headers' ) || apply_filters( 'litespeed_delay_purge', false ) ) {
-				self::update_option( $purge2 ? self::DB_QUEUE2 : self::DB_QUEUE, $curr_built );
+				$saved = self::update_option( $queue, $curr_built );
+				// Cron kicks every blog it stored a queue for at shutdown, like CLI
+				if ( wp_doing_cron() ) {
+					self::_track_queued_blog( $queue, $saved, $tags );
+				}
 				self::debug( 'Output existed, queue stored: ' . $curr_built );
 			}
 			self::debug( $curr_built );
 		}
+	}
+
+	/**
+	 * Record that the current blog's purge queue was stored, so the shutdown kick reaches it.
+	 *
+	 * @param string            $queue Queue name.
+	 * @param bool              $saved Whether the queue was saved.
+	 * @param array<int,string> $tags  The blog's pending tags in CLI, the tags just added in HTTP cron.
+	 * @return void
+	 */
+	private static function _track_queued_blog( $queue, $saved, $tags ) {
+		// Only a saved Purge All stops later ones on this blog and queue; a failed save or a tag-only queue does not.
+		self::$_cli_queued_blogs[ get_current_blog_id() ][ $queue ] = ! empty( self::$_cli_queued_blogs[ get_current_blog_id() ][ $queue ] ) || ( $saved && in_array( '*', $tags, true ) );
 	}
 
 	/**
@@ -783,13 +858,14 @@ class Purge extends Base {
 
 		$tags = $this->_prepend_bid( $tags );
 
-		if ( ! array_diff( $tags, $this->_priv_purge ) ) {
+		$pending = &$this->_blog_tags( $this->_priv_purge );
+		if ( ! array_diff( $tags, $pending ) ) {
 			return;
 		}
 
 		self::debug( 'added [private] ' . implode( ',', $tags ), 3 );
 
-		$this->_priv_purge = array_unique( array_merge( $this->_priv_purge, $tags ) );
+		$pending = array_unique( array_merge( $pending, $tags ) );
 
 		// Send header immediately or skip if sent.
 		$built = $this->_build();
@@ -1126,6 +1202,14 @@ class Purge extends Base {
 		if ( ! $pid || ! in_array( $status, [ 'publish', 'trash', 'private', 'draft' ], true ) ) {
 			return;
 		}
+
+		// An unpublished post is on no public page; leaving publish was already purged by purge_publish().
+		if ( 'draft' === $status || 'trash' === $status ) {
+			self::add( Tag::TYPE_POST . $pid );
+			do_action( 'litespeed_purged_post', $pid );
+			return;
+		}
+
 		$this->_purge_post( $pid );
 	}
 
@@ -1238,16 +1322,9 @@ class Purge extends Base {
 
 		// Append unique uri purge tags if Admin QS is `PURGESINGLE` or `PURGE`.
 		if ( $this->_purge_single ) {
-			$tags             = [ Tag::build_uri_tag() ];
-			$this->_pub_purge = array_merge( $this->_pub_purge, $this->_prepend_bid( $tags ) );
-		}
-
-		if ( ! empty( $this->_pub_purge ) ) {
-			$this->_pub_purge = array_unique( $this->_pub_purge );
-		}
-
-		if ( ! empty( $this->_priv_purge ) ) {
-			$this->_priv_purge = array_unique( $this->_priv_purge );
+			$tags    = [ Tag::build_uri_tag() ];
+			$pending = &$this->_blog_tags( $this->_pub_purge );
+			$pending = array_unique( array_merge( $pending, $this->_prepend_bid( $tags ) ) );
 		}
 	}
 
@@ -1273,11 +1350,9 @@ class Purge extends Base {
 	 * @return string Purge header line.
 	 */
 	private function _build( $purge2 = false ) {
-		if ( $purge2 ) {
-			if ( empty( $this->_pub_purge2 ) ) {
-				return '';
-			}
-		} elseif ( empty( $this->_pub_purge ) && empty( $this->_priv_purge ) ) {
+		$public  = $purge2 ? $this->_blog_tags( $this->_pub_purge2 ) : $this->_blog_tags( $this->_pub_purge );
+		$private = $purge2 ? [] : $this->_blog_tags( $this->_priv_purge );
+		if ( ! $public && ! $private ) {
 			return '';
 		}
 
@@ -1286,7 +1361,7 @@ class Purge extends Base {
 
 		// Handle purge2.
 		if ( $purge2 ) {
-			$public_tags = $this->_append_prefix( $this->_pub_purge2 );
+			$public_tags = $this->_append_prefix( $public );
 			if ( empty( $public_tags ) ) {
 				return '';
 			}
@@ -1298,8 +1373,8 @@ class Purge extends Base {
 			return $purge_header;
 		}
 
-		if ( ! empty( $this->_pub_purge ) ) {
-			$public_tags = $this->_append_prefix( $this->_pub_purge );
+		if ( $public ) {
+			$public_tags = $this->_append_prefix( $public );
 			if ( empty( $public_tags ) ) {
 				return ''; // If this ends up empty, private will also end up empty
 			}
@@ -1312,8 +1387,8 @@ class Purge extends Base {
 		}
 
 		// Private purge tags.
-		if ( ! empty( $this->_priv_purge ) ) {
-			$private_tags  = $this->_append_prefix( $this->_priv_purge, true );
+		if ( $private ) {
+			$private_tags  = $this->_append_prefix( $private, true );
 			$purge_header .= $private_prefix . implode( ',', $private_tags );
 		}
 

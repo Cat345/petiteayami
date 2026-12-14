@@ -94,6 +94,7 @@ $fkai_pencil  = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" str
 				<p class="perms-title"><?php esc_html_e( 'FunnelKit will be able to', 'funnel-builder' ); ?></p>
 				<ul>
 					<li><?php echo $fkai_bolt; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static markup. ?><span><?php esc_html_e( 'Invoke WordPress abilities', 'funnel-builder' ); ?></span></li>
+					<li><?php echo $fkai_bolt; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static markup. ?><span><?php esc_html_e( "Use the abilities of other plugins on this site, such as WooCommerce, not only FunnelKit's", 'funnel-builder' ); ?></span></li>
 					<li><?php echo $fkai_eye; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static markup. ?><span><?php esc_html_e( 'View your funnels, automations and their results', 'funnel-builder' ); ?></span></li>
 					<li><?php echo $fkai_pencil; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static markup. ?><span><?php esc_html_e( 'Make changes on behalf of your AI agent', 'funnel-builder' ); ?></span></li>
 				</ul>

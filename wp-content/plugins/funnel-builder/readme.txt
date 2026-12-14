@@ -4,7 +4,7 @@ Tags: woocommerce checkout, checkout, funnel builder, order bump, upsell
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 3.19.0.4
+Stable tag: 3.20.0
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -417,6 +417,23 @@ Reach our [Support Team](https://funnelkit.com/support/). We answer questions on
 4. Start creating Funnels.
 
 == Change log ==
+
+= 3.20.0 =
+* Added: Funnel: Added a Merchant Center feed country setting for Google Ads tracking. (#10047)
+* Improved: Checkout: Improved compatibility with Astra Pro. (#10081)
+* Improved: Checkout: Improved compatibility with Mollie. (#9923)
+* Improved: Checkout: Checkout field validation gets stronger against special characters. (#10153)
+* Improved: Checkout: Hardened plugin security, thanks to patchstack. (#10165, #10151)
+* Improved: Funnel: Improved compatibility with Bricks Builder. (#10084)
+* Improved: Funnel: Improved compatibility with Complianz. (#10056)
+* Improved: Funnel: Improved compatibility with PixelYourSite. (#10138)
+* Improved: Funnel: Improved compatibility with Seraphinite Accelerator. (#10136)
+* Improved: Funnel: Multiple enhancements in AI MCP abilities. (#9878)
+* Improved: Funnel: Facebook Conversions API events now normalize and hash customer data to Meta's specification for more accurate event matching. (#9820)
+* Improved: Funnel: Google Ads and GA4 events now send normalized customer data and report discounts accurately. (#10017)
+* Improved: Funnel: The contact identifier cookie now expires after one year. (#10069)
+* Improved: Funnel: Product checkout redirects now send shoppers to the store checkout when no template is selected. (#10145)
+* Fixed: Checkout: Phone numbers pasted with a country code now resolve correctly when the detected country is outside your selling countries. (#9906)
 
 = 3.19.0.4 =
 * Fixed: Checkout: Importing Bricks template sometime showing PHP errors during the import status requests.

@@ -141,7 +141,19 @@ if ( ! function_exists( 'wfacp_form_field' ) ) {
 		}
 
 		if ( is_null( $value ) ) {
-			$value = $args['default'];
+			/**
+			 * Same trusted source as the default branch of
+			 * WFACP_Template::pre_populate_from_get_parameter(), resolved the same way:
+			 * $args['default'] is authored in the checkout field editor, or by whatever
+			 * registered the field. The request's own field value arrives as a non-null
+			 * $value and never reaches here, but a wfacp_forms_field filter can still copy
+			 * visitor data into a default, so such a filter has to strip shortcodes and
+			 * brackets first, as the SDEK compatibility does. Call sites that build the value
+			 * themselves, rather than through the wfacp_default_values filter -- the
+			 * third-party field register and account.php -- land here instead, and
+			 * Default Value shortcodes have to keep working for them too (#10165).
+			 */
+			$value = is_string( $args['default'] ) ? do_shortcode( $args['default'] ) : $args['default'];
 		}
 
 		// Custom attribute handling.

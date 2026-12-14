@@ -623,12 +623,14 @@ if ( ! class_exists( 'WFFN_Ecomm_Tracking' ) ) {
 						$google_ads_products[] = array_map(
 							'html_entity_decode',
 							array(
-								'id'       => apply_filters( 'wffn_ga_ecomm_id', $get_content_id_gad, $product ),
-								'sku'      => empty( $product->get_sku() ) ? $product->get_id() : $product->get_sku(),
-								'category' => $category_name,
-								'name'     => $product->get_title(),
-								'quantity' => $item->get_quantity(),
-								'price'    => $order->get_line_total( $item ),
+								'id'                       => apply_filters( 'wffn_ga_ecomm_id', $get_content_id_gad, $product ),
+								'sku'                      => empty( $product->get_sku() ) ? $product->get_id() : $product->get_sku(),
+								'category'                 => $category_name,
+								'name'                     => $product->get_title(),
+								'quantity'                 => $item->get_quantity(),
+								// Google reads price as the price of ONE unit and multiplies it by quantity itself, so send the unit price, not the line total.
+								'price'                    => $item->get_quantity() > 1 ? $order->get_line_total( $item ) / $item->get_quantity() : $order->get_line_total( $item ),
+								'google_business_vertical' => apply_filters( 'wfacp_gad_business_vertical', 'retail' ),
 							)
 						);
 
@@ -659,7 +661,8 @@ if ( ! class_exists( 'WFFN_Ecomm_Tracking' ) ) {
 					}
 				}
 
-				$advanced = array();
+				$advanced        = array();
+				$billing_country = BWF_WC_Compatibility::get_order_data( $order, 'billing_country' );
 				/**
 				 * Facebook advanced matching
 				 */
@@ -674,31 +677,30 @@ if ( ! class_exists( 'WFFN_Ecomm_Tracking' ) ) {
 						$advanced['ph'] = $billing_phone;
 					}
 
-					$shipping_first_name = BWF_WC_Compatibility::get_order_data( $order, 'shipping_first_name' );
-					if ( ! empty( $shipping_first_name ) ) {
-						$advanced['fn'] = $shipping_first_name;
+					$billing_first_name = BWF_WC_Compatibility::get_order_data( $order, 'billing_first_name' );
+					if ( ! empty( $billing_first_name ) ) {
+						$advanced['fn'] = $billing_first_name;
 					}
 
-					$shipping_last_name = BWF_WC_Compatibility::get_order_data( $order, 'shipping_last_name' );
-					if ( ! empty( $shipping_last_name ) ) {
-						$advanced['ln'] = $shipping_last_name;
+					$billing_last_name = BWF_WC_Compatibility::get_order_data( $order, 'billing_last_name' );
+					if ( ! empty( $billing_last_name ) ) {
+						$advanced['ln'] = $billing_last_name;
 					}
 
-					$shipping_city = BWF_WC_Compatibility::get_order_data( $order, 'shipping_city' );
-					if ( ! empty( $shipping_city ) ) {
-						$advanced['ct'] = $shipping_city;
+					$billing_city = BWF_WC_Compatibility::get_order_data( $order, 'billing_city' );
+					if ( ! empty( $billing_city ) ) {
+						$advanced['ct'] = $billing_city;
 					}
 
-					$shipping_state = BWF_WC_Compatibility::get_order_data( $order, 'shipping_state' );
-					if ( ! empty( $shipping_state ) ) {
-						$advanced['st'] = $shipping_state;
+					$billing_state = BWF_WC_Compatibility::get_order_data( $order, 'billing_state' );
+					if ( ! empty( $billing_state ) ) {
+						$advanced['st'] = $billing_state;
 					}
 
-					$shipping_postcode = BWF_WC_Compatibility::get_order_data( $order, 'shipping_postcode' );
-					if ( ! empty( $shipping_postcode ) ) {
-						$advanced['zp'] = $shipping_postcode;
+					$billing_postcode = BWF_WC_Compatibility::get_order_data( $order, 'billing_postcode' );
+					if ( ! empty( $billing_postcode ) ) {
+						$advanced['zp'] = $billing_postcode;
 					}
-					$billing_country = BWF_WC_Compatibility::get_order_data( $order, 'billing_country' );
 					if ( ! empty( $billing_country ) ) {
 						$advanced['country'] = $billing_country;
 					}
@@ -784,7 +786,7 @@ if ( ! class_exists( 'WFFN_Ecomm_Tracking' ) ) {
 						'shipping'         => BWF_WC_Compatibility::get_order_shipping_total( $order ),
 						'ecomm_prodid'     => wp_list_pluck( $google_ads_products, 'id' ),
 						'ecomm_pagetype'   => 'purchase',
-						'ecomm_totalvalue' => array_sum( wp_list_pluck( $google_ads_products, 'price' ) ),
+						'ecomm_totalvalue' => $this->get_ecomm_total_value( $google_ads_products ),
 					) + $this->get_gad_cart_data( $order->get_total_discount() )
 				);
 				$ga  = apply_filters(
@@ -799,7 +801,7 @@ if ( ! class_exists( 'WFFN_Ecomm_Tracking' ) ) {
 						'shipping'         => BWF_WC_Compatibility::get_order_shipping_total( $order ),
 						'ecomm_prodid'     => wp_list_pluck( $google_products, 'id' ),
 						'ecomm_pagetype'   => 'purchase',
-						'ecomm_totalvalue' => array_sum( wp_list_pluck( $google_products, 'price' ) ),
+						'ecomm_totalvalue' => $this->get_ecomm_total_value( $google_products ),
 					)
 				);
 
@@ -845,6 +847,33 @@ if ( ! class_exists( 'WFFN_Ecomm_Tracking' ) ) {
 			$suffix = $this->admin_general_settings->get_option( 'id_suffix_gad' );
 
 			return $prefix . $product_id . $suffix;
+		}
+
+		/**
+		 * Total of a Google remarketing product list.
+		 *
+		 * Each entry carries `price` as the price of ONE unit (that is what Google expects on an
+		 * item), so the list total has to multiply it back out by the quantity instead of just
+		 * summing the prices.
+		 *
+		 * @param array $products Products carrying `price` and `quantity`.
+		 *
+		 * @return float
+		 */
+		public function get_ecomm_total_value( $products ) {
+			$total = 0;
+
+			if ( ! is_array( $products ) ) {
+				return $total;
+			}
+
+			foreach ( $products as $product ) {
+				$quantity = isset( $product['quantity'] ) ? floatval( $product['quantity'] ) : 1;
+				$total   += ( isset( $product['price'] ) ? floatval( $product['price'] ) : 0 ) * ( $quantity > 0 ? $quantity : 1 );
+			}
+
+			// A unit price that does not divide evenly (25.00 over 3) leaves float noise behind when it is multiplied back out.
+			return round( $total, function_exists( 'wc_get_price_decimals' ) ? wc_get_price_decimals() : 2 );
 		}
 
 		/**

@@ -168,7 +168,7 @@ if ( ! $show_smart_button_shimmer ) {
 		 * while the native checkout showed them. Exclude that slot and let Stripe
 		 * size its own iframe, as it does on the native checkout.
 		 */
-		#wfacp_smart_buttons.wfacp_smart_buttons .wfacp_smart_button_container:not(#wfacp_smart_button_wc_payment_gpay_apay) iframe {
+		#wfacp_smart_buttons.wfacp_smart_buttons .wfacp_smart_button_container:not(#wfacp_smart_button_wc_payment_gpay_apay) iframe:not(.full-screen) {
 			max-height: 52px !important;
 			height: 100% !important;
 		}

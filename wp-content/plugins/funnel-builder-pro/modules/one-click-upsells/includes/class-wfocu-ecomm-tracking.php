@@ -1238,7 +1238,8 @@ if ( ! class_exists( 'WFOCU_Ecomm_Tracking' ) ) {
 								'category' => $category_name,
 								'name'     => $product->get_title(),
 								'quantity' => $item->get_quantity(),
-								'price'    => $order->get_line_total( $item ),
+								// Google reads price as the price of ONE unit and multiplies it by quantity itself, so send the unit price, not the line total.
+								'price'    => ( $item->get_quantity() ) > 1 ? $order->get_line_total( $item ) / $item->get_quantity() : $order->get_line_total( $item ),
 							)
 						);
 
@@ -1417,11 +1418,18 @@ if ( ! class_exists( 'WFOCU_Ecomm_Tracking' ) ) {
 						'shipping'         => WFOCU_WC_Compatibility::get_order_shipping_total( $order ),
 						'ecomm_prodid'     => wp_list_pluck( $google_ads_products, 'id' ),
 						'ecomm_pagetype'   => 'purchase',
-						'ecomm_totalvalue' => array_sum( wp_list_pluck( $google_ads_products, 'price' ) ),
-						'email'            => $billing_email,
-						'fname'            => WFOCU_WC_Compatibility::get_order_data( $order, 'billing_first_name' ),
-						'lname'            => WFOCU_WC_Compatibility::get_order_data( $order, 'billing_last_name' ),
-						'address'          => $advanced,
+						'ecomm_totalvalue' => $this->get_ecomm_total_value( $google_ads_products ),
+						/**
+						 * Kept separate from the event's own parameters, which Google logs as plain
+						 * text: the template reads this to call gtag('set', 'user_data', ...), the
+						 * dedicated channel Google expects personal data on.
+						 */
+						'user_data'        => array(
+							'email'   => $billing_email,
+							'fname'   => WFOCU_WC_Compatibility::get_order_data( $order, 'billing_first_name' ),
+							'lname'   => WFOCU_WC_Compatibility::get_order_data( $order, 'billing_last_name' ),
+							'address' => $advanced,
+						),
 					) + $this->get_gad_cart_data( $order->get_total_discount() ),
 					false,
 					$order
@@ -1438,7 +1446,7 @@ if ( ! class_exists( 'WFOCU_Ecomm_Tracking' ) ) {
 						'shipping'         => WFOCU_WC_Compatibility::get_order_shipping_total( $order ),
 						'ecomm_prodid'     => wp_list_pluck( $google_products, 'id' ),
 						'ecomm_pagetype'   => 'purchase',
-						'ecomm_totalvalue' => array_sum( wp_list_pluck( $google_products, 'price' ) ),
+						'ecomm_totalvalue' => $this->get_ecomm_total_value( $google_products ),
 
 					),
 					false,
@@ -1531,6 +1539,33 @@ if ( ! class_exists( 'WFOCU_Ecomm_Tracking' ) ) {
 			$value = $prefix . $product_id . $suffix;
 
 			return $value;
+		}
+
+		/**
+		 * Total of a Google remarketing product list.
+		 *
+		 * Each entry carries `price` as the price of ONE unit (that is what Google expects on an
+		 * item), so the list total has to multiply it back out by the quantity instead of just
+		 * summing the prices.
+		 *
+		 * @param array $products Products carrying `price` and `quantity`.
+		 *
+		 * @return float
+		 */
+		public function get_ecomm_total_value( $products ) {
+			$total = 0;
+
+			if ( ! is_array( $products ) ) {
+				return $total;
+			}
+
+			foreach ( $products as $product ) {
+				$quantity = isset( $product['quantity'] ) ? floatval( $product['quantity'] ) : 1;
+				$total   += ( isset( $product['price'] ) ? floatval( $product['price'] ) : 0 ) * ( $quantity > 0 ? $quantity : 1 );
+			}
+
+			// A unit price that does not divide evenly (25.00 over 3) leaves float noise behind when it is multiplied back out.
+			return round( $total, function_exists( 'wc_get_price_decimals' ) ? wc_get_price_decimals() : 2 );
 		}
 
 		/**
@@ -1953,11 +1988,18 @@ if ( ! class_exists( 'WFOCU_Ecomm_Tracking' ) ) {
 						'shipping'         => ( $get_package['shipping'] && isset( $get_package['shipping']['diff']['cost'] ) ) ? $get_package['shipping']['diff']['cost'] : 0,
 						'ecomm_prodid'     => wp_list_pluck( $google_ads_products, 'id' ),
 						'ecomm_pagetype'   => 'purchase',
-						'ecomm_totalvalue' => array_sum( wp_list_pluck( $google_ads_products, 'price' ) ),
-						'email'            => $billing_email,
-						'fname'            => WFOCU_WC_Compatibility::get_order_data( $order, 'billing_first_name' ),
-						'lname'            => WFOCU_WC_Compatibility::get_order_data( $order, 'billing_last_name' ),
-						'address'          => $advanced,
+						'ecomm_totalvalue' => $this->get_ecomm_total_value( $google_ads_products ),
+						/**
+						 * Kept separate from the event's own parameters, which Google logs as plain
+						 * text: the template reads this to call gtag('set', 'user_data', ...), the
+						 * dedicated channel Google expects personal data on.
+						 */
+						'user_data'        => array(
+							'email'   => $billing_email,
+							'fname'   => WFOCU_WC_Compatibility::get_order_data( $order, 'billing_first_name' ),
+							'lname'   => WFOCU_WC_Compatibility::get_order_data( $order, 'billing_last_name' ),
+							'address' => $advanced,
+						),
 					) + $this->get_gad_cart_data(),
 					true,
 					$order,
@@ -1976,7 +2018,7 @@ if ( ! class_exists( 'WFOCU_Ecomm_Tracking' ) ) {
 						'shipping'         => ( $get_package['shipping'] && isset( $get_package['shipping']['diff']['cost'] ) ) ? $get_package['shipping']['diff']['cost'] : 0,
 						'ecomm_prodid'     => wp_list_pluck( $google_products, 'id' ),
 						'ecomm_pagetype'   => 'purchase',
-						'ecomm_totalvalue' => array_sum( wp_list_pluck( $google_products, 'price' ) ),
+						'ecomm_totalvalue' => $this->get_ecomm_total_value( $google_products ),
 
 					),
 					true,
@@ -3147,6 +3189,7 @@ if ( ! class_exists( 'WFOCU_Ecomm_Tracking' ) ) {
 			dataLayer.push(arguments);
 			};
 
+
 			gtag('js', new Date());
 			<?php
 			$this->gtag_rendered = true;
@@ -3173,35 +3216,76 @@ if ( ! class_exists( 'WFOCU_Ecomm_Tracking' ) ) {
 				<script>
 					document.addEventListener('DOMContentLoaded', function () {
 
-						if (typeof wfocuFbTrackingIn === 'function') {
-							wfocuFbTrackingIn();
+						function wfocuExecuteTrackingFunctions() {
+							// Complianz can fire its consent event more than once in a single page
+							// view (the category event, then again per enabled service), and a
+							// revoke-then-re-grant replays it again - run the actual init once.
+							if (window.wfocuTrackingInitDone) {
+								return;
+							}
+							window.wfocuTrackingInitDone = true;
+
+							if (typeof wfocuFbTrackingIn === 'function') {
+								wfocuFbTrackingIn();
+							}
+							if (typeof wfocuConvBaseTrackingIn === 'function') {
+								wfocuConvBaseTrackingIn();
+							}
+							if (typeof wfocuGaTrackingIn === 'function') {
+								wfocuGaTrackingIn();
+							}
+							if (typeof wfocuGadTrackingIn === 'function') {
+								wfocuGadTrackingIn();
+							}
+							if (typeof wfocuPintTrackingIn === 'function') {
+								wfocuPintTrackingIn();
+							}
+							if (typeof wfocuPintTrackingBaseIn === 'function') {
+								wfocuPintTrackingBaseIn();
+							}
+							if (typeof wfocuTiktokTrackingIn === 'function') {
+								wfocuTiktokTrackingIn();
+							}
+							if (typeof wfocuTiktokTrackingBaseIn === 'function') {
+								wfocuTiktokTrackingBaseIn();
+							}
+							if (typeof wfocuSnapchatTrackingIn === 'function') {
+								wfocuSnapchatTrackingIn();
+							}
+							if (typeof wfocuSnapchatTrackingBaseIn === 'function') {
+								wfocuSnapchatTrackingBaseIn();
+							}
 						}
-						if (typeof wfocuConvBaseTrackingIn === 'function') {
-							wfocuConvBaseTrackingIn();
+
+						// Defer to Complianz's marketing consent, same gate the site-wide
+						// tracking (wffnGaTrackingIn/wffnGadTrackingIn) already waits on.
+						// cmplz_has_consent() covers a returning visitor whose consent was
+						// already granted on an earlier visit: Complianz replays its own
+						// enable-category event on page load, but it can run before this
+						// listener is registered, so check the stored consent directly too.
+						if (typeof window.cmplz_has_consent === 'function' && window.cmplz_has_consent('marketing')) {
+							wfocuExecuteTrackingFunctions();
+							return;
 						}
-						if (typeof wfocuGaTrackingIn === 'function') {
-							wfocuGaTrackingIn();
+						if (typeof window.cmplz_enable_category !== 'function') {
+							wfocuExecuteTrackingFunctions();
+							return;
 						}
-						if (typeof wfocuGadTrackingIn === 'function') {
-							wfocuGadTrackingIn();
-						}
-						if (typeof wfocuPintTrackingIn === 'function') {
-							wfocuPintTrackingIn();
-						}
-						if (typeof wfocuPintTrackingBaseIn === 'function') {
-							wfocuPintTrackingBaseIn();
-						}
-						if (typeof wfocuTiktokTrackingIn === 'function') {
-							wfocuTiktokTrackingIn();
-						}
-						if (typeof wfocuTiktokTrackingBaseIn === 'function') {
-							wfocuTiktokTrackingBaseIn();
-						}
-						if (typeof wfocuSnapchatTrackingIn === 'function') {
-							wfocuSnapchatTrackingIn();
-						}
-						if (typeof wfocuSnapchatTrackingBaseIn === 'function') {
-							wfocuSnapchatTrackingBaseIn();
+
+						try {
+							if (typeof jQuery !== 'undefined' && jQuery.fn && jQuery.fn.on) {
+								jQuery(document).on('cmplz_enable_category', function (event) {
+									try {
+										if (event && event.originalEvent && event.originalEvent.detail && event.originalEvent.detail.category === 'marketing') {
+											wfocuExecuteTrackingFunctions();
+										}
+									} catch (error) {
+										console.log(error);
+									}
+								});
+							}
+						} catch (error) {
+							console.log(error);
 						}
 					});
 				</script>

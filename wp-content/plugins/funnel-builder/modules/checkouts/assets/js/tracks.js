@@ -506,6 +506,21 @@
             this.track_name = 'google_ua';
             window.dataLayer = window.dataLayer || [];
             if (!window.wfacpGtagLoaded) {
+                // Load gtag.js here, gated behind consent along with everything else in
+                // this constructor, instead of relying only on the PHP wp_head print
+                // (print_google_tag_manager_js()), which runs before consent is known and
+                // skips the print entirely once a consent plugin is detected.
+                if (!document.querySelector('script[src*="googletagmanager.com/gtag/js"]')) {
+                    (function (window, document, src) {
+                        var a = document.createElement('script'), m = document.getElementsByTagName('script')[0];
+                        a.defer = 1;
+                        a.src = src;
+                        if (m && m.parentNode) {
+                            m.parentNode.insertBefore(a, m);
+                        }
+                    })(window, document, '//www.googletagmanager.com/gtag/js?id=' + this.track_id);
+                }
+
                 this.gtag('js', new Date());
                 window.wfacpGtagLoaded = true;
             }
@@ -678,13 +693,33 @@
         }
 
         event_checkout(checkout_data) {
+            // checkout_data is one entry per cart item (from get_item()), each carrying its own
+            // value/currency and a one-item "items" array. Google expects a single begin_checkout
+            // event instead: one combined items list and one cart-level value/currency.
+            var products = JSON.parse(checkout_data);
+            var items = [];
+            var value = 0;
+            var currency = '';
+            products.forEach(function (product) {
+                value += parseFloat(product.value) || 0;
+                currency = product.currency || currency;
+                if (Array.isArray(product.items)) {
+                    items = items.concat(product.items);
+                }
+            });
+            // parseFloat sums can drift (e.g. 10.10 + 10.20 -> 20.299999999998).
+            // 3 decimals covers 2-decimal currencies too (20.300 === 20.30 as a number)
+            // and avoids truncating 3-decimal currencies like KWD/BHD/OMR.
+            value = Math.round(value * 1000) / 1000;
             var event_data = {
                 send_to: this.track_id,
                 event_category: "ecommerce",
-                items: JSON.parse(checkout_data),
+                value: value,
+                currency: currency,
+                items: items,
                 non_interaction: true
             };
-            event_data = this.set_send_id(event_data);
+            // begin_checkout has no conversion label setting: send to the account ID only, never the Add to Cart label.
             event_data = (typeof wffnAddTrafficParamsToEvent !== "undefined") ? wffnAddTrafficParamsToEvent(event_data) : event_data;
             this.gtag('event', 'begin_checkout', event_data);
         }
@@ -971,8 +1006,15 @@
     class Loader {
         static init() {
 
+            function wfacpInitTracking() {
+                // Complianz can fire its consent event more than once in a single page
+                // view (the category event, then again per enabled service), and a
+                // revoke-then-re-grant replays it again - run the actual init once.
+                if (window.wfacpTrackingInitDone) {
+                    return;
+                }
+                window.wfacpTrackingInitDone = true;
 
-            $(document).ready(function () {
                 window.wfacpGtagLoaded = false;
                 if ('1' === wfacp_frontend.is_customizer || 'yes' == wfacp_frontend.edit_mode) {
                     return;
@@ -1083,6 +1125,39 @@
                             wfacp_frontend.tracks.snapchat[f_id] = new SnapChat(temp);
                         }
                     }
+                }
+            }
+
+            $(document).ready(function () {
+                // Defer to Complianz's marketing consent, same gate the site-wide
+                // tracking already waits on. cmplz_has_consent() covers a returning
+                // visitor whose consent was already granted on an earlier visit:
+                // Complianz replays its own enable-category event on page load, but
+                // it can run before this listener is registered, so check the
+                // stored consent directly too.
+                if (typeof window.cmplz_has_consent === 'function' && window.cmplz_has_consent('marketing')) {
+                    wfacpInitTracking();
+                    return;
+                }
+                if (typeof window.cmplz_enable_category !== 'function') {
+                    wfacpInitTracking();
+                    return;
+                }
+
+                try {
+                    if ($.fn && $.fn.on) {
+                        $(document).on('cmplz_enable_category', function (event) {
+                            try {
+                                if (event && event.originalEvent && event.originalEvent.detail && event.originalEvent.detail.category === 'marketing') {
+                                    wfacpInitTracking();
+                                }
+                            } catch (error) {
+                                console.log(error);
+                            }
+                        });
+                    }
+                } catch (error) {
+                    console.log(error);
                 }
             });
 

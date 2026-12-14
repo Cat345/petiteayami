@@ -40,6 +40,7 @@ if ( ! class_exists( 'WFFN_Plugin_Compatibilities' ) ) {
 				'class-wffn-polylang-plugin-compatibility.php' => function_exists( 'pll_default_language' ) && function_exists( 'pll_home_url' ),
 				'class-wffn-greenshift-compatibility.php'  => function_exists( 'gspb_get_final_css' ),
 				'class-wffn-litespeed-tracking-compatibility.php' => defined( 'LSCWP_V' ),
+				'class-wffn-seraphinite-compatibility.php' => defined( 'SERAPH_ACCEL_PLUGIN_DIR' ),
 				'class-wffn-complianz-compatibility.php'   => class_exists( 'COMPLIANZ' ),
 				'class-wffn-b2bking-compatibility.php'     => defined( 'B2BKING_DIR' ) || defined( 'B2BKINGCORE_DIR' ) || defined( 'b2bkingcredit_DIR' ) || class_exists( 'B2bking' ) || class_exists( 'B2bkingcore' ),
 				'class-wffn-simple-cloudflare-turnstile-compatibility.php' => function_exists( 'cfturnstile_field_show' ),

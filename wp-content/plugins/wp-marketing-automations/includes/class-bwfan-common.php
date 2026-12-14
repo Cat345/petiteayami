@@ -245,6 +245,7 @@ class BWFAN_Common {
 		add_action( 'bwf_worker_before_as_run', array( __CLASS__, 'validate_recurring_actions_on_worker' ) );
 
 		add_action( 'wffn_optin_form_submit', array( __CLASS__, 'set_uid_in_cookies' ), 10, 3 );
+		add_action( 'admin_init', array( __CLASS__, 'save_contact_uid_cookie_lifetime' ) );
 		add_action( 'bwfan_run_event_queue', [ __CLASS__, 'bwfan_run_event_queue' ] );
 		add_action( 'bwfan_conversions_index', [ __CLASS__, 'bwfan_conversions_index' ] );
 
@@ -2255,6 +2256,87 @@ class BWFAN_Common {
 		$secure   = ( null === $secure ) ? is_ssl() : (bool) $secure;
 		$httponly = apply_filters( 'bwfan_cookie_httponly', $httponly, $name, $value, $expire, $secure );
 		setcookie( $name, $value, $expire, COOKIEPATH ? COOKIEPATH : '/', $domain, $secure, $httponly ); //phpcs:ignore WordPressVIPMinimum.Functions.RestrictedFunctions.cookies_setcookie
+	}
+
+	/**
+	 * Lifetime of the _fk_contact_uid cookie in seconds, filterable with bwf_contact_uid_cookie_lifetime
+	 *
+	 * The woofunnels core applies the same filter when it sets this cookie on order processing.
+	 * A value of zero or less falls back to the default, as it would expire the cookie the moment it is set.
+	 *
+	 * @return int
+	 */
+	public static function get_contact_uid_cookie_lifetime() {
+		/**
+		 * A theme's functions.php loads after plugins_loaded, so a filter added there is not registered yet
+		 * when the cookie is set that early (email link click). Use the value saved on the last wp-admin page load,
+		 * but only while no filter is registered: one added from a plugin or mu-plugin is applied as it is now.
+		 */
+		if ( ! did_action( 'after_setup_theme' ) && ! has_filter( 'bwf_contact_uid_cookie_lifetime' ) ) { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- name shared with the woofunnels core, which applies the same filter
+			$saved = self::get_saved_contact_uid_cookie_lifetime();
+			if ( $saved > 0 ) {
+				return $saved;
+			}
+		}
+
+		$lifetime = (int) apply_filters( 'bwf_contact_uid_cookie_lifetime', YEAR_IN_SECONDS ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- name shared with the woofunnels core, which applies the same filter
+
+		/** Capped at 10 years: setcookie() throws on an expiry past the int range or the year 9999 */
+		return ( $lifetime > 0 ) ? min( $lifetime, 10 * YEAR_IN_SECONDS ) : YEAR_IN_SECONDS;
+	}
+
+	/**
+	 * Save the filtered lifetime of the _fk_contact_uid cookie, for cookies set before the theme has loaded
+	 *
+	 * Runs on wp-admin page loads only, which load the theme first. Front-end, AJAX and REST requests never
+	 * save, so a filter whose value depends on the visitor cannot rewrite the option on every request.
+	 * Cookies set before the theme has loaded (email link click) therefore use the value from the last
+	 * wp-admin page load, and a visitor-dependent value cannot apply to them.
+	 * Nothing is saved while the lifetime is the default.
+	 *
+	 * @return void
+	 */
+	public static function save_contact_uid_cookie_lifetime() {
+		/** admin-post.php fires admin_init for logged-out visitors too */
+		if ( wp_doing_ajax() || ! is_user_logged_in() ) {
+			return;
+		}
+
+		$lifetime = self::get_contact_uid_cookie_lifetime();
+		$saved    = self::get_saved_contact_uid_cookie_lifetime();
+		if ( YEAR_IN_SECONDS === $lifetime ) {
+			if ( $saved > 0 ) {
+				delete_option( 'bwfan_contact_uid_cookie_lifetime' );
+			}
+
+			return;
+		}
+		if ( $lifetime !== $saved ) {
+			update_option( 'bwfan_contact_uid_cookie_lifetime', $lifetime, true );
+		}
+	}
+
+	/**
+	 * Saved lifetime of the _fk_contact_uid cookie, 0 when none is saved
+	 *
+	 * The option is always saved autoloaded, so read it from the autoloaded options: get_option() would run
+	 * a query on every request while it does not exist, which is the default.
+	 *
+	 * @return int
+	 */
+	protected static function get_saved_contact_uid_cookie_lifetime() {
+		$options = wp_load_alloptions();
+
+		return isset( $options['bwfan_contact_uid_cookie_lifetime'] ) ? (int) $options['bwfan_contact_uid_cookie_lifetime'] : 0;
+	}
+
+	/**
+	 * Expiry timestamp for the _fk_contact_uid cookie
+	 *
+	 * @return int
+	 */
+	public static function get_contact_uid_cookie_expiry() {
+		return time() + self::get_contact_uid_cookie_lifetime();
 	}
 
 	/**
@@ -12768,7 +12850,7 @@ class BWFAN_Common {
 		if ( ! is_null( $bwf_contact ) && $bwf_contact instanceof WooFunnels_Contact ) {
 			$uid = $bwf_contact->get_uid();
 			if ( ! empty( $uid ) ) {
-				BWFAN_Common::set_cookie( '_fk_contact_uid', $uid, time() + ( 10 * YEAR_IN_SECONDS ) );
+				BWFAN_Common::set_cookie( '_fk_contact_uid', $uid, BWFAN_Common::get_contact_uid_cookie_expiry() );
 
 				return;
 			}
@@ -12787,7 +12869,7 @@ class BWFAN_Common {
 		if ( empty( $uid ) ) {
 			return;
 		}
-		BWFAN_Common::set_cookie( '_fk_contact_uid', $uid, time() + ( 10 * YEAR_IN_SECONDS ) );
+		BWFAN_Common::set_cookie( '_fk_contact_uid', $uid, BWFAN_Common::get_contact_uid_cookie_expiry() );
 	}
 
 	/**

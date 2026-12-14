@@ -276,11 +276,11 @@ class FKMCP_Pack_Funnels extends FKMCP_Pack {
 
 			'get-step'                      => array(
 				'label'               => __( 'Get Step', 'funnel-builder' ),
-				'description'         => 'One Step of a Funnel: type, title, published or draft, live and editor links, page builder, and its sub-steps such as Order Bumps. builder_inactive: its page builder\'s plugin is off - tell the user that first. Find Step ids with get-funnel; settings by type: get-checkout-settings, get-optin-settings, get-step-settings.' . self::tool_guidance( 'get-step' ) . ' Read-only.',
+				'description'         => 'One Step of a Funnel: type, title, published or draft, live and editor links, page builder, and its sub-steps such as Order Bumps. step_id must be a Step id from get-funnel: the ids of its sub-steps (Order Bumps, Offers) and of A/B test variants are not Steps and are refused with the Step to read instead. builder_inactive: its page builder\'s plugin is off - tell the user that first. Find Step ids with get-funnel; settings by type: get-checkout-settings, get-optin-settings, get-step-settings.' . self::tool_guidance( 'get-step' ) . ' Read-only.',
 				'input_schema'        => WFFN_MCP_Schema::input(
 					array(
 						'funnel_id' => WFFN_MCP_Schema::in_id( 'Funnel the Step is in. Omit to read the Step\'s own Funnel.' ),
-						'step_id'   => WFFN_MCP_Schema::in_id(),
+						'step_id'   => WFFN_MCP_Schema::in_id( 'A Step id from get-funnel, not a sub-step (Order Bump, Offer) or A/B variant id.' ),
 					),
 					array( 'step_id' )
 				),
@@ -372,7 +372,7 @@ class FKMCP_Pack_Funnels extends FKMCP_Pack {
 			'create-store-checkout'         => array(
 				'capability'          => array( 'funnel', 'write' ),
 				'label'               => __( 'Create Store Checkout', 'funnel-builder' ),
-				'description'         => 'Set up the global Store Checkout - the FunnelKit checkout that takes over WooCommerce\'s checkout page for every order in the shop - the way the Store Checkout screen does. Only one can exist: when get-store-checkout says configured:true this is refused, and that one is changed instead. Create it with sensible defaults rather than asking questions first. Default to mode=template: call list-funnel-templates with group=wc_checkout and import one that suits the shop (ones marked pro need Funnel Builder Pro active) - the user can change the design afterwards with update-step-template on its checkout Step; the import runs in the background, so poll get-import-status with the funnel_id until ready. mode=scratch builds a blank checkout and thank-you page for the user to design in the admin. checkout_steps=2 or 3 makes the checkout a multi-page contact/shipping/payment form. It needs no products: it checks out the cart. It is created switched off: share the preview link and ask whether to switch it on (update-store-checkout). Write.',
+				'description'         => 'Set up the global Store Checkout - the FunnelKit checkout that takes over WooCommerce\'s checkout page for every order in the shop - the way the Store Checkout screen does. Only one can exist: when get-store-checkout says configured:true this is refused, and that one is changed instead. Create it with sensible defaults rather than asking questions first. Default to mode=template: call list-funnel-templates with type=funnel and group=wc_checkout and import one that suits the shop (ones marked pro need Funnel Builder Pro active) - the user can change the design afterwards with update-step-template on its checkout Step; the import runs in the background, so poll get-import-status with the funnel_id until ready. mode=scratch builds a blank checkout and thank-you page for the user to design in the admin. checkout_steps=2 or 3 makes the checkout a multi-page contact/shipping/payment form. It needs no products: it checks out the cart. It is created switched off: share the preview link and ask whether to switch it on (update-store-checkout). Pick only templates whose importable field is true in list-funnel-templates; one that needs a page builder plugin the site lacks is refused. Write.',
 				'input_schema'        => WFFN_MCP_Schema::input(
 					array(
 						'mode'           => WFFN_MCP_Schema::in_enum( array( 'template', 'scratch' ) ),
@@ -384,7 +384,7 @@ class FKMCP_Pack_Funnels extends FKMCP_Pack {
 							)
 						),
 						'template'       => WFFN_MCP_Schema::in_str(
-							'mode=template: a funnel template slug from list-funnel-templates with group=wc_checkout.',
+							'mode=template: a funnel template slug from list-funnel-templates with type=funnel and group=wc_checkout.',
 							array(
 								'pattern'   => '^[a-z0-9_-]+$',
 								'maxLength' => 100,
@@ -677,13 +677,13 @@ class FKMCP_Pack_Funnels extends FKMCP_Pack {
 
 			'list-funnel-templates'         => array(
 				'label'               => __( 'List Funnel Templates', 'funnel-builder' ),
-				'description'         => 'Templates a Funnel or Step can be built from, per page builder: slug (what create-funnel / create-step take), name, pro flag (pro_active = Funnel Builder Pro is active), group and, for funnel templates, the Steps it creates. Templates carry a look-and-feel description (colours, dark or light, style, who it suits) plus a preview link. Share that link and show no pictures: searched images show other pages. The curated top ones carry top_rank (1 = most recommended) - offer those first when the user has no preference. pro templates are the high-end ones. When the user describes a look (dark, high-end, minimal, an industry...), pass their words as search and suggest the best 3 by description and pro flag: the full list is paged, so a template past the first page is otherwise never seen. type = funnel, landing, optin, optin_ty, wc_thankyou, wc_checkout or upsell; builder defaults to the site\'s, builder=all lists every one; group narrows to one group from the result\'s groups map; group=wc_checkout lists the Store Checkout templates create-store-checkout takes. builder_inactive / inactive_builders name builders whose plugin is off (their templates cannot be imported): tell the user that first. From the FunnelKit cloud (cached 12h) - the first call can take seconds. Read-only.',
+				'description'         => 'Templates a Funnel or Step can be built from, per page builder: slug (what create-funnel / create-step take), name, pro flag (pro_active = Funnel Builder Pro is active), group and, for funnel templates, the Steps it creates. Templates carry a look-and-feel description (colours, dark or light, style, who it suits) plus a preview link. Share that link and show no pictures: searched images show other pages. The curated top ones carry top_rank (1 = most recommended) - offer those first when the user has no preference. pro templates are the high-end ones. When the user describes a look (dark, high-end, minimal, an industry...), pass their words as search and suggest the best 3 by description and pro flag: the full list is paged, so a template past the first page is otherwise never seen. type = funnel, landing, optin, optin_ty, wc_thankyou, wc_checkout or upsell; builder defaults to the site\'s, builder=all lists every one; group narrows to one group from the result\'s groups map, and the groups differ by type; type=funnel with group=wc_checkout lists the Store Checkout templates create-store-checkout takes (type=wc_checkout is the separate list of checkout page designs, grouped by step count). Each template carries importable; importable=false (with needs) means the site lacks the plugin it needs and it cannot be imported: never offer or pick one, choose an importable one or tell the user what to install. builder_inactive / inactive_builders name builders whose plugin is off (their templates cannot be imported): tell the user that first. From the FunnelKit cloud (cached 12h) - the first call can take seconds. Read-only.',
 				'input_schema'        => WFFN_MCP_Schema::input(
 					array_merge(
 						array(
 							'type'    => WFFN_MCP_Schema::in_enum( array( 'funnel', 'landing', 'optin', 'optin_ty', 'wc_thankyou', 'wc_checkout', 'upsell' ), '', array( 'default' => 'funnel' ) ),
 							'builder' => WFFN_MCP_Schema::in_enum( array_merge( self::BUILDERS, array( 'all' ) ), 'Page builder to list templates for, or all. Default: the default page builder. Builders the catalogue lacks for this type are refused with the ones it has.' ),
-							'group'   => WFFN_MCP_Schema::in_str( 'Group slug from the result\'s groups map (e.g. optin, sales, wc_checkout) - only templates in that group.', array( 'maxLength' => 50 ) ),
+							'group'   => WFFN_MCP_Schema::in_str( 'Group slug from the result\'s groups map, which depends on type - only templates in that group. Store Checkout templates: type=funnel with group=wc_checkout.', array( 'maxLength' => 50 ) ),
 							'search'  => WFFN_MCP_Schema::in_str( 'Words matched against name, slug, groups, description, the slugs of the Steps a funnel template creates (so e.g. popup finds popup optins), and "pro" or "high-end" for pro templates or "free" for the rest. Templates matching more words come first, e.g. "dark pro".' ),
 						),
 						WFFN_MCP_Schema::in_paging( 100, 20 )
@@ -704,6 +704,8 @@ class FKMCP_Pack_Funnels extends FKMCP_Pack {
 									'builder'       => WFFN_MCP_Schema::str( 'Builder slug.' ),
 									'pro'           => WFFN_MCP_Schema::bool( 'A high-end template: needs Funnel Builder Pro.' ),
 									'scratch'       => WFFN_MCP_Schema::bool( 'Blank starting point rather than a designed template.' ),
+									'importable'    => WFFN_MCP_Schema::bool( 'false when the site lacks the page builder plugin the template needs (see needs): the import refuses it. Says nothing of the pro flag. Offer only importable ones.' ),
+									'needs'         => WFFN_MCP_Schema::str( 'Present when importable is false: the plugin the site lacks, e.g. "SlingBlocks is not installed on this site".' ),
 									'group'         => WFFN_MCP_Schema::arr( WFFN_MCP_Schema::str( 'Group slug.' ) ),
 									'top_rank'      => WFFN_MCP_Schema::int( '1 = the most recommended template; only the curated top templates carry it.' ),
 									'description'   => WFFN_MCP_Schema::str( 'What the template looks like and what it suits; present where the catalogue documents it.' ),
@@ -714,7 +716,7 @@ class FKMCP_Pack_Funnels extends FKMCP_Pack {
 						),
 						'total'           => WFFN_MCP_Schema::int( 'Total matching templates.' ),
 						'builder_inactive'  => WFFN_MCP_Schema::str( 'Present when the listed builder\'s plugin is off: its templates cannot be imported. Tell the user first.' ),
-						'inactive_builders' => WFFN_MCP_Schema::map( WFFN_MCP_Schema::str(), 'Other builders whose plugin is installed but deactivated => why their templates (and Steps built with them) do not work. Tell the user first.' ),
+						'inactive_builders' => WFFN_MCP_Schema::map( WFFN_MCP_Schema::str(), 'Other builders whose plugin is deactivated (with builder=all, also not installed) => why their templates (and Steps built with them) do not work. Tell the user first.' ),
 						'offset'          => WFFN_MCP_Schema::int(),
 						'limit'           => WFFN_MCP_Schema::int(),
 					) + self::pro_upsell_schema(),
@@ -728,7 +730,7 @@ class FKMCP_Pack_Funnels extends FKMCP_Pack {
 
 			'get-step-settings'             => array(
 				'label'               => __( 'Get Step Settings', 'funnel-builder' ),
-				'description'         => 'Template and settings tabs of one Thank You, Landing or Optin Confirmation Step - values only, no UI schema (redirects, custom CSS/JS, validation texts). Credentials come back masked. Other step types have their own tool: get-checkout-settings, get-optin-settings.' . self::tool_guidance( 'get-step-settings' ) . ' Find Step ids with get-funnel. Read-only.',
+				'description'         => 'Template and settings tabs of one Thank You, Landing or Optin Confirmation Step - values only, no UI schema (redirects, custom CSS/JS, validation texts). Credentials come back masked. Other step types have their own tool: get-checkout-settings, get-optin-settings. Only a Thank You Step has a writer for these settings: update-thankyou-settings (there is no update-step-settings); Landing and Optin Confirmation settings have no write tool.' . self::tool_guidance( 'get-step-settings' ) . ' Find Step ids with get-funnel. Read-only.',
 				'input_schema'        => WFFN_MCP_Schema::input( array( 'step_id' => WFFN_MCP_Schema::in_id() ), array( 'step_id' ) ),
 				'output_schema'       => WFFN_MCP_Schema::obj(
 					array(
@@ -784,7 +786,7 @@ class FKMCP_Pack_Funnels extends FKMCP_Pack {
 			'create-funnel'                 => array(
 				'capability'          => array( 'funnel', 'write' ),
 				'label'               => __( 'Create Funnel', 'funnel-builder' ),
-				'description'         => 'Create a new Funnel from a FunnelKit template or empty, the way the admin\'s Add New does.' . self::tool_guidance( 'create-funnel' ) . ' A new Funnel follows a brief: what is sold, to whom, and any design references - screenshots carry colours, fonts and layout, which a link does not.' . (string) apply_filters( 'fkmcp_create_funnel_brief', '' ) . ' Choose the template by the brief. Then default to mode=template: call list-funnel-templates, offer the user matching templates (name, group, steps), and import the chosen slug - templates ship ready-designed pages (ones marked pro need Funnel Builder Pro active). Use mode=scratch only when the user explicitly wants to build blank pages themselves: its Steps have NO design (steps = step types in funnel order, from list-step-types; Pro types need Funnel Builder Pro; checkout, thank you and upsell steps need WooCommerce), and confirm the step list rather than assuming (an empty Funnel with no Steps, when the user asks for one, is steps []) - a typical sales funnel is landing (sales page), wc_checkout, upsell, wc_thankyou. builder defaults to the site\'s page builder. A template import runs in the background: poll get-import-status until ready before touching its Steps (the result\'s form_steps confirms whether the Checkout landed as a single- or multi-page form). Pass checkout_steps=2 or 3 to import the Checkout as a multi-page contact/shipping/payment form instead of the default single page, and optin_type=inline or popup to pick the Optin variant. Every call creates a new Funnel - check list-funnels first. Write.',
+				'description'         => 'Create a new Funnel from a FunnelKit template or empty, the way the admin\'s Add New does.' . self::tool_guidance( 'create-funnel' ) . ' A new Funnel follows a brief: what is sold, to whom, and any design references - screenshots carry colours, fonts and layout, which a link does not.' . (string) apply_filters( 'fkmcp_create_funnel_brief', '' ) . ' Choose the template by the brief. Then default to mode=template: call list-funnel-templates, offer the user matching templates (name, group, steps), and import the chosen slug - templates ship ready-designed pages (ones marked pro need Funnel Builder Pro active). Use mode=scratch only when the user explicitly wants to build blank pages themselves: its Steps have NO design (steps = step types in funnel order, from list-step-types; Pro types need Funnel Builder Pro; checkout, thank you and upsell steps need WooCommerce), and confirm the step list rather than assuming (an empty Funnel with no Steps, when the user asks for one, is steps []) - a typical sales funnel is landing (sales page), wc_checkout, upsell, wc_thankyou. builder defaults to the site\'s page builder. A template import runs in the background: poll get-import-status until ready before touching its Steps (the result\'s form_steps confirms whether the Checkout landed as a single- or multi-page form). Pass checkout_steps=2 or 3 to import the Checkout as a multi-page contact/shipping/payment form instead of the default single page, and optin_type=inline or popup to pick the Optin variant. Every call creates a new Funnel - check list-funnels first. Pick only templates whose importable field is true in list-funnel-templates; one that needs a page builder plugin the site lacks is refused. Write.',
 				'input_schema'        => WFFN_MCP_Schema::input(
 					array(
 						'mode'           => WFFN_MCP_Schema::in_enum( array( 'scratch', 'template' ) ),
@@ -947,7 +949,7 @@ class FKMCP_Pack_Funnels extends FKMCP_Pack {
 			'create-step'                   => array(
 				'capability'          => array( 'funnel', 'write' ),
 				'label'               => __( 'Create Step', 'funnel-builder' ),
-				'description'         => 'Add a Step (checkout, upsell, thank you, sales page, optin ...) to an existing Funnel; if it has one of that type, ask: edit it or add another? Ask for the template first: list-funnel-templates for that step type and the site\'s page builder (the user\'s words about the look, e.g. dark or minimal, as search), suggest about 3 (one line each; none marked pro unless pro_active), and let the user pick one or start empty - skip this when they already named a template or asked for an empty Step. The Step is APPENDED at the end and a funnel runs in step order - a Step sitting after the Thank You Step never runs, so after adding one mid-funnel, reorder with reorder-funnel-steps. type: a step type Funnel Builder supports (list-step-types; Pro types need Funnel Builder Pro; checkout, thank you and upsell steps need WooCommerce). template (a slug from that list, plus builder) imports the page from the FunnelKit cloud; without it the Step starts empty.' . (string) apply_filters( 'fkmcp_create_step_guidance', '' ) . ' Each call adds a Step - read the Funnel with get-funnel first. Write.',
+				'description'         => 'Add a Step (checkout, upsell, thank you, sales page, optin ...) to an existing Funnel; if it has one of that type, ask: edit it or add another? Ask for the template first: list-funnel-templates for that step type and the site\'s page builder (the user\'s words about the look, e.g. dark or minimal, as search), suggest about 3 (one line each; none marked pro unless pro_active), and let the user pick one or start empty - skip this when they already named a template or asked for an empty Step. The Step is APPENDED at the end and a funnel runs in step order - a Step sitting after the Thank You Step never runs, so after adding one mid-funnel, reorder with reorder-funnel-steps. type: a step type Funnel Builder supports (list-step-types; Pro types need Funnel Builder Pro; checkout, thank you and upsell steps need WooCommerce). template (a slug from that list, plus builder) imports the page from the FunnelKit cloud; without it the Step starts empty.' . (string) apply_filters( 'fkmcp_create_step_guidance', '' ) . ' Each call adds a Step - read the Funnel with get-funnel first. Pick only templates whose importable field is true in list-funnel-templates; one that needs a page builder plugin the site lacks is refused. Write.',
 				'input_schema'        => WFFN_MCP_Schema::input(
 					array(
 						'funnel_id' => WFFN_MCP_Schema::in_id(),
@@ -999,7 +1001,7 @@ class FKMCP_Pack_Funnels extends FKMCP_Pack {
 			'update-step'                   => array(
 				'capability'          => array( 'funnel', 'write' ),
 				'label'               => __( 'Update Step', 'funnel-builder' ),
-				'description'         => 'Rename a Step, as the builder header does: the title admins see on the canvas and in reports changes, the page URL is kept. Any funnel Step, an Upsell\'s Offers and Order Bumps, and A/B test variants.' . self::tool_guidance( 'update-step' ) . ' Write.',
+				'description'         => 'Rename a Step or change its page URL, as the builder header does. title: the name admins see on the canvas and in reports; the page URL is kept unless slug is given. slug: the last part of the Step\'s URL; it is cleaned like a WordPress slug and made unique, so the result\'s slug may differ from what was asked - the old URL stops working, so confirm with the user first. Give title, slug or both. Any funnel Step, an Upsell\'s Offers and Order Bumps, and A/B test variants.' . self::tool_guidance( 'update-step' ) . ' Write.',
 				'input_schema'        => WFFN_MCP_Schema::input(
 					array(
 						'step_id' => WFFN_MCP_Schema::in_id(),
@@ -1010,17 +1012,26 @@ class FKMCP_Pack_Funnels extends FKMCP_Pack {
 								'maxLength' => self::STEP_TITLE_MAX,
 							)
 						),
+						'slug'    => WFFN_MCP_Schema::in_str(
+							'New URL slug for the Step: letters, numbers and hyphens, e.g. spring-sale. Omit to keep the current URL.',
+							array(
+								'minLength' => 1,
+								'maxLength' => self::STEP_SLUG_MAX,
+							)
+						),
 					),
-					array( 'step_id', 'title' )
+					array( 'step_id' )
 				),
 				'output_schema'       => WFFN_MCP_Schema::obj(
 					array(
-						'step_id'   => WFFN_MCP_Schema::int(),
-						'type'      => WFFN_MCP_Schema::str( 'Step type slug; offer or bump for those.' ),
-						'title'     => WFFN_MCP_Schema::str( 'The title now.' ),
-						'previous'  => WFFN_MCP_Schema::str( 'The title before this call.' ),
-						'funnel_id' => WFFN_MCP_Schema::int( '0 for an Offer or Order Bump.' ),
-						'links'     => WFFN_MCP_Schema::obj(
+						'step_id'       => WFFN_MCP_Schema::int(),
+						'type'          => WFFN_MCP_Schema::str( 'Step type slug; offer or bump for those.' ),
+						'title'         => WFFN_MCP_Schema::str( 'The title now.' ),
+						'previous'      => WFFN_MCP_Schema::str( 'The title before this call.' ),
+						'slug'          => WFFN_MCP_Schema::str( 'The URL slug now; WordPress may have made it unique.' ),
+						'previous_slug' => WFFN_MCP_Schema::str( 'The URL slug before this call.' ),
+						'funnel_id'     => WFFN_MCP_Schema::int( '0 for an Offer or Order Bump.' ),
+						'links'         => WFFN_MCP_Schema::obj(
 							array(
 								'edit' => WFFN_MCP_Schema::url( 'Step editor.' ),
 								'view' => WFFN_MCP_Schema::url( 'Live page.' ),
@@ -1028,7 +1039,7 @@ class FKMCP_Pack_Funnels extends FKMCP_Pack {
 						),
 					),
 					'',
-					array( 'step_id', 'type', 'title' )
+					array( 'step_id', 'type', 'title', 'slug' )
 				),
 				'permission_callback' => $can_write,
 				'execute_callback'    => array( $this, 'update_step' ),
@@ -1095,7 +1106,7 @@ class FKMCP_Pack_Funnels extends FKMCP_Pack {
 			'update-step-template'          => array(
 				'capability'          => array( 'funnel', 'write' ),
 				'label'               => __( 'Update Step Template', 'funnel-builder' ),
-				'description'         => 'Change the design template of an existing Step, as the admin\'s Change Template does: the template is imported and replaces the Step\'s page content, so edits made to the old design are lost - confirm with the user first. For landing, optin, optin_ty, wc_thankyou and wc_checkout Steps; an Upsell\'s templates belong to its Offers.' . self::tool_guidance( 'update-step-template' ) . ' template: a slug from list-funnel-templates (type = the step type); builder: the page builder that template is listed under (default: the site\'s default builder). Pro templates need Funnel Builder Pro. Write.',
+				'description'         => 'Change the design template of an existing Step, as the admin\'s Change Template does: the template is imported and replaces the Step\'s page content, so edits made to the old design are lost - confirm with the user first. For landing, optin, optin_ty, wc_thankyou and wc_checkout Steps; an Upsell\'s templates belong to its Offers.' . self::tool_guidance( 'update-step-template' ) . ' template: a slug from list-funnel-templates (type = the step type); builder: the page builder that template is listed under (default: the site\'s default builder). Pro templates need Funnel Builder Pro. Pick only templates whose importable field is true in list-funnel-templates; one that needs a page builder plugin the site lacks is refused. Write.',
 				'input_schema'        => WFFN_MCP_Schema::input(
 					array(
 						'step_id'  => WFFN_MCP_Schema::in_id(),
@@ -1159,7 +1170,7 @@ class FKMCP_Pack_Funnels extends FKMCP_Pack {
 			'update-global-settings'        => array(
 				'capability'          => array( 'funnel', 'write' ),
 				'label'               => __( 'Update Global Settings', 'funnel-builder' ),
-				'description'         => 'Change Funnel Builder\'s global settings, one group at a time - group_key, setting keys, types and options come from get-global-settings. Only the keys passed change (PATCH); values are checked against the setting\'s type and options; masked values (***) are never written back. Groups a module adds (order bumps, upsells) exist only with that module active. Write.',
+				'description'         => 'Change Funnel Builder\'s global settings, one group at a time - group_key, setting keys, types and options come from get-global-settings. Only the keys passed change (PATCH); values are checked against the setting\'s type and options; masked values (***) are never written back. Groups a module adds (order bumps, upsells) exist only with that module active. In the Sales, Optin and Thank You groups, script and css lose their tags before the save, so a script with tags is saved empty and cannot be set here; a value the save filter removes or alters from plain text comes back under not_stored with a warning. Write.',
 				'input_schema'        => WFFN_MCP_Schema::input(
 					array(
 						'group_key' => WFFN_MCP_Schema::in_str( 'Settings group id from get-global-settings, or its name (order bumps).', array( 'pattern' => '^[A-Za-z0-9 _-]+$' ) ),
@@ -1170,7 +1181,9 @@ class FKMCP_Pack_Funnels extends FKMCP_Pack {
 				'output_schema'       => WFFN_MCP_Schema::obj(
 					array(
 						'group_key' => WFFN_MCP_Schema::str(),
-						'changed'   => WFFN_MCP_Schema::any_obj( 'Setting key => the value that was written (as sent to the save handler; credentials masked).' ),
+						'changed'   => WFFN_MCP_Schema::any_obj( 'Setting key => the value that was written (as sent to the save handler; credentials masked). A script or css the save removed or altered is not here: see not_stored.' ),
+						'not_stored'  => WFFN_MCP_Schema::any_obj( 'Code key => what the store holds now, for a key the save removed or altered (empty = removed whole). Absent when everything was stored as sent.' ),
+						'warning'     => WFFN_MCP_Schema::str( 'Present with not_stored: tell the user the script or CSS was not saved as sent.' ),
 					),
 					'',
 					array( 'group_key', 'changed' )
@@ -1243,7 +1256,7 @@ class FKMCP_Pack_Funnels extends FKMCP_Pack {
 			'update-checkout-settings'      => array(
 				'capability'          => array( 'funnel', 'write' ),
 				'label'               => __( 'Update Checkout Settings', 'funnel-builder' ),
-				'description'         => 'Change one Checkout Step\'s settings (tracking event overrides, custom CSS, header and footer scripts) - the keys, types and options are what get-checkout-settings shows under settings. PATCH: only the keys passed change, everything else stays as stored. Booleans as true/false. Code keys (header_css, header_script, footer_script) are stored verbatim, as the admin screen does. Write.',
+				'description'         => 'Change one Checkout Step\'s settings (tracking event overrides, custom CSS, header and footer scripts) - the keys, types and options are what get-checkout-settings shows under settings. PATCH: only the keys passed change, everything else stays as stored. Booleans as true/false. header_script and footer_script go through the safety filter the admin screen uses, which removes a script block that decodes and runs code, link, base and iframe tags and inline event attributes, and a save drops backslashes from every code key. When the store holds something other than what was sent, the result lists that key under not_stored (with what the store holds) and a warning, and leaves it out of changed. Write.',
 				'input_schema'        => WFFN_MCP_Schema::input(
 					array(
 						'step_id'  => WFFN_MCP_Schema::in_id(),
@@ -1254,8 +1267,10 @@ class FKMCP_Pack_Funnels extends FKMCP_Pack {
 				'output_schema'       => WFFN_MCP_Schema::obj(
 					array(
 						'step_id'  => WFFN_MCP_Schema::int(),
-						'changed'  => WFFN_MCP_Schema::any_obj( 'Setting key => the value written (credentials masked).' ),
-						'settings' => WFFN_MCP_Schema::any_obj( 'The settings after the write, per tab, as get-checkout-settings shows them.' ),
+						'changed'  => WFFN_MCP_Schema::any_obj( 'Setting key => the value written (credentials masked). A script the save removed or altered is not here: see not_stored.' ),
+						'settings' => WFFN_MCP_Schema::any_obj( 'The settings as stored after the write, per tab, as get-checkout-settings shows them.' ),
+						'not_stored' => WFFN_MCP_Schema::any_obj( 'Code key => what the store holds now, for a key the save removed or altered (empty = removed whole). Absent when everything was stored as sent.' ),
+						'warning'    => WFFN_MCP_Schema::str( 'Present with not_stored: tell the user the script or CSS was not saved as sent.' ),
 					),
 					'',
 					array( 'step_id', 'changed' )
@@ -1294,7 +1309,7 @@ class FKMCP_Pack_Funnels extends FKMCP_Pack {
 			'update-optin-settings'         => array(
 				'capability'          => array( 'funnel', 'write' ),
 				'label'               => __( 'Update Optin Settings', 'funnel-builder' ),
-				'description'         => 'Change one Optin Step\'s settings (validation messages, custom redirect after submit, custom CSS and JS) - keys and options are what get-optin-settings shows under settings. PATCH: only the keys passed change. Booleans as true/false; select_redirect_page as a page id. Code keys (custom_css, custom_js) are stored verbatim. Write.',
+				'description'         => 'Change one Optin Step\'s settings (validation messages, custom redirect after submit, custom CSS and JS) - keys and options are what get-optin-settings shows under settings. PATCH: only the keys passed change. Booleans as true/false; select_redirect_page as a page id. custom_css is run through the CSS safety filter on save and a save drops backslashes from custom_css and custom_js; a key the store holds differently is listed under not_stored with a warning. The page prints custom_js only when the script safety filter leaves it unchanged. Write.',
 				'input_schema'        => WFFN_MCP_Schema::input(
 					array(
 						'step_id'  => WFFN_MCP_Schema::in_id(),
@@ -1305,8 +1320,10 @@ class FKMCP_Pack_Funnels extends FKMCP_Pack {
 				'output_schema'       => WFFN_MCP_Schema::obj(
 					array(
 						'step_id'  => WFFN_MCP_Schema::int(),
-						'changed'  => WFFN_MCP_Schema::any_obj( 'Setting key => the value written.' ),
-						'settings' => WFFN_MCP_Schema::any_obj( 'The settings after the write, per tab, as get-optin-settings shows them.' ),
+						'changed'  => WFFN_MCP_Schema::any_obj( 'Setting key => the value written. A key the save altered is not here: see not_stored.' ),
+						'settings' => WFFN_MCP_Schema::any_obj( 'The settings as stored after the write, per tab, as get-optin-settings shows them.' ),
+						'not_stored' => WFFN_MCP_Schema::any_obj( 'Code key => what the store holds now, for a key the save removed or altered (empty = removed whole). Absent when everything was stored as sent.' ),
+						'warning'    => WFFN_MCP_Schema::str( 'Present with not_stored: tell the user the script or CSS was not saved as sent.' ),
 					),
 					'',
 					array( 'step_id', 'changed' )
@@ -1344,7 +1361,7 @@ class FKMCP_Pack_Funnels extends FKMCP_Pack {
 			'update-thankyou-settings'      => array(
 				'capability'          => array( 'funnel', 'write' ),
 				'label'               => __( 'Update Thank You Settings', 'funnel-builder' ),
-				'description'         => 'Change one Thank You Step\'s settings and, for a Thank You built with the WordPress editor, the order-summary design. settings: keys from get-step-settings (custom redirect on/off and select_redirect_page as a page id, custom_css, custom_js). design: typography, colours, layout (2c or full_width), headings and download toggles of the order summary block (txt_color, txt_font_size, head_color, layout_settings, order_details_heading, order_details_img, ...). PATCH on both: only the keys passed change. Pass settings, design or both. Write.',
+				'description'         => 'Change one Thank You Step\'s settings and, for a Thank You built with the WordPress editor, the order-summary design. settings: keys from get-step-settings (custom redirect on/off and select_redirect_page as a page id, custom_css, custom_js; a key the store holds differently is listed under not_stored with a warning, and the page prints custom_js only when the script safety filter leaves it unchanged). design: typography, colours, layout (2c or full_width), headings and download toggles of the order summary block (txt_color, txt_font_size, head_color, layout_settings, order_details_heading, order_details_img, ...). PATCH on both: only the keys passed change. Pass settings, design or both. Write.',
 				'input_schema'        => WFFN_MCP_Schema::input(
 					array(
 						'step_id'  => WFFN_MCP_Schema::in_id(),
@@ -1356,8 +1373,10 @@ class FKMCP_Pack_Funnels extends FKMCP_Pack {
 				'output_schema'       => WFFN_MCP_Schema::obj(
 					array(
 						'step_id'  => WFFN_MCP_Schema::int(),
-						'changed'  => WFFN_MCP_Schema::any_obj( 'Setting key => the value written.' ),
-						'settings' => WFFN_MCP_Schema::any_obj( 'The settings after the write, per tab.' ),
+						'changed'  => WFFN_MCP_Schema::any_obj( 'Setting key => the value written. A key the save altered is not here: see not_stored.' ),
+						'settings' => WFFN_MCP_Schema::any_obj( 'The settings as stored after the write, per tab.' ),
+						'not_stored' => WFFN_MCP_Schema::any_obj( 'Code key => what the store holds now, for a key the save removed or altered (empty = removed whole). Absent when everything was stored as sent.' ),
+						'warning'    => WFFN_MCP_Schema::str( 'Present with not_stored: tell the user the script or CSS was not saved as sent.' ),
 						'design'   => WFFN_MCP_Schema::any_obj( 'The order-summary design after the write (only when design was passed).' ),
 					),
 					'',
@@ -1705,7 +1724,7 @@ class FKMCP_Pack_Funnels extends FKMCP_Pack {
 		$funnel = new WFFN_Funnel( absint( $input['funnel_id'] ) );
 
 		if ( ! $funnel->get_id() ) {
-			return new WP_Error( 'fkmcp_funnel_not_found', 'No funnel with that id.' );
+			return new WP_Error( 'fkmcp_funnel_not_found', sprintf( 'No funnel with id %d.', absint( $input['funnel_id'] ) ) );
 		}
 
 		$steps = array();
@@ -1750,7 +1769,11 @@ class FKMCP_Pack_Funnels extends FKMCP_Pack {
 		$funnel  = new WFFN_Funnel( $named ? absint( $input['funnel_id'] ) : absint( get_post_meta( $step_id, '_bwf_in_funnel', true ) ) );
 
 		if ( ! $funnel->get_id() ) {
-			return $named ? new WP_Error( 'fkmcp_funnel_not_found', 'No funnel with that id.' ) : new WP_Error( 'fkmcp_step_not_found', 'No step with that id.' );
+			if ( $named ) {
+				return new WP_Error( 'fkmcp_funnel_not_found', sprintf( 'No funnel with id %d.', absint( $input['funnel_id'] ) ) );
+			}
+
+			return self::not_a_step_error( $step_id, null );
 		}
 
 		foreach ( (array) $funnel->get_steps( true ) as $step ) {
@@ -1776,7 +1799,78 @@ class FKMCP_Pack_Funnels extends FKMCP_Pack {
 			) + self::step_builder( $step_id );
 		}
 
-		return new WP_Error( 'fkmcp_step_not_found', 'No step with that id in this funnel.' );
+		return self::not_a_step_error( $step_id, $funnel );
+	}
+
+	/**
+	 * Post type => what it is called and how Pro reads it, for the ids a
+	 * funnel lists under a Step rather than as a Step.
+	 */
+	const SUBSTEP_POST_TYPES = array(
+		'wfob_bump'   => array( 'an Order Bump', 'Read it with get-order-bump.' ),
+		'wfocu_offer' => array( 'an Upsell Offer', 'List the Upsell Step\'s Offers with get-upsell-offers.' ),
+	);
+
+	/**
+	 * Why get-step has no top-level Step for an id. get-step reads a funnel's
+	 * Steps only; the ids its own output lists under a Step (Order Bumps,
+	 * Offers) and an A/B test's variants are posts it does not read, so the
+	 * error says which kind the id is and where to read it instead.
+	 *
+	 * Any other id is refused naming the id and what the post is.
+	 *
+	 * @param int              $step_id Id that matched no Step.
+	 * @param WFFN_Funnel|null $funnel  Funnel searched, when there is one.
+	 *
+	 * @return WP_Error
+	 */
+	private static function not_a_step_error( $step_id, $funnel ) {
+		$post = $step_id ? get_post( $step_id ) : null;
+
+		if ( ! $post instanceof WP_Post || 'trash' === $post->post_status ) {
+			return self::step_missing( $step_id, $post );
+		}
+
+		if ( $funnel instanceof WFFN_Funnel ) {
+			$home    = absint( get_post_meta( $step_id, '_bwf_in_funnel', true ) );
+			$generic = sprintf( 'Step %1$d is %2$s, but it is not in funnel %3$d.', $step_id, self::describe_post( $post ), (int) $funnel->get_id() ) . ( $home ? sprintf( ' It belongs to funnel %d.', $home ) : '' );
+		} else {
+			$generic = sprintf( 'Post %d is %s, but it belongs to no funnel, so get-step cannot read it.', $step_id, self::describe_post( $post ) );
+		}
+
+		$control = absint( get_post_meta( $step_id, '_bwf_ab_variation_of', true ) );
+		$subject = $control > 0 ? $control : $step_id;
+		$type    = $control > 0 ? (string) get_post_type( $control ) : $post->post_type;
+		$variant = sprintf( 'Id %1$d is an A/B test variant of ', $step_id );
+
+		if ( ! isset( self::SUBSTEP_POST_TYPES[ $type ] ) ) {
+			return $control > 0 ? new WP_Error( 'fkmcp_wrong_step_type', $variant . sprintf( 'step %1$d, not a Step of its own. Call get-step with step_id %1$d for the control Step.', $control ) ) : new WP_Error( 'fkmcp_step_not_found', $generic );
+		}
+
+		list( $what, $reader ) = self::SUBSTEP_POST_TYPES[ $type ];
+
+		$parent_id = 0;
+
+		if ( $funnel instanceof WFFN_Funnel ) {
+			foreach ( (array) $funnel->get_steps() as $step ) {
+				$step = (array) $step;
+
+				foreach ( (array) ( isset( $step['substeps'] ) ? $step['substeps'] : array() ) as $rows ) {
+					if ( in_array( $subject, wp_list_pluck( self::substep_rows( $rows ), 'id' ), true ) ) {
+						$parent_id = absint( isset( $step['id'] ) ? $step['id'] : 0 );
+					}
+				}
+			}
+		}
+
+		$message = $control > 0 ? $variant . sprintf( '%1$s %2$d', preg_replace( '/^an? /', '', $what ), $control ) : sprintf( 'Id %1$d is %2$s', $step_id, $what );
+		$message .= $parent_id > 0 ? sprintf( ', a sub-step of step %1$d, not a Step of its own. Call get-step with step_id %1$d to see its sub-steps.', $parent_id ) : ', a sub-step of a Step, not a Step of its own.';
+
+		if ( self::pro_active() ) {
+			$message .= ' ' . $reader;
+		}
+
+		return new WP_Error( 'fkmcp_wrong_step_type', $message );
 	}
 
 	/**
@@ -1965,7 +2059,7 @@ class FKMCP_Pack_Funnels extends FKMCP_Pack {
 		$mode = isset( $input['mode'] ) ? (string) $input['mode'] : '';
 
 		if ( ! in_array( $mode, array( 'template', 'scratch' ), true ) ) {
-			return new WP_Error( 'fkmcp_needs_mode', 'Ask the user first: a designed Store Checkout from a template, or a blank checkout and thank-you page to design themselves? Default to mode=template - offer templates from list-funnel-templates (group=wc_checkout) and import the chosen one.' );
+			return new WP_Error( 'fkmcp_needs_mode', 'Ask the user first: a designed Store Checkout from a template, or a blank checkout and thank-you page to design themselves? Default to mode=template - offer templates from list-funnel-templates (type=funnel, group=wc_checkout) and import the chosen one.' );
 		}
 
 		$title = array_key_exists( 'title', $input ) ? self::clean_title( $input, true ) : __( 'Store Checkout', 'funnel-builder' );
@@ -2007,14 +2101,14 @@ class FKMCP_Pack_Funnels extends FKMCP_Pack {
 		$template = isset( $input['template'] ) ? sanitize_text_field( (string) $input['template'] ) : '';
 
 		if ( '' === $template ) {
-			return new WP_Error( 'fkmcp_needs_template', 'Ask the user to pick a template: call list-funnel-templates with group=wc_checkout, offer each template\'s name and look, then pass its slug as template.' );
+			return new WP_Error( 'fkmcp_needs_template', 'Ask the user to pick a template: call list-funnel-templates with type=funnel and group=wc_checkout, offer each template\'s name and look, then pass its slug as template.' );
 		}
 
 		$entry  = isset( $catalog['templates']['funnel'][ $builder ][ $template ] ) ? (array) $catalog['templates']['funnel'][ $builder ][ $template ] : null;
 		$groups = null === $entry || ! isset( $entry['group'] ) ? array() : array_map( 'strval', (array) $entry['group'] );
 
 		if ( null === $entry || ! empty( $entry['build_from_scratch'] ) || ! in_array( 'wc_checkout', $groups, true ) ) {
-			return new WP_Error( 'fkmcp_invalid_input', sprintf( 'No Store Checkout template "%1$s" for builder %2$s; pick a slug from list-funnel-templates with group=wc_checkout (mode=scratch builds without one).', $template, $builder ) );
+			return new WP_Error( 'fkmcp_invalid_input', sprintf( 'No Store Checkout template "%1$s" for builder %2$s; pick a slug from list-funnel-templates with type=funnel and group=wc_checkout (mode=scratch builds without one).', $template, $builder ) );
 		}
 
 		if ( isset( $entry['pro'] ) && 'yes' === $entry['pro'] && ! defined( 'WFFN_PRO_VERSION' ) ) {
@@ -2182,7 +2276,7 @@ class FKMCP_Pack_Funnels extends FKMCP_Pack {
 		$message = isset( $status['data']['builders_texts']['text'] ) ? wp_strip_all_tags( (string) $status['data']['builders_texts']['text'] ) : '';
 		$message = '' !== $message ? (string) preg_split( '/(?<=\.)\s+/', $message )[0] : sprintf( 'The %s page builder is not active.', $builder );
 
-		return new WP_Error( 'fkmcp_plugin_missing', sprintf( '%1$s Nothing was created: the user can activate it, or pick another builder (list-funnel-templates shows the templates per builder).', $message ) );
+		return new WP_Error( 'fkmcp_plugin_missing', sprintf( '%1$s Nothing was created or changed: the user can activate it, or pick another builder (list-funnel-templates shows the templates per builder).', $message ) );
 	}
 
 	/** What a read tells the agent to do with a builder_inactive note. */
@@ -2456,7 +2550,7 @@ class FKMCP_Pack_Funnels extends FKMCP_Pack {
 		$funnel = new WFFN_Funnel( absint( $input['funnel_id'] ) );
 
 		if ( ! $funnel->get_id() ) {
-			return new WP_Error( 'fkmcp_funnel_not_found', 'No funnel with that id.' );
+			return new WP_Error( 'fkmcp_funnel_not_found', sprintf( 'No funnel with id %d.', absint( $input['funnel_id'] ) ) );
 		}
 
 		return array(
@@ -3003,12 +3097,11 @@ class FKMCP_Pack_Funnels extends FKMCP_Pack {
 			return $saved;
 		}
 
+		// update_page_settings() runs both scripts through sanitize_global_script(), which drops a whole block it judges unsafe.
+		$stored = get_post_meta( $step->ID, '_wfacp_page_settings', true );
+
 		return self::mask_secrets(
-			array(
-				'step_id'  => (int) $step->ID,
-				'changed'  => $patch,
-				'settings' => self::patched_values( $tabs, $patch ),
-			)
+			array( 'step_id' => (int) $step->ID ) + self::written_result( $tabs, $patch, is_array( $stored ) ? $stored : array(), array( 'header_script', 'footer_script', 'header_css' ) )
 		);
 	}
 
@@ -3320,8 +3413,7 @@ class FKMCP_Pack_Funnels extends FKMCP_Pack {
 				return $written;
 			}
 
-			$result['changed']  = $written['changed'];
-			$result['settings'] = $written['settings'];
+			$result = array_merge( $result, $written );
 		}
 
 		if ( ! empty( $design_map ) ) {
@@ -4209,6 +4301,9 @@ class FKMCP_Pack_Funnels extends FKMCP_Pack {
 
 	const STEP_TITLE_MAX = 200;
 
+	/** The wp_posts.post_name column is varchar(200). */
+	const STEP_SLUG_MAX = 200;
+
 	/**
 	 * A caller's title, cleaned and length-checked once for every ability that
 	 * takes one: the string when it is usable, a WP_Error when it is not, and
@@ -4265,24 +4360,47 @@ class FKMCP_Pack_Funnels extends FKMCP_Pack {
 		return self::write( 'update-step', $input, array( $this, 'do_update_step' ) );
 	}
 
-	/** The builder header's rename: WFFN_REST_Funnel_Modules::save_state() with the title and the current slug, so the URL stays. */
+	/** The builder header's rename: WFFN_REST_Funnel_Modules::save_state() with the title and the slug, the current one unless a new slug is given. */
 	public function do_update_step( $input ) {
 		$input   = (array) $input;
 		$step_id = absint( isset( $input['step_id'] ) ? $input['step_id'] : 0 );
 		$post    = $step_id ? get_post( $step_id ) : null;
 
 		if ( ! $post instanceof WP_Post || 'trash' === $post->post_status ) {
-			return new WP_Error( 'fkmcp_step_not_found', 'No step with that id.' );
+			return self::step_missing( $step_id, $post );
 		}
 
 		if ( ! isset( self::RENAMABLE_POST_TYPES[ $post->post_type ] ) ) {
-			return new WP_Error( 'fkmcp_wrong_step_type', sprintf( 'Step %d (%s) is not a Funnel Builder step.', $step_id, $post->post_type ) );
+			return new WP_Error( 'fkmcp_wrong_step_type', sprintf( 'Step %d is %s, not a Funnel Builder step.', $step_id, self::describe_post( $post ) ) );
 		}
 
-		$title = isset( $input['title'] ) && is_scalar( $input['title'] ) ? mb_substr( sanitize_text_field( (string) $input['title'] ), 0, self::STEP_TITLE_MAX ) : '';
+		$has_title = isset( $input['title'] );
+		$has_slug  = isset( $input['slug'] );
 
-		if ( '' === $title ) {
-			return new WP_Error( 'fkmcp_invalid_input', 'title is required.' );
+		if ( ! $has_title && ! $has_slug ) {
+			return new WP_Error( 'fkmcp_invalid_input', 'Give a title, a slug or both.' );
+		}
+
+		$title = $has_title && is_scalar( $input['title'] ) ? mb_substr( sanitize_text_field( (string) $input['title'] ), 0, self::STEP_TITLE_MAX ) : '';
+
+		if ( $has_title && '' === $title ) {
+			return new WP_Error( 'fkmcp_invalid_input', 'title cannot be empty.' );
+		}
+
+		$previous_slug = (string) $post->post_name;
+		$slug          = $previous_slug;
+
+		if ( $has_slug ) {
+			$slug = is_scalar( $input['slug'] ) ? mb_substr( sanitize_title( (string) $input['slug'] ), 0, self::STEP_SLUG_MAX ) : '';
+
+			// save_state() builds the slug from the title when it gets an empty one, which would change the URL by surprise.
+			if ( '' === $slug ) {
+				return new WP_Error( 'fkmcp_invalid_input', 'slug has no usable characters; use letters, numbers and hyphens.' );
+			}
+		}
+
+		if ( ! $has_title ) {
+			$title = sanitize_text_field( (string) $post->post_title );
 		}
 
 		$modules = self::controller( 'class-wffn-rest-funnel-modules.php', 'WFFN_REST_Funnel_Modules' );
@@ -4297,7 +4415,8 @@ class FKMCP_Pack_Funnels extends FKMCP_Pack {
 			array( 'step_id' => $step_id ),
 			array(
 				'title' => $title,
-				'slug'  => (string) $post->post_name,
+				// save_state() runs wffn_clean() over the body, which deletes the %XX octets of a non-Latin slug; it re-encodes the decoded form itself.
+				'slug'  => rawurldecode( $slug ),
 			)
 		);
 
@@ -4321,12 +4440,14 @@ class FKMCP_Pack_Funnels extends FKMCP_Pack {
 		list( $funnel_id, $links ) = self::step_context( $post, $type );
 
 		return array(
-			'step_id'   => $step_id,
-			'type'      => $type,
-			'title'     => html_entity_decode( (string) get_the_title( $step_id ), ENT_QUOTES | ENT_HTML401 ),
-			'previous'  => $previous,
-			'funnel_id' => $funnel_id,
-			'links'     => $links,
+			'step_id'       => $step_id,
+			'type'          => $type,
+			'title'         => html_entity_decode( (string) get_the_title( $step_id ), ENT_QUOTES | ENT_HTML401 ),
+			'previous'      => $previous,
+			'slug'          => (string) get_post_field( 'post_name', $step_id ),
+			'previous_slug' => $previous_slug,
+			'funnel_id'     => $funnel_id,
+			'links'         => $links,
 		);
 	}
 
@@ -4475,11 +4596,11 @@ class FKMCP_Pack_Funnels extends FKMCP_Pack {
 		$post    = $step_id > 0 ? get_post( $step_id ) : null;
 
 		if ( ! $post instanceof WP_Post || 'trash' === $post->post_status ) {
-			return new WP_Error( 'fkmcp_step_not_found', 'No step with that id.' );
+			return self::step_missing( $step_id, $post );
 		}
 
 		if ( ! isset( self::RENAMABLE_POST_TYPES[ $post->post_type ] ) ) {
-			return new WP_Error( 'fkmcp_wrong_step_type', sprintf( 'Step %d (%s) is not a Funnel Builder step.', $step_id, $post->post_type ) );
+			return new WP_Error( 'fkmcp_wrong_step_type', sprintf( 'Step %d is %s, not a Funnel Builder step.', $step_id, self::describe_post( $post ) ) );
 		}
 
 		$status = isset( $input['status'] ) && in_array( $input['status'], array( 'publish', 'draft' ), true ) ? (string) $input['status'] : '';
@@ -4570,7 +4691,7 @@ class FKMCP_Pack_Funnels extends FKMCP_Pack {
 		$post    = $step_id ? get_post( $step_id ) : null;
 
 		if ( ! $post instanceof WP_Post || 'trash' === $post->post_status ) {
-			return new WP_Error( 'fkmcp_step_not_found', 'No step with that id.' );
+			return self::step_missing( $step_id, $post );
 		}
 
 		if ( 'wfocu_funnel' === $post->post_type ) {
@@ -4582,7 +4703,7 @@ class FKMCP_Pack_Funnels extends FKMCP_Pack {
 		}
 
 		if ( ! isset( self::TEMPLATE_POST_TYPES[ $post->post_type ] ) ) {
-			return new WP_Error( 'fkmcp_wrong_step_type', sprintf( 'Step %d (%s) has no design template to change.', $step_id, $post->post_type ) );
+			return new WP_Error( 'fkmcp_wrong_step_type', sprintf( 'Step %d is %s, which has no design template to change.', $step_id, self::describe_post( $post ) ) );
 		}
 
 		$type    = self::TEMPLATE_POST_TYPES[ $post->post_type ];
@@ -4713,6 +4834,12 @@ class FKMCP_Pack_Funnels extends FKMCP_Pack {
 
 		if ( isset( $entry['pro'] ) && 'yes' === $entry['pro'] && ! defined( 'WFFN_PRO_VERSION' ) ) {
 			return self::pro_required( sprintf( 'Template "%s" needs Funnel Builder Pro, which is not active. Nothing was changed; answer from this alone and offer a template without the pro flag instead.', $template ) );
+		}
+
+		$refused = self::builder_refusal( $builder, $template );
+
+		if ( $refused ) {
+			return $refused;
 		}
 
 		// Blank scratch layouts live locally; only designed templates come from the cloud.
@@ -5121,12 +5248,30 @@ class FKMCP_Pack_Funnels extends FKMCP_Pack {
 			return new WP_Error( 'fkmcp_update_failed', isset( $response['msg'] ) ? (string) $response['msg'] : 'The settings could not be saved.' );
 		}
 
-		// Not re-read: the modules cache their settings in memory for the request, so a read here would still show the old values.
-		return array(
+		$result = array(
 			'group_key' => $tab,
 			'changed'   => self::mask_secrets( $patch ),
 		);
+
+		// The modules cache their settings in memory for the request, so the option is read, not the module. These three save handlers run script and css through sanitize_global_script() and sanitize_global_css().
+		if ( isset( self::GLOBAL_CODE_OPTIONS[ $tab ] ) ) {
+			$stored = get_option( self::GLOBAL_CODE_OPTIONS[ $tab ], array() );
+			$kept   = self::written_result( array(), $patch, is_array( $stored ) ? $stored : array(), array( 'script', 'css' ) );
+
+			unset( $kept['settings'] );
+
+			$result = array_merge( $result, self::mask_secrets( $kept ) );
+		}
+
+		return $result;
 	}
+
+	/** The option behind each global settings group whose save handler sanitises its script and css. */
+	const GLOBAL_CODE_OPTIONS = array(
+		'lp-settings' => 'wffn_lp_settings',
+		'op-settings' => 'wffn_op_settings',
+		'ty-settings' => 'wffn_tp_settings',
+	);
 
 	/** key => { type, options } for every field in a settings group, at any nesting. */
 	private static function field_defs( $tree, array &$defs = array() ) {
@@ -5256,9 +5401,34 @@ class FKMCP_Pack_Funnels extends FKMCP_Pack {
 	}
 
 	/**
-	 * The settings groups a caller named: by key, by the label the admin shows for it
-	 * ("Checkout" is wfacp), else every group whose label holds that word ("upsells" is
-	 * One Click Upsells, "tracking" both tracking groups). Empty when nothing matches.
+	 * The group names the tool descriptions give, each with the group keys it covers. Fixed
+	 * here and never read from the admin's tab titles, which are translated: "tracking" must
+	 * mean the same groups on a store in any language.
+	 */
+	const SETTINGS_GROUP_NAMES = array(
+		'checkout'             => array( 'wfacp' ),
+		'order bumps'          => array( 'wfob' ),
+		'upsells'              => array( 'upstroke' ),
+		'one click upsells'    => array( 'upstroke' ),
+		'sales'                => array( 'lp-settings' ),
+		'thank you'            => array( 'ty-settings' ),
+		'optin'                => array( 'op-settings' ),
+		'general'              => array( 'woofunnels_general_settings' ),
+		'tracking'             => array( 'funnelkit_first_party_tracking', 'funnelkit_pixel_tracking' ),
+		'pixel tracking'       => array( 'funnelkit_pixel_tracking' ),
+		'first party tracking' => array( 'funnelkit_first_party_tracking' ),
+		'notifications'        => array( 'funnelkit_notifications' ),
+		'advanced'             => array( 'funnelkit_advanced' ),
+		'tools'                => array( 'tools' ),
+		'stripe'               => array( 'stripe' ),
+	);
+
+	/**
+	 * The settings groups a caller named: by key, by a name from SETTINGS_GROUP_NAMES ("tracking"
+	 * is both tracking groups), else by the label the admin shows for it or a word of it
+	 * ("Checkout" is wfacp, "bump" is Order Bumps). The names do not depend on the labels; the
+	 * labels are translated, so they only let a caller pass what groups[].group showed it.
+	 * Empty when nothing matches.
 	 *
 	 * @return string[]
 	 */
@@ -5275,6 +5445,19 @@ class FKMCP_Pack_Funnels extends FKMCP_Pack {
 
 		if ( '' === $label ) {
 			return array();
+		}
+
+		$named = array();
+
+		foreach ( self::SETTINGS_GROUP_NAMES as $name => $slugs ) {
+			if ( rtrim( self::label_key( $name ), 's' ) === rtrim( $label, 's' ) ) {
+				$named = array_values( array_intersect( $slugs, $tabs ) );
+				break;
+			}
+		}
+
+		if ( ! empty( $named ) ) {
+			return $named;
 		}
 
 		foreach ( $labels as $slug => $title ) {
@@ -5723,7 +5906,7 @@ class FKMCP_Pack_Funnels extends FKMCP_Pack {
 		$funnel = new WFFN_Funnel( absint( isset( $input[ $key ] ) ? $input[ $key ] : 0 ) );
 
 		if ( ! $funnel->get_id() ) {
-			return new WP_Error( 'fkmcp_funnel_not_found', 'No funnel with that id.' );
+			return new WP_Error( 'fkmcp_funnel_not_found', sprintf( 'No funnel with id %d.', absint( isset( $input[ $key ] ) ? $input[ $key ] : 0 ) ) );
 		}
 
 		return $funnel;
@@ -6002,6 +6185,12 @@ class FKMCP_Pack_Funnels extends FKMCP_Pack {
 			return self::pro_required( sprintf( 'Template "%s" needs Funnel Builder Pro, which is not active. No funnel was created; answer from this alone and offer a template without the pro flag instead.', $template ) );
 		}
 
+		$refused = self::builder_refusal( $builder, $template );
+
+		if ( $refused ) {
+			return $refused;
+		}
+
 		$steps = self::template_steps( $entry, $template, $builder, $catalog, $input );
 
 		if ( is_wp_error( $steps ) ) {
@@ -6147,7 +6336,7 @@ class FKMCP_Pack_Funnels extends FKMCP_Pack {
 		$funnel = new WFFN_Funnel( $funnel_id );
 
 		if ( ! $funnel->get_id() ) {
-			return new WP_Error( 'fkmcp_funnel_not_found', 'No funnel with that id.' );
+			return new WP_Error( 'fkmcp_funnel_not_found', sprintf( 'No funnel with id %d.', $funnel_id ) );
 		}
 
 		// Asking the controller also triggers the background importer, as the admin's polling does.
@@ -6684,7 +6873,7 @@ class FKMCP_Pack_Funnels extends FKMCP_Pack {
 		$funnel = new WFFN_Funnel( absint( isset( $input['funnel_id'] ) ? $input['funnel_id'] : 0 ) );
 
 		if ( ! $funnel->get_id() ) {
-			return new WP_Error( 'fkmcp_funnel_not_found', 'No funnel with that id.' );
+			return new WP_Error( 'fkmcp_funnel_not_found', sprintf( 'No funnel with id %d.', absint( isset( $input['funnel_id'] ) ? $input['funnel_id'] : 0 ) ) );
 		}
 
 		if ( ! function_exists( 'WFFN_Core' ) || ! isset( WFFN_Core()->steps ) ) {
@@ -6861,11 +7050,11 @@ class FKMCP_Pack_Funnels extends FKMCP_Pack {
 		$post    = $step_id ? get_post( $step_id ) : null;
 
 		if ( ! $post instanceof WP_Post || 'trash' === $post->post_status ) {
-			return new WP_Error( 'fkmcp_step_not_found', 'No step with that id.' );
+			return self::step_missing( $step_id, $post );
 		}
 
 		if ( isset( self::STEP_TOOLS[ $post->post_type ] ) ) {
-			return new WP_Error( 'fkmcp_wrong_step_type', sprintf( 'Step %d is read by %s, not this tool.', $step_id, self::STEP_TOOLS[ $post->post_type ] ) );
+			return new WP_Error( 'fkmcp_wrong_step_type', sprintf( 'Step %d is %s, read by %s, not this tool.', $step_id, self::describe_post( $post ), self::STEP_TOOLS[ $post->post_type ] ) );
 		}
 
 		if ( isset( self::PRO_STEP_TOOLS[ $post->post_type ] ) ) {
@@ -6875,11 +7064,11 @@ class FKMCP_Pack_Funnels extends FKMCP_Pack {
 				return self::pro_required( sprintf( 'Step %d is %s, which only Funnel Builder Pro reads.', $step_id, $what ) );
 			}
 
-			return new WP_Error( 'fkmcp_wrong_step_type', sprintf( 'Step %d is read by %s, not this tool.', $step_id, $tool ) );
+			return new WP_Error( 'fkmcp_wrong_step_type', sprintf( 'Step %d is %s, read by %s, not this tool.', $step_id, $what, $tool ) );
 		}
 
 		if ( ! isset( self::SIMPLE_STEP_TYPES[ $post->post_type ] ) ) {
-			return new WP_Error( 'fkmcp_wrong_step_type', sprintf( '%d is not a funnel step with settings.', $step_id ) );
+			return new WP_Error( 'fkmcp_wrong_step_type', sprintf( 'Step %d is %s, which has no settings this tool reads.', $step_id, self::describe_post( $post ) ) );
 		}
 
 		$type    = self::SIMPLE_STEP_TYPES[ $post->post_type ];
@@ -7037,7 +7226,13 @@ class FKMCP_Pack_Funnels extends FKMCP_Pack {
 		}
 
 		if ( '' !== $group && ! empty( $groups ) && ! isset( $groups[ $group ] ) ) {
-			return new WP_Error( 'fkmcp_invalid_input', sprintf( 'group must be one of: %s.', implode( ', ', array_keys( $groups ) ) ) );
+			return self::invalid_setting(
+				'group',
+				sprintf( 'group must be one of: %1$s for type=%2$s.', implode( ', ', array_keys( $groups ) ), $type ),
+				sprintf( 'a group slug of type=%s', $type ),
+				array_keys( $groups ),
+				array( 'type' => $type )
+			);
 		}
 
 		$rows = array();
@@ -7087,7 +7282,17 @@ class FKMCP_Pack_Funnels extends FKMCP_Pack {
 
 		// Templates matching the most search words first, catalogue order within each.
 		krsort( $rows );
-		$rows = array_merge( array(), ...array_values( $rows ) );
+		$rows  = array_merge( array(), ...array_values( $rows ) );
+		$items = array_slice( $rows, $page['offset'], $page['limit'] );
+		$off   = array();
+
+		foreach ( $items as $i => $item ) {
+			if ( ! isset( $off[ $item['builder'] ] ) ) {
+				$off[ $item['builder'] ] = self::builder_off( $item['builder'] );
+			}
+
+			$items[ $i ] += self::import_state( $item, $off[ $item['builder'] ] );
+		}
 
 		return array(
 			'type'            => $type,
@@ -7097,11 +7302,35 @@ class FKMCP_Pack_Funnels extends FKMCP_Pack {
 			'builders'        => $builders,
 			'group'           => $group,
 			'groups'          => $groups,
-			'items'           => array_slice( $rows, $page['offset'], $page['limit'] ),
+			'items'           => $items,
 			'total'           => count( $rows ),
 			'offset'          => $page['offset'],
 			'limit'           => $page['limit'],
-		) + self::builders_off( $builder, $builders, $rows ) + self::pro_upsell( 'Templates flagged pro need Funnel Builder Pro. If the user picks one, open your answer by saying that and show upgrade_url as a clickable link titled "Upgrade to Pro".' );
+		) + self::builders_off( $builder, $builders, $items ) + self::pro_upsell( 'Templates flagged pro need Funnel Builder Pro. If the user picks one, open your answer by saying that and show upgrade_url as a clickable link titled "Upgrade to Pro".' );
+	}
+
+	/**
+	 * Whether a template's import would be refused for want of its builder's
+	 * plugin: the same check create-funnel and create-store-checkout run, so a
+	 * row never offers what the import then refuses.
+	 *
+	 * @param array $row         A template row (slug, builder, scratch).
+	 * @param array $builder_off builder_off() of the row's builder.
+	 *
+	 * @return array importable, plus needs (what is missing) when it is not.
+	 */
+	private static function import_state( array $row, array $builder_off ) {
+		// The import exempts a few blank templates by slug, so a row of an off builder is asked per slug.
+		$off = $builder_off ? self::builder_off( $row['builder'], $row['slug'] ) : $builder_off;
+
+		if ( ! $off ) {
+			return array( 'importable' => true );
+		}
+
+		return array(
+			'importable' => false,
+			'needs'      => sprintf( '%1$s %2$s', $off['name'], $off['is'] ),
+		);
 	}
 
 	/**
@@ -7113,7 +7342,7 @@ class FKMCP_Pack_Funnels extends FKMCP_Pack {
 	 *
 	 * @param string $builder  The builder listed, or all.
 	 * @param array  $builders Builder slug => label, for this type.
-	 * @param array  $rows     The rows listed, for the blank templates that need no plugin.
+	 * @param array  $rows     The rows on the page, carrying importable: a blank one that needs no plugin is the exception.
 	 *
 	 * @return array builder_inactive and/or inactive_builders, or empty.
 	 */
@@ -7125,7 +7354,7 @@ class FKMCP_Pack_Funnels extends FKMCP_Pack {
 			$except = '';
 
 			foreach ( $rows as $row ) {
-				if ( ! empty( $row['scratch'] ) && ! self::builder_off( $builder, $row['slug'] ) ) {
+				if ( ! empty( $row['importable'] ) ) {
 					$except = ' (build-from-scratch ones excepted)';
 					break;
 				}
@@ -7137,7 +7366,7 @@ class FKMCP_Pack_Funnels extends FKMCP_Pack {
 		foreach ( array_keys( $builders ) as $slug ) {
 			$other = (string) $slug !== $builder ? self::builder_off( (string) $slug ) : array();
 
-			if ( $other && 'inactive' === $other['state'] ) {
+			if ( $other && ( 'inactive' === $other['state'] || 'all' === $builder ) ) {
 				$result['inactive_builders'][ $slug ] = sprintf( '%1$s %2$s: its templates cannot be imported, and Steps built with it cannot be edited or shown as designed, until %3$s.', $other['name'], $other['is'], $other['fix'] );
 			}
 		}
@@ -7318,7 +7547,7 @@ class FKMCP_Pack_Funnels extends FKMCP_Pack {
 		return self::values_of( $tabs );
 	}
 
-	/** Setting keys the admin screens store verbatim (scripts, CSS): never text-sanitised, like the screens themselves. */
+	/** Setting keys the admin screens keep as code (scripts, CSS): never text-sanitised. Their save handlers can still run the safety filter and drop a script, so a write reads the store back (written_result()). */
 	const CODE_KEYS = array( 'header_script', 'footer_script', 'header_css', 'custom_css', 'custom_js', 'funnel_success_script', 'upsell_page_track_code', 'upsell_page_purchase_code' );
 
 	/**
@@ -7399,6 +7628,42 @@ class FKMCP_Pack_Funnels extends FKMCP_Pack {
 		}
 
 		return $out;
+	}
+
+	/**
+	 * The result of a write whose handler may sanitise code keys: what was kept
+	 * is `changed`, what the handler removed or altered is `not_stored` with the
+	 * value the store holds now, and `settings` shows the store, not the patch.
+	 *
+	 * @param array    $tabs   The tabs read before the write (schema + the values to overlay on).
+	 * @param array    $patch  key => value sent to the save handler.
+	 * @param array    $stored key => value the store holds after the write.
+	 * @param string[] $keys   Keys whose save handler sanitises the value.
+	 *
+	 * @return array changed, settings and, when the handler altered a key, not_stored and warning.
+	 */
+	public static function written_result( $tabs, array $patch, array $stored, array $keys ) {
+		$not_stored = array();
+
+		foreach ( array_intersect( array_keys( $patch ), $keys ) as $key ) {
+			$now = isset( $stored[ $key ] ) && is_scalar( $stored[ $key ] ) ? (string) $stored[ $key ] : '';
+
+			if ( ! is_scalar( $patch[ $key ] ) || (string) $patch[ $key ] !== $now ) {
+				$not_stored[ $key ] = $now;
+			}
+		}
+
+		$result = array(
+			'changed'  => array_diff_key( $patch, $not_stored ),
+			'settings' => self::patched_values( $tabs, array_merge( $patch, $not_stored ) ),
+		);
+
+		if ( ! empty( $not_stored ) ) {
+			$result['not_stored'] = $not_stored;
+			$result['warning']    = sprintf( 'What the store holds for %s differs from what was sent. The save filter removes unsafe script (a block that decodes and runs code, link, base and iframe tags, inline event attributes) and a save also drops backslashes. not_stored holds what the store has now (empty = removed whole) and settings shows it. Tell the user it was not saved as sent; do not report it as done.', implode( ', ', array_keys( $not_stored ) ) );
+		}
+
+		return $result;
 	}
 
 	/** One flat key => value map out of a tabs payload; tabs with no values (schema-only, or the '' some screens send) are skipped. */
@@ -7583,10 +7848,17 @@ class FKMCP_Pack_Funnels extends FKMCP_Pack {
 			return $saved;
 		}
 
-		return array(
-			'changed'  => $patch,
-			'settings' => self::patched_values( $tabs, $patch ),
-		);
+		// save_pg_settings() keeps the two code keys htmlentities()-encoded, and runs custom_css through sanitize_global_css() first.
+		$now = get_post_meta( $step_id, 'wffn_step_custom_settings', true );
+		$now = is_array( $now ) ? $now : array();
+
+		foreach ( array( 'custom_css', 'custom_js' ) as $key ) {
+			if ( isset( $now[ $key ] ) && is_string( $now[ $key ] ) ) {
+				$now[ $key ] = html_entity_decode( $now[ $key ], ENT_QUOTES );
+			}
+		}
+
+		return self::written_result( $tabs, $patch, $now, array( 'custom_css', 'custom_js' ) );
 	}
 
 	/** A redirect target: a published post id (or the {id,name} row a read shows) => the {id,name} row the screens store; '' clears it. */
@@ -7658,14 +7930,60 @@ class FKMCP_Pack_Funnels extends FKMCP_Pack {
 		return $out;
 	}
 
+	/** Step post type => what to call it in an error, so the message says what an id really is. */
+	const STEP_POST_LABELS = array(
+		'wffn_landing'   => 'a landing step',
+		'wffn_optin'     => 'an optin step',
+		'wffn_oty'       => 'an optin confirmation step',
+		'wffn_ty'        => 'a thank you step',
+		'wfacp_checkout' => 'a checkout step',
+		'wfocu_funnel'   => 'an upsell step',
+		'wfocu_offer'    => 'an upsell offer',
+		'wfob_bump'      => 'an order bump',
+	);
+
 	/**
-	 * Existence + type check before delegating: the admin endpoints answer a
-	 * bad step id with wp_send_json() - a dead request, not an error result -
-	 * so no id reaches them unchecked.
+	 * What a post is, for an error that refuses it: the Funnel Builder step
+	 * it is, or the post type when it is not one.
+	 *
+	 * @param WP_Post $post The post an id named.
+	 *
+	 * @return string
 	 */
+	public static function describe_post( $post ) {
+		if ( isset( self::STEP_POST_LABELS[ $post->post_type ] ) ) {
+			return self::STEP_POST_LABELS[ $post->post_type ];
+		}
+
+		return sprintf( 'a post of type "%s"', $post->post_type );
+	}
+
+	/**
+	 * The refusal for an id that names no usable post: absent, or in the trash.
+	 *
+	 * @param int          $id   The id the caller sent.
+	 * @param WP_Post|null $post What get_post() found for it.
+	 * @param string       $noun What such a record is called.
+	 *
+	 * @return WP_Error
+	 */
+	public static function step_missing( $id, $post, $noun = 'step' ) {
+		if ( $post instanceof WP_Post ) {
+			return new WP_Error( 'fkmcp_step_not_found', sprintf( '%s %d is in the trash (it was %s).', ucfirst( $noun ), $id, self::describe_post( $post ) ) );
+		}
+
+		if ( $id < 1 ) {
+			return new WP_Error( 'fkmcp_step_not_found', sprintf( 'No %s id was given: it must be a positive whole number.', $noun ) );
+		}
+
+		return new WP_Error( 'fkmcp_step_not_found', sprintf( 'No %s with id %d: no post has that id.', $noun, $id ) );
+	}
+
 	/**
 	 * A post the caller named by id, refused before any controller sees it.
 	 * Also serves the Pro pack, which names other post types under other keys.
+	 * The admin endpoints answer a bad step id with wp_send_json() - a dead
+	 * request, not an error result - so no id reaches them unchecked.
 	 *
 	 * @param array        $input     Ability input.
 	 * @param string|array $post_type Accepted post type(s).
@@ -7681,7 +7999,7 @@ class FKMCP_Pack_Funnels extends FKMCP_Pack {
 		$post  = $id ? get_post( $id ) : null;
 
 		if ( ! $post instanceof WP_Post || 'trash' === $post->post_status ) {
-			return new WP_Error( 'fkmcp_step_not_found', sprintf( 'No %s with that id.', $noun ) );
+			return self::step_missing( $id, $post, $noun );
 		}
 
 		if ( ! in_array( $post->post_type, (array) $post_type, true ) ) {
@@ -7689,7 +8007,7 @@ class FKMCP_Pack_Funnels extends FKMCP_Pack {
 
 			return new WP_Error(
 				'fkmcp_wrong_step_type',
-				sprintf( '%s %d is not %s %s.', ucfirst( $noun ), $id, in_array( strtolower( substr( $what, 0, 1 ) ), array( 'a', 'e', 'i', 'o', 'u' ), true ) ? 'an' : 'a', $what )
+				sprintf( '%s %d is %s, not %s %s.', ucfirst( $noun ), $id, self::describe_post( $post ), in_array( strtolower( substr( $what, 0, 1 ) ), array( 'a', 'e', 'i', 'o', 'u' ), true ) ? 'an' : 'a', $what )
 			);
 		}
 

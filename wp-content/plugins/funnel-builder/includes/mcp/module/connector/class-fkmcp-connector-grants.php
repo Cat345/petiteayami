@@ -103,6 +103,10 @@ final class FKMCP_Connector_Grants {
 			return false;
 		}
 
+		if ( in_array( (string) $client_id, FKMCP_Connector_Clients::foreign(), true ) ) {
+			self::log( sprintf( 'CONNECTOR_FOREIGN_CLIENT client=%s: a client other than the FunnelKit AI gateway holds a token that reaches every ability of this site', (string) wp_parse_url( (string) $client_id, PHP_URL_HOST ) ) );
+		}
+
 		self::log( sprintf( 'CONNECTOR_GRANT_CREATED id=%d user=%d client=%s', (int) $wpdb->insert_id, (int) $user_id, (string) wp_parse_url( (string) $client_id, PHP_URL_HOST ) ) );
 
 		return self::pair( $access, $refresh );

@@ -17,6 +17,9 @@ final class FKMCP_Connector_Clients {
 	 */
 	const GATEWAY = 'https://app.funnelkit.com';
 
+	/** The staging gateway the README lets a test site pin through fkai_clients: the gateway too, not a foreign client. */
+	const STAGING = 'https://app-staging.funnelkit.com';
+
 	/** @return array<string, array{name: string, redirect_uri: string}> */
 	public static function all() {
 		$clients = array(
@@ -34,6 +37,25 @@ final class FKMCP_Connector_Clients {
 		$filtered = apply_filters( 'fkai_clients', $clients );
 
 		return is_array( $filtered ) ? $filtered : $clients;
+	}
+
+	/**
+	 * The pinned clients other than the FunnelKit AI gateway. The module routes every ability
+	 * registered on the site, in any namespace, to whoever holds a token, and the gateway's
+	 * allowlist is the only thing that decides which of them an agent reaches. That holds only
+	 * while the gateway is the one client: anything else in the fkai_clients filter is a second
+	 * door onto every ability of the site. Empty on a site that is as it should be; the
+	 * staging gateway of a test site does not count.
+	 *
+	 * @return string[] client_id values.
+	 */
+	public static function foreign() {
+		return array_values(
+			array_diff(
+				array_keys( self::all() ),
+				array( self::GATEWAY . '/mcp/oauth/client.json', self::STAGING . '/mcp/oauth/client.json' )
+			)
+		);
 	}
 
 	/** The client for an exact client_id, with 'client_id' added, or null. */

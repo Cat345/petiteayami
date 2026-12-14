@@ -125,7 +125,7 @@ class Rule_Engine {
 	 * @return array Array of hidden field IDs.
 	 */
 	public function get_hidden_fields( $checkout_id, $context = array() ) {
-		$rules = Rule_Storage::get_rules( $checkout_id );
+		$rules = $this->get_applicable_rules( $checkout_id );
 
 		if ( empty( $rules ) ) {
 			return array();
@@ -156,7 +156,7 @@ class Rule_Engine {
 	 * @return array Array of visible field IDs.
 	 */
 	public function get_visible_fields( $checkout_id, $context = array() ) {
-		$rules = Rule_Storage::get_rules( $checkout_id );
+		$rules = $this->get_applicable_rules( $checkout_id );
 
 		if ( empty( $rules ) ) {
 			// No rules = all fields visible.
@@ -191,8 +191,8 @@ class Rule_Engine {
 	public function is_field_visible( $checkout_id, $field_id, $context = array() ) {
 		$rule = Rule_Storage::get_field_rule( $checkout_id, $field_id );
 
-		// No rule = visible by default.
-		if ( ! $rule ) {
+		// No rule, or a rule on a field that cannot be hidden = visible.
+		if ( ! $rule || Billing_Country_Lock::is_locked_field( $field_id, $this->get_layout( $checkout_id ) ) ) {
 			return true;
 		}
 
@@ -215,6 +215,11 @@ class Rule_Engine {
 	 * @return bool True if field should be visible, false otherwise.
 	 */
 	public function is_field_visible_hierarchical( $checkout_id, $field_id, $context = array() ) {
+		$layout = $this->get_layout( $checkout_id );
+		if ( Billing_Country_Lock::is_locked_field( $field_id, $layout ) ) {
+			return true;
+		}
+
 		// Build context if not provided.
 		if ( empty( $context ) ) {
 			$context = Condition_Evaluator::build_context();
@@ -226,7 +231,7 @@ class Rule_Engine {
 		// Check if there's a section rule.
 		$section_rule = Rule_Storage::get_section_rule( $checkout_id, $section_id );
 
-		if ( $section_rule ) {
+		if ( $section_rule && ! in_array( $section_id, $this->get_locked_section_keys( $layout, array( $section_id ) ), true ) ) {
 			// Evaluate section visibility.
 			$section_visible = Section_Evaluator::should_show_section( $section_rule, $context );
 
@@ -280,7 +285,7 @@ class Rule_Engine {
 	 * @return array Array mapping field IDs to visibility boolean.
 	 */
 	public function get_visibility_map( $checkout_id, $context = array() ) {
-		$rules = Rule_Storage::get_rules( $checkout_id );
+		$rules = $this->get_applicable_rules( $checkout_id );
 
 		$this->debug_log( '=== get_visibility_map called for checkout ' . $checkout_id . ' ===' );
 
@@ -346,11 +351,14 @@ class Rule_Engine {
 			);
 		}
 
+		$layout      = $this->get_layout( $checkout_id );
+		$locked_keys = $this->get_locked_section_keys( $layout, array_keys( $all_rules['sections'] ) );
+
 		// Build FKCF key -> visibility map from rules.
 		$fkcf_visibility = array();
 		foreach ( $all_rules['sections'] as $fkcf_key => $section_data ) {
 			$section_is_visible = true;
-			if ( ! empty( $section_data['section_rule'] ) ) {
+			if ( ! empty( $section_data['section_rule'] ) && ! in_array( $fkcf_key, $locked_keys, true ) ) {
 				$section_rule       = $section_data['section_rule'];
 				$section_is_visible = Section_Evaluator::should_show_section( $section_rule, $context );
 				$this->debug_log( "FKCF Section: $fkcf_key | Visibility: " . ( $section_is_visible ? 'SHOW' : 'HIDE' ) );
@@ -362,7 +370,6 @@ class Rule_Engine {
 		}
 
 		// Build section visibility using section ID to match add_section_identifier_class (fkcf-section-{id}).
-		$layout           = class_exists( '\WFACP_Common' ) ? \WFACP_Common::get_page_layout( $checkout_id ) : null;
 		$rules_key_to_dom = $this->build_rules_key_to_dom_map( $layout, array_keys( $fkcf_visibility ) );
 
 		if ( ! empty( $layout['fieldsets'] ) && is_array( $layout['fieldsets'] ) ) {
@@ -440,13 +447,72 @@ class Rule_Engine {
 
 		$result = array(
 			'sections' => $section_visibility,
-			'fields'   => $field_visibility,
+			'fields'   => Billing_Country_Lock::filter_fields( $field_visibility, $layout ),
 		);
 
 		$this->debug_log( '=== Hierarchical visibility map complete ===' );
 		$this->debug_log( 'Result: ' . wp_json_encode( $result ) );
 
 		return $result;
+	}
+
+	/**
+	 * Page layout of a checkout.
+	 *
+	 * @param int $checkout_id Checkout page ID.
+	 * @return array|null
+	 */
+	private function get_layout( $checkout_id ) {
+		return class_exists( '\WFACP_Common' ) ? \WFACP_Common::get_page_layout( $checkout_id ) : null;
+	}
+
+	/**
+	 * Field rules of a checkout, without those on a field that cannot be hidden.
+	 *
+	 * @param int $checkout_id Checkout page ID.
+	 * @return array
+	 */
+	private function get_applicable_rules( $checkout_id ) {
+		return Billing_Country_Lock::filter_fields( Rule_Storage::get_rules( $checkout_id ), $this->get_layout( $checkout_id ) );
+	}
+
+	/**
+	 * Rule keys that point at a section which cannot be hidden because it holds a locked country field.
+	 * A section rule can be stored under the DOM section ID, the name based key or a custom ID.
+	 *
+	 * @param array $layout     Page layout with fieldsets.
+	 * @param array $rules_keys Rules section keys.
+	 * @return array
+	 */
+	private function get_locked_section_keys( $layout, $rules_keys ) {
+		$locked = array();
+		if ( ! Billing_Country_Lock::is_active() || empty( $layout['fieldsets'] ) || ! is_array( $layout['fieldsets'] ) ) {
+			return $locked;
+		}
+
+		$rules_key_to_dom = $this->build_rules_key_to_dom_map( $layout, $rules_keys );
+
+		foreach ( $layout['fieldsets'] as $step => $sections ) {
+			if ( ! is_array( $sections ) ) {
+				continue;
+			}
+			foreach ( $sections as $section_index => $section ) {
+				if ( ! Billing_Country_Lock::is_locked_section( $section, $layout ) ) {
+					continue;
+				}
+				$dom_section_id = isset( $section['id'] ) && is_string( $section['id'] ) && '' !== trim( $section['id'] )
+					? sanitize_html_class( $section['id'] )
+					: $step . '_fieldset_' . $section_index;
+				$fkcf_key       = Field_Conditions_Handler::get_fkcf_key_from_section_name( isset( $section['name'] ) ? $section['name'] : '' );
+
+				$locked = array_merge( $locked, array( $dom_section_id ), array_keys( $rules_key_to_dom, $dom_section_id, true ) );
+				if ( '' !== $fkcf_key ) {
+					$locked[] = $fkcf_key;
+				}
+			}
+		}
+
+		return $locked;
 	}
 
 	/**
@@ -518,7 +584,7 @@ class Rule_Engine {
 	 * @return array JavaScript-friendly rules array.
 	 */
 	public function get_js_rules( $checkout_id ) {
-		$rules = Rule_Storage::get_rules( $checkout_id );
+		$rules = $this->get_applicable_rules( $checkout_id );
 
 		if ( empty( $rules ) ) {
 			return array();
@@ -561,7 +627,7 @@ class Rule_Engine {
 		$js_section_rules = array();
 
 		// Get layout to map FKCF keys to DOM section IDs.
-		$layout          = class_exists( '\WFACP_Common' ) ? \WFACP_Common::get_page_layout( $checkout_id ) : null;
+		$layout          = $this->get_layout( $checkout_id );
 		$fkcf_to_dom_map = array();
 
 		if ( ! empty( $layout['fieldsets'] ) && is_array( $layout['fieldsets'] ) ) {
@@ -597,9 +663,10 @@ class Rule_Engine {
 		}
 		$rules_key_to_dom = $this->build_rules_key_to_dom_map( $layout, $rules_keys_with_section_rule );
 		$fkcf_to_dom_map  = array_merge( $fkcf_to_dom_map, $rules_key_to_dom );
+		$locked_keys      = $this->get_locked_section_keys( $layout, $rules_keys_with_section_rule );
 
 		foreach ( $all_rules['sections'] as $fkcf_key => $section_data ) {
-			if ( empty( $section_data['section_rule'] ) ) {
+			if ( empty( $section_data['section_rule'] ) || in_array( $fkcf_key, $locked_keys, true ) ) {
 				continue;
 			}
 

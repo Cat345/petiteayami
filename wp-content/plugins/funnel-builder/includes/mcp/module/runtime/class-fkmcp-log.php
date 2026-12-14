@@ -24,11 +24,30 @@ class FKMCP_Log {
 	/** Longest string an ability may return per field; longer is truncated. */
 	const MAX_TEXT = 500;
 
-	public static function wrap( $ability_name, $callback ) {
+	/**
+	 * The ability whose rate limit and audit guard() already took for the call
+	 * in progress, so a wrapper built on this class does not take them twice.
+	 *
+	 * @var string|null
+	 */
+	private static $guarded = null;
+
+	/**
+	 * The rate limit and the audit alone, around a callback. The router puts
+	 * this outside the host's wrapper for an ability of another plugin
+	 * (FKMCP_Registry::wrap_external()): which host's wrapper runs is decided
+	 * by host priority, and a host that ships its own log and rate-limit
+	 * classes may skip a name outside funnelkit/, so those two cannot be left
+	 * to it. Called on this class, not a host's subclass, so the counters are
+	 * the module's own and the lines go to error_log().
+	 *
+	 * @param string   $ability_name The ability's registered name.
+	 * @param callable $callback     What runs once the call is admitted.
+	 *
+	 * @return callable
+	 */
+	public static function guard( $ability_name, $callback ) {
 		return function ( $input = array() ) use ( $ability_name, $callback ) {
-			// Auditing and rate limiting hang off this wrapper rather than a
-			// core hook: the Abilities API exposes wp_before_execute_ability
-			// only as an action, so nothing there can refuse an execution.
 			$limited = static::sibling_call( 'Rate_Limit', 'check', $ability_name );
 
 			if ( is_wp_error( $limited ) ) {
@@ -39,6 +58,37 @@ class FKMCP_Log {
 
 			if ( apply_filters( 'fkmcp_audit_invocations', false ) ) {
 				self::audit( $ability_name, $input );
+			}
+
+			$before        = self::$guarded;
+			self::$guarded = $ability_name;
+
+			try {
+				return call_user_func( $callback, $input );
+			} finally {
+				self::$guarded = $before;
+			}
+		};
+	}
+
+	public static function wrap( $ability_name, $callback ) {
+		return function ( $input = array() ) use ( $ability_name, $callback ) {
+			// Auditing and rate limiting hang off this wrapper rather than a
+			// core hook: the Abilities API exposes wp_before_execute_ability
+			// only as an action, so nothing there can refuse an execution.
+			// Not a second time when guard() already took both for this call.
+			if ( self::$guarded !== $ability_name ) {
+				$limited = static::sibling_call( 'Rate_Limit', 'check', $ability_name );
+
+				if ( is_wp_error( $limited ) ) {
+					self::event( sprintf( 'RATE_LIMITED %s', $ability_name ) );
+
+					return $limited;
+				}
+
+				if ( apply_filters( 'fkmcp_audit_invocations', false ) ) {
+					self::audit( $ability_name, $input );
+				}
 			}
 
 			try {
@@ -63,7 +113,7 @@ class FKMCP_Log {
 						$error_id,
 						$ability_name,
 						get_class( $e ),
-						$e->getMessage(),
+						(string) preg_replace( '/\s+/', ' ', $e->getMessage() ),
 						$e->getFile(),
 						$e->getLine(),
 						$e->getTraceAsString()
@@ -163,10 +213,6 @@ class FKMCP_Log {
 	/** Opt-in per-invocation trail; see fkmcp_audit_invocations. */
 	public static function audit( $ability_name, $input = null ) {
 		try {
-			if ( 0 !== strpos( (string) $ability_name, 'funnelkit/' ) ) {
-				return;
-			}
-
 			$user_id  = get_current_user_id();
 			$redacted = self::redact( $input );
 
@@ -215,7 +261,7 @@ class FKMCP_Log {
 	 *
 	 * @return mixed Strings flattened and capped; every other type untouched.
 	 */
-	private static function scrub( $value, $depth = 0 ) {
+	public static function scrub( $value, $depth = 0 ) {
 		if ( is_string( $value ) ) {
 			// Byte-level class, deliberately without /u: UTF-8 continuation
 			// bytes all sit above 0x7F, so multibyte text passes through and

@@ -117,6 +117,9 @@ class Main {
 		// Single schema: handle REST API save/read via _fkcf_conditional_rules.
 		Field_Conditions_Handler::init();
 
+		// The conditions screen reads which fields cannot be hidden.
+		add_filter( 'wffn_localize_admin', array( Engine\Billing_Country_Lock::class, 'localize_admin' ) );
+
 		// Initialize REST API (used by admin).
 		Api\Rest_Controller::get_instance();
 		Api\Checkout_Field_Rules::get_instance();

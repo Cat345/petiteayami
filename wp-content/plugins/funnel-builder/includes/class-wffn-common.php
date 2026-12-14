@@ -563,6 +563,53 @@ if ( ! class_exists( 'WFFN_Common' ) ) {
 			return current_user_can( 'edit_shop_orders' );
 		}
 
+		/**
+		 * Whether an order shortcode may print the order meta stored under this key.
+		 *
+		 * [wfacp_order_custom_field field_id] and [wfty_order_meta key] read whatever key they
+		 * are given. An underscore prefix marks meta as internal -- the order key, which is
+		 * itself the credential current_request_can_view_order() accepts, IP address, user
+		 * agent, gateway tokens -- so those are refused. The exception is _billing_* and
+		 * _shipping_*: the customer's own address fields, which is where checkout stores the
+		 * custom ones and what these shortcodes exist to print.
+		 *
+		 * @param string $key Order meta key, as the shortcode will read it.
+		 *
+		 * @return bool
+		 */
+		public static function is_order_meta_key_readable( $key ) {
+			$key = is_scalar( $key ) ? (string) $key : '';
+			if ( '' === $key ) {
+				return false;
+			}
+
+			$readable = '_' !== $key[0] || 1 === preg_match( '/^_(billing|shipping)_/', $key );
+
+			/**
+			 * Lets a site that printed a specific internal key, such as _transaction_id, allow it again.
+			 *
+			 * @param bool   $readable Whether the key may be printed.
+			 * @param string $key      Order meta key.
+			 */
+			return (bool) apply_filters( 'wffn_order_shortcode_meta_key_readable', $readable, $key );
+		}
+
+		/**
+		 * Encode square brackets in text a customer entered, so a later do_shortcode() pass over the
+		 * page cannot run a shortcode typed into a checkout field. The text displays the same.
+		 *
+		 * Hex entities on purpose: every do_shortcode() call ends with unescape_invalid_shortcodes(),
+		 * which turns &#91; and &#93; back into brackets, so a builder that renders our output inside
+		 * its own do_shortcode() (Elementor element cache) would undo decimal entities.
+		 *
+		 * @param string $text Customer text, before escaping.
+		 *
+		 * @return string
+		 */
+		public static function encode_shortcode_brackets( $text ) {
+			return str_replace( array( '[', ']' ), array( '&#x5B;', '&#x5D;' ), (string) $text );
+		}
+
 		public static function wffn_is_funnel_pro_active() {
 			return defined( 'WFFN_PRO_FILE' ) && WFFN_Core()->admin->get_license_status();
 		}
@@ -1299,16 +1346,42 @@ if ( ! class_exists( 'WFFN_Common' ) ) {
 
 			$phone = $phone_clean;
 			if ( 0 !== strpos( $phone, '+' ) ) {
-				$phone = ltrim( $phone, '0' );
 				if ( empty( $country_code ) && class_exists( 'WooCommerce' ) ) {
 					$country_code = WC()->countries->get_base_country();
 				}
-				if ( class_exists( 'BWFAN_Phone_Numbers' ) ) {
-					$phone = BWFAN_Phone_Numbers::add_country_code( $phone, $country_code );
-				} elseif ( strlen( $phone ) >= 10 && strlen( $phone ) <= 15 ) {
-					$phone = '+' . $phone;
+				$country_code = strtoupper( (string) $country_code );
+
+				$digits = '';
+				if ( class_exists( 'BWF_Facebook_Sdk' ) && class_exists( 'WooCommerce' ) && WC()->countries instanceof WC_Countries ) {
+					// TikTok wants E.164: +{country code}{phone number}. The Facebook CAPI phone normalizer
+					// adds the billing country's calling code, keeps the Italian, San Marino and Vatican
+					// City leading 0, and handles a 00 prefix and same-length national numbers that happen
+					// to start with the calling code (an Italian 393... mobile). Only trust the result if
+					// it actually starts with the calling code: normalize_phone() falls back to bare digits
+					// when it can't resolve one, which would otherwise look like a valid number here
+					// without actually having a country code in it. Under 6 digits after the calling code
+					// is not a phone number (the normalizer's own rule).
+					$calling_code = WC()->countries->get_country_calling_code( $country_code );
+					$calling_code = (string) preg_replace( '/\D+/', '', is_array( $calling_code ) ? reset( $calling_code ) : $calling_code );
+					$candidate    = BWF_Facebook_Sdk::normalize_phone( $phone, $country_code );
+					if ( '' !== $calling_code && 0 === strpos( $candidate, $calling_code ) && strlen( $candidate ) >= strlen( $calling_code ) + 6 ) {
+						$digits = $candidate;
+					}
+				}
+
+				if ( '' !== $digits ) {
+					$phone = '+' . $digits;
 				} else {
-					return false;
+					// No calling code resolved (or the SDK class wasn't available): a leading 0 here is a
+					// trunk prefix, not part of the number.
+					$phone = ltrim( $phone, '0' );
+					if ( class_exists( 'BWFAN_Phone_Numbers' ) ) {
+						$phone = BWFAN_Phone_Numbers::add_country_code( $phone, $country_code );
+					} elseif ( strlen( $phone ) >= 10 && strlen( $phone ) <= 15 ) {
+						$phone = '+' . $phone;
+					} else {
+						return false;
+					}
 				}
 			}
 

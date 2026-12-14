@@ -241,7 +241,7 @@ if ( ! class_exists( 'WFACP_Analytics_GA' ) ) {
 						++$cat_count;
 					}
 				}
-				$data['price'] += absint( $price );
+				$data['price'] = WFACP_Common::wfacp_round( $data['price'] + floatval( $price ), wc_get_price_decimals() );
 				$data['item']   = $item;
 			}
 

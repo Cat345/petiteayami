@@ -561,6 +561,7 @@ class BWFAN_API_Importer_Controller extends BWFAN_API_Controller {
 			'ac'        => __( 'ActiveCampaign', 'wp-marketing-automations' ),
 			'affwp'     => __( 'Affiliate WP', 'wp-marketing-automations' ),
 			'csv'       => __( 'CSV', 'wp-marketing-automations' ),
+			'klaviyo'   => __( 'Klaviyo', 'wp-marketing-automations' ),
 			'mailchimp' => __( 'Mailchimp', 'wp-marketing-automations' ),
 			'wc'        => __( 'WooCommerce', 'wp-marketing-automations' ),
 			'wp'        => __( 'WordPress', 'wp-marketing-automations' ),

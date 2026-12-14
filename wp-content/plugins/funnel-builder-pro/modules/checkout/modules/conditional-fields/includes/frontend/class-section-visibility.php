@@ -11,6 +11,7 @@ namespace FunnelKit\Checkout\Modules\Conditional_Fields\Frontend;
 
 use FunnelKit\Checkout\Modules\Conditional_Fields\Engine\Section_Evaluator;
 use FunnelKit\Checkout\Modules\Conditional_Fields\Storage\Rule_Storage;
+use FunnelKit\Checkout\Modules\Conditional_Fields\Engine\Billing_Country_Lock;
 use FunnelKit\Checkout\Modules\Conditional_Fields\Field_Conditions_Handler;
 
 // Exit if accessed directly.
@@ -115,6 +116,11 @@ class Section_Visibility {
 			: sanitize_text_field( $step . '_fieldset_' . $section_index );
 
 		if ( ! $checkout_id ) {
+			return $classes;
+		}
+
+		// A section that holds a locked country field is never hidden on WooCommerce versions that require it.
+		if ( Billing_Country_Lock::is_active() && class_exists( '\WFACP_Common' ) && Billing_Country_Lock::is_locked_section( $section, \WFACP_Common::get_page_layout( $checkout_id ) ) ) {
 			return $classes;
 		}
 

@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-07T11:41:04+00:00\n"
+"POT-Creation-Date: 2026-12-11T08:01:16+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: woofunnels-aero-checkout\n"
@@ -269,26 +269,26 @@ msgid "Failed"
 msgstr ""
 
 #: admin/rest-api/class-wfacp-rest-funnels.php:507
-#: includes/class-wfacp-common.php:2629
+#: includes/class-wfacp-common.php:2649
 msgid "View"
 msgstr ""
 
 #: admin/rest-api/class-wfacp-rest-funnels.php:514
-#: includes/class-wfacp-common.php:2637
+#: includes/class-wfacp-common.php:2657
 msgid "Duplicate"
 msgstr ""
 
 #: admin/rest-api/class-wfacp-rest-funnels.php:521
 #: admin/views/admin.php:13
 #: admin/views/admin.php:35
-#: includes/class-wfacp-common.php:2644
+#: includes/class-wfacp-common.php:2664
 msgid "Export"
 msgstr ""
 
 #: admin/rest-api/class-wfacp-rest-funnels.php:528
 #: includes/class-wfacp-common-helper.php:1189
 #: includes/class-wfacp-common-helper.php:1413
-#: includes/class-wfacp-common.php:2651
+#: includes/class-wfacp-common.php:2671
 msgid "Delete"
 msgstr ""
 
@@ -479,7 +479,7 @@ msgstr ""
 #: builder/elementor/widgets/class-elementor-form.php:813
 #: builder/oxygen/modules/class-oxy-form.php:302
 #: includes/class-wfacp-common-helper.php:1610
-#: includes/class-wfacp-common.php:582
+#: includes/class-wfacp-common.php:592
 #: modules/conditional-fields/includes/api/class-checkout-field-rules.php:488
 msgid "Fields"
 msgstr ""
@@ -826,8 +826,8 @@ msgstr ""
 #: builder/gutenberg/class-wfacp-gutenberg.php:540
 #: builder/oxygen/modules/class-oxy-form.php:186
 #: builder/oxygen/modules/class-oxy-mini-cart.php:39
-#: includes/class-wfacp-common.php:576
-#: includes/class-wfacp-common.php:4389
+#: includes/class-wfacp-common.php:586
+#: includes/class-wfacp-common.php:4504
 #: builder/gutenberg/dist/wfacp-block-editor.js:1
 #: builder/gutenberg/src/blocks/mini-cart/inspector-control/style.js:140
 msgid "Products"
@@ -930,7 +930,7 @@ msgstr ""
 #: builder/divi/modules/class-divi-mini-cart.php:341
 #: builder/elementor/widgets/class-elementor-summary.php:295
 #: builder/oxygen/modules/class-oxy-mini-cart.php:264
-#: includes/class-wfacp-common.php:592
+#: includes/class-wfacp-common.php:602
 #: builder/gutenberg/dist/wfacp-block-editor.js:1
 #: builder/gutenberg/src/blocks/mini-cart/inspector-control/style.js:535
 msgid "Settings"
@@ -1146,8 +1146,8 @@ msgstr ""
 #: importer/class-wfacp-elementor-importer.php:213
 #: importer/class-wfacp-gutenberg-importer.php:121
 #: importer/class-wfacp-oxy-importer.php:138
-#: includes/class-wfacp-common.php:1324
-#: includes/class-wfacp-common.php:4377
+#: includes/class-wfacp-common.php:1344
+#: includes/class-wfacp-common.php:4492
 msgid "Best Value"
 msgstr ""
 
@@ -1261,7 +1261,7 @@ msgstr ""
 #: builder/customizer/customizer-options/class-section-cart.php:52
 #: builder/customizer/templates/layout_9/template.php:1483
 #: builder/customizer/templates/layout_9/template.php:1623
-#: includes/class-wfacp-common.php:4379
+#: includes/class-wfacp-common.php:4494
 msgid "Your Cart"
 msgstr ""
 
@@ -1875,8 +1875,8 @@ msgstr ""
 #: builder/customizer/customizer-options/class-section-form.php:1172
 #: builder/elementor/widgets/class-elementor-form.php:1038
 #: builder/gutenberg/class-wfacp-gutenberg.php:595
-#: includes/class-wfacp-common.php:4305
-#: includes/class-wfacp-template.php:2702
+#: includes/class-wfacp-common.php:4420
+#: includes/class-wfacp-template.php:2833
 msgid "All transactions are secure and encrypted."
 msgstr ""
 
@@ -1905,7 +1905,7 @@ msgid "Step "
 msgstr ""
 
 #: builder/customizer/customizer-options/class-section-form.php:1517
-#: includes/class-wfacp-common.php:4384
+#: includes/class-wfacp-common.php:4499
 msgid "NEXT STEP"
 msgstr ""
 
@@ -2066,7 +2066,7 @@ msgid "Text Below Place Order Button"
 msgstr ""
 
 #: builder/customizer/customizer-options/class-section-form.php:2108
-#: includes/class-wfacp-common.php:4306
+#: includes/class-wfacp-common.php:4421
 msgid "We Respect Your Privacy & Information"
 msgstr ""
 
@@ -2224,7 +2224,7 @@ msgstr ""
 #: importer/checkout-settings/shoppe.php:73
 #: includes/class-wfacp-common-helper.php:2300
 #: includes/class-wfacp-common-helper.php:2426
-#: includes/class-wfacp-common.php:4348
+#: includes/class-wfacp-common.php:4463
 msgid "Contact Information"
 msgstr ""
 
@@ -2831,7 +2831,7 @@ msgstr ""
 #: builder/elementor/widgets/class-elementor-form.php:505
 #: builder/gutenberg/class-wfacp-gutenberg.php:537
 #: builder/oxygen/modules/class-oxy-form.php:183
-#: includes/class-wfacp-common.php:4361
+#: includes/class-wfacp-common.php:4476
 msgid "Where to ship it?"
 msgstr ""
 
@@ -2840,7 +2840,7 @@ msgstr ""
 #: builder/gutenberg/class-wfacp-gutenberg.php:545
 #: builder/oxygen/modules/class-oxy-form.php:191
 #: importer/checkout-settings/embed_forms_2.php:85
-#: includes/class-wfacp-common.php:4356
+#: includes/class-wfacp-common.php:4471
 msgid "Confirm your order"
 msgstr ""
 
@@ -2853,7 +2853,7 @@ msgstr ""
 
 #: builder/customizer/templates/embed_forms_1/template.php:1508
 #: builder/customizer/templates/embed_forms_1/template.php:1522
-#: includes/class-wfacp-common.php:4388
+#: includes/class-wfacp-common.php:4503
 msgid "PRODUCTS"
 msgstr ""
 
@@ -2863,12 +2863,12 @@ msgid "PROCEED TO FINAL STEP →"
 msgstr ""
 
 #: builder/customizer/templates/embed_forms_1/template.php:1517
-#: includes/class-wfacp-common.php:4307
+#: includes/class-wfacp-common.php:4422
 msgid "GET YOUR FREE COPY OF AMAZING BOOK"
 msgstr ""
 
 #: builder/customizer/templates/embed_forms_1/template.php:1518
-#: includes/class-wfacp-common.php:4308
+#: includes/class-wfacp-common.php:4423
 msgid "Shipped in less than 3 days!"
 msgstr ""
 
@@ -2877,7 +2877,7 @@ msgstr ""
 #: builder/customizer/templates/embed_forms_1/template.php:1533
 #: importer/checkout-settings/custom_funnel_form_3.php:10
 #: importer/checkout-settings/embed_forms_2.php:82
-#: includes/class-wfacp-common.php:4385
+#: includes/class-wfacp-common.php:4500
 msgid "INFORMATION"
 msgstr ""
 
@@ -2923,7 +2923,7 @@ msgstr ""
 #: builder/elementor/widgets/class-elementor-form.php:335
 #: builder/gutenberg/class-wfacp-gutenberg.php:604
 #: builder/oxygen/modules/class-oxy-form.php:606
-#: includes/class-wfacp-common.php:4353
+#: includes/class-wfacp-common.php:4468
 msgid "Show Order Summary"
 msgstr ""
 
@@ -2943,7 +2943,7 @@ msgstr ""
 #: builder/elementor/widgets/class-elementor-form.php:336
 #: builder/gutenberg/class-wfacp-gutenberg.php:605
 #: builder/oxygen/modules/class-oxy-form.php:620
-#: includes/class-wfacp-common.php:4354
+#: includes/class-wfacp-common.php:4469
 msgid "Hide Order Summary"
 msgstr ""
 
@@ -2962,7 +2962,7 @@ msgstr ""
 #: includes/class-wfacp-common-helper.php:2377
 #: includes/class-wfacp-common-helper.php:2545
 #: includes/class-wfacp-common-helper.php:2845
-#: includes/class-wfacp-common.php:4373
+#: includes/class-wfacp-common.php:4488
 #: builder/gutenberg/dist/wfacp-block-editor.js:1
 #: builder/gutenberg/src/blocks/checkout-form/inspector-control/general.js:151
 msgid "Order Summary"
@@ -3023,8 +3023,8 @@ msgstr ""
 #: importer/checkout-settings/shoppe-step-2.php:165
 #: importer/checkout-settings/shoppe-step-3.php:152
 #: includes/class-wfacp-common-helper.php:288
-#: includes/class-wfacp-common.php:4309
-#: includes/class-wfacp-common.php:4310
+#: includes/class-wfacp-common.php:4424
+#: includes/class-wfacp-common.php:4425
 msgid "WHAT'S INCLUDED IN YOUR PLAN?"
 msgstr ""
 
@@ -3316,7 +3316,7 @@ msgstr ""
 #: builder/elementor/widgets/class-elementor-form.php:231
 #: builder/gutenberg/class-wfacp-gutenberg.php:562
 #: builder/oxygen/modules/class-oxy-form.php:555
-#: includes/class-wfacp-common.php:4374
+#: includes/class-wfacp-common.php:4489
 msgid "NEXT STEP →"
 msgstr ""
 
@@ -3330,7 +3330,7 @@ msgstr ""
 #: builder/elementor/widgets/class-elementor-form.php:267
 #: builder/gutenberg/class-wfacp-gutenberg.php:579
 #: builder/oxygen/modules/class-oxy-form.php:581
-#: includes/class-wfacp-common.php:4338
+#: includes/class-wfacp-common.php:4453
 #: public/template-common/next-button.php:53
 msgid "« Return to Cart"
 msgstr ""
@@ -3597,7 +3597,7 @@ msgstr ""
 #: builder/elementor/widgets/class-elementor-form.php:509
 #: builder/gutenberg/class-wfacp-gutenberg.php:541
 #: builder/oxygen/modules/class-oxy-form.php:187
-#: includes/class-wfacp-common.php:4359
+#: includes/class-wfacp-common.php:4474
 msgid "Select your product"
 msgstr ""
 
@@ -3606,7 +3606,7 @@ msgstr ""
 #: importer/checkout-settings/embed_forms_6.php:10
 #: importer/checkout-settings/shopcheckout-multi.php:24
 #: importer/checkout-settings/shopcheckout-three.php:23
-#: includes/class-wfacp-common.php:4386
+#: includes/class-wfacp-common.php:4501
 msgid "Information"
 msgstr ""
 
@@ -3715,7 +3715,7 @@ msgid "Enable Header"
 msgstr ""
 
 #: builder/oxygen/modules/class-oxy-form.php:531
-#: includes/class-wfacp-common.php:4368
+#: includes/class-wfacp-common.php:4483
 msgid "Payment Methods"
 msgstr ""
 
@@ -4416,7 +4416,7 @@ msgstr ""
 #: importer/checkout-settings/hific.php:50
 #: importer/checkout-settings/optic.php:71
 #: includes/class-wfacp-common-helper.php:2324
-#: includes/class-wfacp-common.php:4345
+#: includes/class-wfacp-common.php:4460
 msgid "Shipping Information"
 msgstr ""
 
@@ -4446,7 +4446,7 @@ msgstr ""
 #: importer/checkout-settings/shopcheckout.php:113
 #: includes/class-wfacp-common-helper.php:2365
 #: includes/class-wfacp-common-helper.php:2536
-#: includes/class-wfacp-common.php:4372
+#: includes/class-wfacp-common.php:4487
 msgid "Your Products"
 msgstr ""
 
@@ -4465,9 +4465,9 @@ msgstr ""
 #: importer/checkout-settings/shopcheckout-step-3.php:211
 #: importer/checkout-settings/shopcheckout-three.php:254
 #: includes/class-wfacp-common-helper.php:2612
-#: includes/class-wfacp-common.php:1753
-#: includes/class-wfacp-common.php:4313
-#: includes/class-wfacp-common.php:4351
+#: includes/class-wfacp-common.php:1773
+#: includes/class-wfacp-common.php:4428
+#: includes/class-wfacp-common.php:4466
 msgid "Use a different shipping address"
 msgstr ""
 
@@ -4482,7 +4482,7 @@ msgstr ""
 #: importer/checkout-settings/salesletter-step-3.php:314
 #: importer/checkout-settings/shopcheckout-multi.php:339
 #: importer/checkout-settings/shopcheckout-step-2.php:299
-#: includes/class-wfacp-common.php:4314
+#: includes/class-wfacp-common.php:4429
 msgid "Use a different Billing address"
 msgstr ""
 
@@ -4490,7 +4490,7 @@ msgstr ""
 #: importer/checkout-settings/classic-step-2.php:298
 #: includes/class-wfacp-common-helper.php:1389
 #: includes/class-wfacp-common-helper.php:2678
-#: includes/class-wfacp-common.php:4393
+#: includes/class-wfacp-common.php:4508
 #: modules/conditional-fields/includes/api/class-rest-controller.php:763
 msgid "Country"
 msgstr ""
@@ -4498,7 +4498,7 @@ msgstr ""
 #: importer/checkout-settings/custom_funnel_form_1.php:105
 #: importer/checkout-settings/custom_funnel_form_2.php:135
 #: importer/checkout-settings/custom_funnel_form_3.php:125
-#: includes/class-wfacp-common.php:4371
+#: includes/class-wfacp-common.php:4486
 msgid "Billing Details"
 msgstr ""
 
@@ -4511,7 +4511,7 @@ msgstr ""
 #: importer/checkout-settings/embed_forms_4.php:23
 #: importer/checkout-settings/embed_forms_5.php:24
 #: importer/checkout-settings/embed_forms_6.php:13
-#: includes/class-wfacp-common.php:4312
+#: includes/class-wfacp-common.php:4427
 msgid "* 100% Secure &amp; Safe Payments *"
 msgstr ""
 
@@ -4525,14 +4525,14 @@ msgstr ""
 #: importer/checkout-settings/e-learning-step-2.php:47
 #: importer/checkout-settings/e-learning-step-3.php:33
 #: importer/checkout-settings/e-learning.php:51
-#: includes/class-wfacp-common.php:4367
+#: includes/class-wfacp-common.php:4482
 msgid "Your Information"
 msgstr ""
 
 #: importer/checkout-settings/e-learning-step-2.php:97
 #: importer/checkout-settings/e-learning-step-3.php:82
 #: importer/checkout-settings/e-learning.php:103
-#: includes/class-wfacp-common.php:4378
+#: includes/class-wfacp-common.php:4493
 msgid "Your Plans"
 msgstr ""
 
@@ -4543,7 +4543,7 @@ msgid "Your Billing Address"
 msgstr ""
 
 #: importer/checkout-settings/embed_forms_2.php:83
-#: includes/class-wfacp-common.php:4350
+#: includes/class-wfacp-common.php:4465
 msgid "Enter basic details"
 msgstr ""
 
@@ -4555,7 +4555,7 @@ msgstr ""
 #: importer/checkout-settings/magnetic-step-2.php:45
 #: importer/checkout-settings/magnetic-step-3.php:28
 #: importer/checkout-settings/magnetic.php:46
-#: includes/class-wfacp-common.php:4358
+#: includes/class-wfacp-common.php:4473
 msgid "Select Your Plan"
 msgstr ""
 
@@ -4564,7 +4564,7 @@ msgid "One-Step Checkout"
 msgstr ""
 
 #: importer/checkout-settings/razor.php:46
-#: includes/class-wfacp-common.php:4357
+#: includes/class-wfacp-common.php:4472
 msgid "Choose Your Product"
 msgstr ""
 
@@ -5581,12 +5581,12 @@ msgid "Four Step Checkout"
 msgstr ""
 
 #: includes/class-wfacp-common-helper.php:2618
-#: includes/class-wfacp-common.php:1763
+#: includes/class-wfacp-common.php:1783
 msgid "Use a different billing address"
 msgstr ""
 
 #: includes/class-wfacp-common-helper.php:2657
-#: includes/class-wfacp-common.php:4315
+#: includes/class-wfacp-common.php:4430
 msgid "Apartment, suite, unit, etc."
 msgstr ""
 
@@ -5654,344 +5654,344 @@ msgstr ""
 msgid "Site has an older version of Divi Builder. Templates are supported for v%s or greater.<br /> Please update."
 msgstr ""
 
-#: includes/class-wfacp-common.php:364
-#: includes/class-wfacp-common.php:365
-#: includes/class-wfacp-common.php:3913
+#: includes/class-wfacp-common.php:374
+#: includes/class-wfacp-common.php:375
+#: includes/class-wfacp-common.php:4028
 #: includes/tracking/class-facebook.php:67
 msgid "Checkout"
 msgstr ""
 
-#: includes/class-wfacp-common.php:366
+#: includes/class-wfacp-common.php:376
 msgid "Add Checkout page"
 msgstr ""
 
-#: includes/class-wfacp-common.php:367
+#: includes/class-wfacp-common.php:377
 msgid "Add New Checkout page"
 msgstr ""
 
-#: includes/class-wfacp-common.php:451
+#: includes/class-wfacp-common.php:461
 msgid "FunnelKit Boxed"
 msgstr ""
 
-#: includes/class-wfacp-common.php:452
+#: includes/class-wfacp-common.php:462
 msgid "FunnelKit Canvas For Page Builder"
 msgstr ""
 
-#: includes/class-wfacp-common.php:569
+#: includes/class-wfacp-common.php:579
 msgid "Design"
 msgstr ""
 
-#: includes/class-wfacp-common.php:587
+#: includes/class-wfacp-common.php:597
 msgid "Optimizations"
 msgstr ""
 
-#: includes/class-wfacp-common.php:609
+#: includes/class-wfacp-common.php:619
 #, php-format
 msgid "%s Fixed Amount on Regular Price"
 msgstr ""
 
-#: includes/class-wfacp-common.php:610
+#: includes/class-wfacp-common.php:620
 #, php-format
 msgid "%s Fixed Amount on Sale Price"
 msgstr ""
 
-#: includes/class-wfacp-common.php:611
+#: includes/class-wfacp-common.php:621
 msgid "% on Regular Price"
 msgstr ""
 
-#: includes/class-wfacp-common.php:612
+#: includes/class-wfacp-common.php:622
 msgid "% on Sale Price"
 msgstr ""
 
 #. translators: %s: the suggested email address
-#: includes/class-wfacp-common.php:1410
+#: includes/class-wfacp-common.php:1430
 #, php-format
 msgid "Did you mean %s?"
 msgstr ""
 
-#: includes/class-wfacp-common.php:1788
-#: includes/class-wfacp-common.php:4370
+#: includes/class-wfacp-common.php:1808
+#: includes/class-wfacp-common.php:4485
 msgid "Shipping Phone"
 msgstr ""
 
-#: includes/class-wfacp-common.php:2695
-#: includes/class-wfacp-common.php:2697
+#: includes/class-wfacp-common.php:2715
+#: includes/class-wfacp-common.php:2717
 msgid "Copy"
 msgstr ""
 
-#: includes/class-wfacp-common.php:3637
+#: includes/class-wfacp-common.php:3752
 msgid "Unable to execute a shortcode as it contains a form inside."
 msgstr ""
 
-#: includes/class-wfacp-common.php:3657
-#: public/class-wfacp-public.php:2160
-#: public/class-wfacp-public.php:2161
-#: public/class-wfacp-public.php:2162
+#: includes/class-wfacp-common.php:3772
+#: public/class-wfacp-public.php:2205
+#: public/class-wfacp-public.php:2206
+#: public/class-wfacp-public.php:2207
 msgid "Day"
 msgstr ""
 
-#: includes/class-wfacp-common.php:3663
-#: public/class-wfacp-public.php:2175
-#: public/class-wfacp-public.php:2176
-#: public/class-wfacp-public.php:2177
+#: includes/class-wfacp-common.php:3778
+#: public/class-wfacp-public.php:2220
+#: public/class-wfacp-public.php:2221
+#: public/class-wfacp-public.php:2222
 msgid "Month"
 msgstr ""
 
-#: includes/class-wfacp-common.php:3669
-#: public/class-wfacp-public.php:2190
-#: public/class-wfacp-public.php:2191
-#: public/class-wfacp-public.php:2192
+#: includes/class-wfacp-common.php:3784
+#: public/class-wfacp-public.php:2235
+#: public/class-wfacp-public.php:2236
+#: public/class-wfacp-public.php:2237
 msgid "Year"
 msgstr ""
 
-#: includes/class-wfacp-common.php:3934
+#: includes/class-wfacp-common.php:4049
 #: includes/class-wfacp-post-table.php:148
 msgid "Checkout Page"
 msgstr ""
 
-#: includes/class-wfacp-common.php:4302
+#: includes/class-wfacp-common.php:4417
 msgid "All transactions are secure and encrypted. Credit card information is never stored on our servers."
 msgstr ""
 
-#: includes/class-wfacp-common.php:4303
+#: includes/class-wfacp-common.php:4418
 msgid "All transactions are secured and encrypted."
 msgstr ""
 
-#: includes/class-wfacp-common.php:4304
+#: includes/class-wfacp-common.php:4419
 msgid "All transactions are secured and encrypted"
 msgstr ""
 
-#: includes/class-wfacp-common.php:4311
+#: includes/class-wfacp-common.php:4426
 msgid "* 100% Secure & Safe Payments *"
 msgstr ""
 
-#: includes/class-wfacp-common.php:4316
+#: includes/class-wfacp-common.php:4431
 msgid "Proceed To Final Step"
 msgstr ""
 
-#: includes/class-wfacp-common.php:4317
+#: includes/class-wfacp-common.php:4432
 msgid "Proceed To Next Step"
 msgstr ""
 
-#: includes/class-wfacp-common.php:4318
+#: includes/class-wfacp-common.php:4433
 msgid "Enter Customer Information"
 msgstr ""
 
-#: includes/class-wfacp-common.php:4319
+#: includes/class-wfacp-common.php:4434
 msgid "Complete Your Order Now"
 msgstr ""
 
-#: includes/class-wfacp-common.php:4320
+#: includes/class-wfacp-common.php:4435
 msgid "Select Shipping Method"
 msgstr ""
 
-#: includes/class-wfacp-common.php:4321
-#: includes/class-wfacp-template.php:3000
+#: includes/class-wfacp-common.php:4436
+#: includes/class-wfacp-template.php:3131
 msgid "Review Order Summary"
 msgstr ""
 
-#: includes/class-wfacp-common.php:4322
+#: includes/class-wfacp-common.php:4437
 msgid "Your Payment Information"
 msgstr ""
 
-#: includes/class-wfacp-common.php:4323
+#: includes/class-wfacp-common.php:4438
 msgid "Your payment information"
 msgstr ""
 
-#: includes/class-wfacp-common.php:4324
+#: includes/class-wfacp-common.php:4439
 msgid "Your Shipping Address"
 msgstr ""
 
-#: includes/class-wfacp-common.php:4325
+#: includes/class-wfacp-common.php:4440
 msgid "Proceed to Final Step"
 msgstr ""
 
-#: includes/class-wfacp-common.php:4326
+#: includes/class-wfacp-common.php:4441
 msgid "PROCEED TO FINAL STEP"
 msgstr ""
 
-#: includes/class-wfacp-common.php:4327
+#: includes/class-wfacp-common.php:4442
 msgid "Proceed to Next Step"
 msgstr ""
 
-#: includes/class-wfacp-common.php:4328
+#: includes/class-wfacp-common.php:4443
 msgid "PROCEED TO NEXT STEP"
 msgstr ""
 
-#: includes/class-wfacp-common.php:4329
+#: includes/class-wfacp-common.php:4444
 msgid "Contact  Information"
 msgstr ""
 
-#: includes/class-wfacp-common.php:4330
+#: includes/class-wfacp-common.php:4445
 msgid "CONTINUE TO SHIPPING"
 msgstr ""
 
-#: includes/class-wfacp-common.php:4331
+#: includes/class-wfacp-common.php:4446
 msgid "CONTINUE TO PAYMENT"
 msgstr ""
 
-#: includes/class-wfacp-common.php:4332
+#: includes/class-wfacp-common.php:4447
 msgid "Return to Information"
 msgstr ""
 
-#: includes/class-wfacp-common.php:4333
+#: includes/class-wfacp-common.php:4448
 msgid "Return to Step 1"
 msgstr ""
 
-#: includes/class-wfacp-common.php:4334
+#: includes/class-wfacp-common.php:4449
 msgid "Return to Step 2"
 msgstr ""
 
-#: includes/class-wfacp-common.php:4335
-#: includes/class-wfacp-common.php:4336
+#: includes/class-wfacp-common.php:4450
+#: includes/class-wfacp-common.php:4451
 msgid "Return to Shipping"
 msgstr ""
 
-#: includes/class-wfacp-common.php:4337
+#: includes/class-wfacp-common.php:4452
 msgid "Return to information"
 msgstr ""
 
-#: includes/class-wfacp-common.php:4339
+#: includes/class-wfacp-common.php:4454
 msgid "Proceed to shipping"
 msgstr ""
 
-#: includes/class-wfacp-common.php:4340
+#: includes/class-wfacp-common.php:4455
 msgid "Proceed to Shipping"
 msgstr ""
 
-#: includes/class-wfacp-common.php:4341
+#: includes/class-wfacp-common.php:4456
 msgid "PROCEED TO PAYMENT"
 msgstr ""
 
-#: includes/class-wfacp-common.php:4342
+#: includes/class-wfacp-common.php:4457
 msgid "Proceed to payment"
 msgstr ""
 
-#: includes/class-wfacp-common.php:4343
+#: includes/class-wfacp-common.php:4458
 msgid "Proceed to Payment"
 msgstr ""
 
-#: includes/class-wfacp-common.php:4344
+#: includes/class-wfacp-common.php:4459
 msgid "Payment Information"
 msgstr ""
 
-#: includes/class-wfacp-common.php:4346
+#: includes/class-wfacp-common.php:4461
 msgid "Select Payment Method"
 msgstr ""
 
-#: includes/class-wfacp-common.php:4347
+#: includes/class-wfacp-common.php:4462
 msgid "Customer Information"
 msgstr ""
 
-#: includes/class-wfacp-common.php:4349
+#: includes/class-wfacp-common.php:4464
 msgid "Enter your details"
 msgstr ""
 
-#: includes/class-wfacp-common.php:4352
+#: includes/class-wfacp-common.php:4467
 msgid "Place Your Order Now"
 msgstr ""
 
-#: includes/class-wfacp-common.php:4355
+#: includes/class-wfacp-common.php:4470
 msgid "Confirm Your Order"
 msgstr ""
 
-#: includes/class-wfacp-common.php:4360
+#: includes/class-wfacp-common.php:4475
 msgid "Date Of Birth"
 msgstr ""
 
-#: includes/class-wfacp-common.php:4362
+#: includes/class-wfacp-common.php:4477
 msgid "COMPLETE PURCHASE"
 msgstr ""
 
-#: includes/class-wfacp-common.php:4363
+#: includes/class-wfacp-common.php:4478
 msgid "Payment information"
 msgstr ""
 
-#: includes/class-wfacp-common.php:4364
+#: includes/class-wfacp-common.php:4479
 msgid "PLACE ORDER NOW"
 msgstr ""
 
-#: includes/class-wfacp-common.php:4365
+#: includes/class-wfacp-common.php:4480
 msgid "Place Order Now"
 msgstr ""
 
-#: includes/class-wfacp-common.php:4366
+#: includes/class-wfacp-common.php:4481
 #: modules/conditional-fields/includes/api/class-checkout-field-rules.php:398
 #: modules/conditional-fields/includes/api/class-rest-controller.php:618
 #: modules/conditional-fields/includes/models/class-section-rule.php:77
 msgid "Shipping Address"
 msgstr ""
 
-#: includes/class-wfacp-common.php:4369
+#: includes/class-wfacp-common.php:4484
 msgid "Payment Method"
 msgstr ""
 
-#: includes/class-wfacp-common.php:4375
+#: includes/class-wfacp-common.php:4490
 #: public/template-common/next-button.php:41
 msgid "Next Step"
 msgstr ""
 
-#: includes/class-wfacp-common.php:4376
+#: includes/class-wfacp-common.php:4491
 msgid "Return to"
 msgstr ""
 
-#: includes/class-wfacp-common.php:4380
+#: includes/class-wfacp-common.php:4495
 msgid "Place order"
 msgstr ""
 
-#: includes/class-wfacp-common.php:4381
+#: includes/class-wfacp-common.php:4496
 msgid "Place Order"
 msgstr ""
 
-#: includes/class-wfacp-common.php:4382
+#: includes/class-wfacp-common.php:4497
 msgid "place order"
 msgstr ""
 
-#: includes/class-wfacp-common.php:4383
+#: includes/class-wfacp-common.php:4498
 msgid "PLACE ORDER"
 msgstr ""
 
-#: includes/class-wfacp-common.php:4387
+#: includes/class-wfacp-common.php:4502
 msgid "Payment method"
 msgstr ""
 
-#: includes/class-wfacp-common.php:4390
+#: includes/class-wfacp-common.php:4505
 msgid "SHIPPING"
 msgstr ""
 
-#: includes/class-wfacp-common.php:4391
+#: includes/class-wfacp-common.php:4506
 msgid "Payment"
 msgstr ""
 
-#: includes/class-wfacp-common.php:4392
+#: includes/class-wfacp-common.php:4507
 msgid "PAYMENT"
 msgstr ""
 
-#: includes/class-wfacp-common.php:4394
+#: includes/class-wfacp-common.php:4509
 msgid "Method"
 msgstr ""
 
-#: includes/class-wfacp-common.php:4395
+#: includes/class-wfacp-common.php:4510
 msgid "Hide"
 msgstr ""
 
-#: includes/class-wfacp-common.php:4396
+#: includes/class-wfacp-common.php:4511
 msgid "Show"
 msgstr ""
 
-#: includes/class-wfacp-common.php:4397
+#: includes/class-wfacp-common.php:4512
 msgid "Apply"
 msgstr ""
 
-#: includes/class-wfacp-common.php:4398
+#: includes/class-wfacp-common.php:4513
 msgid "Shipping"
 msgstr ""
 
-#: includes/class-wfacp-common.php:4399
+#: includes/class-wfacp-common.php:4514
 msgid "Plan"
 msgstr ""
 
-#: includes/class-wfacp-common.php:4400
+#: includes/class-wfacp-common.php:4515
 msgid "PLAN"
 msgstr ""
 
@@ -6060,15 +6060,23 @@ msgstr ""
 msgid "Install Oxygen Builder"
 msgstr ""
 
-#: includes/class-wfacp-template.php:855
+#: includes/class-wfacp-template.php:857
 msgid "No results found"
 msgstr ""
 
-#: includes/class-wfacp-template.php:2424
+#. translators: %s: field label
+#: includes/class-wfacp-template.php:917
+#: includes/class-wfacp-template.php:1806
+#: public/class-wfacp-public.php:279
+#, php-format
+msgid "Please enter a valid %s."
+msgstr ""
+
+#: includes/class-wfacp-template.php:2555
 msgid "Payment Gateway"
 msgstr ""
 
-#: includes/class-wfacp-template.php:2425
+#: includes/class-wfacp-template.php:2556
 msgid "Enabled payment methods will display on the frontend."
 msgstr ""
 
@@ -6617,20 +6625,38 @@ msgstr ""
 msgid "No customer account found"
 msgstr ""
 
-#: public/class-wfacp-public.php:2320
+#. translators: %s: field label
+#: public/class-wfacp-public.php:272
+#, php-format
+msgid "Shipping %s"
+msgstr ""
+
+#. translators: %s: field label
+#: public/class-wfacp-public.php:272
+#, php-format
+msgid "Billing %s"
+msgstr ""
+
+#. translators: %s: field label
+#: public/class-wfacp-public.php:276
+#, php-format
+msgid "%s is a required field."
+msgstr ""
+
+#: public/class-wfacp-public.php:2365
 #, php-format
 msgid "Your age must be %d years or greater."
 msgstr ""
 
-#: public/class-wfacp-public.php:2394
+#: public/class-wfacp-public.php:2439
 msgid "Select Day"
 msgstr ""
 
-#: public/class-wfacp-public.php:2402
+#: public/class-wfacp-public.php:2447
 msgid "Select Month"
 msgstr ""
 
-#: public/class-wfacp-public.php:2410
+#: public/class-wfacp-public.php:2455
 msgid "Select Year"
 msgstr ""
 

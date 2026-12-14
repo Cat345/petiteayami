@@ -4,7 +4,9 @@
  * abilities the token's user may run, cheap, no schemas) and
  * GET /funnelkit/mcp/abilities/<vendor>/<ability> (one ability with its schemas).
  * Read-only; running an ability stays on the MCP endpoint's tools/call. Same bearer,
- * same gate and the same schemas as tools/list, so the two never disagree.
+ * same gate and the same schemas as tools/list. The one difference is on purpose: tools/list
+ * leaves out a third-party tool whose listed name is over 64 characters, which some clients
+ * refuse, and this list does not.
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -71,8 +73,8 @@ final class FKMCP_Connector_Abilities {
 
 		$name = (string) $vendor . '/' . (string) $slug;
 
-		// Phase 1: only what tools/call can run is served.
-		$known = FKMCP_Connector_Mcp::PREFIX === (string) $vendor . '/' && 1 === preg_match( '/^[a-z0-9][a-z0-9_-]*$/', (string) $slug ) && wp_has_ability( $name );
+		// Only what tools/call can run is served: any registered ability, under the name it was registered with.
+		$known = 1 === preg_match( '/^[a-z0-9][a-z0-9_-]*$/', (string) $vendor ) && 1 === preg_match( '/^[a-z0-9][a-z0-9_-]*$/', (string) $slug ) && wp_has_ability( $name );
 
 		if ( ! $known ) {
 			/* translators: %s: an ability name, e.g. funnelkit/get-funnels */
@@ -82,7 +84,8 @@ final class FKMCP_Connector_Abilities {
 		$ability = wp_get_ability( $name );
 
 		try {
-			$allowed = true === $ability->check_permissions();
+			// Another plugin's own check needs the call's input and runs at call time; the floor decides here.
+			$allowed = FKMCP_Connector_Mcp::is_family( $ability ) ? true === $ability->check_permissions() : FKMCP_Connector_Mcp::third_party_open( $ability );
 		} catch ( Throwable $e ) {
 			return self::error( 500, 'fkmcp_exception', __( 'The store could not check this ability. Try again shortly.', 'funnel-builder' ), array( 'ability' => $name ) );
 		}
@@ -141,12 +144,7 @@ final class FKMCP_Connector_Abilities {
 		}
 
 		$item['annotations'] = self::annotations( $ability );
-		$meta                = array();
-		$license             = $ability->get_meta_item( 'fkai_license', null );
-
-		if ( is_array( $license ) ) {
-			$meta['fkai_license'] = $license;
-		}
+		$meta                = FKMCP_Connector_Mcp::ability_meta( $ability );
 
 		if ( array() !== $store ) {
 			$meta['fkai_store'] = $store;

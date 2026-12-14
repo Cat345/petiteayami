@@ -79,7 +79,7 @@ class FKMCP_Funnel_Widgets {
 		}
 
 		if ( '' !== $only && ! $widgets ) {
-			return new WP_Error( 'fkmcp_widget_not_found', sprintf( 'Step %1$d has no classic widget %2$s: list them with funnelkit/get-funnel-widgets.', $step['id'], $only ) );
+			return new WP_Error( 'fkmcp_widget_not_found', sprintf( 'Step %1$d has no classic widget %2$s: list them with read-design (tool funnelkit/get-funnel-widgets).', $step['id'], $only ) );
 		}
 
 		return array(
@@ -147,7 +147,7 @@ class FKMCP_Funnel_Widgets {
 		}
 
 		if ( null === $found || 'widget' !== ( $found['elType'] ?? '' ) || 0 === strpos( (string) ( $found['widgetType'] ?? '' ), 'e-' ) ) {
-			return new WP_Error( 'fkmcp_widget_not_found', sprintf( 'Step %1$d has no classic widget %2$s: list them with funnelkit/get-funnel-widgets (atomic elements are edited with elementor/manage-elements). Nothing was changed.', $step['id'], (string) $input['element_id'] ) );
+			return new WP_Error( 'fkmcp_widget_not_found', sprintf( 'Step %1$d has no classic widget %2$s: list them with read-design (tool funnelkit/get-funnel-widgets); atomic elements are edited with edit-design (tool elementor/manage-elements). Nothing was changed.', $step['id'], (string) $input['element_id'] ) );
 		}
 
 		$controls = self::widget_controls( $found['widgetType'] );
@@ -160,7 +160,7 @@ class FKMCP_Funnel_Widgets {
 			$name = (string) $name;
 
 			if ( ! isset( $controls[ $name ] ) || in_array( $name, self::REFUSED_SETTINGS, true ) ) {
-				$errors[] = self::refused( $name, sprintf( '%s is not a setting of %s', $name, $found['widgetType'] ), sprintf( 'a setting of %s, as funnelkit/get-funnel-widgets lists them', $found['widgetType'] ) );
+				$errors[] = self::refused( $name, sprintf( '%s is not a setting of %s', $name, $found['widgetType'] ), sprintf( 'a setting of %s, as read-design (tool funnelkit/get-funnel-widgets) lists them', $found['widgetType'] ) );
 				continue;
 			}
 
@@ -294,14 +294,14 @@ class FKMCP_Funnel_Widgets {
 		$node      = null === $path ? null : self::node_at( $elements, $path );
 
 		if ( null === $node || 'widget' !== ( $node['elType'] ?? '' ) || 0 === strpos( (string) ( $node['widgetType'] ?? '' ), 'e-' ) ) {
-			return new WP_Error( 'fkmcp_widget_not_found', sprintf( 'Step %1$d has no classic widget %2$s: list them with funnelkit/get-funnel-widgets (atomic elements are moved with elementor/manage-elements). Nothing was changed.', $step['id'], $widget_id ) );
+			return new WP_Error( 'fkmcp_widget_not_found', sprintf( 'Step %1$d has no classic widget %2$s: list them with read-design (tool funnelkit/get-funnel-widgets); atomic elements are moved with edit-design (tool elementor/manage-elements). Nothing was changed.', $step['id'], $widget_id ) );
 		}
 
 		$parent_path = self::element_path( $elements, $parent_id );
 		$parent      = null === $parent_path ? null : self::node_at( $elements, $parent_path );
 
 		if ( null === $parent || ! in_array( (string) ( $parent['elType'] ?? '' ), self::WIDGET_PARENTS, true ) ) {
-			return new WP_Error( 'fkmcp_invalid_input', sprintf( 'new_parent_id %1$s is not a container on Step %2$d: give the id of an atomic flexbox or div block (from elementor/build-composition or elementor/get-page-structure), or of a classic container or column. Nothing was changed.', $parent_id, $step['id'] ) );
+			return new WP_Error( 'fkmcp_invalid_input', sprintf( 'new_parent_id %1$s is not a container on Step %2$d: give the id of an atomic flexbox or div block (from edit-design (tool elementor/build-composition) or read-design (tool elementor/get-page-structure)), or of a classic container or column. Nothing was changed.', $parent_id, $step['id'] ) );
 		}
 
 		// The new container and everything around it stay, even when emptied.
@@ -666,7 +666,7 @@ class FKMCP_Funnel_Widgets {
 			$errors
 		);
 
-		return new WP_Error( 'fkmcp_invalid_input', implode( '; ', $texts ) . '. Check the names and values with funnelkit/get-funnel-widgets (search). Nothing was changed.', $rows[0] + array( 'errors' => $rows ) );
+		return new WP_Error( 'fkmcp_invalid_input', implode( '; ', $texts ) . '. Check the names and values with read-design (tool funnelkit/get-funnel-widgets, input search). Nothing was changed.', $rows[0] + array( 'errors' => $rows ) );
 	}
 
 	/**

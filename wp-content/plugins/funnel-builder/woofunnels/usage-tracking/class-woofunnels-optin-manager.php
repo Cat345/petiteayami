@@ -436,7 +436,19 @@ if ( ! class_exists( 'WooFunnels_OptIn_Manager' ) ) {
 		 * @return bool
 		 */
 		public static function should_track() {
-
+			/**
+			 * Seam for a licensed product that reports usage on its own terms.
+			 *
+			 * Answered by Funnel Builder Pro. It is checked before the opt-in state
+			 * rather than AND-ed with it, because the whole collection pipeline is
+			 * gated here: schedule_tracker_collections(), collect_and_send_tracking_data()
+			 * and maybe_track_usage() all return early on a false, so a Pro site that
+			 * had never answered the Lite opt-in prompt sent nothing at all -- not even
+			 * the core payload -- while its licence checks and daily cron ran normally.
+			 */
+			if ( true === apply_filters( 'woofunnels_force_usage_tracking', false ) ) {
+				return true;
+			}
 
 			// Lite mode - check opt-in using wrapper methods
 			return ( true === self::is_optin_allowed() && 'yes' === self::get_optIn_state() );

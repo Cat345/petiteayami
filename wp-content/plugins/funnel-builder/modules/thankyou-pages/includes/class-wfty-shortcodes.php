@@ -33,7 +33,7 @@ if ( ! class_exists( 'WFTY_Shortcodes' ) ) {
 				add_shortcode(
 					$tag,
 					static function ( $atts = array() ) use ( $data, $method ) {
-						return esc_html( (string) call_user_func( array( $data, $method ), $atts ) );
+						return esc_html( WFFN_Common::encode_shortcode_brackets( call_user_func( array( $data, $method ), $atts ) ) );
 					}
 				);
 			}

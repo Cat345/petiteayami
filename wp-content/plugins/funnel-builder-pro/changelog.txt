@@ -1,5 +1,17 @@
 *** FunnelKit Funnel Builder Pro ***
 
+= 3.20.0 (Dec 11, 2026) =
+* Added: Upsells: Added a shortcode to display the free shipping message on Dynamic Shipping offers. (#9959)
+* Improved: Order Bumps: Improved compatibility with WPML. (#10148)
+* Improved: Upsells: Improved compatibility with Sublium Subscriptions. (#10068)
+* Improved: Upsells: Improved compatibility with PayPal Payments. (#10055)
+* Improved: Funnel: Multiple enhancements in AI MCP abilities. (#9878)
+* Fixed: Checkout: Per-package shipping names now display on the dedicated Shipping Method field. (#9728)
+* Fixed: Checkout: Conditional fields no longer hide Billing Country, keeping checkout available on the latest WooCommerce. (#10007)
+* Fixed: Checkout: Auto-filled state and country values now reach Apple Pay and Google Pay. (#10130)
+* Fixed: Upsells: Upsell orders no longer write legacy address postmeta on HPOS. (#10141)
+
+
 = 3.19.0.3 (Dec 04, 2026) =
 * Improved: Checkout: Improved compatibility with Divi 5. (#10059)
 * Improved: FunnelKit AI: MCP abilities improved. (#9878, #9921, #9985, #10001)

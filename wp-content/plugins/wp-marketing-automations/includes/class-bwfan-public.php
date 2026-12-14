@@ -108,6 +108,8 @@ class BWFAN_Public {
 		$data['message_no_contact']     = __( 'Sorry! We are unable to update preferences as no contact found.', 'wp-marketing-automations' );
 		$data['message_request_failed'] = __( 'Sorry! We could not update your preferences. Please try again.', 'wp-marketing-automations' );
 
+		$data['contact_uid_cookie_lifetime'] = BWFAN_Common::get_contact_uid_cookie_lifetime();
+
 		global $post;
 		$data['current_page_id'] = ( $post instanceof WP_Post ) ? $post->ID : 0;
 

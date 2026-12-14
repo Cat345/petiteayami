@@ -596,8 +596,34 @@ if ( ! class_exists( 'WFOCU_Gateway_Integration_PayPal_Payments' ) ) {
 				return;
 			}
 
-			$token           = $this->get_bearer( $get_order );
 			$paypal_order_id = $get_order->get_meta( 'wfocu_ppcp_order_current' );
+
+			/**
+			 * The buyer can open this return address more than once (for example the "click here if you are not
+			 * redirected" link on the PayPal page). A PayPal order that was already captured and processed must not
+			 * be captured or turned into another order again: only send the buyer on.
+			 */
+			$captured_orders = $get_order->get_meta( 'wfocu_ppcp_captured_orders' );
+			$captured_orders = is_array( $captured_orders ) ? $captured_orders : array();
+			if ( ! empty( $paypal_order_id ) && in_array( $paypal_order_id, $captured_orders, true ) ) {
+				WFOCU_Core()->log->log( 'Order #' . WFOCU_WC_Compatibility::get_order_id( $get_order ) . ': PayPal return link opened again for PayPal order ' . $paypal_order_id . ', redirecting without capturing' );
+				$current_offer = WFOCU_Core()->data->get_current_offer();
+				// Without a current offer the funnel has ended: go to the order received page without firing the funnel ended event again.
+				wp_redirect( empty( $current_offer ) ? WFOCU_Core()->public->get_clean_order_received_url( false ) : WFOCU_Core()->public->get_the_upsell_url( $current_offer ) );
+				exit;
+			}
+
+			// Remember this PayPal order before capturing, so an overlapping open of the return link is stopped too. Undone below if the capture fails.
+			$forget_capture = function () use ( $get_order, $captured_orders ) {
+				$get_order->update_meta_data( 'wfocu_ppcp_captured_orders', $captured_orders );
+				$get_order->save_meta_data();
+			};
+			if ( ! empty( $paypal_order_id ) ) {
+				$get_order->update_meta_data( 'wfocu_ppcp_captured_orders', array_merge( $captured_orders, array( $paypal_order_id ) ) );
+				$get_order->save_meta_data();
+			}
+
+			$token           = $this->get_bearer( $get_order );
 			$environment     = $get_order->get_meta( '_ppcp_paypal_payment_mode' );
 			$capture_args    = array(
 				'method'  => 'POST',
@@ -619,6 +645,7 @@ if ( ! class_exists( 'WFOCU_Gateway_Integration_PayPal_Payments' ) ) {
 
 			if ( is_wp_error( $captured_resp ) ) {
 
+				$forget_capture();
 				$data = WFOCU_Core()->process_offer->_handle_upsell_charge( false );
 				WFOCU_Core()->log->log( 'Order #' . WFOCU_WC_Compatibility::get_order_id( $get_order ) . ': Unable to capture paypal Order refer error below' . print_r( $captured_resp, true ) );  // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_print_r
 
@@ -676,6 +703,7 @@ if ( ! class_exists( 'WFOCU_Gateway_Integration_PayPal_Payments' ) ) {
 					$data['redirect_url'] = WFOCU_Core()->public->get_the_upsell_url( $get_offer );
 
 				} else {
+					$forget_capture();
 					$data = WFOCU_Core()->process_offer->_handle_upsell_charge( false );
 					WFOCU_Core()->log->log( 'Order #' . WFOCU_WC_Compatibility::get_order_id( $get_order ) . ': Unable to capture paypal Order refer error below' . print_r( $resp_body, true ) );  // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_print_r
 

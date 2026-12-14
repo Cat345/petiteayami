@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 
 
-define( 'BWF_VERSION', '1.10.12.87' );
+define( 'BWF_VERSION', '1.10.12.89' );
 define( 'BWF_DB_VERSION', '1.0.7' );
 
 /** Kernel: classmap autoloader + request-context detection + eager-load policy */

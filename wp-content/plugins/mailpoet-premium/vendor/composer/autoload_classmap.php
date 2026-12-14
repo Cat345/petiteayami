@@ -15,6 +15,8 @@ return array(
     'MailPoet\\Premium\\API\\JSON\\v1\\ResponseBuilders\\SubscriberDetailedStatsResponseBuilder' => $baseDir . '/lib/API/JSON/v1/ResponseBuilders/SubscriberDetailedStatsResponseBuilder.php',
     'MailPoet\\Premium\\API\\JSON\\v1\\Stats' => $baseDir . '/lib/API/JSON/v1/Stats.php',
     'MailPoet\\Premium\\API\\JSON\\v1\\SubscriberDetailedStats' => $baseDir . '/lib/API/JSON/v1/SubscriberDetailedStats.php',
+    'MailPoet\\Premium\\Abilities\\AbilitiesRegistrar' => $baseDir . '/lib/Abilities/AbilitiesRegistrar.php',
+    'MailPoet\\Premium\\Abilities\\NewsletterReportAbility' => $baseDir . '/lib/Abilities/NewsletterReportAbility.php',
     'MailPoet\\Premium\\Automation\\Engine\\AutomationAuthorization' => $baseDir . '/lib/Automation/Engine/AutomationAuthorization.php',
     'MailPoet\\Premium\\Automation\\Engine\\Builder\\CreateAutomationController' => $baseDir . '/lib/Automation/Engine/Builder/CreateAutomationController.php',
     'MailPoet\\Premium\\Automation\\Engine\\Builder\\UpdateAutomationController' => $baseDir . '/lib/Automation/Engine/Builder/UpdateAutomationController.php',

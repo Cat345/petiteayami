@@ -3,7 +3,7 @@
  * Plugin Name: FunnelKit Funnel Builder Pro
  * Plugin URI: https://funnelkit.com/wordpress-funnel-builder/
  * Description: Extend Funnel Builder with One Click Upsells, Order Bumps, Optin Modals, In-depth Funnel Reporting and much more!
- * Version: 3.19.0.4
+ * Version: 3.20.0
  * Author: FunnelKit
  * Author URI: https://funnelkit.com
  * License: GPLv3 or later
@@ -12,7 +12,7 @@
  * Requires Plugins: funnel-builder
  *
  * Requires at least: 4.9.0
- * Tested up to: 7.1.0
+ * Tested up to: 7.2.0
  * WooFunnels: true
  *
  * FunnelKit Funnel Builder Pro is free software.
@@ -34,7 +34,7 @@
  * Defining necessary constants
  */
 define( 'WFFN_PRO_FILE', __FILE__ );
-define( 'WFFN_PRO_BUILD_VERSION', '3.19.0.4' );
+define( 'WFFN_PRO_BUILD_VERSION', '3.20.0' );
 
 
 /**

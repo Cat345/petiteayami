@@ -30,10 +30,6 @@ class FKMCP_Rate_Limit {
 	 * @return WP_Error|null WP_Error when the caller is over the limit.
 	 */
 	public static function check( $ability_name ) {
-		if ( 0 !== strpos( (string) $ability_name, 'funnelkit/' ) ) {
-			return null;
-		}
-
 		$key_prefix = self::is_read( $ability_name ) ? 'fkmcp_rlr_' : 'fkmcp_rl_';
 
 		return self::consume( $key_prefix, (int) apply_filters( 'fkmcp_rate_limit', 240, $ability_name ) );
@@ -55,7 +51,7 @@ class FKMCP_Rate_Limit {
 
 		$annotations = $ability->get_meta_item( 'annotations', array() );
 
-		return is_array( $annotations ) && ! empty( $annotations['readonly'] );
+		return is_array( $annotations ) && isset( $annotations['readonly'] ) && true === $annotations['readonly'];
 	}
 
 	/**

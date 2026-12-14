@@ -341,6 +341,11 @@ if ( ! class_exists( '\FunnelKit\Bricks_Integration' ) ) {
 				$post_id     = absint( \Bricks\Assets::$post_id );
 				$is_checkout = $post_id > 0 && ! is_null( WFACP_Core()->template_loader ) && WFACP_Common::get_post_type_slug() === get_post_type( $post_id );
 
+				// Controls already read before any checkout was set up (a template or page with this element was written
+				// first in the same request) hold no checkout fields, and Bricks keeps them. Check both checkout elements:
+				// the checkout ID below is shared by them, and the one processed first must not hide the other's stale controls.
+				$controls_without_checkout = is_null( wfacp_template() ) && ( isset( \Bricks\Elements::$elements['wfacp-form']['controls'] ) || isset( \Bricks\Elements::$elements['wfacp-order-summary']['controls'] ) );
+
 				// Set the checkout up when nothing has yet (builder save, save_post, REST, cron, WP-CLI) - never while
 				// a front-end page renders, where it would hook the checkout into that page.
 				if ( $is_checkout && 0 === did_action( 'wfacp_template_class_found' ) && 0 === did_action( 'template_redirect' ) ) {
@@ -358,7 +363,7 @@ if ( ! class_exists( '\FunnelKit\Bricks_Integration' ) ) {
 				$template = wfacp_template();
 				if ( $is_checkout && $template instanceof \WFACP_template_Bricks ) {
 					$current_id = absint( WFACP_Common::get_id() );
-					if ( 0 === $this->css_controls_id ) {
+					if ( 0 === $this->css_controls_id && ! $controls_without_checkout ) {
 						$this->css_controls_id = $current_id;
 					}
 					if ( $post_id !== $this->css_controls_id ) {

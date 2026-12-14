@@ -135,6 +135,13 @@ if ( ! class_exists( 'WFACP_Compatibility_With_SDEK_Edostavka_Pickup_Point' ) ) 
 				$value = empty( $field['options'] ) ? $handler->get_region() : '';
 			}
 
+			/**
+			 * The city is the customer's own choice (posted back as wfacp_sdek_city[]), and a
+			 * Default Value is run through do_shortcode() when the field is populated. No city or
+			 * region name has square brackets, so remove them rather than let one become a tag.
+			 */
+			$value = str_replace( array( '[', ']' ), '', (string) $value );
+
 			if ( $value ) {
 				$field['default'] = $value;
 			}

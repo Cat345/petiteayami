@@ -4,7 +4,7 @@ Tags: cart abandonment, follow up emails, email marketing, newsletter, marketing
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.9.0.2
+Stable tag: 3.10.0
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -420,10 +420,18 @@ FunnelKit may connect to the following external services, only when the related 
 
 * **FunnelKit** provides the recipes, announcements and optional usage tracking. [Terms](https://funnelkit.com/terms-conditions/) and [Privacy Policy](https://funnelkit.com/privacy-policy/)
 * **FunnelKit AI** (app.funnelkit.com, and app-staging.funnelkit.com for testing) connects this store to AI apps such as Claude and ChatGPT, only after an administrator turns on "Enable FunnelKit AI" under FunnelKit → Settings → FunnelKit AI and approves a connection on this site. The plugin never contacts these hosts itself: the FunnelKit AI gateway calls this site's /wp-json/funnelkit/ endpoints on your behalf, carrying the requests the AI app makes and the results your site returns. [Terms](https://funnelkit.com/terms-conditions/) and [Privacy Policy](https://funnelkit.com/privacy-policy/)
+* **Klaviyo** (a.klaviyo.com) is called only when an administrator imports contacts from Klaviyo under Contacts → Import. The private API key the administrator enters is sent to read the account's lists, segments and profiles; nothing is sent back to Klaviyo. [Terms](https://www.klaviyo.com/legal/terms-of-service) and [Privacy Policy](https://www.klaviyo.com/legal/privacy-notice)
 * **Google Fonts** may load on manage profile and unsubscribe page if prebuild option is selected. [Terms](https://policies.google.com/terms) and [Privacy Policy](https://policies.google.com/privacy)
 * **YouTube** may embed tutorial videos on FunnelKit screens. [Terms](https://www.youtube.com/t/terms) and [Privacy Policy](https://policies.google.com/privacy)
 
 == Change log ==
+
+= 3.10.0 (Dec 11, 2026) =
+* Added: Klaviyo contacts importer to import profiles from Klaviyo lists and segments, with their subscription status and address fields. (#4972)
+* Improved: The contact tracking cookie now lasts 1 year instead of 10, and its lifetime can be changed with the `bwf_contact_uid_cookie_lifetime` filter. (#5217)
+* Improved: Faster checkout by removing a blocking background request when an order status changes. (#5217)
+* Improved: Security hardening and updated bundled libraries. (#5280)
+* Fixed: Create Coupon action failing when Google for WooCommerce 3.11 or later is active. (#5215)
 
 = 3.9.0.2 (Nov 20, 2026) =
 * Improved: Reliability and validation improvements in abandoned cart recovery. (props Respect) (#5023)

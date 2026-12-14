@@ -139,6 +139,11 @@ trait Img_Optm_Manage {
 		// Start deleting files
 		$limit = apply_filters( 'litespeed_imgoptm_destroy_max_rows', 500 );
 
+		// FPO builds and their CSS link the images about to go.
+		if ( ! $offset ) {
+			$this->cls( 'FPO_Pages' )->all_designs_changed( 'optimized images destroyed' );
+		}
+
 		$img_q = "SELECT b.post_id, b.meta_value
 			FROM `$wpdb->posts` a
 			LEFT JOIN `$wpdb->postmeta` b ON b.post_id = a.ID
@@ -239,15 +244,15 @@ trait Img_Optm_Manage {
 		}
 		self::debug( 'deleting ' . $short_file_path );
 
-		// del webp
-		$this->__media->info( $short_file_path . '.webp', $this->tmp_pid ) && $this->__media->del( $short_file_path . '.webp', $this->tmp_pid );
-		$this->__media->info( $short_file_path . '.optm.webp', $this->tmp_pid ) && $this->__media->del( $short_file_path . '.optm.webp', $this->tmp_pid );
+		$extension = pathinfo( $short_file_path, PATHINFO_EXTENSION );
 
-		// del avif
-		$this->__media->info( $short_file_path . '.avif', $this->tmp_pid ) && $this->__media->del( $short_file_path . '.avif', $this->tmp_pid );
-		$this->__media->info( $short_file_path . '.optm.avif', $this->tmp_pid ) && $this->__media->del( $short_file_path . '.optm.avif', $this->tmp_pid );
+		// WebP/AVIF copies only exist for these sources; next to any other file the same name is a separate upload.
+		if ( in_array( strtolower( $extension ), [ 'jpg', 'jpeg', 'png', 'gif' ], true ) ) {
+			foreach ( [ '.webp', '.optm.webp', '.avif', '.optm.avif' ] as $postfix ) {
+				$this->__media->info( $short_file_path . $postfix, $this->tmp_pid ) && $this->__media->del( $short_file_path . $postfix, $this->tmp_pid );
+			}
+		}
 
-		$extension      = pathinfo( $short_file_path, PATHINFO_EXTENSION );
 		$local_filename = substr( $short_file_path, 0, -strlen( $extension ) - 1 );
 		$bk_file        = $local_filename . '.bk.' . $extension;
 		$bk_optm_file   = $local_filename . '.bk.optm.' . $extension;

@@ -31,6 +31,15 @@ class Object_Cache extends Root {
 	const STALE_MARKER_FILE = '.litespeed_oc_stale';
 
 	/**
+	 * Expiry sentinel for a counter rewrite that keeps the key's remaining lifetime. Never an int, so no caller expiry can match it.
+	 *
+	 * Only a backend that reads_ttl() can honour it; any other one stores no expiry for it and is given the seconds left instead.
+	 *
+	 * @since 7.9.5
+	 */
+	const KEEP_TTL = 'keep';
+
+	/**
 	 * Whether this request already left the stale marker.
 	 *
 	 * @since 7.9.4
@@ -494,6 +503,17 @@ class Object_Cache extends Root {
 	}
 
 	/**
+	 * Whether the backend can report a key's remaining lifetime, so a KEEP_TTL rewrite needs no deadline stored with the value.
+	 *
+	 * @since 7.9.5
+	 *
+	 * @return bool
+	 */
+	public function reads_ttl() {
+		return 'Redis' === $this->_oc_driver;
+	}
+
+	/**
 	 * Force to connect with this setting.
 	 *
 	 * @since  1.8
@@ -785,9 +805,9 @@ class Object_Cache extends Root {
 	 * @since  1.8
 	 * @access public
 	 *
-	 * @param string $key    Cache key.
-	 * @param mixed  $data   Data to store.
-	 * @param int    $expire TTL seconds.
+	 * @param string     $key    Cache key.
+	 * @param mixed      $data   Data to store.
+	 * @param int|string $expire TTL seconds, or KEEP_TTL.
 	 * @return bool
 	 */
 	public function set( $key, $data, $expire ) {
@@ -809,9 +829,9 @@ class Object_Cache extends Root {
 	/**
 	 * Replace only an existing shared key, without a separate read.
 	 *
-	 * @param string $key    Cache key.
-	 * @param mixed  $data   Serialized payload.
-	 * @param int    $expire TTL seconds.
+	 * @param string     $key    Cache key.
+	 * @param mixed      $data   Serialized payload.
+	 * @param int|string $expire TTL seconds, or KEEP_TTL.
 	 * @return bool
 	 */
 	public function replace( $key, $data, $expire ) {
@@ -821,10 +841,10 @@ class Object_Cache extends Root {
 	/**
 	 * Share serialization-independent backend storage and expiration handling.
 	 *
-	 * @param string $key    Cache key.
-	 * @param mixed  $data   Serialized payload.
-	 * @param int    $expire TTL seconds.
-	 * @param string $method Internal set, add or replace operation.
+	 * @param string     $key    Cache key.
+	 * @param mixed      $data   Serialized payload.
+	 * @param int|string $expire TTL seconds, or KEEP_TTL to keep what is left of the key's lifetime (Redis only; Memcached stores no expiry for it).
+	 * @param string     $method Internal set, add or replace operation.
 	 * @return bool|string Backend acknowledgement or false.
 	 */
 	private function _store( $key, $data, $expire, $method ) {
@@ -843,11 +863,22 @@ class Object_Cache extends Root {
 
 		// Per WP Object Cache API, expire=0 means "no expiration".
 		// Key eviction is handled by the cache backend (Redis maxmemory / Memcached LRU).
-		$ttl = (int) $expire;
+		$keep = self::KEEP_TTL === $expire;
+		$ttl  = $keep ? 0 : (int) $expire;
 
 		if ( 'Redis' === $this->_oc_driver ) {
 			try {
 				$options = ( $ttl > 0 ) ? [ 'ex' => $ttl ] : [];
+				if ( $keep ) {
+					// PTTL is -1 for a key without expiry and -2 once the key is gone; a gone key is never written back.
+					$left = $this->_conn->pttl( $key );
+					if ( ! is_int( $left ) || $left < -1 ) {
+						return false;
+					}
+					if ( $left >= 0 ) {
+						$options = [ 'px' => max( 1, $left ) ];
+					}
+				}
 				if ( 'set' !== $method ) {
 					$options[] = 'add' === $method ? 'nx' : 'xx';
 				}
@@ -1060,12 +1091,13 @@ class Object_Cache extends Root {
 	 * @since 7.9.4
 	 * @access private
 	 *
+	 * @param bool $root Return the wp-content path even when the data folder exists.
 	 * @return string
 	 */
-	private function _stale_marker() {
+	private function _stale_marker( $root = false ) {
 		$content_dir = defined( 'LSCWP_CONTENT_DIR' ) ? LSCWP_CONTENT_DIR : WP_CONTENT_DIR;
 		$data_dir    = $content_dir . '/' . ( defined( 'LITESPEED_DATA_FOLDER' ) ? LITESPEED_DATA_FOLDER : 'litespeed' );
-		return ( is_dir( $data_dir ) ? $data_dir : $content_dir ) . '/' . self::STALE_MARKER_FILE;
+		return ( ! $root && is_dir( $data_dir ) ? $data_dir : $content_dir ) . '/' . self::STALE_MARKER_FILE;
 	}
 
 	/**
@@ -1082,17 +1114,20 @@ class Object_Cache extends Root {
 	 * @return bool False when the flush failed; the connection is then dropped for this request.
 	 */
 	private function _flush_if_stale() {
-		$marker = $this->_stale_marker();
-		if ( ! file_exists( $marker ) ) {
+		// The marker may sit in either folder: the data folder can appear after the marker was written.
+		$markers = array_filter( array_unique( [ $this->_stale_marker(), $this->_stale_marker( true ) ] ), 'file_exists' );
+		if ( ! $markers ) {
 			return true;
 		}
-		// phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged, WordPress.WP.AlternativeFunctions.unlink_unlink
-		if ( ! @unlink( $marker ) ) {
-			// The pending invalidation still applies when filesystem permissions prevent claiming it.
-			$this->debug_oc( 'Cannot remove the stale marker ' . $marker );
-			$this->_conn        = null;
-			$this->_cfg_enabled = false;
-			return false;
+		foreach ( $markers as $marker ) {
+			// phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged, WordPress.WP.AlternativeFunctions.unlink_unlink
+			if ( ! @unlink( $marker ) ) {
+				// The pending invalidation still applies when filesystem permissions prevent claiming it.
+				$this->debug_oc( 'Cannot remove the stale marker ' . $marker );
+				$this->_conn        = null;
+				$this->_cfg_enabled = false;
+				return false;
+			}
 		}
 
 		$this->debug_oc( 'Flush after writes skipped while the backend was unreachable' );

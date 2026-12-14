@@ -938,13 +938,17 @@ abstract class Importer {
 			bwf_unschedule_actions( BWFAN_Importer::$IMPORTER_ACTION_HOOK, array( 'import_id' => $this->get_import_id() ), 'bwfan' );
 		}
 
+		/** A finished import no longer blocks "Create New", whether or not it ends with a message */
+		if ( BWFAN_Importer::$IMPORT_SUCCESS === $status ) {
+			BWFAN_Importer::update_import_option();
+		}
+
 		/**
 		 * Adding log message
 		 */
 		if ( ! empty( $status_message ) ) {
 			BWFAN_Core()->logger->log( $status_message, 'import_contacts_crm' );
 		} elseif ( BWFAN_Importer::$IMPORT_SUCCESS === $status ) {
-			BWFAN_Importer::update_import_option();
 			/* translators: 1: Importer id */
 			$status_message = sprintf( __( 'Contacts imported. Import ID: %1$d', 'wp-marketing-automations' ), $this->get_import_id() );
 		} elseif ( BWFAN_Importer::$IMPORT_FAILED === $status ) {
@@ -1507,8 +1511,10 @@ abstract class Importer {
 			unset( $this->import_meta['is_running'] );
 		}
 
+		/** last_modified spaces the next attempt by RECENT_IMPORT_TIME_THRESHOLD, so polls cannot use up the retries at once */
 		BWFAN_Model_Export_Import::update( array(
-			'meta' => wp_json_encode( $this->import_meta ),
+			'meta'          => wp_json_encode( $this->import_meta ),
+			'last_modified' => current_time( 'mysql', 1 ),
 		), array( 'id' => $this->get_import_id() ) );
 	}
 

@@ -7,7 +7,7 @@ if (!defined('ABSPATH')) exit;
         'name' => '__root__',
         'pretty_version' => 'dev-release',
         'version' => 'dev-release',
-        'reference' => '516c818d65452d1c7db5d1ef8325f8b2cdc4b74a',
+        'reference' => '1d2e1a0754b9318413d09412d897d454533bcda6',
         'type' => 'library',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -17,7 +17,7 @@ if (!defined('ABSPATH')) exit;
         '__root__' => array(
             'pretty_version' => 'dev-release',
             'version' => 'dev-release',
-            'reference' => '516c818d65452d1c7db5d1ef8325f8b2cdc4b74a',
+            'reference' => '1d2e1a0754b9318413d09412d897d454533bcda6',
             'type' => 'library',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),

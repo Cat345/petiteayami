@@ -162,7 +162,7 @@ if ( ! class_exists( 'WFACP_Compatibility_With_Astra' ) ) {
 			$cssHtml .= $bodyClass . '.wfacp_main_form .woocommerce-checkout #payment ul.payment_methods li .form-row.form-row-first{clear: none;}';
 			$cssHtml .= $bodyClass . '.woocommerce-page form .form-row-quart-first, .woocommerce form .form-row-quart-first {margin-right: 0 !important;}';
 			$cssHtml .= $bodyClass . '.wfacp_main_form .woocommerce-form-coupon-toggle{display: block;}';
-			$cssHtml .= 'body:not(.cartflows-canvas):not(.cartflows-default) .woocommerce form .form-row label:not(.checkbox):not(.woocommerce-form__label-for-checkbox){opacity: inherit;max-width: 100%;position: relative;margin: 0;padding: 0;white-space: inherit;line-height: 1.5;}';
+			$cssHtml .= 'html body:not(.cartflows-canvas):not(.cartflows-default):not(.cartflows-instant-checkout) .woocommerce form .form-row label:not(.checkbox):not(.radio):not(.woocommerce-form__label-for-checkbox){opacity: inherit;max-width: 100%;position: relative;margin: 0;padding: 0;white-space: inherit;line-height: 1.5;}';
 			$cssHtml .= 'body:not(.cartflows-canvas):not(.cartflows-default) .woocommerce form .form-row .select2-container--default .select2-selection--single .select2-selection__arrow b{display:initial;}';
 
 			/*

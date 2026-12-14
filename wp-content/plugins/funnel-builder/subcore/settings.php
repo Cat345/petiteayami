@@ -902,6 +902,27 @@ return apply_filters(
 					'hint'        => __( 'Sends cart data (purchased items with your Merchant Center feed details) with the purchase conversion.', 'funnel-builder' ), // phpcs:ignore WordPress.WP.I18n.TextDomainMismatch
 				),
 				array(
+					'key'           => 'gad_feed_country',
+					'type'          => 'select',
+					'label'         => __( 'Merchant Center Feed Country', 'funnel-builder' ),
+					'hint'          => __( 'The country your Merchant Center feed targets. Needs a Merchant Center ID.', 'funnel-builder' ),
+					'default'       => '0',
+					'values'        => array_merge(
+						array(
+							array(
+								'id'   => '0',
+								'name' => __( 'Store country (default)', 'funnel-builder' ),
+							),
+						),
+						function_exists( 'wffn_rest_api_helpers' ) && function_exists( 'WC' ) && WC()->countries instanceof WC_Countries
+							? wffn_rest_api_helpers()->array_to_nvp( array_map( 'html_entity_decode', WC()->countries->get_countries() ), 'id', 'name' )
+							: array()
+					),
+					'selectOptions' => array(
+						'hideNoneSelectedText' => true,
+					),
+				),
+				array(
 					'type'         => 'label',
 					'key'          => 'label_section_head_ga',
 					'label'        => __( 'Track Steps', 'funnel-builder' ), // phpcs:ignore WordPress.WP.I18n.TextDomainMismatch

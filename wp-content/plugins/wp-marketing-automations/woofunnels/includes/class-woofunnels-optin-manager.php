@@ -90,10 +90,23 @@ if ( ! class_exists( 'WooFunnels_OptIn_Manager' ) ) {
 			if ( false !== wp_next_scheduled( 'bwf_track_usage_scheduled_single' ) ) {
 				wp_clear_scheduled_hook( 'bwf_track_usage_scheduled_single' );
 			}
+			/**
+			 * time(), not current_time( 'timestamp' ): wp_schedule_single_event()
+			 * takes UTC, and current_time( 'timestamp' ) is UTC plus the site's
+			 * offset. Every site east of UTC was therefore scheduling this "run it
+			 * now" event into its own future -- 5.5 hours in India, 11 in Auckland --
+			 * which is long enough for the opt-in that triggered it to be reversed
+			 * before the first payload ever left. Sites west of UTC got a timestamp
+			 * in the past and fired on the next cron tick, which is why this only
+			 * ever showed up as half the world reporting late.
+			 *
+			 * schedule_tracker_collections() below already does this correctly and
+			 * says so in a comment; these two calls were missed.
+			 */
 			if ( true === $pass_jit ) {
-				wp_schedule_single_event( current_time( 'timestamp' ), 'bwf_track_usage_scheduled_single', array( 'yes', $product ) );
+				wp_schedule_single_event( time(), 'bwf_track_usage_scheduled_single', array( 'yes', $product ) );
 			} else {
-				wp_schedule_single_event( current_time( 'timestamp' ), 'bwf_track_usage_scheduled_single', array( false, $product ) );
+				wp_schedule_single_event( time(), 'bwf_track_usage_scheduled_single', array( false, $product ) );
 			}
 			update_option( 'bwf_is_opted', 'yes', true );
 		}
@@ -331,7 +344,26 @@ if ( ! class_exists( 'WooFunnels_OptIn_Manager' ) ) {
 		 * @return bool
 		 */
 		public static function should_track() {
-
+			/**
+			 * Seam for a licensed product that reports usage on its own terms.
+			 *
+			 * Nothing answers this today and nothing is expected to. Funnel Builder
+			 * Pro used to, which made the Tools toggle inert: it still read and wrote
+			 * bwf_is_opted, so it rendered "off" and announced that reporting was
+			 * disabled while the pipeline carried on. Pro now defaults the stored
+			 * option ON once per site instead and then respects it, leaving the
+			 * option the single source of truth.
+			 *
+			 * Kept as an escape hatch, and checked ahead of the opt-in state rather
+			 * than AND-ed with it, because the whole collection pipeline is gated
+			 * here: schedule_tracker_collections(), collect_and_send_tracking_data()
+			 * and maybe_track_usage() all return early on a false. Anything that
+			 * answers it is overriding a site's stated choice, so it had better mean
+			 * it.
+			 */
+			if ( true === apply_filters( 'woofunnels_force_usage_tracking', false ) ) {
+				return true;
+			}
 
 			// Lite mode - check opt-in using wrapper methods
 			return ( true === self::is_optin_allowed() && 'yes' === self::get_optIn_state() );

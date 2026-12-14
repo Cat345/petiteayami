@@ -32,13 +32,13 @@ $texts = apply_filters(
 		echo '<div class="wfty_2_col_left">';
 		if ( ! empty( $billing_email ) ) {
 			echo '<div class="wfty_text_bold"><strong>' . esc_html( $texts['email'] ) . '</strong></div>';
-			echo '<div class="wfty_view">' . esc_html( $billing_email ) . '</div>';
+			echo '<div class="wfty_view">' . esc_html( WFFN_Common::encode_shortcode_brackets( $billing_email ) ) . '</div>';
 		}
 		echo '</div>';
 		echo '<div class="wfty_2_col_right">';
 		if ( ! empty( $billing_phone ) ) {
 			echo '<div class="wfty_text_bold"><strong>' . esc_html( $texts['phone'] ) . '</strong></div>';
-			echo '<div class="wfty_view">' . esc_html( $billing_phone ) . '</div>';
+			echo '<div class="wfty_view">' . esc_html( WFFN_Common::encode_shortcode_brackets( $billing_phone ) ) . '</div>';
 		}
 		echo '</div>';
 		echo '<div class="wfty_clear_15"></div>';
@@ -52,7 +52,7 @@ $texts = apply_filters(
 					<div class="wfty_text_bold"><strong><?php echo esc_html( $texts['billing_address'] ); ?></strong></div>
 					<div class="wfty_view">
 						<?php
-						echo wp_kses_post( $billing_address );
+						echo wp_kses_post( WFFN_Common::encode_shortcode_brackets( $billing_address ) );
 						?>
 					</div>
 				</div>
@@ -73,7 +73,7 @@ $texts = apply_filters(
 					<div class="wfty_text_bold"><strong><?php echo esc_html( $texts['shipping_address'] ); ?></strong></div>
 					<div class="wfty_view">
 						<?php
-						echo wp_kses_post( $shipping_address );
+						echo wp_kses_post( WFFN_Common::encode_shortcode_brackets( $shipping_address ) );
 						?>
 					</div>
 				</div>

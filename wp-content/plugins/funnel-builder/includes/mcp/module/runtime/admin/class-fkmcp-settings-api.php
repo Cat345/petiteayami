@@ -2084,7 +2084,7 @@ class FKMCP_Settings_API {
 				}
 				$seen[ $slug ] = true;
 
-				$readonly = ! empty( $definition['annotations']['readonly'] );
+				$readonly = isset( $definition['annotations']['readonly'] ) && true === $definition['annotations']['readonly'];
 
 				// Every plugin family ships one orientation ability; they live
 				// together in a single shared group pinned to the top.

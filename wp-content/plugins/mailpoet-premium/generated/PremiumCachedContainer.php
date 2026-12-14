@@ -29,6 +29,7 @@ class PremiumCachedContainer extends Container
         ];
         $this->methodMap = [
             'MailPoetVendor\\Doctrine\\ORM\\EntityManager' => 'getEntityManagerService',
+            'MailPoet\\Abilities\\NewsletterReportSummary' => 'getNewsletterReportSummaryService',
             'MailPoet\\Automation\\Engine\\Builder\\UpdateAutomationController' => 'getUpdateAutomationControllerService',
             'MailPoet\\Automation\\Engine\\Builder\\UpdateStepsController' => 'getUpdateStepsControllerService',
             'MailPoet\\Automation\\Engine\\Control\\ActionScheduler' => 'getActionSchedulerService',
@@ -52,6 +53,7 @@ class PremiumCachedContainer extends Container
             'MailPoet\\Config\\Renderer' => 'getRendererService',
             'MailPoet\\Cron\\Workers\\StatsNotifications\\NewsletterLinkRepository' => 'getNewsletterLinkRepositoryService',
             'MailPoet\\CustomFields\\CustomFieldsRepository' => 'getCustomFieldsRepositoryService',
+            'MailPoet\\DI\\ContainerWrapper' => 'getContainerWrapperService',
             'MailPoet\\EmailEditor\\Integrations\\MailPoet\\Patterns\\PatternsController' => 'getPatternsControllerService',
             'MailPoet\\EmailEditor\\Integrations\\MailPoet\\PersonalizationTagManager' => 'getPersonalizationTagManagerService',
             'MailPoet\\EmailEditor\\Integrations\\MailPoet\\Templates\\TemplatesController' => 'getTemplatesControllerService',
@@ -71,6 +73,8 @@ class PremiumCachedContainer extends Container
             'MailPoet\\Premium\\API\\JSON\\v1\\ResponseBuilders\\StatsResponseBuilder' => 'getStatsResponseBuilderService',
             'MailPoet\\Premium\\API\\JSON\\v1\\Stats' => 'getStatsService',
             'MailPoet\\Premium\\API\\JSON\\v1\\SubscriberDetailedStats' => 'getSubscriberDetailedStatsService',
+            'MailPoet\\Premium\\Abilities\\AbilitiesRegistrar' => 'getAbilitiesRegistrarService',
+            'MailPoet\\Premium\\Abilities\\NewsletterReportAbility' => 'getNewsletterReportAbilityService',
             'MailPoet\\Premium\\Automation\\Engine\\AutomationAuthorization' => 'getAutomationAuthorizationService',
             'MailPoet\\Premium\\Automation\\Engine\\Builder\\CreateAutomationController' => 'getCreateAutomationControllerService',
             'MailPoet\\Premium\\Automation\\Engine\\Builder\\UpdateAutomationController' => 'getUpdateAutomationController2Service',
@@ -233,6 +237,16 @@ class PremiumCachedContainer extends Container
     protected function getEntityManagerService()
     {
         return $this->services['MailPoetVendor\\Doctrine\\ORM\\EntityManager'] = ($this->services['free_container'] ?? $this->get('free_container', 1))->get('MailPoetVendor\\Doctrine\\ORM\\EntityManager');
+    }
+
+    /**
+     * Gets the public 'MailPoet\Abilities\NewsletterReportSummary' shared service.
+     *
+     * @return \MailPoet\Abilities\NewsletterReportSummary
+     */
+    protected function getNewsletterReportSummaryService()
+    {
+        return $this->services['MailPoet\\Abilities\\NewsletterReportSummary'] = ($this->services['free_container'] ?? $this->get('free_container', 1))->get('MailPoet\\Abilities\\NewsletterReportSummary');
     }
 
     /**
@@ -466,6 +480,16 @@ class PremiumCachedContainer extends Container
     }
 
     /**
+     * Gets the public 'MailPoet\DI\ContainerWrapper' shared service.
+     *
+     * @return \MailPoet\DI\ContainerWrapper
+     */
+    protected function getContainerWrapperService()
+    {
+        return $this->services['MailPoet\\DI\\ContainerWrapper'] = ($this->services['free_container'] ?? $this->get('free_container', 1))->get('MailPoet\\DI\\ContainerWrapper');
+    }
+
+    /**
      * Gets the public 'MailPoet\EmailEditor\Integrations\MailPoet\Patterns\PatternsController' shared service.
      *
      * @return \MailPoet\EmailEditor\Integrations\MailPoet\Patterns\PatternsController
@@ -655,6 +679,26 @@ class PremiumCachedContainer extends Container
         $a = ($this->services['MailPoet\\WooCommerce\\Helper'] ?? $this->getHelperService());
 
         return $this->services['MailPoet\\Premium\\API\\JSON\\v1\\SubscriberDetailedStats'] = new \MailPoet\Premium\API\JSON\v1\SubscriberDetailedStats(new \MailPoet\Premium\Subscriber\Stats\SubscriberNewsletterStatsRepository(($this->services['MailPoetVendor\\Doctrine\\ORM\\EntityManager'] ?? $this->getEntityManagerService()), $a), new \MailPoet\Premium\API\JSON\v1\ResponseBuilders\SubscriberDetailedStatsResponseBuilder(($this->services['MailPoet\\Newsletter\\Url'] ?? $this->getUrlService()), $a, ($this->services['MailPoet\\Statistics\\UnsubscribeReasonTracker'] ?? $this->getUnsubscribeReasonTrackerService())), ($this->services['MailPoet\\Listing\\Handler'] ?? $this->getHandlerService()), ($this->services['MailPoet\\Premium\\Util\\License\\DetailedAnalyticsGuard'] ?? $this->getDetailedAnalyticsGuardService()));
+    }
+
+    /**
+     * Gets the public 'MailPoet\Premium\Abilities\AbilitiesRegistrar' shared autowired service.
+     *
+     * @return \MailPoet\Premium\Abilities\AbilitiesRegistrar
+     */
+    protected function getAbilitiesRegistrarService()
+    {
+        return $this->services['MailPoet\\Premium\\Abilities\\AbilitiesRegistrar'] = new \MailPoet\Premium\Abilities\AbilitiesRegistrar(($this->services['MailPoet\\WP\\Functions'] ?? $this->getFunctionsService()), ($this->services['MailPoet\\DI\\ContainerWrapper'] ?? $this->getContainerWrapperService()));
+    }
+
+    /**
+     * Gets the public 'MailPoet\Premium\Abilities\NewsletterReportAbility' shared autowired service.
+     *
+     * @return \MailPoet\Premium\Abilities\NewsletterReportAbility
+     */
+    protected function getNewsletterReportAbilityService()
+    {
+        return $this->services['MailPoet\\Premium\\Abilities\\NewsletterReportAbility'] = new \MailPoet\Premium\Abilities\NewsletterReportAbility(($this->services['MailPoet\\Newsletter\\NewslettersRepository'] ?? $this->getNewslettersRepositoryService()), ($this->services['MailPoet\\Abilities\\NewsletterReportSummary'] ?? $this->getNewsletterReportSummaryService()), ($this->services['MailPoet\\Premium\\Newsletter\\Stats\\ClickedLinks'] ?? $this->getClickedLinksService()), ($this->services['MailPoet\\Premium\\Newsletter\\Stats\\PurchasedProductsListing'] ?? $this->getPurchasedProductsListingService()), ($this->services['MailPoet\\Premium\\Util\\License\\DetailedAnalyticsGuard'] ?? $this->getDetailedAnalyticsGuardService()), ($this->services['MailPoet\\WooCommerce\\Helper'] ?? $this->getHelperService()), ($this->services['MailPoet\\WP\\Functions'] ?? $this->getFunctionsService()));
     }
 
     /**
@@ -894,7 +938,7 @@ class PremiumCachedContainer extends Container
      */
     protected function getContextFactoryService()
     {
-        return $this->services['MailPoet\\Premium\\Automation\\Integrations\\MailPoetPremium\\ContextFactory'] = new \MailPoet\Premium\Automation\Integrations\MailPoetPremium\ContextFactory(($this->services['MailPoet\\CustomFields\\CustomFieldsRepository'] ?? $this->getCustomFieldsRepositoryService()), ($this->services['MailPoet\\Newsletter\\NewslettersRepository'] ?? $this->getNewslettersRepositoryService()), ($this->services['MailPoet\\Tags\\TagRepository'] ?? $this->getTagRepositoryService()));
+        return $this->services['MailPoet\\Premium\\Automation\\Integrations\\MailPoetPremium\\ContextFactory'] = new \MailPoet\Premium\Automation\Integrations\MailPoetPremium\ContextFactory(($this->services['MailPoet\\CustomFields\\CustomFieldsRepository'] ?? $this->getCustomFieldsRepositoryService()), ($this->services['MailPoet\\Newsletter\\NewslettersRepository'] ?? $this->getNewslettersRepositoryService()), ($this->services['MailPoet\\Tags\\TagRepository'] ?? $this->getTagRepositoryService()), ($this->services['MailPoet\\WP\\Functions'] ?? $this->getFunctionsService()));
     }
 
     /**
@@ -1504,7 +1548,7 @@ class PremiumCachedContainer extends Container
     {
         $a = ($this->services['MailPoet\\WP\\Functions'] ?? $this->getFunctionsService());
 
-        return $this->services['MailPoet\\Premium\\Config\\Initializer'] = new \MailPoet\Premium\Config\Initializer($a, new \MailPoet\Premium\Config\Hooks($a), ($this->services['MailPoet\\Premium\\Segments\\DynamicSegments\\SegmentCombinations'] ?? ($this->services['MailPoet\\Premium\\Segments\\DynamicSegments\\SegmentCombinations'] = new \MailPoet\Premium\Segments\DynamicSegments\SegmentCombinations())), ($this->services['MailPoet\\Premium\\Segments\\DynamicSegments\\Filters\\SubscriberTag'] ?? $this->getSubscriberTagService()), ($this->services['MailPoet\\Premium\\Automation\\Engine\\Engine'] ?? $this->getEngineService()), ($this->services['MailPoet\\Premium\\Config\\RendererFactory'] ?? ($this->services['MailPoet\\Premium\\Config\\RendererFactory'] = new \MailPoet\Premium\Config\RendererFactory())), ($this->services['MailPoet\\Util\\License\\Features\\Subscribers'] ?? $this->getSubscribersService()), ($this->services['MailPoet\\Premium\\EmailEditor\\Integrations\\MailPoet\\PersonalizationTagManager'] ?? $this->getPersonalizationTagManager2Service()), ($this->services['MailPoet\\EmailEditor\\Integrations\\MailPoet\\PersonalizationTagManager'] ?? $this->getPersonalizationTagManagerService()), ($this->services['MailPoet\\Premium\\Newsletter\\Stats\\RecipientsExporter'] ?? $this->getRecipientsExporterService()));
+        return $this->services['MailPoet\\Premium\\Config\\Initializer'] = new \MailPoet\Premium\Config\Initializer($a, new \MailPoet\Premium\Config\Hooks($a), ($this->services['MailPoet\\Premium\\Segments\\DynamicSegments\\SegmentCombinations'] ?? ($this->services['MailPoet\\Premium\\Segments\\DynamicSegments\\SegmentCombinations'] = new \MailPoet\Premium\Segments\DynamicSegments\SegmentCombinations())), ($this->services['MailPoet\\Premium\\Segments\\DynamicSegments\\Filters\\SubscriberTag'] ?? $this->getSubscriberTagService()), ($this->services['MailPoet\\Premium\\Automation\\Engine\\Engine'] ?? $this->getEngineService()), ($this->services['MailPoet\\Premium\\Config\\RendererFactory'] ?? ($this->services['MailPoet\\Premium\\Config\\RendererFactory'] = new \MailPoet\Premium\Config\RendererFactory())), ($this->services['MailPoet\\Util\\License\\Features\\Subscribers'] ?? $this->getSubscribersService()), ($this->services['MailPoet\\Premium\\EmailEditor\\Integrations\\MailPoet\\PersonalizationTagManager'] ?? $this->getPersonalizationTagManager2Service()), ($this->services['MailPoet\\EmailEditor\\Integrations\\MailPoet\\PersonalizationTagManager'] ?? $this->getPersonalizationTagManagerService()), ($this->services['MailPoet\\Premium\\Newsletter\\Stats\\RecipientsExporter'] ?? $this->getRecipientsExporterService()), ($this->services['MailPoet\\Premium\\Abilities\\AbilitiesRegistrar'] ?? $this->getAbilitiesRegistrarService()));
     }
 
     /**

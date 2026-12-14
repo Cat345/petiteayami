@@ -49,7 +49,7 @@ class FKMCP_Pack_Elementor_Design extends FKMCP_Pack {
 		),
 		'elementor/read-resource'       => array(
 			'writes'  => false,
-			'summary' => 'Reads one resource by the URI elementor/list-resources gives it (global variables, global classes ...).',
+			'summary' => 'Reads one resource by a URI from the list-resources tool (global variables, global classes ...).',
 		),
 		'elementor/list-assets'         => array(
 			'writes'  => false,
@@ -157,7 +157,7 @@ class FKMCP_Pack_Elementor_Design extends FKMCP_Pack {
 			return '';
 		}
 
-		return 'Elementor\'s design tools (elementor/build-composition, elementor/manage-elements, elementor/publish-document, elementor/get-page-structure ...) and FunnelKit\'s funnel widget tools (funnelkit/get-funnel-widgets, funnelkit/update-funnel-widget, funnelkit/move-funnel-widget) are run through this server: read-design runs the ones that read and edit-design the ones that write (tool = its name, input = its input), and each lists its tools; before you first use a tool, call its runner with describe: true for its instructions and input schema. Design to the user\'s brief when they gave one - their inspiration, colours and fonts. Designing a Step: 1) prepare-step-design (once per Step) - with the Atomic Editor on, FunnelKit templates arrive as atomic elements the Elementor tools can edit, so to use a template the user names import that template itself (create-funnel mode template, update-step-template) and restyle or edit it; never rebuild it from scratch, and never stand another Funnel in for it 2) read elementor/get-widget-schemas / elementor/read-resource for the widget props, global classes and variables 3) elementor/build-composition with post_id = the Step id (post_id from prepare-step-design) 4) elementor/manage-elements to change, move or delete what you built; put the funnel widgets (checkout form, optin form, order details, offer controls - classic widgets) where your layout needs them with funnelkit/move-funnel-widget (into a flexbox you built, e.g. the right column of a two-column checkout) 5) restyle every funnel widget to match your design - this is part of designing the Step, not optional: they keep FunnelKit\'s own look (its fonts, colours and button) until you change them, so a page styled only around them looks unfinished. funnelkit/get-funnel-widgets with search (e.g. button, color, typography, heading, border) lists the settings; set the fonts, heading and text colours, field borders and the button\'s colour, text and radius with funnelkit/update-funnel-widget, or brand the colours with prepare-step-design brand_color 6) work in rounds until the Step is right: read-design funnelkit/check-step-design scores the page (edit-design returns the same as quality after every change) - fix its findings, biggest cost first, and check again; the Step is done only when ready is true (90+ with no defect) 7) elementor/publish-document - edits to a published Step stay in a draft until then 8) look at the Step at desktop and phone width as a visitor would, if you can open pages - ' . ( self::has_ability( 'elementor/create-preview-link' ) ? 'edit-design elementor/create-preview-link (post_id = the Step id) gives a 5-minute url of its current draft to open, and the Step\'s view link shows it once published' : 'the Step\'s view link shows it once published' ) . ' - every Step, not only the first; if anything looks off (cramped, cluttered, hard to read, clashing with the funnel widgets), go back to 6. Tell the user a Step is finished only when it is ready and you have looked at it. The Elementor tools on this server work on Funnel Steps only. Site-wide styles: when the site has global classes or variables (elementor/read-resource elementor://global-classes and elementor://global-variables), use them on your elements instead of typing the same colours, fonts and sizes - attach a class with elementor/manage-elements (classes, by label) and, since an element\'s own style wins over a class for the same property, rewrite that element\'s own style without those properties (style_apply_mode replace); use them as they are - never create, edit or delete a global class or variable, since they restyle the whole site (if the user wants one, they set it up in Elementor first). Content rules: never type prices, product names or discounts into your own elements - the funnel widgets show them live from the products and offers, and typed values go stale; do not show the order bump or the upsell offer on another Step (the upsell is a one-time offer made after payment). Structure rules - build each thing as what it is: a button or link that moves the visitor on links to next_step_link (?wffn-next-link=yes), never a typed address of a Step or the checkout, which skips the funnel\'s bumps and upsells and breaks when the funnel changes; a link is a link - header and footer links (Privacy Policy, Terms, Contact) carry their link (the element\'s link setting, or <a href> in the text), never plain text that looks like one; a list of points is a list - a paragraph with <ul><li>, one item per line - never ticks, arrows or bullets typed as characters, nor a stack of icon-and-text rows; a star rating is e-svg star icons (fa-star) in a row, never ★ characters; a header or footer is an e-flexbox with tag header or footer (nav for its links); a look repeated on several elements uses the site\'s global class when it has one.';
+		return 'Elementor\'s design tools (elementor/build-composition, elementor/manage-elements, elementor/publish-document, elementor/get-page-structure ...) and FunnelKit\'s funnel widget tools (funnelkit/get-funnel-widgets, funnelkit/update-funnel-widget, funnelkit/move-funnel-widget) are not abilities of their own, so a call by their name fails; they are run through this server: read-design runs the ones that read and edit-design the ones that write (tool = its name, input = its input), and each lists its tools; before you first use a tool, call its runner with describe: true for its instructions and input schema. Design to the user\'s brief when they gave one - their inspiration, colours and fonts. Designing a Step: 1) prepare-step-design (once per Step) - with the Atomic Editor on, FunnelKit templates arrive as atomic elements the Elementor tools can edit, so to use a template the user names import that template itself (create-funnel mode template, update-step-template) and restyle or edit it; never rebuild it from scratch, and never stand another Funnel in for it 2) read-design (tool elementor/get-widget-schemas, or tool elementor/read-resource) for the widget props, global classes and variables 3) edit-design (tool elementor/build-composition) with post_id = the Step id (post_id from prepare-step-design) 4) edit-design (tool elementor/manage-elements) to change, move or delete what you built; put the funnel widgets (checkout form, optin form, order details, offer controls - classic widgets) where your layout needs them with edit-design (tool funnelkit/move-funnel-widget), into a flexbox you built, e.g. the right column of a two-column checkout, 5) restyle every funnel widget to match your design - this is part of designing the Step, not optional: they keep FunnelKit\'s own look (its fonts, colours and button) until you change them, so a page styled only around them looks unfinished. read-design (tool funnelkit/get-funnel-widgets) with search (e.g. button, color, typography, heading, border) lists the settings; set the fonts, heading and text colours, field borders and the button\'s colour, text and radius with edit-design (tool funnelkit/update-funnel-widget), or brand the colours with prepare-step-design brand_color 6) work in rounds until the Step is right: read-design (tool funnelkit/check-step-design) scores the page (edit-design returns the same as quality after every change) - fix its findings, biggest cost first, and check again; the Step is done only when ready is true (90+ with no defect) 7) edit-design (tool elementor/publish-document) - edits to a published Step stay in a draft until then 8) look at the Step at desktop and phone width as a visitor would, if you can open pages - ' . ( self::has_ability( 'elementor/create-preview-link' ) ? 'edit-design (tool elementor/create-preview-link; post_id = the Step id) gives a 5-minute url of its current draft to open, and the Step\'s view link shows it once published' : 'the Step\'s view link shows it once published' ) . ' - every Step, not only the first; if anything looks off (cramped, cluttered, hard to read, clashing with the funnel widgets), go back to 6. Tell the user a Step is finished only when it is ready and you have looked at it. The Elementor tools on this server work on Funnel Steps only. Site-wide styles: when the site has global classes or variables (read-design (tool elementor/read-resource) on elementor://global-classes and elementor://global-variables), use them on your elements instead of typing the same colours, fonts and sizes - attach a class with edit-design (tool elementor/manage-elements; classes, by label) and, since an element\'s own style wins over a class for the same property, rewrite that element\'s own style without those properties (style_apply_mode replace); use them as they are - never create, edit or delete a global class or variable, since they restyle the whole site (if the user wants one, they set it up in Elementor first). Content rules: never type prices, product names or discounts into your own elements - the funnel widgets show them live from the products and offers, and typed values go stale; do not show the order bump or the upsell offer on another Step (the upsell is a one-time offer made after payment). Structure rules - build each thing as what it is: a button or link that moves the visitor on links to next_step_link (?wffn-next-link=yes), never a typed address of a Step or the checkout, which skips the funnel\'s bumps and upsells and breaks when the funnel changes; a link is a link - header and footer links (Privacy Policy, Terms, Contact) carry their link (the element\'s link setting, or <a href> in the text), never plain text that looks like one; a list of points is a list - a paragraph with <ul><li>, one item per line - never ticks, arrows or bullets typed as characters, nor a stack of icon-and-text rows; a star rating is e-svg star icons (fa-star) in a row, never ★ characters; a header or footer is an e-flexbox with tag header or footer (nav for its links); a look repeated on several elements uses the site\'s global class when it has one.';
 	}
 
 	public function definitions() {
@@ -184,7 +184,7 @@ class FKMCP_Pack_Elementor_Design extends FKMCP_Pack {
 				'capability'          => array( 'funnel', 'write' ),
 				'available'           => array( __CLASS__, 'atomic_editor_on' ),
 				'label'               => __( 'Prepare Step Design', 'funnel-builder-powerpack' ),
-				'description'         => 'Make a Step ready for Elementor\'s design tools; call it once per Step before edit-design. mode keep (default): the Step must already show an Elementor design (an Elementor template or build-from-scratch) and its content is kept. mode blank: the Step\'s design is replaced by a blank Elementor layout - its sections and text are lost, so confirm with the user first - but the funnel widgets it already has (checkout form and order summary, optin form, order and customer details, the upsell offer\'s price, product and accept / decline controls) are kept with their settings, moved into one container; use it to design a Step from scratch or to move a Step off another builder. A Step that is still empty (no template and no content, as each Step of a Funnel created from scratch starts) is switched to a blank Elementor layout in either mode, with nothing lost and nothing to confirm; the result says mode blank. Either way the Step is marked as built with Elementor (without it Elementor\'s edits never reach the live page), given FunnelKit Canvas when it uses the theme\'s page template (a template chosen for it is kept), and the funnel widgets it needs and lacks are added in their own container: the checkout form on a Checkout, the optin form on an Optin, the order and customer details on a Thank You page, the accept and decline controls on an Upsell Offer. Those are classic widgets the Elementor tools cannot place, move or edit: change their settings with funnelkit/update-funnel-widget and move them with funnelkit/move-funnel-widget (run through read-design / edit-design), never delete and rebuild them. brand_color brands their colours (a hex colour, or the label of an Elementor colour variable synced to Global Colors); never use custom CSS for that. Returns post_id for the Elementor tools, next_step_link (set it as a button\'s link to send the visitor to the next Step) and workflow, the steps to design the Step: follow it. Write.',
+				'description'         => 'Make a Step ready for Elementor\'s design tools; call it once per Step before edit-design. mode keep (default): the Step must already show an Elementor design (an Elementor template or build-from-scratch) and its content is kept. mode blank: the Step\'s design is replaced by a blank Elementor layout - its sections and text are lost, so confirm with the user first - but the funnel widgets it already has (checkout form and order summary, optin form, order and customer details, the upsell offer\'s price, product and accept / decline controls) are kept with their settings, moved into one container; use it to design a Step from scratch or to move a Step off another builder. A Step that is still empty (no template and no content, as each Step of a Funnel created from scratch starts) is switched to a blank Elementor layout in either mode, with nothing lost and nothing to confirm; the result says mode blank. Either way the Step is marked as built with Elementor (without it Elementor\'s edits never reach the live page), given FunnelKit Canvas when it uses the theme\'s page template (a template chosen for it is kept), and the funnel widgets it needs and lacks are added in their own container: the checkout form on a Checkout, the optin form on an Optin, the order and customer details on a Thank You page, the accept and decline controls on an Upsell Offer. Those are classic widgets the Elementor tools cannot place, move or edit: change their settings with edit-design (tool funnelkit/update-funnel-widget) and move them with edit-design (tool funnelkit/move-funnel-widget), never delete and rebuild them. brand_color brands their colours (a hex colour, or the label of an Elementor colour variable synced to Global Colors); never use custom CSS for that. Returns post_id for the Elementor tools, next_step_link (set it as a button\'s link to send the visitor to the next Step) and workflow, the steps to design the Step: follow it. Write.',
 				'input_schema'        => WFFN_MCP_Schema::input(
 					array(
 						'step_id'     => WFFN_MCP_Schema::in_id( 'Step id (or Upsell Offer id).' ),
@@ -288,7 +288,7 @@ class FKMCP_Pack_Elementor_Design extends FKMCP_Pack {
 			),
 			'funnelkit/get-funnel-widgets'   => array(
 				'label'         => __( 'Get Funnel Widgets', 'funnel-builder-powerpack' ),
-				'description'   => 'The classic widgets on a Step - FunnelKit\'s funnel widgets (checkout form and order summary, optin form, order and customer details, the upsell offer\'s price, product and accept / decline controls) and any classic Elementor widget the page kept - which the Elementor tools cannot edit. For each: element_id, widget_type, its settings as set now (values left at their default are not listed), and how many settings it has. search (a word such as button, color, typography, heading) lists the matching settings with their type, label, default, allowed options and, for a responsive setting, the devices it takes its own value for, so you know what funnelkit/update-funnel-widget accepts; element_id narrows to one widget. Read-only.',
+				'description'   => 'The classic widgets on a Step - FunnelKit\'s funnel widgets (checkout form and order summary, optin form, order and customer details, the upsell offer\'s price, product and accept / decline controls) and any classic Elementor widget the page kept - which the Elementor tools cannot edit. For each: element_id, widget_type, its settings as set now (values left at their default are not listed), and how many settings it has. search (a word such as button, color, typography, heading) lists the matching settings with their type, label, default, allowed options and, for a responsive setting, the devices it takes its own value for, so you know what edit-design (tool funnelkit/update-funnel-widget) accepts; element_id narrows to one widget. Read-only.',
 				'input_schema'  => WFFN_MCP_Schema::input(
 					array(
 						'step_id'    => WFFN_MCP_Schema::in_id( 'Step id (or Upsell Offer id).' ),
@@ -321,11 +321,11 @@ class FKMCP_Pack_Elementor_Design extends FKMCP_Pack {
 			),
 			'funnelkit/update-funnel-widget' => array(
 				'label'         => __( 'Update Funnel Widget', 'funnel-builder-powerpack' ),
-				'description'   => 'Change the settings of one classic widget on a Step (see funnelkit/get-funnel-widgets): FunnelKit\'s funnel widgets and any classic Elementor widget, which the Elementor tools cannot edit. The widget stays where it is, with every setting you do not name - never delete and rebuild a funnel widget. settings: a map of setting name to value, in the shape funnelkit/get-funnel-widgets shows (a colour as #hex, a size as {size, unit}, a dimension as {top, right, bottom, left, unit, isLinked}, a choice as one of its options); null removes a setting so it takes its default. A setting listed with devices also takes one value per device: its name, _ and one of those devices (e.g. _margin_mobile, _padding_tablet); every other name is set exactly as listed (a few settings are listed once per device already, e.g. _element_width_mobile). globals: colour or typography settings to follow one of the site\'s global colours or fonts (setting name => its id, e.g. button_color => primary), only ones the site has. Like the Elementor tools, a published Step\'s change waits in its draft until elementor/publish-document: publish, then open the Step and look at it. Write.',
+				'description'   => 'Change the settings of one classic widget on a Step (list them with read-design (tool funnelkit/get-funnel-widgets)): FunnelKit\'s funnel widgets and any classic Elementor widget, which the Elementor tools cannot edit. The widget stays where it is, with every setting you do not name - never delete and rebuild a funnel widget. settings: a map of setting name to value, in the shape read-design (tool funnelkit/get-funnel-widgets) shows (a colour as #hex, a size as {size, unit}, a dimension as {top, right, bottom, left, unit, isLinked}, a choice as one of its options); null removes a setting so it takes its default. A setting listed with devices also takes one value per device: its name, _ and one of those devices (e.g. _margin_mobile, _padding_tablet); every other name is set exactly as listed (a few settings are listed once per device already, e.g. _element_width_mobile). globals: colour or typography settings to follow one of the site\'s global colours or fonts (setting name => its id, e.g. button_color => primary), only ones the site has. Like the Elementor tools, a published Step\'s change waits in its draft until edit-design (tool elementor/publish-document) runs: publish, then open the Step and look at it. Write.',
 				'input_schema'  => WFFN_MCP_Schema::input(
 					array(
 						'step_id'    => WFFN_MCP_Schema::in_id( 'Step id (or Upsell Offer id).' ),
-						'element_id' => WFFN_MCP_Schema::in_str( 'The widget\'s element id, from funnelkit/get-funnel-widgets.', array( 'pattern' => '^[A-Za-z0-9]{1,16}$' ) ),
+						'element_id' => WFFN_MCP_Schema::in_str( 'The widget\'s element id, from read-design (tool funnelkit/get-funnel-widgets).', array( 'pattern' => '^[A-Za-z0-9]{1,16}$' ) ),
 						'settings'   => WFFN_MCP_Schema::in_map( array( 'type' => array( 'string', 'number', 'integer', 'boolean', 'object', 'array', 'null' ) ), 'Setting name => value; null removes it.', array( 'maxProperties' => 60 ) ),
 						'globals'    => WFFN_MCP_Schema::in_map(
 							array(
@@ -345,7 +345,7 @@ class FKMCP_Pack_Elementor_Design extends FKMCP_Pack {
 						'widget_type' => WFFN_MCP_Schema::str(),
 						'changed'     => WFFN_MCP_Schema::arr( WFFN_MCP_Schema::str(), 'Settings set.' ),
 						'removed'     => WFFN_MCP_Schema::arr( WFFN_MCP_Schema::str(), 'Settings back to their default.' ),
-						'unpublished' => WFFN_MCP_Schema::bool( 'The change waits in the Step\'s draft for elementor/publish-document.' ),
+						'unpublished' => WFFN_MCP_Schema::bool( 'The change waits in the Step\'s draft for edit-design (tool elementor/publish-document).' ),
 						'next'        => WFFN_MCP_Schema::str(),
 					)
 				),
@@ -355,11 +355,11 @@ class FKMCP_Pack_Elementor_Design extends FKMCP_Pack {
 			),
 			'funnelkit/move-funnel-widget'   => array(
 				'label'         => __( 'Move Funnel Widget', 'funnel-builder-powerpack' ),
-				'description'   => 'Move one classic widget on a Step (see funnelkit/get-funnel-widgets) - a funnel widget such as the checkout form, or any classic Elementor widget - into another container, settings and all: into an atomic flexbox or div block you built with elementor/build-composition (to place the checkout form inside your two-column layout, say), or into a classic container or column. The Elementor tools cannot move classic widgets. index: its position among the container\'s children (default last). Classic containers the move leaves empty are removed; an empty column in a row that still holds widgets stays. A published Step\'s change waits in its draft until elementor/publish-document: publish, then open the Step and look at it. Write.',
+				'description'   => 'Move one classic widget on a Step (list them with read-design (tool funnelkit/get-funnel-widgets)) - a funnel widget such as the checkout form, or any classic Elementor widget - into another container, settings and all: into an atomic flexbox or div block you built with edit-design (tool elementor/build-composition; to place the checkout form inside your two-column layout, say), or into a classic container or column. The Elementor tools cannot move classic widgets. index: its position among the container\'s children (default last). Classic containers the move leaves empty are removed; an empty column in a row that still holds widgets stays. A published Step\'s change waits in its draft until edit-design (tool elementor/publish-document) runs: publish, then open the Step and look at it. Write.',
 				'input_schema'  => WFFN_MCP_Schema::input(
 					array(
 						'step_id'       => WFFN_MCP_Schema::in_id( 'Step id (or Upsell Offer id).' ),
-						'element_id'    => WFFN_MCP_Schema::in_str( 'The classic widget\'s element id, from funnelkit/get-funnel-widgets.', array( 'pattern' => '^[A-Za-z0-9]{1,16}$' ) ),
+						'element_id'    => WFFN_MCP_Schema::in_str( 'The classic widget\'s element id, from read-design (tool funnelkit/get-funnel-widgets).', array( 'pattern' => '^[A-Za-z0-9]{1,16}$' ) ),
 						'new_parent_id' => WFFN_MCP_Schema::in_str( 'Element id of the container to move it into.', array( 'pattern' => '^[A-Za-z0-9]{1,16}$' ) ),
 						'index'         => WFFN_MCP_Schema::in_int( 'Position among the container\'s children, from 0; default last.', array( 'minimum' => 0 ) ),
 					),
@@ -373,7 +373,7 @@ class FKMCP_Pack_Elementor_Design extends FKMCP_Pack {
 						'new_parent_id' => WFFN_MCP_Schema::str(),
 						'index'         => WFFN_MCP_Schema::int(),
 						'removed_empty' => WFFN_MCP_Schema::arr( WFFN_MCP_Schema::str(), 'Classic containers the move left empty, removed.' ),
-						'unpublished'   => WFFN_MCP_Schema::bool( 'The change waits in the Step\'s draft for elementor/publish-document.' ),
+						'unpublished'   => WFFN_MCP_Schema::bool( 'The change waits in the Step\'s draft for edit-design (tool elementor/publish-document).' ),
 						'next'          => WFFN_MCP_Schema::str(),
 					)
 				),
@@ -412,7 +412,7 @@ class FKMCP_Pack_Elementor_Design extends FKMCP_Pack {
 		$tool_input = static function ( array $names, $other ) {
 			return WFFN_MCP_Schema::input(
 				array(
-					'tool'     => WFFN_MCP_Schema::in_enum( $names, sprintf( 'The design tool: one of these. The tools not in this list run with %s.', $other ) ),
+					'tool'     => WFFN_MCP_Schema::in_enum( $names, sprintf( 'The design tool to run, one of these values. Tools are run through this ability and are never called by their own name. The tools not in this list run with %s.', $other ) ),
 					'describe' => WFFN_MCP_Schema::in_bool( 'true: do not run the tool - return its instructions, input schema and result schema. Do this before you first use a tool: its input is checked against that schema.' ),
 					'input'    => WFFN_MCP_Schema::in_obj( array(), 'The tool\'s input, as its input schema says (describe). The tools work on Funnel Steps only: post_id / step_id = the Step id.', array(), array( 'additionalProperties' => true ) ),
 				),
@@ -432,7 +432,7 @@ class FKMCP_Pack_Elementor_Design extends FKMCP_Pack {
 						'ready'    => WFFN_MCP_Schema::bool(),
 						'findings' => WFFN_MCP_Schema::arr( WFFN_MCP_Schema::any_obj(), 'The biggest first: code, cost, message, element_id.' ),
 					),
-					'After a change: the Step\'s quality, as funnelkit/check-step-design gives it. Keep going until ready.'
+					'After a change: the Step\'s quality, as read-design (tool funnelkit/check-step-design) gives it. Keep going until ready.'
 				),
 				'label'         => WFFN_MCP_Schema::str( 'describe: the tool\'s name for people.' ),
 				'description'   => WFFN_MCP_Schema::str( 'describe: the tool\'s instructions - Elementor\'s own for an Elementor tool.' ),
@@ -522,7 +522,7 @@ class FKMCP_Pack_Elementor_Design extends FKMCP_Pack {
 						),
 						'Top-level elements, in page order.'
 					),
-					'unpublished'      => WFFN_MCP_Schema::bool( 'Your Elementor edits are waiting for elementor/publish-document.' ),
+					'unpublished'      => WFFN_MCP_Schema::bool( 'Your Elementor edits are waiting for edit-design (tool elementor/publish-document).' ),
 					'next'             => WFFN_MCP_Schema::str( 'What to do first, when the Step shows classic Elementor content.' ),
 					'workflow'         => WFFN_MCP_Schema::str( 'How to design this Step with the design tools, step by step: read it before you design and follow it.' ),
 					'ask_user'         => WFFN_MCP_Schema::arr( WFFN_MCP_Schema::str(), 'What to tell the user, word for word or close to it (an Elementor too old to customise the design here, or one with its Atomic Editor off).' ),
@@ -577,7 +577,7 @@ class FKMCP_Pack_Elementor_Design extends FKMCP_Pack {
 			return $guidance;
 		}
 
-		return $guidance . ' When they want it customised, edit the imported template in place with the Elementor tools (get-step-design, elementor/get-page-structure, elementor/manage-elements with the site\'s variables, elementor/publish-document), restyle and place the funnel widgets with funnelkit/get-funnel-widgets, funnelkit/update-funnel-widget and funnelkit/move-funnel-widget, and brand them with prepare-step-design brand_color; never rebuild it.';
+		return $guidance . ' When they want it customised, edit the imported template in place with the Elementor tools (get-step-design, then read-design (tool elementor/get-page-structure), edit-design (tool elementor/manage-elements) with the site\'s variables and edit-design (tool elementor/publish-document)), restyle and place the funnel widgets with read-design (tool funnelkit/get-funnel-widgets), edit-design (tool funnelkit/update-funnel-widget) and edit-design (tool funnelkit/move-funnel-widget), and brand them with prepare-step-design brand_color; never rebuild it.';
 	}
 
 	/**
@@ -1180,7 +1180,7 @@ class FKMCP_Pack_Elementor_Design extends FKMCP_Pack {
 		}
 
 		if ( '' === $slug ) {
-			return new WP_Error( 'fkmcp_template_unavailable', sprintf( 'No blank Elementor layout is listed for %s Steps; the FunnelKit template catalogue may not have loaded - try again later. Nothing was changed.', $step['entry']['label'] ) );
+			return new WP_Error( 'fkmcp_template_unavailable', sprintf( 'No blank Elementor layout is listed for %s Steps; the FunnelKit template catalogue may not have loaded - try again later. Nothing was changed.', $step['entry']['label'] ), array( 'fkai_code' => 'internal_error' ) );
 		}
 
 		$request  = FKMCP_Pack_Funnels::rest_request(
@@ -2160,7 +2160,7 @@ class FKMCP_Pack_Elementor_Design extends FKMCP_Pack {
 		}
 
 		if ( $available[ $name ]['writes'] !== $writes ) {
-			return new WP_Error( 'fkmcp_invalid_input', sprintf( '%1$s %2$s: run it with %3$s. Nothing was changed.', $name, $writes ? 'only reads' : 'writes', $writes ? 'read-design' : 'edit-design' ) );
+			return self::wrong_runner( $name, $writes );
 		}
 
 		if ( ! empty( $input['describe'] ) ) {
@@ -2193,7 +2193,7 @@ class FKMCP_Pack_Elementor_Design extends FKMCP_Pack {
 		}
 
 		if ( is_wp_error( $result ) ) {
-			$result = self::design_tool_error( $name, $result );
+			$result = self::design_tool_error( $name, $result, $writes );
 		} elseif ( $before ) {
 			$lost = self::restore_lost_funnel_widgets( $step_id, $before );
 
@@ -2234,12 +2234,13 @@ class FKMCP_Pack_Elementor_Design extends FKMCP_Pack {
 	 * "tool failed" counted it as the store failing. Elementor's message
 	 * leads, because the gateway keeps a message only up to its first colon.
 	 *
-	 * @param string   $name  The design tool.
-	 * @param WP_Error $error Elementor's refusal.
+	 * @param string   $name   The design tool.
+	 * @param WP_Error $error  Elementor's refusal.
+	 * @param bool     $writes Whether the caller ran it through edit-design (true) or read-design.
 	 *
 	 * @return WP_Error
 	 */
-	private static function design_tool_error( $name, WP_Error $error ) {
+	private static function design_tool_error( $name, WP_Error $error, $writes ) {
 		$code    = (string) $error->get_error_code();
 		$data    = $error->get_error_data();
 		$status  = is_array( $data ) && isset( $data['status'] ) ? (int) $data['status'] : 0;
@@ -2253,7 +2254,7 @@ class FKMCP_Pack_Elementor_Design extends FKMCP_Pack {
 
 		return new WP_Error(
 			$refused ? 'fkmcp_design_tool_refused' : 'fkmcp_design_tool_failed',
-			sprintf( '%1$s refused it (%2$s) - %3$s', $name, $code, $message ),
+			sprintf( '%1$s (tool %2$s) refused it (%3$s) - %4$s', $writes ? 'edit-design' : 'read-design', $name, $code, $message ),
 			array(
 				'status'    => $refused ? ( $status >= 400 && $status < 500 ? $status : 400 ) : 500,
 				'tool'      => $name,
@@ -2277,7 +2278,7 @@ class FKMCP_Pack_Elementor_Design extends FKMCP_Pack {
 
 		if ( is_wp_error( $valid ) ) {
 			// The reason leads: the FunnelKit AI gateway keeps a refusal's message only up to its first colon.
-			return new WP_Error( 'fkmcp_invalid_input', sprintf( '%1$s, in the input of %2$s. Nothing was changed.', rtrim( $valid->get_error_message(), '.' ), $name ) );
+			return new WP_Error( 'fkmcp_invalid_input', sprintf( '%1$s, in the input of %2$s (tool %3$s). Nothing was changed.', rtrim( $valid->get_error_message(), '.' ), $spec['writes'] ? 'edit-design' : 'read-design', $name ) );
 		}
 
 		if ( is_array( $spec['run'] ) ) {
@@ -2386,7 +2387,7 @@ class FKMCP_Pack_Elementor_Design extends FKMCP_Pack {
 			return '';
 		}
 
-		return sprintf( 'Restyle the funnel widgets to match your design before you finish: %1$s %2$s FunnelKit\'s own fonts, colours and button. List their settings with read-design funnelkit/get-funnel-widgets (step_id %3$d, search e.g. button color typography) and set them with edit-design funnelkit/update-funnel-widget.', implode( ', ', $left ), 1 === count( $left ) ? 'still shows' : 'still show', $step['id'] );
+		return sprintf( 'Restyle the funnel widgets to match your design before you finish: %1$s %2$s FunnelKit\'s own fonts, colours and button. List their settings with read-design (tool funnelkit/get-funnel-widgets, input step_id %3$d, search e.g. button color typography) and set them with edit-design (tool funnelkit/update-funnel-widget).', implode( ', ', $left ), 1 === count( $left ) ? 'still shows' : 'still show', $step['id'] );
 	}
 
 	/**
@@ -2474,7 +2475,7 @@ class FKMCP_Pack_Elementor_Design extends FKMCP_Pack {
 		$mode   = isset( $args['mode'] ) ? $args['mode'] : '';
 
 		if ( 'elementor/build-composition' === $name && 'replace_children' === $mode && in_array( $parent, array( '', 'document' ), true ) && ! empty( $step['entry']['widgets'] ) ) {
-			return new WP_Error( 'fkmcp_would_remove_funnel_widgets', sprintf( 'Replacing every top-level element of Step %1$d would delete its %2$s. Replace the children of one of your own sections instead (parent_id = its id), or delete sections with elementor/manage-elements. To start the page over, call prepare-step-design with mode blank. Nothing was changed.', $step['id'], implode( ', ', array_values( $step['entry']['widgets'] ) ) ) );
+			return new WP_Error( 'fkmcp_would_remove_funnel_widgets', sprintf( 'Replacing every top-level element of Step %1$d would delete its %2$s. Replace the children of one of your own sections instead (parent_id = its id), or delete sections with edit-design (tool elementor/manage-elements). To start the page over, call prepare-step-design with mode blank. Nothing was changed.', $step['id'], implode( ', ', array_values( $step['entry']['widgets'] ) ) ) );
 		}
 
 		// Nor may a delete, or replacing one element's children, take a funnel widget with it.
@@ -2498,7 +2499,7 @@ class FKMCP_Pack_Elementor_Design extends FKMCP_Pack {
 				$held = self::funnel_widgets_under( $tree, $element_id, $step['entry']['keep'], $self_too );
 
 				if ( $held ) {
-					return new WP_Error( 'fkmcp_would_remove_funnel_widgets', sprintf( 'Element %1$s holds the Step\'s %2$s (element %3$s): this would delete it. Move it out first with funnelkit/move-funnel-widget (or move the element that holds it with elementor/manage-elements), then delete. Nothing was changed.', $element_id, $held['widgetType'], $held['id'] ) );
+					return new WP_Error( 'fkmcp_would_remove_funnel_widgets', sprintf( 'Element %1$s holds the Step\'s %2$s (element %3$s): this would delete it. Move it out first with edit-design (tool funnelkit/move-funnel-widget), or move the element that holds it with edit-design (tool elementor/manage-elements), then delete. Nothing was changed.', $element_id, $held['widgetType'], $held['id'] ) );
 				}
 			}
 		}
@@ -2573,7 +2574,7 @@ class FKMCP_Pack_Elementor_Design extends FKMCP_Pack {
 			return new WP_Error( 'fkmcp_would_remove_funnel_widgets', sprintf( 'That change deleted the Step\'s %1$s (element %2$s), and the design before it could not be put back: %3$s Restore it from the Step\'s History ("Before AI changes").', $type, $lost[ $type ], $restored->get_error_message() ) );
 		}
 
-		return new WP_Error( 'fkmcp_would_remove_funnel_widgets', sprintf( 'That change deleted the Step\'s %1$s (element %2$s) - an element it was moved into was deleted - so it was undone and the design is as it was before. Keep the funnel widget out of what you delete: move it out first with funnelkit/move-funnel-widget, then delete.', $type, $lost[ $type ] ) );
+		return new WP_Error( 'fkmcp_would_remove_funnel_widgets', sprintf( 'That change deleted the Step\'s %1$s (element %2$s) - an element it was moved into was deleted - so it was undone and the design is as it was before. Keep the funnel widget out of what you delete: move it out first with edit-design (tool funnelkit/move-funnel-widget), then delete.', $type, $lost[ $type ] ) );
 	}
 
 	/**
@@ -2588,6 +2589,28 @@ class FKMCP_Pack_Elementor_Design extends FKMCP_Pack {
 	}
 
 	/**
+	 * The refusal for a tool run through the wrong runner: it says which runner
+	 * the caller used, and the one that runs the tool, each as runner (tool X).
+	 *
+	 * @param string $name   The design tool.
+	 * @param bool   $writes Whether the caller used the runner that writes.
+	 *
+	 * @return WP_Error
+	 */
+	private static function wrong_runner( $name, $writes ) {
+		return new WP_Error(
+			'fkmcp_invalid_input',
+			sprintf(
+				'%1$s (tool %3$s) does not run it, as it %2$s: use %4$s (tool %3$s). Nothing was changed.',
+				$writes ? 'edit-design' : 'read-design',
+				$writes ? 'only reads' : 'writes',
+				$name,
+				$writes ? 'read-design' : 'edit-design'
+			)
+		);
+	}
+
+	/**
 	 * The refusal for a tool this server does not run, naming the ones it does.
 	 *
 	 * @param string $tool Tool name as given.
@@ -2595,7 +2618,7 @@ class FKMCP_Pack_Elementor_Design extends FKMCP_Pack {
 	 * @return WP_Error
 	 */
 	private static function unknown_tool( $tool ) {
-		return new WP_Error( 'fkmcp_invalid_input', sprintf( '%1$s is not one of the design tools on this server: %2$s. Nothing was changed.', sanitize_text_field( (string) $tool ), implode( ', ', array_keys( self::available_design_tools() ) ) ) );
+		return new WP_Error( 'fkmcp_invalid_input', sprintf( '%1$s is not a design tool: pass one of these as tool to read-design (the ones that read) or edit-design (the ones that write): %2$s. Nothing was changed.', sanitize_text_field( (string) $tool ), implode( ', ', array_keys( self::available_design_tools() ) ) ) );
 	}
 
 	/**

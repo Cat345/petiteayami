@@ -275,10 +275,11 @@ if ( ! class_exists( 'FK_Checkout_Redirect' ) ) {
 		}
 
 		/**
-		 * Output redirect JS on single product pages when "Redirect to dedicated checkout page" is enabled.
+		 * Output redirect JS on single product pages when "Redirect to checkout" is enabled.
 		 *
 		 * Intercepts the add-to-cart form submit and redirects to the assigned checkout page
-		 * with aero-add-to-checkout and aero-qty URL parameters.
+		 * with aero-add-to-checkout and aero-qty URL parameters. With no checkout assigned, it only
+		 * stops AJAX add to cart so the form posts and the store checkout opens after the add.
 		 */
 		public function maybe_redirect_add_to_cart() {
 			global $product;
@@ -292,12 +293,20 @@ if ( ! class_exists( 'FK_Checkout_Redirect' ) ) {
 			$redirect_enabled = get_post_meta( $product_id, '_fk_redirect_to_checkout', true );
 			$step_id          = absint( get_post_meta( $product_id, '_fk_checkout_step_id', true ) );
 
-			if ( 'yes' !== $redirect_enabled || $step_id <= 0 ) {
+			// Only the product checkbox turns the redirect on. A category checkout template is a
+			// destination, never a trigger: on its own it keeps routing the cart, as it always has.
+			if ( 'yes' !== $redirect_enabled ) {
 				return;
 			}
 
-			$checkout_url = get_permalink( $step_id );
-			if ( ! $checkout_url ) {
+			// No product checkout: use the product category checkout, the same order the cart uses.
+			if ( 0 === $step_id ) {
+				$step_id = $this->resolve_category_checkout( $product_id );
+			}
+
+			// No template on the product or its categories: the form submits normally and maybe_redirect_to_store_checkout() opens the store checkout.
+			$checkout_url = $step_id > 0 ? get_permalink( $step_id ) : '';
+			if ( $step_id > 0 && ! $checkout_url ) {
 				return;
 			}
 
@@ -317,6 +326,12 @@ if ( ! class_exists( 'FK_Checkout_Redirect' ) ) {
 					// Bind at body level so we fire before FK Cart's $(document)-level click handler.
 					// stopPropagation() prevents FK Cart AJAX.
 					$('body').on('click', 'form.cart .single_add_to_cart_button:not(.disabled)', function (e) {
+						// No checkout template: keep the native form submit so every field is posted.
+						if (!fkRedirect.checkoutUrl) {
+							e.stopPropagation();
+							return;
+						}
+
 						var $form = $(this).closest('form.cart');
 						var qty = $form.find('input[name=quantity]').val() || 1;
 						var pid = fkRedirect.productId;
@@ -355,6 +370,35 @@ if ( ! class_exists( 'FK_Checkout_Redirect' ) ) {
 				})(jQuery);
 			</script>
 			<?php
+		}
+
+		/**
+		 * Open the store checkout after Add to Cart when "Redirect to checkout" is on and no checkout template is selected.
+		 *
+		 * @param string|false    $url            Redirect URL.
+		 * @param WC_Product|null $adding_to_cart Product added to the cart.
+		 *
+		 * @return string|false
+		 */
+		public function maybe_redirect_to_store_checkout( $url, $adding_to_cart ) {
+			if ( ! $adding_to_cart instanceof WC_Product ) {
+				return $url;
+			}
+
+			// For variations, meta is stored on the parent product.
+			$product_id = $adding_to_cart->is_type( 'variation' ) ? $adding_to_cart->get_parent_id() : $adding_to_cart->get_id();
+
+			if ( 'yes' !== get_post_meta( $product_id, '_fk_redirect_to_checkout', true ) || absint( get_post_meta( $product_id, '_fk_checkout_step_id', true ) ) > 0 ) {
+				return $url;
+			}
+
+			// No product checkout: open the product category checkout when one is set.
+			$category_step_id = $this->resolve_category_checkout( $product_id );
+			if ( $category_step_id > 0 && get_permalink( $category_step_id ) ) {
+				return get_permalink( $category_step_id );
+			}
+
+			return wc_get_checkout_url();
 		}
 	}
 }

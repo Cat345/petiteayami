@@ -5,8 +5,17 @@ class BWFAN_AS_CT_Action_Store extends ActionScheduler_Store {
 	public function init() {
 	}
 
+	/**
+	 * Not scheduling any new action while processing our requests.
+	 *
+	 * Returns 0, the id Action Scheduler itself returns for an action it did not store, so
+	 * as_schedule_*() and as_enqueue_async_action() still return an int: a caller typed to
+	 * int (Google for WooCommerce 3.11+ on coupon save) throws a TypeError on null.
+	 *
+	 * @return int
+	 */
 	public function save_action( ActionScheduler_Action $action, ?DateTime $date = null ) {
-		/** Not scheduling any new action while processing our requests */
+		return 0;
 	}
 
 	public function fetch_action( $action_id ) {

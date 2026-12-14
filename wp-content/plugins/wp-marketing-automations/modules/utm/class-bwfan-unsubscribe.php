@@ -200,7 +200,7 @@ class BWFAN_unsubscribe {
 		$uid = filter_input( INPUT_GET, 'uid' );
 		$uid = sanitize_key( $uid );
 		if ( ! empty( $uid ) && ! headers_sent() ) {
-			BWFAN_Common::set_cookie( '_fk_contact_uid', $uid, time() + ( 10 * YEAR_IN_SECONDS ) );
+			BWFAN_Common::set_cookie( '_fk_contact_uid', $uid, BWFAN_Common::get_contact_uid_cookie_expiry() );
 		}
 
 		$one_click = filter_input( INPUT_POST, 'List-Unsubscribe' );

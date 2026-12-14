@@ -155,8 +155,8 @@ class FKMCP_Step_Design_Quality {
 			'findings'    => $found,
 			'unpublished' => $working !== $step['id'],
 			'next'        => $ready
-				? 'The design is ready. Publish it (edit-design elementor/publish-document) if it waits in the draft, then open the Step\'s view link and look at it at desktop and phone width before telling the user it is done.'
-				: 'Fix the findings - the biggest cost first - then check again with read-design funnelkit/check-step-design. Do not tell the user the Step is done while ready is false.',
+				? 'The design is ready. Publish it with edit-design (tool elementor/publish-document) if it waits in the draft, then open the Step\'s view link and look at it at desktop and phone width before telling the user it is done.'
+				: 'Fix the findings - the biggest cost first - then check again with read-design (tool funnelkit/check-step-design). Do not tell the user the Step is done while ready is false.',
 		);
 	}
 
@@ -185,7 +185,7 @@ class FKMCP_Step_Design_Quality {
 			foreach ( $facts['classic'][ $type ] as $element_id => $settings ) {
 				if ( ! preg_grep( self::STYLE_KEY, array_keys( array_filter( (array) $settings, array( __CLASS__, 'is_set' ) ) ) ) ) {
 					$label = isset( $step['entry']['widgets'][ $type ] ) ? $step['entry']['widgets'][ $type ] : $type;
-					$add( 'unstyled_funnel_widget', 15, sprintf( 'The %1$s (%2$s) still shows FunnelKit\'s default fonts, colours and button beside your design. Style it to match: read-design funnelkit/get-funnel-widgets (search: button color typography), then edit-design funnelkit/update-funnel-widget.', $label, $type ), $element_id );
+					$add( 'unstyled_funnel_widget', 15, sprintf( 'The %1$s (%2$s) still shows FunnelKit\'s default fonts, colours and button beside your design. Style it to match: read-design (tool funnelkit/get-funnel-widgets, search: button color typography), then edit-design (tool funnelkit/update-funnel-widget).', $label, $type ), $element_id );
 				}
 			}
 		}
@@ -195,7 +195,7 @@ class FKMCP_Step_Design_Quality {
 		$classic = array_diff( array_keys( $facts['classic'] ), $funnel );
 
 		if ( $classic ) {
-			$add( 'classic_content', 0, sprintf( 'Classic widgets (%s) are on the page: Elementor\'s design tools cannot edit them - restyle them with funnelkit/update-funnel-widget, or rebuild them as atomic elements if they must change.', implode( ', ', $classic ) ) );
+			$add( 'classic_content', 0, sprintf( 'Classic widgets (%s) are on the page: Elementor\'s design tools cannot edit them - restyle them with edit-design (tool funnelkit/update-funnel-widget), or rebuild them as atomic elements if they must change.', implode( ', ', $classic ) ) );
 		}
 	}
 
@@ -251,7 +251,7 @@ class FKMCP_Step_Design_Quality {
 		$samples = count( $facts['sample_images'] );
 
 		if ( $samples > 0 ) {
-			$add( 'sample_image', min( 10, 2 * $samples ), sprintf( '%d image(s) are still the template\'s samples: replace them with the brand\'s own (read-design elementor/list-assets) when customising the page.', $samples ), $facts['sample_images'][0] );
+			$add( 'sample_image', min( 10, 2 * $samples ), sprintf( '%d image(s) are still the template\'s samples: replace them with the brand\'s own, found with read-design (tool elementor/list-assets), when customising the page.', $samples ), $facts['sample_images'][0] );
 		}
 	}
 
@@ -283,7 +283,7 @@ class FKMCP_Step_Design_Quality {
 		$repeated = $facts['style_sigs'] ? max( $facts['style_sigs'] ) : 0;
 
 		if ( $classes && ! $facts['global_used'] ) {
-			$add( 'no_global_classes', 5, sprintf( 'The site has global classes (%s) but this page uses none: attach them with elementor/manage-elements (classes, by label) for the headings, text and buttons they fit, and drop the same properties from the elements\' own styles (style_apply_mode replace).', implode( ', ', array_slice( array_values( $classes ), 0, 6 ) ) ) );
+			$add( 'no_global_classes', 5, sprintf( 'The site has global classes (%s) but this page uses none: attach them with edit-design (tool elementor/manage-elements; classes, by label) for the headings, text and buttons they fit, and drop the same properties from the elements\' own styles (style_apply_mode replace).', implode( ', ', array_slice( array_values( $classes ), 0, 6 ) ) ) );
 		} elseif ( ! $classes && $repeated >= self::REPEATED_STYLE ) {
 			$add( 'repeated_styles', 0, sprintf( '%d elements repeat the same style by hand. The site has no global classes, and this server does not create them: keep these consistent, or ask the user to set up a class in Elementor and then attach it.', $repeated ) );
 		}

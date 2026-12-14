@@ -46,6 +46,15 @@ class FKMCP_Module {
 		}
 		self::$booted = true;
 
+		// Define the runtime loaders from this copy before any host asks for
+		// them. A host's loader requires fkmcp-runtime.php from its own copy,
+		// so until now the first host to load defined them: from a copy older
+		// than this one, or not at all when that copy is missing (a clone
+		// without its submodule). Hosts check function_exists() first; see
+		// "Host loader" in the README. The file only defines the two
+		// functions - the runtime classes still load on first use.
+		require_once self::path() . 'fkmcp-runtime.php';
+
 		// Hosts contribute their packs and settings entries; the module never
 		// touches a host's settings schema itself.
 		foreach ( FKMCP_Hosts::all() as $host ) {

@@ -124,6 +124,18 @@ class UCSS extends Cloud_Queue_Svc {
 	}
 
 	/**
+	 * The UCSS URI Excludes entry a request URL hits: load() reads no UCSS for it, and FPO writes none under its key.
+	 *
+	 * @since 7.9.5
+	 * @param string $request_url The request URL.
+	 * @return string|false The entry hit, or false.
+	 */
+	public function excluded( $request_url ) {
+		$ucss_exc = apply_filters( 'litespeed_ucss_exc', $this->conf( self::O_OPTM_UCSS_EXC ) );
+		return $ucss_exc ? Utility::str_hit_array( $request_url, $ucss_exc ) : false;
+	}
+
+	/**
 	 * Get UCSS path
 	 *
 	 * @since  4.0
@@ -134,8 +146,7 @@ class UCSS extends Cloud_Queue_Svc {
 	 */
 	public function load( $request_url, $dry_run = false ) {
 		// Check UCSS URI excludes
-		$ucss_exc = apply_filters( 'litespeed_ucss_exc', $this->conf( self::O_OPTM_UCSS_EXC ) );
-		$hit      = $ucss_exc ? Utility::str_hit_array( $request_url, $ucss_exc ) : false;
+		$hit = $this->excluded( $request_url );
 		if ( $hit ) {
 			self::debug( 'UCSS bypassed due to UCSS URI Exclude setting: ' . $hit );
 			Core::comment( 'QUIC.cloud UCSS bypassed by setting' );
@@ -153,9 +164,9 @@ class UCSS extends Cloud_Queue_Svc {
 
 			if ( file_exists( $static_file ) ) {
 				self::debug2( 'existing ucss ' . $static_file );
-				// Check if is error comment inside only
+				// No CSS outside comments: QUIC.cloud answered with an error, or the file is blank.
 				$tmp = File::read( $static_file );
-				if ( '/*' === substr( $tmp, 0, 2 ) && '*/' === substr( trim( $tmp ), -2 ) ) {
+				if ( ! File::css_has_rules( $tmp ) ) {
 					self::debug2( 'existing ucss is error only: ' . $tmp );
 					Core::comment( 'QUIC.cloud UCSS bypassed due to generation error ❌ ' . $filepath_prefix . $filename . '.css' );
 					return false;

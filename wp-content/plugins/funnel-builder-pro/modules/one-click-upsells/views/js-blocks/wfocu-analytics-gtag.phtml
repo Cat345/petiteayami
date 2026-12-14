@@ -35,6 +35,45 @@ if (false === wfocugadResult) {
         wfocuvarSend_id = '<?php echo esc_js( $code ); ?>/<?php echo esc_js( $label ) ?>';
 	<?php } ?>
 
+    // Personal data is never a plain event parameter: delete it from the main payload
+    // unconditionally either way. gtag('set', 'user_data', ...) - the Enhanced Conversions
+    // channel - only runs when a Conversion Label is configured, same as before: that
+    // setting is how a merchant opts in to sending Google hashed customer data.
+    var wfocuvarUserData = wfocuvarGadPurchaseData.user_data;
+    delete wfocuvarGadPurchaseData.user_data;
+	<?php if ( false !== $label ) { ?>
+    if (wfocuvarUserData) {
+        var wfocu_gad_user_data = {
+        "email": wfocuvarUserData.email,
+        "address": {
+        "first_name": wfocuvarUserData.fname,
+        "last_name": wfocuvarUserData.lname
+        }
+        };
+
+        if (wfocuvarUserData.address && Object.prototype.hasOwnProperty.call(wfocuvarUserData.address, 'ph')) {
+        wfocu_gad_user_data.phone_number = wfocuvarUserData.address.ph;
+        }
+
+        if (wfocuvarUserData.address && Object.prototype.hasOwnProperty.call(wfocuvarUserData.address, 'ct')) {
+        wfocu_gad_user_data.address.city = wfocuvarUserData.address.ct;
+        }
+
+        if (wfocuvarUserData.address && Object.prototype.hasOwnProperty.call(wfocuvarUserData.address, 'st')) {
+        wfocu_gad_user_data.address.region = wfocuvarUserData.address.st;
+        }
+
+        if (wfocuvarUserData.address && Object.prototype.hasOwnProperty.call(wfocuvarUserData.address, 'zp')) {
+        wfocu_gad_user_data.address.postal_code = wfocuvarUserData.address.zp;
+        }
+        if (wfocuvarUserData.address && Object.prototype.hasOwnProperty.call(wfocuvarUserData.address, 'country')) {
+        wfocu_gad_user_data.address.country = wfocuvarUserData.address.country;
+        }
+
+        gtag('set', 'user_data', wfocu_gad_user_data);
+    }
+	<?php } ?>
+
     wfocuvarGadPurchaseData.send_to = wfocuvarSend_id;
     gtag('event', 'purchase', wfocuvarGadPurchaseData);
 
@@ -42,43 +81,11 @@ if (false === wfocugadResult) {
 	<?php if ( false !== $label ) { ?>
         var wfocuvarGadPurchaseDataClone = JSON.parse(JSON.stringify(wfocuvarGadPurchaseData));
 
-
         wfocuvarGadPurchaseDataClone.send_to = wfocuvarSend_id;
         delete wfocuvarGadPurchaseDataClone.items;
         delete wfocuvarGadPurchaseDataClone.ecomm_pagetype;
         delete wfocuvarGadPurchaseDataClone.ecomm_prodid;
         delete wfocuvarGadPurchaseDataClone.ecomm_totalvalue;
-
-
-        var wfocu_gad_user_data = {
-        "email": wfocuvarGadPurchaseDataClone.email,
-        "address": {
-        "first_name": wfocuvarGadPurchaseDataClone.fname,
-        "last_name": wfocuvarGadPurchaseDataClone.lname
-        }
-        };
-
-      
-        if (Object.prototype.hasOwnProperty.call(wfocuvarGadPurchaseDataClone.address, 'ph')) {
-        wfocu_gad_user_data.phone_number = wfocuvarGadPurchaseDataClone.address.ph;
-        }
-
-        if (Object.prototype.hasOwnProperty.call(wfocuvarGadPurchaseDataClone.address, 'ct')) {
-        wfocu_gad_user_data.address.city = wfocuvarGadPurchaseDataClone.address.ct;
-        }
-
-        if (Object.prototype.hasOwnProperty.call(wfocuvarGadPurchaseDataClone.address, 'st')) {
-        wfocu_gad_user_data.address.region = wfocuvarGadPurchaseDataClone.address.st;
-        }
-
-        if (Object.prototype.hasOwnProperty.call(wfocuvarGadPurchaseDataClone.address, 'zp')) {
-        wfocu_gad_user_data.address.postal_code = wfocuvarGadPurchaseDataClone.address.zp;
-        }
-        if (Object.prototype.hasOwnProperty.call(wfocuvarGadPurchaseDataClone.address, 'country')) {
-        wfocu_gad_user_data.address.country = wfocuvarGadPurchaseDataClone.address.country;
-        }
-
-        gtag('set', 'user_data', wfocu_gad_user_data);
 
         gtag('event', 'conversion', wfocuvarGadPurchaseDataClone);
 		<?php

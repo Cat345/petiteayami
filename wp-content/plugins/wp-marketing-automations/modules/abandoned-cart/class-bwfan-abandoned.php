@@ -303,8 +303,8 @@ class BWFAN_Abandoned_Cart {
 
 		$failed_statuses = [ 'pending', 'failed', 'cancelled' ];
 		if ( in_array( $form, $failed_statuses, true ) && ! in_array( $to, $failed_statuses, true ) ) {
+			/** No worker ping here: it was a blocking loopback inside the shopper's checkout request. The every-minute worker runs this action. */
 			bwf_schedule_single_action( time(), 'bwfan_remove_abandoned_data_from_table', [ 'order_id' => $order->get_id() ], 'abandoned' );
-			BWFAN_Common::ping_woofunnels_worker();
 		}
 	}
 
@@ -625,7 +625,7 @@ class BWFAN_Abandoned_Cart {
 		}
 		$uid = $contact->get_uid();
 		if ( ! empty( $uid ) ) {
-			BWFAN_Common::set_cookie( '_fk_contact_uid', $uid, time() + ( 10 * YEAR_IN_SECONDS ) );
+			BWFAN_Common::set_cookie( '_fk_contact_uid', $uid, BWFAN_Common::get_contact_uid_cookie_expiry() );
 		}
 	}
 
@@ -1197,7 +1197,7 @@ class BWFAN_Abandoned_Cart {
 
 		$uid = sanitize_text_field( filter_input( INPUT_GET, 'bwfan-uid' ) );
 		if ( ! empty( $uid ) && ! is_user_logged_in() ) {
-			BWFAN_Common::set_cookie( '_fk_contact_uid', $uid, time() + ( 10 * YEAR_IN_SECONDS ) );
+			BWFAN_Common::set_cookie( '_fk_contact_uid', $uid, BWFAN_Common::get_contact_uid_cookie_expiry() );
 		}
 
 		/** If any order_id is found for this abandoned row, then set this order_id in woocommerce session */
