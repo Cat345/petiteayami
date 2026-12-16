@@ -30,6 +30,15 @@ class Elementor extends AbstractPluginIntegration {
     public function registerWidgets( $widgets_manager ) {
         // Register "FiboSearch" widget.
         $widgets_manager->register( new FiboSearchWidget() );
+        // Hide the classic "FiboSearch bar" WP widget from the Elementor editor's widget
+        // search without unregistering it, so pages that already use it keep rendering.
+        // This runs after Elementor's own register_wp_widgets(), so re-registering the
+        // same widget name overrides the default wrapper (which shows up in the search).
+        if ( class_exists( '\\Elementor\\Widget_WordPress' ) && class_exists( 'DGWT_WCAS_Search_Widget' ) ) {
+            $widgets_manager->register( new SearchBarWidget([], [
+                'widget_name' => 'DGWT_WCAS_Search_Widget',
+            ]) );
+        }
     }
 
     /**
@@ -119,6 +128,24 @@ class Elementor extends AbstractPluginIntegration {
 					$(document).on('focusin', '.elementor-popup-modal .dgwt-wcas-search-input', function() {
 						var $modal = $(this).closest('.elementor-popup-modal');
 						keepFocusOnInput($modal, this, 'fibosearchFocusGuardToken', 25);
+					});
+
+					// Elementor doesn't place the caret in the field when a popup opens (it moves
+					// focus to the close button, or leaves it on <body>), so the first keystrokes
+					// are lost. Focus the FiboSearch input on popup show; the guard above keeps it there.
+					$(document).on('elementor/popup/show', function(event, id, instance) {
+						if (!instance || !instance.$element) {
+							return;
+						}
+
+						var input = instance.$element.find('.dgwt-wcas-search-input').get(0);
+
+						if (!input) {
+							return;
+						}
+
+						// preventScroll stops the page from jumping to the input when the popup opens.
+						input.focus({ preventScroll: true });
 					});
 				});
 			})(jQuery);

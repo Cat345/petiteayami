@@ -9,7 +9,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 	<?php if ( ! empty( $vars['critical-searches'] ) ) : ?>
 		<p class="dgwt-wcas-analytics-subtitle">
 			<?php
-			// TODO
 			//phpcs:ignore WordPress.WP.I18n.MissingSingularPlaceholder,WordPress.WP.I18n.MismatchedPlaceholders
 			printf( _n( 'The FiboSearch analyzer found <b>1 critical search phrase</b>.', 'The FiboSearch analyzer found <b>%d critical search phrases</b>.', $vars['critical-searches-total'], 'ajax-search-for-woocommerce' ), $vars['critical-searches-total'] );
 			echo ' ';

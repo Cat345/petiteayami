@@ -123,7 +123,7 @@ class Settings {
         ];
         if ( dgoraAsfwFs()->is_premium() ) {
             $suffix = '';
-            // TODO tutaj trzeba wskazac budowany indeks
+            // TODO: Point to the index that is being built.
             if ( Builder::getInfo( 'status', Config::getIndexRole() ) === 'error' || Builder::isIndexerWorkingTooLong() ) {
                 $suffix .= '<span class="js-dgwt-wcas-indexer-tab-error dgwt-wcas-tab-mark active">!</span>';
             } else {

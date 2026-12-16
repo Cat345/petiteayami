@@ -138,6 +138,24 @@ class Multilingual {
 	}
 
 	/**
+	 * Whether the current language was set by the request, not just taken from the default language
+	 *
+	 * The current language is always known. For example, a REST request without a language
+	 * gets the default one, the same as a request that asks for the default language explicitly.
+	 *
+	 * @return bool
+	 */
+	public static function isCurrentLanguageExplicit() {
+		$explicit = true;
+
+		if ( self::isPolylang() ) {
+			$explicit = (bool) pll_current_language( 'slug' );
+		}
+
+		return (bool) apply_filters( 'dgwt/wcas/multilingual/is-current-language-explicit', $explicit );
+	}
+
+	/**
 	 * Get Language of post or product
 	 *
 	 * @param int $postID
@@ -523,18 +541,37 @@ class Multilingual {
 	 * @param string $taxonomy
 	 * @param string $lang
 	 *
-	 * @return object WP_Term
+	 * @return \WP_Term|null
 	 */
 	public static function getTerm( $termID, $taxonomy, $lang ) {
 		$term = null;
 
 		if ( self::isWPML() ) {
-			$currentLang = self::getCurrentLanguage();
-			do_action( 'wpml_switch_language', $lang );
+			// Resolve the term ID in the target language explicitly via `wpml_object_id`,
+			// so it works even when WPML's "Adjust IDs for multilingual functionality" is
+			// off. Relying on WPML to adjust the default-language ID returns the
+			// default-language term when that option is off, and features like
+			// "Exclude/include products" would then match terms from another language.
+			$translatedTermID = apply_filters( 'wpml_object_id', $termID, $taxonomy, false, $lang );
 
-			$term = get_term( $termID, $taxonomy );
+			// When WPML has no translation of this term in the target language, fall back to
+			// the original term instead of returning nothing, so callers that always expect
+			// a term, such as the taxonomy indexer, keep indexing it. There is no translation
+			// that could match another language here.
+			if ( empty( $translatedTermID ) ) {
+				$translatedTermID = $termID;
+			}
 
-			do_action( 'wpml_switch_language', $currentLang );
+			// Read the resolved term with WP_Term::get_instance() instead of get_term().
+			// WPML re-maps get_term() results to the *current* language, which would
+			// convert our resolved target-language ID back to the current-language term
+			// (e.g. during indexing, where the current language is the default one).
+			// get_instance() reads the term for the resolved ID directly, so the term
+			// stays in the requested language regardless of the current one.
+			$term = \WP_Term::get_instance( $translatedTermID, $taxonomy );
+			if ( ! $term instanceof \WP_Term ) {
+				$term = null;
+			}
 		}
 
 		if ( self::isPolylang() ) {
@@ -618,17 +655,55 @@ class Multilingual {
 			do_action( 'wpml_switch_language', $lang );
 		}
 
-		/**
-		 * Some plugins (e.g. Permalink Manager for WooCommerce) use the get_the_terms() function,
-		 * which caches terms related to the product, and we need to clear this cache when changing the language.
-		 */
-		if ( function_exists( 'wp_cache_flush_group' ) ) {
-			wp_cache_flush_group( 'product_cat_relationships' );
-		} else {
-			wp_cache_flush();
-		}
+		self::maybeFlushTermRelationshipsCache( $lang );
 
 		do_action( 'dgwt/wcas/multilingual/switch-language', $lang );
+	}
+
+	/**
+	 * Flush the term-relationships cache after switching the language.
+	 *
+	 * Some plugins (e.g. Permalink Manager for WooCommerce) read a product's terms via
+	 * get_the_terms(), which caches them in the 'product_cat_relationships' group. When the active
+	 * language really changes, those cached relationships become stale and must be cleared.
+	 *
+	 * This only matters for providers that actually change the active language in switchLanguage(),
+	 * i.e. WPML via the 'wpml_switch_language' action above - only WPML filters term relationships
+	 * by the active language, so the same product can return different terms after a switch. For
+	 * Polylang (and other providers) switchLanguage() does not change the active language, so the
+	 * cached relationships stay valid and flushing achieves nothing. During a full index rebuild
+	 * such a flush would run once per non-default-language object (thousands of times), and on
+	 * Redis Object Cache each flush is a full key-space SCAN that can block the whole store for
+	 * tens of minutes.
+	 *
+	 * The plugin requires WordPress 6.5+, where wp_cache_flush_group() always exists. If the
+	 * object cache drop-in does not support group flushing, the flush is skipped rather than
+	 * wiping the entire cache with wp_cache_flush().
+	 *
+	 * @param string $lang Language being switched to.
+	 *
+	 * @return void
+	 */
+	private static function maybeFlushTermRelationshipsCache( $lang ) {
+		/**
+		 * Filters whether to flush the 'product_cat_relationships' cache group on a language switch.
+		 *
+		 * Defaults to true only for WPML, where the active language really changes. Return false to
+		 * skip the flush (e.g. to avoid an expensive Redis SCAN), or true to force it for a custom
+		 * multilingual provider that does change the active language in switchLanguage().
+		 *
+		 * @param bool   $flush Whether to flush the cache group.
+		 * @param string $lang  Language being switched to.
+		 */
+		if ( ! apply_filters( 'dgwt/wcas/multilingual/flush_cache_group', self::isWPML(), $lang ) ) {
+			return;
+		}
+
+		if ( ! function_exists( 'wp_cache_flush_group' ) || ! wp_cache_supports( 'flush_group' ) ) {
+			return;
+		}
+
+		wp_cache_flush_group( 'product_cat_relationships' );
 	}
 
 }

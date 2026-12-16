@@ -2,14 +2,14 @@
 # This file is distributed under the same license as the Flexible Shipping plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: Flexible Shipping 6.13.10\n"
+"Project-Id-Version: Flexible Shipping 6.13.11\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/flexible-shipping\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-01T00:08:06+00:00\n"
+"POT-Creation-Date: 2026-12-09T09:00:19+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: flexible-shipping\n"
@@ -59,17 +59,17 @@ msgid "Flexible Shipping PRO"
 msgstr ""
 
 #. Translators: link.
-#: classes/class-flexible-shipping-plugin.php:864
+#: classes/class-flexible-shipping-plugin.php:870
 #, php-format
 msgid "How can We make Flexible Shipping better for you? %1$sJust write to us.%2$s"
 msgstr ""
 
-#: classes/class-flexible-shipping-plugin.php:947
+#: classes/class-flexible-shipping-plugin.php:953
 #: vendor_prefixed/wpdesk/wp-builder/src/Plugin/AbstractPlugin.php:188
 msgid "Settings"
 msgstr ""
 
-#: classes/class-flexible-shipping-plugin.php:955
+#: classes/class-flexible-shipping-plugin.php:961
 msgid "Buy Flexible Shipping PRO"
 msgstr ""
 
@@ -487,6 +487,8 @@ msgstr ""
 #: vendor_prefixed/wpdesk/wp-wpdesk-tracker-deactivation/src/WPDesk/Tracker/Deactivation/views/thickbox.php:102
 #: vendor_prefixed/wpdesk/wp-wpdesk-tracker-user-feedback/src/WPDesk/Tracker/UserFeedback/views/thickbox.php:98
 #: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/views/tracker-deactivate.php:108
+#: assets-src/rules-settings/js/components/rules-settings.js:667
+#: assets/js/rules-settings.js:137
 msgid "Cancel"
 msgstr ""
 
@@ -793,7 +795,7 @@ msgstr ""
 
 #: src/WPDesk/FS/Plugin/PluginLinks.php:27
 #: vendor_prefixed/wpdesk/wp-builder/src/Plugin/AbstractPlugin.php:181
-#: assets-src/rules-settings/js/components/rules-settings.js:573
+#: assets-src/rules-settings/js/components/rules-settings.js:592
 #: assets/js/rules-settings.js:137
 msgid "Support"
 msgstr ""
@@ -1689,7 +1691,7 @@ msgid "%1$s%2$s%3$s shipping method duplication error. Please try again later."
 msgstr ""
 
 #: src/WPDesk/FS/TableRate/ShippingMethod/Duplicate/DuplicateScript.php:69
-#: assets-src/rules-settings/js/components/rules-settings.js:525
+#: assets-src/rules-settings/js/components/rules-settings.js:544
 #: assets/js/rules-settings.js:137
 msgid "Duplicate"
 msgstr ""
@@ -3316,22 +3318,22 @@ msgstr ""
 msgid "Start new conversation"
 msgstr ""
 
-#: assets-src/rules-settings/js/components/ai/rules-settings-block.js:26
+#: assets-src/rules-settings/js/components/ai/rules-settings-block.js:27
 #: assets/js/rules-settings.js:132
 msgid "Recommended setup"
 msgstr ""
 
-#: assets-src/rules-settings/js/components/ai/rules-settings-block.js:43
+#: assets-src/rules-settings/js/components/ai/rules-settings-block.js:47
 #: assets/js/rules-settings.js:132
 msgid "Use this configuration"
 msgstr ""
 
-#: assets-src/rules-settings/js/components/ai/rules-settings-block.js:55
+#: assets-src/rules-settings/js/components/ai/rules-settings-block.js:59
 #: assets/js/rules-settings.js:132
 msgid "Hide JSON"
 msgstr ""
 
-#: assets-src/rules-settings/js/components/ai/rules-settings-block.js:55
+#: assets-src/rules-settings/js/components/ai/rules-settings-block.js:59
 #: assets/js/rules-settings.js:132
 msgid "Show JSON"
 msgstr ""
@@ -3417,137 +3419,166 @@ msgstr ""
 msgid "Use selected scenario"
 msgstr ""
 
-#: assets-src/rules-settings/js/components/rules-settings.js:362
+#: assets-src/rules-settings/js/components/rules-settings.js:369
 #: assets/js/rules-settings.js:137
 #, js-format
 msgid "Invalid rules table config! JSON parse failed with message: %s"
 msgstr ""
 
-#: assets-src/rules-settings/js/components/rules-settings.js:363
-#: assets-src/rules-settings/js/components/rules-settings.js:389
+#: assets-src/rules-settings/js/components/rules-settings.js:370
+#: assets-src/rules-settings/js/components/rules-settings.js:396
 #: assets/js/rules-settings.js:137
 msgid "Invalid rules table config!"
 msgstr ""
 
-#: assets-src/rules-settings/js/components/rules-settings.js:401
+#: assets-src/rules-settings/js/components/rules-settings.js:408
 #: assets/js/rules-settings.js:137
 msgid "Rules table successfully pasted."
 msgstr ""
 
-#: assets-src/rules-settings/js/components/rules-settings.js:409
+#: assets-src/rules-settings/js/components/rules-settings.js:416
 #: assets/js/rules-settings.js:137
 msgid "Rules table successfully imported."
 msgstr ""
 
-#: assets-src/rules-settings/js/components/rules-settings.js:416
+#: assets-src/rules-settings/js/components/rules-settings.js:433
 #: assets/js/rules-settings.js:137
 msgid "Rules table configuration successfully used."
 msgstr ""
 
-#: assets-src/rules-settings/js/components/rules-settings.js:455
+#: assets-src/rules-settings/js/components/rules-settings.js:474
 #: assets/js/rules-settings.js:137
 msgid "Conditions"
 msgstr ""
 
-#: assets-src/rules-settings/js/components/rules-settings.js:456
+#: assets-src/rules-settings/js/components/rules-settings.js:475
 #: assets/js/rules-settings.js:137
 msgid "Costs"
 msgstr ""
 
-#: assets-src/rules-settings/js/components/rules-settings.js:459
+#: assets-src/rules-settings/js/components/rules-settings.js:478
 #: assets/js/rules-settings.js:137
 msgid "Special action"
 msgstr ""
 
-#: assets-src/rules-settings/js/components/rules-settings.js:483
+#: assets-src/rules-settings/js/components/rules-settings.js:502
 #: assets/js/rules-settings.js:137
 msgid "You can"
 msgstr ""
 
-#: assets-src/rules-settings/js/components/rules-settings.js:487
+#: assets-src/rules-settings/js/components/rules-settings.js:506
 #: assets/js/rules-settings.js:137
 msgid "save time with AI ✦"
 msgstr ""
 
-#: assets-src/rules-settings/js/components/rules-settings.js:487
-#: assets-src/rules-settings/js/components/rules-settings.js:492
+#: assets-src/rules-settings/js/components/rules-settings.js:506
+#: assets-src/rules-settings/js/components/rules-settings.js:511
 #: assets/js/rules-settings.js:137
 msgid "or"
 msgstr ""
 
-#: assets-src/rules-settings/js/components/rules-settings.js:491
+#: assets-src/rules-settings/js/components/rules-settings.js:510
 #: assets/js/rules-settings.js:137
 msgid "add the first rule"
 msgstr ""
 
-#: assets-src/rules-settings/js/components/rules-settings.js:494
+#: assets-src/rules-settings/js/components/rules-settings.js:513
 #: assets/js/rules-settings.js:137
 msgid "use one of the ready-made scenarios"
 msgstr ""
 
-#: assets-src/rules-settings/js/components/rules-settings.js:505
+#: assets-src/rules-settings/js/components/rules-settings.js:524
 #: assets/js/rules-settings.js:137
 msgid "Add rule"
 msgstr ""
 
-#: assets-src/rules-settings/js/components/rules-settings.js:506
+#: assets-src/rules-settings/js/components/rules-settings.js:525
 #: assets/js/rules-settings.js:137
 msgid "Selected rules:"
 msgstr ""
 
-#: assets-src/rules-settings/js/components/rules-settings.js:515
+#: assets-src/rules-settings/js/components/rules-settings.js:534
 #: assets/js/rules-settings.js:137
 msgid "Delete"
 msgstr ""
 
-#: assets-src/rules-settings/js/components/rules-settings.js:534
+#: assets-src/rules-settings/js/components/rules-settings.js:553
 #: assets/js/rules-settings.js:137
 msgid "Rules table"
 msgstr ""
 
-#: assets-src/rules-settings/js/components/rules-settings.js:539
+#: assets-src/rules-settings/js/components/rules-settings.js:558
 #: assets/js/rules-settings.js:137
 msgid "Paste JSON from clipboard"
 msgstr ""
 
-#: assets-src/rules-settings/js/components/rules-settings.js:544
+#: assets-src/rules-settings/js/components/rules-settings.js:563
 #: assets/js/rules-settings.js:137
 msgid "Import JSON file"
 msgstr ""
 
-#: assets-src/rules-settings/js/components/rules-settings.js:549
+#: assets-src/rules-settings/js/components/rules-settings.js:568
 #: assets/js/rules-settings.js:137
 msgid "Save JSON file"
 msgstr ""
 
-#: assets-src/rules-settings/js/components/rules-settings.js:553
+#: assets-src/rules-settings/js/components/rules-settings.js:572
 #: assets/js/rules-settings.js:137
 msgid "Use ready-made scenarios"
 msgstr ""
 
-#: assets-src/rules-settings/js/components/rules-settings.js:590
-#: assets-src/rules-settings/js/components/rules-settings.js:599
+#: assets-src/rules-settings/js/components/rules-settings.js:609
+#: assets-src/rules-settings/js/components/rules-settings.js:618
 #: assets/js/rules-settings.js:137
 msgid "Save time with AI ✦"
 msgstr ""
 
+#: assets-src/rules-settings/js/components/rules-settings.js:645
+#: assets/js/rules-settings.js:137
+msgid "Replace shipping rules?"
+msgstr ""
+
 #: assets-src/rules-settings/js/components/rules-settings.js:648
-#: assets-src/rules-settings/js/components/rules-settings.js:657
+#: assets/js/rules-settings.js:137
+msgid "The entire current configuration in the editor will be replaced."
+msgstr ""
+
+#. translators: %d is the number of current shipping rules.
+#: assets-src/rules-settings/js/components/rules-settings.js:653
+#: assets/js/rules-settings.js:137
+#, js-format
+msgid "Current rule count: %d"
+msgstr ""
+
+#. translators: %d is the number of proposed shipping rules.
+#: assets-src/rules-settings/js/components/rules-settings.js:660
+#: assets/js/rules-settings.js:137
+#, js-format
+msgid "Proposed rule count: %d"
+msgstr ""
+
+#: assets-src/rules-settings/js/components/rules-settings.js:678
+#: assets/js/rules-settings.js:137
+msgid "Replace"
+msgstr ""
+
+#: assets-src/rules-settings/js/components/rules-settings.js:711
+#: assets-src/rules-settings/js/components/rules-settings.js:720
 #: assets/js/rules-settings.js:137
 msgid "PRO Features"
 msgstr ""
 
-#: assets-src/rules-settings/js/components/rules-settings.js:651
+#: assets-src/rules-settings/js/components/rules-settings.js:714
 #: assets/js/rules-settings.js:137
 msgid "Tick this checkbox to display the features and shipping cost calculation conditions coming with the plugin's PRO version."
 msgstr ""
 
-#: assets-src/rules-settings/js/components/rules-settings.js:663
+#: assets-src/rules-settings/js/components/rules-settings.js:726
 #: assets/js/rules-settings.js:137
 msgid "Show the options available in the PRO version."
 msgstr ""
 
-#: assets-src/rules-settings/js/components/rules-settings.js:667
+#: assets-src/rules-settings/js/components/rules-settings.js:730
 #: assets/js/rules-settings.js:137
 msgid "Learn more about PRO version →"
 msgstr ""

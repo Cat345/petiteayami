@@ -1,9 +1,9 @@
 <?php return array(
     'root' => array(
         'name' => 'wpdesk/flexible-shipping',
-        'pretty_version' => '6.13.10',
-        'version' => '6.13.10.0',
-        'reference' => '8d27802befa31cc285d862e22663ed354fd5eab4',
+        'pretty_version' => '6.13.11',
+        'version' => '6.13.11.0',
+        'reference' => 'f07e938b7cc7b34aff25726042a5feaebf9c3347',
         'type' => 'library',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -11,9 +11,9 @@
     ),
     'versions' => array(
         'wpdesk/flexible-shipping' => array(
-            'pretty_version' => '6.13.10',
-            'version' => '6.13.10.0',
-            'reference' => '8d27802befa31cc285d862e22663ed354fd5eab4',
+            'pretty_version' => '6.13.11',
+            'version' => '6.13.11.0',
+            'reference' => 'f07e938b7cc7b34aff25726042a5feaebf9c3347',
             'type' => 'library',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),

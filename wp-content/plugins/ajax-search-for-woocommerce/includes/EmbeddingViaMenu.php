@@ -112,7 +112,6 @@ class EmbeddingViaMenu {
 		if ( ! isset( $args['menu-item-title'] ) || $args['menu-item-title'] !== self::SEARCH_PLACEHOLDER ) {
 			return;
 		}
-		// TODO
 		//phpcs:ignore WordPress.Security.NonceVerification.Missing
 		$layout = isset( $_POST['menu-item-dgwt-wcas-layout'][ $menu_item_db_id ] ) ? sanitize_key( $_POST['menu-item-dgwt-wcas-layout'][ $menu_item_db_id ] ) : '';
 		update_post_meta( $menu_item_db_id, '_menu_item_dgwt_wcas_layout', $layout );

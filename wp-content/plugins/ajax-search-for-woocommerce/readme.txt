@@ -2,9 +2,9 @@
 Contributors: damian-gora, matczar
 Tags: woocommerce search, ajax search, search by sku, product search, woocommerce
 Requires at least: 6.5
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.34.3
+Stable tag: 1.35.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -148,10 +148,24 @@ You can read more and compare Pro and Free features here: [Full comparison - Pro
 
 == Changelog ==
 
+= 1.35.0, December 14, 2026 =
+* ADDED: Integration with the [**Breakdance plugin**](https://fibosearch.com/documentation/plugins-integrations/breakdance/): support for the “Products List” element on the WooCommerce search results page
+* ADDED: Integration with the [**GreenMart theme**](https://fibosearch.com/documentation/themes-integrations/greenmart-theme/): FiboSearch can replace the theme’s search bars when you turn on the “Search bars” option
+* ADDED: FiboSearch results in the [WooCommerce catalog search for the Universal Commerce Protocol (UCP)](https://fibosearch.com/documentation/plugins-integrations/woocommerce-ucp-integration/), so AI shopping agents get products ranked by relevance (requires WooCommerce 11.3 or newer with the UCP feature turned on)
+* ADDED: Integration with the [**Purple theme**](https://fibosearch.com/documentation/themes-integrations/purple-theme/): FiboSearch can replace the theme’s header search bars when you turn on the “Search bars” option
+* FIXED: Error 500 on store pages when the search phrase or the debug parameter in the address was an array instead of text
+* FIXED: [**Bricks theme**](https://fibosearch.com/documentation/themes-integrations/bricks-builder-theme/#bricks-search-results-template): the Products element sorted WooCommerce search results by date instead of relevance when its “Is main query” option was on
+* FIXED: **Elementor Pro plugin**: the first letters typed into the search bar right after an [Elementor popup](https://fibosearch.com/documentation/plugins-integrations/elementor/#adding-fibosearch-to-a-popup) opened were lost
+* FIXED: [Search history](https://fibosearch.com/user-search-history/#multilingual-sites) on multilingual sites with “User search history” turned on showing phrases and products from other languages. History is now kept separately for each language, so it starts empty after the update.
+* SECURITY: Shortcode injection in the FiboSearch block used as a block widget. Visitors could make the site run shortcodes through the search phrase shown in the search bar.
+* TWEAK: [**Elementor Pro plugin**](https://fibosearch.com/documentation/plugins-integrations/elementor/#adding-fibosearch-to-the-header): the classic “FiboSearch bar” widget is hidden from the editor’s widget search. Pages that already use it keep working.
+* TWEAK: The FiboSearch 2 teaser in the plugin settings now invites stores to [sign up for early access](https://fibosearch.com/fibosearch-2-early-access/)
+* UPDATED: The `.pot` file
+
 = 1.34.3, October 8, 2026 =
 * FIXED: **EAN for WooCommerce plugin**: no results when searching by EAN after updating that plugin
 * FIXED: Database error on the settings page with WooCommerce older than 9.2
-* SECURITY: Stored XSS in the WordPress admin panel. The script can run only in the browser of a logged-in administrator or shop manager. Thanks to daroo and the Wordfence team for the responsible disclosure.
+* SECURITY: Stored XSS in the WordPress admin panel via the `purchased_plan` request parameter (CVE-2026-100106), affecting versions up to 1.34.2. Exploitation requires that the site owner has previously completed the Freemius opt-in. The CVE record describes the attacker as an authenticated user with Subscriber-level access or higher. Thanks to daroo and the Wordfence team for the responsible disclosure.
 * UPDATED: The `.pot` file
 * UPDATED: Freemius SDK
 
@@ -298,23 +312,5 @@ You can read more and compare Pro and Free features here: [Full comparison - Pro
 * FIXED: Removed the phrase `polyfill.io` from the JavaScript code comment. FiboSearch has never linked to this compromised library, but some security tools recognize this JavaScript comment as a potential link to malware. All reports are **false positive**.
 * FIXED: PHP deprecated notice in `\DgoraWcas\Helpers::keyIsValid`
 * FIXED: Unnecessary display of warning in **Troubleshooting** when products are displayed using a widget from **JetSmartFilters**
-
-= 1.28.0, May 27, 2024 =
-* ADDED: New search bar style: a compact version of the “Pirx” style
-* ADDED: Integration with the **Cartzilla theme**
-* ADDED: Integration with the **Rey theme**
-* ADDED: Placeholders to display custom content for new suggestion types like `taxonomy`, `post`, `page`, and `product_variation`
-* FIXED: **WoodMart theme**: unable to close the mobile menu after exiting the mobile search overlay
-* FIXED: **Flatsome theme**: disappearing search bar on mobile phones
-* FIXED: **Flatsome theme**: cannot change the search bar style to Pirx
-* FIXED: **Divi theme**: shortcodes are not rendered in the description in the Details Panel for pages
-* FIXED: **XStore theme**: the integration doesn’t replace all search forms
-* FIXED: Force disabling transition effect on search input to avoid unexpected layout bouncing
-* FIXED: Allowing to calculate score including one and two-character words
-* FIXED: Better recognition of iOS
-* FIXED: **Uncode theme**: the search icon doesn’t show in the header
-* TWEAK: Removed OPcache invalidation for the shortcode template file
-* UPDATED: The `.pot` file
-* UPDATED: Freemius SDK
 
 [See changelog for all versions](https://fibosearch.com/changelog/).

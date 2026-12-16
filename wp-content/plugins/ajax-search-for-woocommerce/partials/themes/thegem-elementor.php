@@ -112,7 +112,6 @@ add_action(
 			add_shortcode(
 				'thegem_te_search_form',
 				function ( $atts, $content, $shortcodeTag ) {
-					// TODO
 					//phpcs:ignore WordPress.WP.AlternativeFunctions.rand_rand
 					$uniqid = uniqid( 'thegem-custom-' ) . rand( 1, 9999 );
 
@@ -126,7 +125,6 @@ add_action(
 			add_shortcode(
 				'thegem_te_search',
 				function ( $atts, $content, $shortcodeTag ) {
-					// TODO
 					//phpcs:ignore WordPress.WP.AlternativeFunctions.rand_rand
 					$uniqid = uniqid( 'thegem-custom-' ) . rand( 1, 9999 );
 

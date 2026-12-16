@@ -845,8 +845,8 @@ table.widefat.dgwt-wcas-analytics-table {
 .notice.dgwt-wcas-fs2-teaser {
 	display: flex;
 	align-items: center;
-	gap: 14px;
-	padding: 12px 16px;
+	gap: 24px;
+	padding: 16px 16px 16px 20px;
 	border-left: 4px solid #9b5c8f;
 }
 
@@ -855,26 +855,44 @@ table.widefat.dgwt-wcas-analytics-table {
 	display: flex;
 	align-items: center;
 	justify-content: center;
+	margin-left: auto;
 }
 
-.dgwt-wcas-fs2-teaser__image {
+.dgwt-wcas-fs2-teaser__preview {
 	display: block;
-	width: 84px;
-	height: auto;
-	object-fit: contain;
+	padding: 0;
+	border: 1px solid #dcdcde;
+	border-radius: 6px;
+	background: #fff;
+	cursor: zoom-in;
+	overflow: hidden;
+	line-height: 0;
+}
+
+.dgwt-wcas-fs2-teaser__preview:focus-visible {
+	outline: 2px solid #7c3b7d;
+	outline-offset: 2px;
+}
+
+.dgwt-wcas-fs2-teaser__preview img {
+	display: block;
+	width: 320px;
+	height: 180px;
+	object-fit: cover;
 }
 
 .dgwt-wcas-fs2-teaser__content {
 	flex: 1 1 auto;
 	min-width: 0;
+	max-width: 520px;
 	padding-top: 2px;
 	padding-bottom: 2px;
 }
 
 .dgwt-wcas-fs2-teaser__title {
-	margin: 0 0 4px;
+	margin: 0 0 6px;
 	color: #111827;
-	font-size: 16px;
+	font-size: 18px;
 	font-weight: 700;
 	line-height: 1.2;
 }
@@ -887,7 +905,7 @@ table.widefat.dgwt-wcas-analytics-table {
 }
 
 .dgwt-wcas-fs2-teaser__actions {
-	margin: 5px 0 0;
+	margin: 12px 0 0;
 }
 
 .notice.dgwt-wcas-fs2-teaser .button-primary.dgwt-wcas-fs2-teaser__button {
@@ -914,7 +932,7 @@ table.widefat.dgwt-wcas-analytics-table {
 	padding: 0;
 	align-self: flex-start;
 	margin-top: 2px;
-	margin-left: auto;
+	margin-left: 0;
 	border: 0;
 	background: transparent;
 	color: #6b7280;
@@ -927,6 +945,61 @@ table.widefat.dgwt-wcas-analytics-table {
 
 .dgwt-wcas-fs2-teaser__dismiss svg {
 	fill: currentColor;
+}
+
+.dgwt-wcas-fs2-teaser__dialog {
+	padding: 12px;
+	border: 0;
+	border-radius: 8px;
+	max-width: min(960px, 92vw);
+	box-shadow: 0 10px 40px rgba(0, 0, 0, .35);
+}
+
+.dgwt-wcas-fs2-teaser__dialog::backdrop {
+	background: rgba(0, 0, 0, .6);
+}
+
+.dgwt-wcas-fs2-teaser__dialog img {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+
+.dgwt-wcas-fs2-teaser__dialog form {
+	margin: 10px 0 0;
+	text-align: right;
+}
+
+@media (max-width: 782px) {
+	.notice.dgwt-wcas-fs2-teaser {
+		flex-wrap: wrap;
+		gap: 12px;
+	}
+
+	.dgwt-wcas-fs2-teaser__content {
+		flex-basis: calc(100% - 44px);
+		order: 1;
+	}
+
+	.dgwt-wcas-fs2-teaser__dismiss {
+		order: 2;
+	}
+
+	.dgwt-wcas-fs2-teaser__media {
+		order: 3;
+		margin-left: 0;
+		width: 100%;
+	}
+
+	.dgwt-wcas-fs2-teaser__preview {
+		width: 100%;
+	}
+
+	.dgwt-wcas-fs2-teaser__preview img {
+		width: 100%;
+		height: auto;
+		aspect-ratio: 16 / 9;
+	}
 }
 
 .dgwt-wcas-fibofilters-teaser-table {

@@ -926,7 +926,6 @@ class Helpers {
     }
 
     public static function canInstallPremium() {
-        // TODO
     }
 
     /**
@@ -1250,7 +1249,6 @@ class Helpers {
      */
     public static function getLabels() {
         $noResults = DGWT_WCAS()->settings->getOption( 'search_no_results_text', __( 'No results', 'ajax-search-for-woocommerce' ) );
-        // TODO
         // phpcs:ignore WordPress.WP.AlternativeFunctions.json_encode_json_encode
         $noResults = json_encode( self::ksesNoResults( $noResults ), JSON_UNESCAPED_SLASHES );
         $showMore = esc_html( DGWT_WCAS()->settings->getOption( 'search_see_all_results_text', __( 'See all products...', 'ajax-search-for-woocommerce' ) ) );
@@ -2112,9 +2110,7 @@ class Helpers {
 
     /**
      * Check if autocomplete suggestions have to be grouped.
-     * Previously, the option show_grouped_results was available, but it has been removed.
-     * Starting from version v1.30.0, result grouping in autocomplete is enforced for all users.
-     * Grouping can now only be disabled via the dgwt/wcas/grouped_autocomplete_suggestions filter.
+     * Grouping is on by default and can be disabled via the dgwt/wcas/grouped_autocomplete_suggestions filter.
      *
      * @return bool
      * @since 1.30.0
@@ -2198,6 +2194,69 @@ class Helpers {
     }
 
     /**
+     * Build the Location that sends a search.php request to the full search endpoint
+     * (?wc-ajax=dgwt_wcas_ajax_search) with the same search parameters.
+     *
+     * Only the path of the home URL is used, so the browser stays on the host it requested
+     * (a WPML language in a subdomain or a separate domain keeps its cookies).
+     *
+     * @param string $homeUrl   The "home" option.
+     * @param array  $getParams The request's query parameters ($_GET).
+     *
+     * @return string e.g. "/shop/?wc-ajax=dgwt_wcas_ajax_search&s=phone"
+     */
+    public static function buildFullSearchEndpointRedirectUrl( string $homeUrl, array $getParams ) : string {
+        // phpcs:ignore WordPress.WP.AlternativeFunctions.parse_url_parse_url
+        $homePath = (string) parse_url( $homeUrl, PHP_URL_PATH );
+        $homePath = trim( str_replace( [
+            '\\',
+            "\r",
+            "\n",
+            "\x00"
+        ], [
+            '/',
+            '',
+            '',
+            ''
+        ], $homePath ), '/' );
+        $homePath = ( $homePath === '' ? '' : '/' . preg_replace( '#/+#', '/', $homePath ) );
+        $args = array_diff_key( $getParams, [
+            'wc-ajax' => true,
+        ] );
+        $query = http_build_query( array_merge( [
+            'wc-ajax' => 'dgwt_wcas_ajax_search',
+        ], $args ) );
+        return $homePath . '/?' . $query;
+    }
+
+    /**
+     * Make a root-relative or protocol-relative URL absolute with the scheme and host of the home URL.
+     *
+     * The path of the URL is kept as it is, because WC_AJAX::get_endpoint() already includes the
+     * home path (e.g. "/shop/?wc-ajax=…" for a store installed in a subdirectory).
+     *
+     * @param string $url     URL, e.g. "/shop/?wc-ajax=dgwt_wcas_ajax_search".
+     * @param string $homeUrl The home URL.
+     *
+     * @return string e.g. "https://example.com/shop/?wc-ajax=dgwt_wcas_ajax_search"
+     */
+    public static function makeAbsoluteUrl( string $url, string $homeUrl ) : string {
+        if ( $url === '' || preg_match( '#^[a-z][a-z0-9+.\\-]*://#i', $url ) ) {
+            return $url;
+        }
+        // phpcs:ignore WordPress.WP.AlternativeFunctions.parse_url_parse_url
+        $home = parse_url( $homeUrl );
+        if ( empty( $home['scheme'] ) || empty( $home['host'] ) ) {
+            return $url;
+        }
+        if ( strpos( $url, '//' ) === 0 ) {
+            return $home['scheme'] . ':' . $url;
+        }
+        $origin = $home['scheme'] . '://' . $home['host'] . (( isset( $home['port'] ) ? ':' . $home['port'] : '' ));
+        return $origin . '/' . ltrim( $url, '/' );
+    }
+
+    /**
      * Check if FiboDebug mode is enabled for a specific key
      *
      * @param string $key
@@ -2206,7 +2265,9 @@ class Helpers {
      */
     public static function isFiboDebugEnabled( string $key ) : bool {
         // phpcs:disable WordPress.Security.NonceVerification.Recommended
-        if ( !isset( $_GET['fibodebug'] ) ) {
+        // A non-string value (e.g. ?fibodebug[]=1) must not reach explode() below: it throws
+        // a TypeError on PHP 8, and on PHP 7.4 the function would return null instead of bool.
+        if ( !isset( $_GET['fibodebug'] ) || !is_string( $_GET['fibodebug'] ) ) {
             return false;
         }
         $debugFlags = array_map( 'trim', explode( ',', $_GET['fibodebug'] ) );

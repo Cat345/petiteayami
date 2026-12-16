@@ -145,7 +145,11 @@ add_filter(
 			isset( $_GET['dgwt_wcas'] ) &&
 			$element_name === 'woocommerce-products' &&
 			! empty( $settings['is_archive_main_query'] ) &&
-			! empty( $query_vars['s'] )
+			// Check the phrase of the global main query, not $query_vars["s"]. For the main query element
+			// Bricks runs this filter in pre_get_posts with query vars prepared without merging them
+			// with the main query (or when the merge is disabled), so "s" is empty there and the
+			// default "date" order would be applied to the main query.
+			get_query_var( 's' ) !== ''
 		) ||
 		(
 			// FiboFilters

@@ -54,6 +54,14 @@ class Search {
     private $hooked = false;
 
     public function __construct() {
+        // Search results ajax action. Registered always, because pages cached while the index was being built
+        // still point to this endpoint, even when the Pro engine is already ready.
+        if ( DGWT_WCAS_WC_AJAX_ENDPOINT ) {
+            add_action( 'wc_ajax_' . DGWT_WCAS_SEARCH_ACTION, [$this, 'handleAjaxSearch'] );
+        } else {
+            add_action( 'wp_ajax_nopriv_' . DGWT_WCAS_SEARCH_ACTION, [$this, 'handleAjaxSearch'] );
+            add_action( 'wp_ajax_' . DGWT_WCAS_SEARCH_ACTION, [$this, 'handleAjaxSearch'] );
+        }
         $this->searchIn = apply_filters( 'dgwt/wcas/native/search_in', [
             'title',
             'content',
@@ -108,13 +116,6 @@ class Search {
                 );
             }
         } );
-        // Search results ajax action
-        if ( DGWT_WCAS_WC_AJAX_ENDPOINT ) {
-            add_action( 'wc_ajax_' . DGWT_WCAS_SEARCH_ACTION, [$this, 'getSearchResults'] );
-        } else {
-            add_action( 'wp_ajax_nopriv_' . DGWT_WCAS_SEARCH_ACTION, [$this, 'getSearchResults'] );
-            add_action( 'wp_ajax_' . DGWT_WCAS_SEARCH_ACTION, [$this, 'getSearchResults'] );
-        }
         // Labels
         if ( !dgoraAsfwFs()->is_premium() ) {
             add_filter( 'dgwt/wcas/labels', [$this, 'setTaxonomiesLabels'], 5 );
@@ -137,6 +138,22 @@ class Search {
             $stats->listen();
         }
         Helpers::maybeInjectFiboDebugFields( 'score' );
+    }
+
+    /**
+     * Handle the search ajax request
+     *
+     * In Pro, use the Pro engine straight away when its index is ready, without running the heavier Free engine.
+     *
+     * @return void
+     */
+    public function handleAjaxSearch() {
+        // In the "nofibosearch" mode integrations are not loaded and the front script is not enqueued,
+        // so the endpoint returns no results instead of searching without them.
+        if ( Helpers::isNoFiboSearchModeActive() ) {
+            wp_send_json( Helpers::noResultsSuggestion( $this->getEmptyOutput() ) );
+        }
+        $this->getSearchResults();
     }
 
     /**
@@ -639,7 +656,6 @@ class Search {
                 // skip processing
             }
             $n = ( !empty( $q['exact'] ) ? '' : '%' );
-            // TODO
             //phpcs:ignore Squiz.PHP.DisallowMultipleAssignments.Found
             $search = $searchand = '';
             if ( !empty( $q['search_terms'] ) ) {
@@ -759,8 +775,10 @@ class Search {
         if ( !empty( $query->query['cache_results'] ) ) {
             $query->set( 'cache_results', true );
         }
-        $query->set( 'dgwt_wcas', $query->query_vars['s'] );
-        $phrase = $query->query_vars['s'];
+        // Accept the phrase only as a string; an array (e.g. ?s[]=x) must not reach
+        // preg_match()/phraseContainsBlacklistedTerm() below (TypeError on PHP 8).
+        $phrase = ( is_string( $query->query_vars['s'] ) ? $query->query_vars['s'] : '' );
+        $query->set( 'dgwt_wcas', $phrase );
         // If phrase is URL encoded, decode it.
         if ( preg_match( '/%[0-9A-Fa-f]{2}/', $phrase ) ) {
             $phrase = urldecode( $phrase );

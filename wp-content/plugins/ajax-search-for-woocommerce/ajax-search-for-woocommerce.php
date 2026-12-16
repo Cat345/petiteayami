@@ -4,14 +4,14 @@
  * Plugin Name: FiboSearch - AJAX Search for WooCommerce
  * Plugin URI: https://fibosearch.com?utm_source=wp-admin&utm_medium=referral&utm_campaign=author_uri&utm_gen=utmdc
  * Description: The most popular WooCommerce product search. Gives your users a well-designed advanced AJAX search bar with live search suggestions.
- * Version: 1.34.3
+ * Version: 1.35.0
  * Author: FiboSearch Team
  * Author URI: https://fibosearch.com?utm_source=wp-admin&utm_medium=referral&utm_campaign=author_uri&utm_gen=utmdc
  * Text Domain: ajax-search-for-woocommerce
  * Domain Path: /languages
  * Requires Plugins: woocommerce
  * WC requires at least: 5.5
- * WC tested up to: 11.2
+ * WC tested up to: 11.3
  *
  */
 // Exit if accessed directly
@@ -98,8 +98,7 @@ if ( !class_exists( 'DGWT_WC_Ajax_Search' ) && !function_exists( 'dgoraAsfwFs' )
                 new \DgoraWcas\Integrations\Plugins\PluginsCompatibility();
                 self::$instance->multilingual = new \DgoraWcas\Multilingual();
                 self::$instance->nativeSearch = new \DgoraWcas\Engines\WordPressNative\Search();
-                // @TODO Temporary always use native WordPress DetailsBox engine.
-                // Replace with details.php and shortinit in future releases
+                // The details panel always uses the native WordPress DetailsBox engine.
                 new \DgoraWcas\Engines\WordPressNative\DetailsBox();
                 self::$instance->personalization = new \DgoraWcas\Personalization();
                 new \DgoraWcas\Scripts();
@@ -337,7 +336,6 @@ if ( !class_exists( 'DGWT_WC_Ajax_Search' ) && !function_exists( 'dgoraAsfwFs' )
                     wp_enqueue_style( 'wp-color-picker' );
                     wp_enqueue_script( 'dgwt-wcas-admin-js' );
                     wp_enqueue_script( 'wp-color-picker' );
-                    // TODO
                     //phpcs:disable WordPress.WP.EnqueuedResourceParameters.NotInFooter
                     wp_enqueue_script(
                         'dgwt-wcas-admin-popper-js',

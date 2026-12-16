@@ -320,6 +320,14 @@
         that.recentlyViewedProductsKey = 'fibosearch_recently_viewed_products';
         that.recentlySearchedPhrasesKey = 'fibosearch_recently_searched_phrases';
 
+        // Keep the history separate per language. WPML/Polylang serve languages from the
+        // same origin (e.g. /pl/), so language-agnostic keys would leak another language's
+        // products (and their links) and phrases into the current language's history.
+        if (typeof dgwt_wcas.current_lang != 'undefined' && dgwt_wcas.current_lang) {
+            that.recentlyViewedProductsKey += '_' + dgwt_wcas.current_lang;
+            that.recentlySearchedPhrasesKey += '_' + dgwt_wcas.current_lang;
+        }
+
         // Initialize and set options:
         that.initialize();
         that.setOptions(options);

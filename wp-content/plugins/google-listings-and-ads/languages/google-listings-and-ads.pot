@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv3.
 msgid ""
 msgstr ""
-"Project-Id-Version: Google for WooCommerce 3.12.0\n"
+"Project-Id-Version: Google for WooCommerce 3.13.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/google-listings-and-ads\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-08T14:36:25+00:00\n"
+"POT-Creation-Date: 2026-12-14T16:35:41+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: google-listings-and-ads\n"
@@ -92,6 +92,13 @@ msgstr ""
 #: src/Admin/Input/SelectWithTextInput.php:106
 #: src/Admin/Input/SelectWithTextInput.php:165
 msgid "Enter a custom value"
+msgstr ""
+
+#: src/Admin/MetaBox/BusinessProfileShareMetaBox.php:83
+#: js/build/business-profile-share.js:22
+#: js/build/commons.js:1
+#: js/build/settings.js:5
+msgid "Google Business Profile"
 msgstr ""
 
 #: src/Admin/MetaBox/ChannelVisibilityMetaBox.php:98
@@ -340,6 +347,110 @@ msgstr ""
 #: src/Ads/AssetSuggestionsService.php:316
 #, php-format
 msgid "Invalid Term ID %1$d"
+msgstr ""
+
+#: src/API/BusinessProfile/BusinessProfileApiException.php:50
+msgid "Unable to reach Google Business Profile. Please try again."
+msgstr ""
+
+#: src/API/BusinessProfile/Connection.php:109
+#: src/API/BusinessProfile/Connection.php:113
+msgid "Unable to connect Google Business Profile account"
+msgstr ""
+
+#: src/API/BusinessProfile/Connection.php:129
+#: src/API/SearchConsole/Connection.php:278
+#: src/API/Site/Controllers/Ads/AccountController.php:161
+#: src/API/Site/Controllers/Google/AccountController.php:160
+#: src/API/Site/Controllers/Jetpack/AccountController.php:183
+#: src/API/Site/Controllers/SearchConsole/AccountController.php:203
+#: src/API/Site/Controllers/YouTube/AccountController.php:135
+#: src/API/TagManager/Connection.php:392
+msgid "Successfully disconnected."
+msgstr ""
+
+#: src/API/BusinessProfile/LocalPostService.php:177
+msgid "Whether this post has been shared to Google Business Profile, and the link to view it once Google provides one."
+msgstr ""
+
+#: src/API/BusinessProfile/LocalPostService.php:204
+msgid "The outcome of the last attempt to share this post to Google Business Profile, with an ID that is new for each attempt, the message Google returned, if any, and a ready-to-display message and status for a non-success outcome."
+msgstr ""
+
+#: src/API/BusinessProfile/LocalPostService.php:416
+msgid "No Google Business Profile location is connected."
+msgstr ""
+
+#: src/API/BusinessProfile/LocalPostService.php:455
+msgid "Google Business Profile returned no post identifier."
+msgstr ""
+
+#: src/API/BusinessProfile/LocationService.php:158
+msgid "A Google Business Profile location is already connected. Disconnect it before connecting another location."
+msgstr ""
+
+#: src/API/BusinessProfile/LocationService.php:174
+msgid "This Google Business Profile location is no longer available. Check again to refresh the list."
+msgstr ""
+
+#: src/API/BusinessProfile/LocationService.php:338
+msgid "Google Business Profile returned more pages than expected."
+msgstr ""
+
+#: src/API/BusinessProfile/LocationService.php:356
+msgid "Google Business Profile returned the same page twice."
+msgstr ""
+
+#: src/API/BusinessProfile/SyncNotice.php:36
+msgid "The post couldn't be published to Google Business Profile. Update the post to try again. If it fails again, check that your Google account can still manage this Business Profile."
+msgstr ""
+
+#: src/API/BusinessProfile/SyncNotice.php:38
+msgid "The post couldn't be published to Google Business Profile. Reconnect your Google account, then update the post to try again."
+msgstr ""
+
+#: src/API/BusinessProfile/SyncNotice.php:40
+msgid "This update was rejected by Google's content policies. Please check your email or Google Business Profile dashboard for details and appeal options. To try again, edit the Business Profile text and update the post."
+msgstr ""
+
+#: src/API/BusinessProfile/SyncNotice.php:42
+msgid "Your Google Account or Business Profile currently has administrative restrictions that prevent publishing updates. Please log in to your Google Business Profile dashboard to review account alerts and resolve any notices. Once resolved, update the post to try again."
+msgstr ""
+
+#: src/API/BusinessProfile/SyncNotice.php:44
+msgid "The post no longer exists on Google Business Profile."
+msgstr ""
+
+#: src/API/BusinessProfile/SyncNotice.php:46
+msgid "This post wasn't shared to Google Business Profile because the Business Profile text is empty. Add text to the Business Profile section and update the post to share it."
+msgstr ""
+
+#: src/API/BusinessProfile/SyncNotice.php:48
+msgid "This post couldn't be removed from Google Business Profile. It's still shown there. Update the post to try again."
+msgstr ""
+
+#: src/API/BusinessProfile/SyncNotice.php:50
+msgid "This post couldn't be removed from Google Business Profile. Reconnect your Google account, then update the post to try again."
+msgstr ""
+
+#: src/API/BusinessProfile/SyncNotice.php:53
+msgid "Your Google Business Profile is currently unverified. This post has been submitted without its image, which couldn't be synced. It will publish automatically once your profile is verified."
+msgstr ""
+
+#: src/API/BusinessProfile/SyncNotice.php:58
+msgid "Your Google Business Profile is currently unverified. This post has been submitted and will publish automatically once your profile is verified."
+msgstr ""
+
+#: src/API/BusinessProfile/SyncNotice.php:62
+msgid "This post has been sent to Google Business Profile without its image, which couldn't be synced. Your Business Profile location currently has a restriction, so the post may not be visible until it's resolved. Please log in to your Google Business Profile dashboard to review and resolve it."
+msgstr ""
+
+#: src/API/BusinessProfile/SyncNotice.php:67
+msgid "This post has been sent to Google Business Profile, but your Business Profile location currently has a restriction, so it may not be visible until it's resolved. Please log in to your Google Business Profile dashboard to review and resolve it."
+msgstr ""
+
+#: src/API/BusinessProfile/SyncNotice.php:71
+msgid "The post was published to Google Business Profile without its image. The image couldn't be synced."
 msgstr ""
 
 #. translators: %s Error message
@@ -650,16 +761,6 @@ msgstr ""
 msgid "Unable to connect Search Console account"
 msgstr ""
 
-#: src/API/SearchConsole/Connection.php:278
-#: src/API/Site/Controllers/Ads/AccountController.php:161
-#: src/API/Site/Controllers/Google/AccountController.php:160
-#: src/API/Site/Controllers/Jetpack/AccountController.php:183
-#: src/API/Site/Controllers/SearchConsole/AccountController.php:203
-#: src/API/Site/Controllers/YouTube/AccountController.php:135
-#: src/API/TagManager/Connection.php:392
-msgid "Successfully disconnected."
-msgstr ""
-
 #: src/API/SearchConsole/Connection.php:490
 msgid "No Search Console property has been selected yet."
 msgstr ""
@@ -803,51 +904,51 @@ msgstr ""
 msgid "Asset field type"
 msgstr ""
 
-#: src/API/Site/Controllers/Ads/AssetImageProxyController.php:100
+#: src/API/Site/Controllers/Ads/AssetImageProxyController.php:92
 msgid "Sorry, you are not allowed to do that."
 msgstr ""
 
-#: src/API/Site/Controllers/Ads/AssetImageProxyController.php:123
+#: src/API/Site/Controllers/Ads/AssetImageProxyController.php:112
 msgid "Image URL is required."
 msgstr ""
 
-#: src/API/Site/Controllers/Ads/AssetImageProxyController.php:133
+#: src/API/Site/Controllers/Ads/AssetImageProxyController.php:122
 msgid "Invalid image URL provided."
 msgstr ""
 
-#: src/API/Site/Controllers/Ads/AssetImageProxyController.php:145
+#: src/API/Site/Controllers/Ads/AssetImageProxyController.php:134
 msgid "Domain not allowed for image proxying."
 msgstr ""
 
 #. translators: %s: error message
-#: src/API/Site/Controllers/Ads/AssetImageProxyController.php:169
+#: src/API/Site/Controllers/Ads/AssetImageProxyController.php:179
 #, php-format
 msgid "Failed to fetch image: %s"
 msgstr ""
 
 #. translators: %d: HTTP status code
-#: src/API/Site/Controllers/Ads/AssetImageProxyController.php:185
+#: src/API/Site/Controllers/Ads/AssetImageProxyController.php:195
 #, php-format
 msgid "Image request returned status code: %d"
 msgstr ""
 
 #. translators: %s: content type
-#: src/API/Site/Controllers/Ads/AssetImageProxyController.php:203
+#: src/API/Site/Controllers/Ads/AssetImageProxyController.php:213
 #, php-format
 msgid "Invalid content type: %s. Expected an image."
 msgstr ""
 
 #. translators: %d: maximum size in MB
-#: src/API/Site/Controllers/Ads/AssetImageProxyController.php:221
+#: src/API/Site/Controllers/Ads/AssetImageProxyController.php:231
 #, php-format
 msgid "Image exceeds maximum size of %d MB."
 msgstr ""
 
-#: src/API/Site/Controllers/Ads/AssetImageProxyController.php:353
+#: src/API/Site/Controllers/Ads/AssetImageProxyController.php:363
 msgid "The URL of the image to proxy."
 msgstr ""
 
-#: src/API/Site/Controllers/Ads/AssetImageProxyController.php:363
+#: src/API/Site/Controllers/Ads/AssetImageProxyController.php:373
 msgid "WordPress nonce for authentication"
 msgstr ""
 
@@ -1291,18 +1392,91 @@ msgstr ""
 msgid "Array of country codes in ISO 3166-1 alpha-2 format."
 msgstr ""
 
+#: src/API/Site/Controllers/BusinessProfile/AccountController.php:127
+#: src/API/Site/Controllers/Google/AccountController.php:142
+#: src/API/Site/Controllers/SearchConsole/AccountController.php:181
+#: src/API/Site/Controllers/TagManager/AccountController.php:191
+msgid "Indicate the Google account to suggest for authorization."
+msgstr ""
+
+#: src/API/Site/Controllers/BusinessProfile/AccountController.php:151
+msgid "The URL for granting Google Business Profile access."
+msgstr ""
+
+#: src/API/Site/Controllers/BusinessProfile/AccountController.php:196
+msgid "Connected location ID."
+msgstr ""
+
+#: src/API/Site/Controllers/BusinessProfile/AccountController.php:202
+msgid "Connection status."
+msgstr ""
+
+#: src/API/Site/Controllers/BusinessProfile/LocalPostController.php:91
+msgid "This post can’t be shared to Google Business Profile."
+msgstr ""
+
+#: src/API/Site/Controllers/BusinessProfile/LocalPostController.php:194
+msgid "The ID of the post to check."
+msgstr ""
+
+#: src/API/Site/Controllers/BusinessProfile/LocalPostController.php:209
+msgid "Whether Google answered the check. False when the check was skipped or failed."
+msgstr ""
+
+#: src/API/Site/Controllers/BusinessProfile/LocalPostController.php:215
+msgid "Why the check failed, or null when it didn’t."
+msgstr ""
+
+#: src/API/Site/Controllers/BusinessProfile/LocalPostController.php:222
+msgid "Whether sharing to Google Business Profile is turned on for the post."
+msgstr ""
+
+#: src/API/Site/Controllers/BusinessProfile/LocalPostController.php:228
+msgid "Whether the post has been shared to Google Business Profile, and the link to view it once Google provides one."
+msgstr ""
+
+#: src/API/Site/Controllers/BusinessProfile/LocalPostController.php:238
+msgid "The outcome of the last attempt to share the post to Google Business Profile, with a ready-to-display message and status for a non-success outcome."
+msgstr ""
+
+#: src/API/Site/Controllers/BusinessProfile/LocationController.php:91
+msgid "Successfully connected Google Business Profile location."
+msgstr ""
+
+#: src/API/Site/Controllers/BusinessProfile/LocationController.php:108
+msgid "The Google Business Profile location ID to connect."
+msgstr ""
+
+#: src/API/Site/Controllers/BusinessProfile/LocationSchemaTrait.php:27
+msgid "Location ID."
+msgstr ""
+
+#: src/API/Site/Controllers/BusinessProfile/LocationSchemaTrait.php:33
+msgid "ID of the Google Business Profile account the location is listed under."
+msgstr ""
+
+#: src/API/Site/Controllers/BusinessProfile/LocationSchemaTrait.php:39
+msgid "Location name."
+msgstr ""
+
+#: src/API/Site/Controllers/BusinessProfile/LocationSchemaTrait.php:45
+msgid "Location address on one line. Empty for a location without a storefront address."
+msgstr ""
+
+#: src/API/Site/Controllers/BusinessProfile/LocationSchemaTrait.php:51
+msgid "Google Maps place ID. Empty when Google has none for the location."
+msgstr ""
+
+#: src/API/Site/Controllers/BusinessProfile/LocationSchemaTrait.php:57
+msgid "Link to the location on Google Maps."
+msgstr ""
+
 #: src/API/Site/Controllers/CountryCodeTrait.php:72
 msgid "Country is not supported"
 msgstr ""
 
 #: src/API/Site/Controllers/Google/AccountController.php:135
 msgid "Indicates the next page name mapped to the redirect URL when back from Google authorization."
-msgstr ""
-
-#: src/API/Site/Controllers/Google/AccountController.php:142
-#: src/API/Site/Controllers/SearchConsole/AccountController.php:181
-#: src/API/Site/Controllers/TagManager/AccountController.php:191
-msgid "Indicate the Google account to suggest for authorization."
 msgstr ""
 
 #: src/API/Site/Controllers/Google/AccountController.php:215
@@ -2220,15 +2394,15 @@ msgstr ""
 msgid "Pushing coupons will not run if the store is not ready for syncing."
 msgstr ""
 
-#: src/Exception/AccountReconnect.php:27
+#: src/Exception/AccountReconnect.php:30
 msgid "Please reconnect your Jetpack account."
 msgstr ""
 
-#: src/Exception/AccountReconnect.php:44
+#: src/Exception/AccountReconnect.php:47
 msgid "Please reconnect your Google account."
 msgstr ""
 
-#: src/Exception/AccountReconnect.php:65
+#: src/Exception/AccountReconnect.php:68
 msgid "Your Google account doesn't have access to the Google Merchant Center account."
 msgstr ""
 
@@ -2361,6 +2535,7 @@ msgstr ""
 #: js/build/commons.js:1
 #: js/build/index.js:19
 #: js/build/settings.js:5
+#: js/build/settings.js:6
 msgid "Google"
 msgstr ""
 
@@ -2546,7 +2721,7 @@ msgstr ""
 #: js/build/markets.js:1
 #: js/build/product-feed.js:1
 #: js/build/settings.js:5
-#: js/build/settings.js:6
+#: js/build/settings.js:7
 msgid "Learn more"
 msgstr ""
 
@@ -3099,6 +3274,8 @@ msgid "Create attribute rule"
 msgstr ""
 
 #: js/build/attribute-mapping.js:10
+#: js/build/business-profile-share-meta-box.js:20
+#: js/build/business-profile-share.js:20
 #: js/build/commons.js:23
 #: js/build/commons.js:41
 #: js/build/dashboard.js:13
@@ -3109,8 +3286,8 @@ msgstr ""
 #: js/build/onboarding.js:23
 #: js/build/product-feed.js:4
 #: js/build/settings.js:1
-#: js/build/settings.js:5
 #: js/build/settings.js:6
+#: js/build/settings.js:7
 msgid "Cancel"
 msgstr ""
 
@@ -3216,6 +3393,1441 @@ msgstr ""
 msgid "Google requires an availability date for products on backorder. Set the availability date in the <link>Google for WooCommerce tab</link> so your product can be submitted correctly."
 msgstr ""
 
+#: js/build/business-profile-share-meta-box.js:1
+#: js/build/business-profile-share.js:1
+#: js/build/commons.js:75
+#: js/build/index.js:19
+#: js/build/notifications-system.js:1
+#: js/build/woo-marketing-notifications-slot.js:1
+msgid "Unknown error occurred."
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:1
+#: js/build/business-profile-share.js:1
+#: js/build/commons.js:75
+#: js/build/index.js:19
+#: js/build/notifications-system.js:1
+#: js/build/woo-marketing-notifications-slot.js:1
+msgctxt "The spacing between sentences. It's a space in English. Please use an empty string if no spacing is needed in that language."
+msgid " "
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:1
+#: js/build/business-profile-share.js:1
+#: js/build/commons.js:23
+#: js/build/index.js:1
+#: js/build/notifications-system.js:1
+#: js/build/woo-marketing-notifications-slot.js:1
+msgctxt "Capitalized asset field name as the start of an error message"
+msgid "The first display URL path"
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:1
+#: js/build/business-profile-share.js:1
+#: js/build/commons.js:23
+#: js/build/index.js:1
+#: js/build/notifications-system.js:1
+#: js/build/woo-marketing-notifications-slot.js:1
+msgctxt "Capitalized asset field name as the start of an error message"
+msgid "The second display URL path"
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:1
+#: js/build/business-profile-share.js:1
+#: js/build/commons.js:23
+#: js/build/index.js:1
+#: js/build/notifications-system.js:1
+#: js/build/woo-marketing-notifications-slot.js:1
+msgctxt "Plural asset field name as the heading"
+msgid "Landscape images"
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:1
+#: js/build/business-profile-share.js:1
+#: js/build/commons.js:23
+#: js/build/index.js:1
+#: js/build/notifications-system.js:1
+#: js/build/woo-marketing-notifications-slot.js:1
+msgid "We recommend adding at least 4 landscape images. A single image is required."
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:1
+#: js/build/business-profile-share.js:1
+#: js/build/commons.js:23
+#: js/build/index.js:1
+#: js/build/notifications-system.js:1
+#: js/build/woo-marketing-notifications-slot.js:1
+msgctxt "Asset field name with its aspect ratio as the subheading within a help tip"
+msgid "Landscape image (1.91:1)"
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:1
+#: js/build/business-profile-share.js:1
+#: js/build/commons.js:23
+#: js/build/index.js:1
+#: js/build/notifications-system.js:1
+#: js/build/woo-marketing-notifications-slot.js:1
+msgctxt "Lowercase asset field name"
+msgid "landscape"
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:1
+#: js/build/business-profile-share.js:1
+#: js/build/commons.js:23
+#: js/build/index.js:1
+#: js/build/notifications-system.js:1
+#: js/build/woo-marketing-notifications-slot.js:1
+msgid "Generate landscape images"
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:1
+#: js/build/business-profile-share.js:1
+#: js/build/commons.js:23
+#: js/build/index.js:1
+#: js/build/notifications-system.js:1
+#: js/build/woo-marketing-notifications-slot.js:1
+msgid "Generate more landscape images"
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:1
+#: js/build/business-profile-share.js:1
+#: js/build/commons.js:23
+#: js/build/index.js:1
+#: js/build/notifications-system.js:1
+#: js/build/woo-marketing-notifications-slot.js:1
+msgid "Generate with prompt"
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:1
+#: js/build/business-profile-share.js:1
+#: js/build/commons.js:23
+#: js/build/index.js:1
+#: js/build/notifications-system.js:1
+#: js/build/woo-marketing-notifications-slot.js:1
+msgid "Generate a landscape image with prompt"
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:1
+#: js/build/business-profile-share.js:1
+#: js/build/commons.js:23
+#: js/build/index.js:1
+#: js/build/notifications-system.js:1
+#: js/build/woo-marketing-notifications-slot.js:1
+msgctxt "Plural asset field name as the heading"
+msgid "Square images"
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:1
+#: js/build/business-profile-share.js:1
+#: js/build/commons.js:23
+#: js/build/index.js:1
+#: js/build/notifications-system.js:1
+#: js/build/woo-marketing-notifications-slot.js:1
+msgid "We recommend adding at least 4 square images. A single image is required."
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:1
+#: js/build/business-profile-share.js:1
+#: js/build/commons.js:23
+#: js/build/index.js:1
+#: js/build/notifications-system.js:1
+#: js/build/woo-marketing-notifications-slot.js:1
+msgctxt "Asset field name with its aspect ratio as the subheading within a help tip"
+msgid "Square image (1:1)"
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:1
+#: js/build/business-profile-share.js:1
+#: js/build/commons.js:23
+#: js/build/index.js:1
+#: js/build/notifications-system.js:1
+#: js/build/woo-marketing-notifications-slot.js:1
+msgctxt "Lowercase asset field name"
+msgid "square"
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:1
+#: js/build/business-profile-share.js:1
+#: js/build/commons.js:23
+#: js/build/index.js:1
+#: js/build/notifications-system.js:1
+#: js/build/woo-marketing-notifications-slot.js:1
+msgid "Generate square images"
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:1
+#: js/build/business-profile-share.js:1
+#: js/build/commons.js:23
+#: js/build/index.js:1
+#: js/build/notifications-system.js:1
+#: js/build/woo-marketing-notifications-slot.js:1
+msgid "Generate more square images"
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:1
+#: js/build/business-profile-share.js:1
+#: js/build/commons.js:23
+#: js/build/index.js:1
+#: js/build/notifications-system.js:1
+#: js/build/woo-marketing-notifications-slot.js:1
+msgid "Generate a square image with prompt"
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:1
+#: js/build/business-profile-share.js:1
+#: js/build/commons.js:23
+#: js/build/index.js:1
+#: js/build/notifications-system.js:1
+#: js/build/woo-marketing-notifications-slot.js:1
+msgctxt "Plural asset field name as the heading"
+msgid "Portrait images"
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:1
+#: js/build/business-profile-share.js:1
+#: js/build/commons.js:23
+#: js/build/index.js:1
+#: js/build/notifications-system.js:1
+#: js/build/woo-marketing-notifications-slot.js:1
+msgid "Improve campaign performance with at least 2 portrait images."
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:1
+#: js/build/business-profile-share.js:1
+#: js/build/commons.js:23
+#: js/build/index.js:1
+#: js/build/notifications-system.js:1
+#: js/build/woo-marketing-notifications-slot.js:1
+msgctxt "Asset field name with its aspect ratio as the subheading within a help tip"
+msgid "Portrait image (4:5)"
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:1
+#: js/build/business-profile-share.js:1
+#: js/build/commons.js:23
+#: js/build/index.js:1
+#: js/build/notifications-system.js:1
+#: js/build/woo-marketing-notifications-slot.js:1
+msgctxt "Lowercase asset field name"
+msgid "portrait"
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:1
+#: js/build/business-profile-share.js:1
+#: js/build/commons.js:23
+#: js/build/index.js:1
+#: js/build/notifications-system.js:1
+#: js/build/woo-marketing-notifications-slot.js:1
+msgid "Generate portrait images"
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:1
+#: js/build/business-profile-share.js:1
+#: js/build/commons.js:23
+#: js/build/index.js:1
+#: js/build/notifications-system.js:1
+#: js/build/woo-marketing-notifications-slot.js:1
+msgid "Generate more portrait images"
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:1
+#: js/build/business-profile-share.js:1
+#: js/build/commons.js:23
+#: js/build/index.js:1
+#: js/build/notifications-system.js:1
+#: js/build/woo-marketing-notifications-slot.js:1
+msgid "Generate a portrait image with prompt"
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:1
+#: js/build/business-profile-share.js:1
+#: js/build/commons.js:23
+#: js/build/index.js:1
+#: js/build/notifications-system.js:1
+#: js/build/woo-marketing-notifications-slot.js:1
+msgctxt "Plural asset field name as the heading"
+msgid "Logo"
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:1
+#: js/build/business-profile-share.js:1
+#: js/build/commons.js:23
+#: js/build/index.js:1
+#: js/build/notifications-system.js:1
+#: js/build/woo-marketing-notifications-slot.js:1
+msgid "At least 1 version of your logo is required."
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:1
+#: js/build/business-profile-share.js:1
+#: js/build/commons.js:23
+#: js/build/index.js:1
+#: js/build/notifications-system.js:1
+#: js/build/woo-marketing-notifications-slot.js:1
+msgctxt "Asset field name with its aspect ratio as the subheading within a help tip"
+msgid "Logo (1:1)"
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:1
+#: js/build/business-profile-share.js:1
+#: js/build/commons.js:23
+#: js/build/index.js:1
+#: js/build/notifications-system.js:1
+#: js/build/woo-marketing-notifications-slot.js:1
+msgctxt "Lowercase asset field name"
+msgid "logo"
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:1
+#: js/build/business-profile-share.js:1
+#: js/build/commons.js:23
+#: js/build/index.js:1
+#: js/build/notifications-system.js:1
+#: js/build/woo-marketing-notifications-slot.js:1
+msgctxt "Plural asset field name as the heading"
+msgid "Business name"
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:1
+#: js/build/business-profile-share.js:1
+#: js/build/commons.js:23
+#: js/build/index.js:1
+#: js/build/notifications-system.js:1
+#: js/build/woo-marketing-notifications-slot.js:1
+msgctxt "Capitalized asset field name as the placeholder or the start of an error message"
+msgid "Business name"
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:1
+#: js/build/business-profile-share.js:1
+#: js/build/commons.js:23
+#: js/build/index.js:1
+#: js/build/notifications-system.js:1
+#: js/build/woo-marketing-notifications-slot.js:1
+msgctxt "Singular and lowercase asset field name"
+msgid "business name"
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:1
+#: js/build/business-profile-share.js:1
+#: js/build/commons.js:23
+#: js/build/index.js:1
+#: js/build/notifications-system.js:1
+#: js/build/woo-marketing-notifications-slot.js:1
+msgid "The business name is the name of your business or brand. In certain layouts, it may appear in the text of your ad."
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:1
+#: js/build/business-profile-share.js:1
+#: js/build/commons.js:23
+#: js/build/index.js:1
+#: js/build/notifications-system.js:1
+#: js/build/woo-marketing-notifications-slot.js:1
+msgctxt "Plural asset field name as the heading"
+msgid "Headlines"
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:1
+#: js/build/business-profile-share.js:1
+#: js/build/commons.js:23
+#: js/build/index.js:1
+#: js/build/notifications-system.js:1
+#: js/build/woo-marketing-notifications-slot.js:1
+msgid "For the best results, add at least 5 headlines. A minimum of 3 are required."
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:1
+#: js/build/business-profile-share.js:1
+#: js/build/commons.js:23
+#: js/build/index.js:1
+#: js/build/notifications-system.js:1
+#: js/build/woo-marketing-notifications-slot.js:1
+msgid "Learn how to write effective ads"
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:1
+#: js/build/business-profile-share.js:1
+#: js/build/commons.js:23
+#: js/build/index.js:1
+#: js/build/notifications-system.js:1
+#: js/build/woo-marketing-notifications-slot.js:1
+msgid "Add headline"
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:1
+#: js/build/business-profile-share.js:1
+#: js/build/commons.js:23
+#: js/build/index.js:1
+#: js/build/notifications-system.js:1
+#: js/build/woo-marketing-notifications-slot.js:1
+msgctxt "Capitalized asset field name as the placeholder or the start of an error message"
+msgid "Headline"
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:1
+#: js/build/business-profile-share.js:1
+#: js/build/commons.js:23
+#: js/build/index.js:1
+#: js/build/notifications-system.js:1
+#: js/build/woo-marketing-notifications-slot.js:1
+msgctxt "Singular and lowercase asset field name"
+msgid "headline"
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:1
+#: js/build/business-profile-share.js:1
+#: js/build/commons.js:23
+#: js/build/index.js:1
+#: js/build/notifications-system.js:1
+#: js/build/woo-marketing-notifications-slot.js:1
+msgctxt "Plural and lowercase asset field name"
+msgid "headlines"
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:1
+#: js/build/business-profile-share.js:1
+#: js/build/commons.js:23
+#: js/build/index.js:1
+#: js/build/notifications-system.js:1
+#: js/build/woo-marketing-notifications-slot.js:1
+msgid "The headline is the first line of your ad and is most likely the first thing people notice, so consider including words that people may have entered in their Google search."
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:1
+#: js/build/business-profile-share.js:1
+#: js/build/commons.js:23
+#: js/build/index.js:1
+#: js/build/notifications-system.js:1
+#: js/build/woo-marketing-notifications-slot.js:1
+msgid "Generate headlines"
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:1
+#: js/build/business-profile-share.js:1
+#: js/build/commons.js:23
+#: js/build/index.js:1
+#: js/build/notifications-system.js:1
+#: js/build/woo-marketing-notifications-slot.js:1
+msgid "Generate headline"
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:1
+#: js/build/business-profile-share.js:1
+#: js/build/commons.js:23
+#: js/build/index.js:1
+#: js/build/notifications-system.js:1
+#: js/build/woo-marketing-notifications-slot.js:1
+msgctxt "Plural asset field name as the heading"
+msgid "Long headlines"
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:1
+#: js/build/business-profile-share.js:1
+#: js/build/commons.js:23
+#: js/build/index.js:1
+#: js/build/notifications-system.js:1
+#: js/build/woo-marketing-notifications-slot.js:1
+msgid "We recommend using 5 long headlines. A single long headline is required."
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:1
+#: js/build/business-profile-share.js:1
+#: js/build/commons.js:23
+#: js/build/index.js:1
+#: js/build/notifications-system.js:1
+#: js/build/woo-marketing-notifications-slot.js:1
+msgid "Add long headline"
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:1
+#: js/build/business-profile-share.js:1
+#: js/build/commons.js:23
+#: js/build/index.js:1
+#: js/build/notifications-system.js:1
+#: js/build/woo-marketing-notifications-slot.js:1
+msgctxt "Capitalized asset field name as the placeholder or the start of an error message"
+msgid "Long headline"
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:1
+#: js/build/business-profile-share.js:1
+#: js/build/commons.js:23
+#: js/build/index.js:1
+#: js/build/notifications-system.js:1
+#: js/build/woo-marketing-notifications-slot.js:1
+msgctxt "Singular and lowercase asset field name"
+msgid "long headline"
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:1
+#: js/build/business-profile-share.js:1
+#: js/build/commons.js:23
+#: js/build/index.js:1
+#: js/build/notifications-system.js:1
+#: js/build/woo-marketing-notifications-slot.js:1
+msgctxt "Plural and lowercase asset field name"
+msgid "long headlines"
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:1
+#: js/build/business-profile-share.js:1
+#: js/build/commons.js:23
+#: js/build/index.js:1
+#: js/build/notifications-system.js:1
+#: js/build/woo-marketing-notifications-slot.js:1
+msgid "The long headline is the first line of your ad, and appears instead of your short headline in larger ads. Long headlines can be up to 90 characters, and may appear with or without your description."
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:1
+#: js/build/business-profile-share.js:1
+#: js/build/commons.js:23
+#: js/build/index.js:1
+#: js/build/notifications-system.js:1
+#: js/build/woo-marketing-notifications-slot.js:1
+msgid "The length of the rendered headline will depend on the site it appears on. If shortened, it will end with an ellipsis(…)."
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:1
+#: js/build/business-profile-share.js:1
+#: js/build/commons.js:23
+#: js/build/index.js:1
+#: js/build/notifications-system.js:1
+#: js/build/woo-marketing-notifications-slot.js:1
+msgid "Generate long headlines"
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:1
+#: js/build/business-profile-share.js:1
+#: js/build/commons.js:23
+#: js/build/index.js:1
+#: js/build/notifications-system.js:1
+#: js/build/woo-marketing-notifications-slot.js:1
+msgid "Generate long headline"
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:1
+#: js/build/business-profile-share.js:1
+#: js/build/commons.js:23
+#: js/build/index.js:1
+#: js/build/notifications-system.js:1
+#: js/build/woo-marketing-notifications-slot.js:1
+msgctxt "Plural asset field name as the heading"
+msgid "Descriptions"
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:1
+#: js/build/business-profile-share.js:1
+#: js/build/commons.js:23
+#: js/build/index.js:1
+#: js/build/notifications-system.js:1
+#: js/build/woo-marketing-notifications-slot.js:1
+msgid "We recommend adding at least 5 different descriptions. At least 2 are required."
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:1
+#: js/build/business-profile-share.js:1
+#: js/build/commons.js:23
+#: js/build/index.js:1
+#: js/build/notifications-system.js:1
+#: js/build/woo-marketing-notifications-slot.js:1
+msgid "Add description"
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:1
+#: js/build/business-profile-share.js:1
+#: js/build/commons.js:23
+#: js/build/index.js:1
+#: js/build/notifications-system.js:1
+#: js/build/woo-marketing-notifications-slot.js:1
+msgctxt "Capitalized asset field name as the placeholder or the start of an error message"
+msgid "Description"
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:1
+#: js/build/business-profile-share.js:1
+#: js/build/commons.js:23
+#: js/build/index.js:1
+#: js/build/notifications-system.js:1
+#: js/build/woo-marketing-notifications-slot.js:1
+msgctxt "Singular and lowercase asset field name"
+msgid "description"
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:1
+#: js/build/business-profile-share.js:1
+#: js/build/commons.js:23
+#: js/build/index.js:1
+#: js/build/notifications-system.js:1
+#: js/build/woo-marketing-notifications-slot.js:1
+msgctxt "Plural and lowercase asset field name"
+msgid "descriptions"
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:1
+#: js/build/business-profile-share.js:1
+#: js/build/commons.js:23
+#: js/build/index.js:1
+#: js/build/notifications-system.js:1
+#: js/build/woo-marketing-notifications-slot.js:1
+msgid "The description adds to the headline and provides additional context or details. It can be up to 90 characters, and may appear after the headline."
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:1
+#: js/build/business-profile-share.js:1
+#: js/build/commons.js:23
+#: js/build/index.js:1
+#: js/build/notifications-system.js:1
+#: js/build/woo-marketing-notifications-slot.js:1
+msgid "The length of the rendered description will depend on the site it appears on. If it's shortened, it will end with an ellipsis(…). The description doesn't show in all sizes and formats."
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:1
+#: js/build/business-profile-share.js:1
+#: js/build/commons.js:23
+#: js/build/index.js:1
+#: js/build/notifications-system.js:1
+#: js/build/woo-marketing-notifications-slot.js:1
+msgid "Generate descriptions"
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:1
+#: js/build/business-profile-share.js:1
+#: js/build/commons.js:23
+#: js/build/index.js:1
+#: js/build/notifications-system.js:1
+#: js/build/woo-marketing-notifications-slot.js:1
+msgid "Generate description"
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:1
+#: js/build/business-profile-share.js:1
+#: js/build/commons.js:23
+#: js/build/index.js:1
+#: js/build/notifications-system.js:1
+#: js/build/woo-marketing-notifications-slot.js:1
+msgctxt "The separator for concatenating the types of assets"
+msgid ", "
+msgstr ""
+
+#. translators: 1: Concatenated text for the types of assets except for the last one. 2: The last type of assets.
+#: js/build/business-profile-share-meta-box.js:4
+#: js/build/business-profile-share.js:4
+#: js/build/commons.js:26
+#: js/build/index.js:4
+#: js/build/notifications-system.js:4
+#: js/build/woo-marketing-notifications-slot.js:4
+#, js-format
+msgid "%1$s and %2$s"
+msgstr ""
+
+#. translators: 1: Recommended width. 2: Recommended height. 3: Minimal width. 4: Minimal height.
+#: js/build/business-profile-share-meta-box.js:7
+#: js/build/business-profile-share.js:7
+#: js/build/commons.js:29
+#: js/build/index.js:7
+#: js/build/notifications-system.js:7
+#: js/build/woo-marketing-notifications-slot.js:7
+#, js-format
+msgid "<listItem>Recommended size: %1$d x %2$d</listItem><listItem>Min. size: %3$d x %4$d</listItem>"
+msgstr ""
+
+#. translators: 1: The maximum number of this image assets. 2: Text for the types of image assets.
+#: js/build/business-profile-share-meta-box.js:10
+#: js/build/business-profile-share.js:10
+#: js/build/commons.js:32
+#: js/build/index.js:10
+#: js/build/notifications-system.js:10
+#: js/build/woo-marketing-notifications-slot.js:10
+#, js-format
+msgid "You can add up to a maximum of %1$d image assets, which can be a combination of %2$s images."
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:10
+#: js/build/business-profile-share.js:10
+#: js/build/commons.js:32
+#: js/build/index.js:10
+#: js/build/notifications-system.js:10
+#: js/build/woo-marketing-notifications-slot.js:10
+msgid "Add images that meet or can be cropped to the recommended sizes. Note: The maximum file size for any image is 5120 KB."
+msgstr ""
+
+#. translators: %d: The shared maximum number of the grouped types of image assets.
+#: js/build/business-profile-share-meta-box.js:13
+#: js/build/business-profile-share.js:13
+#: js/build/commons.js:35
+#: js/build/index.js:13
+#: js/build/notifications-system.js:13
+#: js/build/woo-marketing-notifications-slot.js:13
+#, js-format
+msgid "The maximum number of images that can be uploaded is %d."
+msgstr ""
+
+#. translators: 1: The minimum number of this asset field. 2: Asset field name.
+#: js/build/business-profile-share-meta-box.js:16
+#: js/build/business-profile-share.js:16
+#: js/build/commons.js:38
+#: js/build/index.js:16
+#: js/build/notifications-system.js:16
+#: js/build/woo-marketing-notifications-slot.js:16
+#, js-format
+msgid "%1$d %2$s"
+msgstr ""
+
+#. translators: 1: The shared maximum number of the grouped types of image assets. 2: Text for the minimum number and type of each image asset.
+#: js/build/business-profile-share-meta-box.js:19
+#: js/build/business-profile-share.js:19
+#: js/build/commons.js:41
+#: js/build/index.js:19
+#: js/build/notifications-system.js:19
+#: js/build/woo-marketing-notifications-slot.js:19
+#, js-format
+msgid "Maximum %1$d images can be uploaded, with a minimum of %2$s image."
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:19
+#: js/build/business-profile-share.js:19
+#: js/build/commons.js:75
+#: js/build/index.js:19
+#: js/build/notifications-system.js:19
+#: js/build/woo-marketing-notifications-slot.js:19
+msgid "There was an error loading shipping rates."
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:19
+#: js/build/business-profile-share.js:19
+#: js/build/commons.js:75
+#: js/build/index.js:19
+#: js/build/notifications-system.js:19
+#: js/build/woo-marketing-notifications-slot.js:19
+msgid "There was an error loading shipping times."
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:19
+#: js/build/business-profile-share.js:19
+#: js/build/commons.js:75
+#: js/build/index.js:19
+#: js/build/notifications-system.js:19
+#: js/build/woo-marketing-notifications-slot.js:19
+msgid "There was an error loading merchant center settings."
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:19
+#: js/build/business-profile-share.js:19
+#: js/build/commons.js:75
+#: js/build/index.js:19
+#: js/build/notifications-system.js:19
+#: js/build/woo-marketing-notifications-slot.js:19
+msgid "There was an error completing onboarding."
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:19
+#: js/build/business-profile-share.js:19
+#: js/build/commons.js:75
+#: js/build/index.js:19
+#: js/build/notifications-system.js:19
+#: js/build/woo-marketing-notifications-slot.js:19
+msgid "There was an error loading Jetpack account info."
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:19
+#: js/build/business-profile-share.js:19
+#: js/build/commons.js:75
+#: js/build/index.js:19
+#: js/build/notifications-system.js:19
+#: js/build/woo-marketing-notifications-slot.js:19
+msgid "There was an error loading Google account info."
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:19
+#: js/build/business-profile-share.js:19
+#: js/build/commons.js:75
+#: js/build/index.js:19
+#: js/build/notifications-system.js:19
+#: js/build/woo-marketing-notifications-slot.js:19
+msgid "There was an error loading Google Merchant Center account info."
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:19
+#: js/build/business-profile-share.js:19
+#: js/build/commons.js:75
+#: js/build/index.js:19
+#: js/build/notifications-system.js:19
+#: js/build/woo-marketing-notifications-slot.js:19
+msgid "There was an error getting your Google Merchant Center accounts."
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:19
+#: js/build/business-profile-share.js:19
+#: js/build/commons.js:75
+#: js/build/index.js:19
+#: js/build/notifications-system.js:19
+#: js/build/woo-marketing-notifications-slot.js:19
+msgid "There was an error loading Google Ads account info."
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:19
+#: js/build/business-profile-share.js:19
+#: js/build/commons.js:75
+#: js/build/index.js:19
+#: js/build/notifications-system.js:19
+#: js/build/woo-marketing-notifications-slot.js:19
+msgid "Unable to disconnect your Google account."
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:19
+#: js/build/business-profile-share.js:19
+#: js/build/commons.js:75
+#: js/build/index.js:19
+#: js/build/notifications-system.js:19
+#: js/build/woo-marketing-notifications-slot.js:19
+msgid "Unable to disconnect your Google Ads account."
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:19
+#: js/build/business-profile-share.js:19
+#: js/build/commons.js:75
+#: js/build/index.js:19
+#: js/build/notifications-system.js:19
+#: js/build/woo-marketing-notifications-slot.js:19
+msgid "Unable to disconnect all your accounts."
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:19
+#: js/build/business-profile-share.js:19
+#: js/build/commons.js:75
+#: js/build/index.js:19
+#: js/build/notifications-system.js:19
+#: js/build/woo-marketing-notifications-slot.js:19
+msgid "There was an error getting the billing status of your Google Ads account."
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:19
+#: js/build/business-profile-share.js:19
+#: js/build/commons.js:75
+#: js/build/index.js:19
+#: js/build/notifications-system.js:19
+#: js/build/woo-marketing-notifications-slot.js:19
+msgid "There was an error getting your Google Ads accounts."
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:19
+#: js/build/business-profile-share.js:19
+#: js/build/commons.js:75
+#: js/build/index.js:19
+#: js/build/notifications-system.js:19
+#: js/build/woo-marketing-notifications-slot.js:19
+msgid "Unable to update your Google Merchant Center contact information."
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:19
+#: js/build/business-profile-share.js:19
+#: js/build/commons.js:75
+#: js/build/index.js:19
+#: js/build/notifications-system.js:19
+#: js/build/woo-marketing-notifications-slot.js:19
+msgid "There was an error loading target audience."
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:19
+#: js/build/business-profile-share.js:19
+#: js/build/commons.js:75
+#: js/build/index.js:19
+#: js/build/notifications-system.js:19
+#: js/build/woo-marketing-notifications-slot.js:19
+msgid "There was an error updating the enhanced conversions status."
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:19
+#: js/build/business-profile-share.js:19
+#: js/build/commons.js:75
+#: js/build/index.js:19
+#: js/build/notifications-system.js:19
+#: js/build/woo-marketing-notifications-slot.js:19
+msgid "There was an error creating the assets of the campaign."
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:19
+#: js/build/business-profile-share.js:19
+#: js/build/commons.js:75
+#: js/build/index.js:19
+#: js/build/notifications-system.js:19
+#: js/build/woo-marketing-notifications-slot.js:19
+msgid "There was an error updating the assets of the campaign."
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:19
+#: js/build/business-profile-share.js:19
+#: js/build/commons.js:75
+#: js/build/index.js:19
+#: js/build/notifications-system.js:19
+#: js/build/woo-marketing-notifications-slot.js:19
+msgid "There was an error loading your merchant center setup status."
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:19
+#: js/build/business-profile-share.js:19
+#: js/build/commons.js:75
+#: js/build/index.js:19
+#: js/build/notifications-system.js:19
+#: js/build/woo-marketing-notifications-slot.js:19
+msgid "Unable to update the channel visibility of products."
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:19
+#: js/build/business-profile-share.js:19
+#: js/build/commons.js:75
+#: js/build/index.js:19
+#: js/build/notifications-system.js:19
+#: js/build/woo-marketing-notifications-slot.js:19
+msgid "There was an error creating the rule."
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:19
+#: js/build/business-profile-share.js:19
+#: js/build/commons.js:75
+#: js/build/index.js:19
+#: js/build/notifications-system.js:19
+#: js/build/woo-marketing-notifications-slot.js:19
+msgid "There was an error updating the rule."
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:19
+#: js/build/business-profile-share.js:19
+#: js/build/commons.js:75
+#: js/build/index.js:19
+#: js/build/notifications-system.js:19
+#: js/build/woo-marketing-notifications-slot.js:19
+msgid "There was an error deleting the rule."
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:19
+#: js/build/business-profile-share.js:19
+#: js/build/commons.js:75
+#: js/build/index.js:19
+#: js/build/notifications-system.js:19
+#: js/build/woo-marketing-notifications-slot.js:19
+msgid "There was an error updating the tour."
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:19
+#: js/build/business-profile-share.js:19
+#: js/build/commons.js:75
+#: js/build/index.js:19
+#: js/build/notifications-system.js:19
+#: js/build/woo-marketing-notifications-slot.js:19
+msgid "There was an error getting the status of your Google Ads account."
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:19
+#: js/build/business-profile-share.js:19
+#: js/build/commons.js:75
+#: js/build/index.js:19
+#: js/build/notifications-system.js:19
+#: js/build/woo-marketing-notifications-slot.js:19
+msgid "There was an error loading YouTube account info."
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:19
+#: js/build/business-profile-share.js:19
+#: js/build/commons.js:75
+#: js/build/index.js:19
+#: js/build/notifications-system.js:19
+#: js/build/woo-marketing-notifications-slot.js:19
+msgid "There was an error loading Google Search Console account info."
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:19
+#: js/build/business-profile-share.js:19
+#: js/build/commons.js:75
+#: js/build/index.js:19
+#: js/build/notifications-system.js:19
+#: js/build/woo-marketing-notifications-slot.js:19
+msgid "There was an error loading Google Search Console properties."
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:19
+#: js/build/business-profile-share.js:19
+#: js/build/commons.js:75
+#: js/build/index.js:19
+#: js/build/notifications-system.js:19
+#: js/build/woo-marketing-notifications-slot.js:19
+msgid "Unable to disconnect your YouTube account."
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:19
+#: js/build/business-profile-share.js:19
+#: js/build/commons.js:75
+#: js/build/index.js:19
+#: js/build/notifications-system.js:19
+#: js/build/woo-marketing-notifications-slot.js:19
+msgid "There was an error loading Google Business Profile account info."
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:19
+#: js/build/business-profile-share.js:19
+#: js/build/commons.js:75
+#: js/build/index.js:19
+#: js/build/notifications-system.js:19
+#: js/build/woo-marketing-notifications-slot.js:19
+msgid "There was an error getting your Google Business Profile locations."
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:19
+#: js/build/business-profile-share.js:19
+#: js/build/commons.js:75
+#: js/build/index.js:19
+#: js/build/notifications-system.js:19
+#: js/build/woo-marketing-notifications-slot.js:19
+msgid "Unable to disconnect your Google Business Profile account."
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:19
+#: js/build/business-profile-share.js:19
+#: js/build/commons.js:75
+#: js/build/index.js:19
+#: js/build/notifications-system.js:19
+#: js/build/woo-marketing-notifications-slot.js:19
+msgid "There was an error loading Google Tag Manager account info."
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:19
+#: js/build/business-profile-share.js:19
+#: js/build/commons.js:75
+#: js/build/index.js:19
+#: js/build/notifications-system.js:19
+#: js/build/woo-marketing-notifications-slot.js:19
+msgid "There was an error getting your Google Tag Manager accounts."
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:19
+#: js/build/business-profile-share.js:19
+#: js/build/commons.js:75
+#: js/build/index.js:19
+#: js/build/notifications-system.js:19
+#: js/build/woo-marketing-notifications-slot.js:19
+msgid "There was an error getting your Google Tag Manager containers."
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:19
+#: js/build/business-profile-share.js:19
+#: js/build/commons.js:75
+#: js/build/index.js:19
+#: js/build/notifications-system.js:19
+#: js/build/woo-marketing-notifications-slot.js:19
+msgid "Unable to disconnect your Google Tag Manager account."
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:19
+#: js/build/business-profile-share.js:19
+#: js/build/commons.js:75
+#: js/build/index.js:19
+#: js/build/notifications-system.js:19
+#: js/build/woo-marketing-notifications-slot.js:19
+msgid "Unable to disconnect your Google Search Console account."
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:19
+#: js/build/business-profile-share.js:19
+#: js/build/commons.js:75
+#: js/build/index.js:19
+#: js/build/notifications-system.js:19
+#: js/build/woo-marketing-notifications-slot.js:19
+msgid "There was an error dismissing the notification."
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:19
+#: js/build/business-profile-share.js:19
+#: js/build/commons.js:75
+#: js/build/index.js:19
+#: js/build/notifications-system.js:19
+#: js/build/woo-marketing-notifications-slot.js:19
+msgid "There was an error loading Google account access info."
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:19
+#: js/build/business-profile-share.js:19
+#: js/build/commons.js:75
+#: js/build/index.js:19
+#: js/build/notifications-system.js:19
+#: js/build/woo-marketing-notifications-slot.js:19
+msgid "There was an error loading Google Merchant Center contact information."
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:19
+#: js/build/business-profile-share.js:19
+#: js/build/commons.js:75
+#: js/build/index.js:19
+#: js/build/notifications-system.js:19
+#: js/build/woo-marketing-notifications-slot.js:19
+msgid "There was an error loading supported country details."
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:19
+#: js/build/business-profile-share.js:19
+#: js/build/commons.js:75
+#: js/build/index.js:19
+#: js/build/notifications-system.js:19
+#: js/build/woo-marketing-notifications-slot.js:19
+msgid "There was an error loading ads campaigns."
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:19
+#: js/build/business-profile-share.js:19
+#: js/build/commons.js:75
+#: js/build/index.js:19
+#: js/build/notifications-system.js:19
+#: js/build/woo-marketing-notifications-slot.js:19
+msgid "There was an error loading campaigns missing EU political declaration."
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:19
+#: js/build/business-profile-share.js:19
+#: js/build/commons.js:75
+#: js/build/index.js:19
+#: js/build/notifications-system.js:19
+#: js/build/woo-marketing-notifications-slot.js:19
+msgid "There was an error loading the assets of the campaign."
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:19
+#: js/build/business-profile-share.js:19
+#: js/build/commons.js:75
+#: js/build/index.js:19
+#: js/build/notifications-system.js:19
+#: js/build/woo-marketing-notifications-slot.js:19
+msgid "There was an error loading your merchant center product statistics."
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:19
+#: js/build/business-profile-share.js:19
+#: js/build/commons.js:75
+#: js/build/index.js:19
+#: js/build/notifications-system.js:19
+#: js/build/woo-marketing-notifications-slot.js:19
+msgid "There was an error loading your merchant center product review request status."
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:19
+#: js/build/business-profile-share.js:19
+#: js/build/commons.js:75
+#: js/build/index.js:19
+#: js/build/notifications-system.js:19
+#: js/build/woo-marketing-notifications-slot.js:19
+msgid "There was an error loading issues to resolve."
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:19
+#: js/build/business-profile-share.js:19
+#: js/build/commons.js:75
+#: js/build/index.js:19
+#: js/build/notifications-system.js:19
+#: js/build/woo-marketing-notifications-slot.js:19
+msgid "There was an error loading product feed."
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:19
+#: js/build/business-profile-share.js:19
+#: js/build/commons.js:75
+#: js/build/index.js:19
+#: js/build/notifications-system.js:19
+#: js/build/woo-marketing-notifications-slot.js:19
+msgid "There was an error loading report."
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:19
+#: js/build/business-profile-share.js:19
+#: js/build/commons.js:75
+#: js/build/index.js:19
+#: js/build/notifications-system.js:19
+#: js/build/woo-marketing-notifications-slot.js:19
+msgid "There was an error loading report statistics."
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:19
+#: js/build/business-profile-share.js:19
+#: js/build/commons.js:75
+#: js/build/index.js:19
+#: js/build/notifications-system.js:19
+#: js/build/woo-marketing-notifications-slot.js:19
+msgid "There was an error loading the top search queries."
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:19
+#: js/build/business-profile-share.js:19
+#: js/build/commons.js:75
+#: js/build/index.js:19
+#: js/build/notifications-system.js:19
+#: js/build/woo-marketing-notifications-slot.js:19
+msgid "There was an error loading the organic search overview."
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:19
+#: js/build/business-profile-share.js:19
+#: js/build/commons.js:75
+#: js/build/index.js:19
+#: js/build/notifications-system.js:19
+#: js/build/woo-marketing-notifications-slot.js:19
+msgid "There was an error loading the top product pages."
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:19
+#: js/build/business-profile-share.js:19
+#: js/build/commons.js:75
+#: js/build/index.js:19
+#: js/build/notifications-system.js:19
+#: js/build/woo-marketing-notifications-slot.js:19
+msgid "There was an error loading the top store pages."
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:19
+#: js/build/business-profile-share.js:19
+#: js/build/commons.js:75
+#: js/build/index.js:19
+#: js/build/notifications-system.js:19
+#: js/build/woo-marketing-notifications-slot.js:19
+msgid "There was an error loading the mapping attributes."
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:19
+#: js/build/business-profile-share.js:19
+#: js/build/commons.js:75
+#: js/build/index.js:19
+#: js/build/notifications-system.js:19
+#: js/build/woo-marketing-notifications-slot.js:19
+msgid "There was an error loading the mapping sources for the selected attribute."
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:19
+#: js/build/business-profile-share.js:19
+#: js/build/commons.js:75
+#: js/build/index.js:19
+#: js/build/notifications-system.js:19
+#: js/build/woo-marketing-notifications-slot.js:19
+msgid "There was an error loading the mapping rules."
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:19
+#: js/build/business-profile-share.js:19
+#: js/build/commons.js:75
+#: js/build/index.js:19
+#: js/build/notifications-system.js:19
+#: js/build/woo-marketing-notifications-slot.js:19
+msgid "There was an error getting the store categories."
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:19
+#: js/build/business-profile-share.js:19
+#: js/build/commons.js:75
+#: js/build/index.js:19
+#: js/build/notifications-system.js:19
+#: js/build/woo-marketing-notifications-slot.js:19
+msgid "There was an error getting the tours."
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:19
+#: js/build/business-profile-share.js:19
+#: js/build/commons.js:75
+#: js/build/index.js:19
+#: js/build/notifications-system.js:19
+#: js/build/woo-marketing-notifications-slot.js:19
+msgid "There was an error getting the budget recommendation."
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:19
+#: js/build/business-profile-share.js:19
+#: js/build/commons.js:75
+#: js/build/index.js:19
+#: js/build/notifications-system.js:19
+#: js/build/woo-marketing-notifications-slot.js:19
+msgid "There was an error getting the budget metrics."
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:19
+#: js/build/business-profile-share.js:19
+#: js/build/commons.js:75
+#: js/build/index.js:19
+#: js/build/notifications-system.js:19
+#: js/build/woo-marketing-notifications-slot.js:19
+msgid "There was an error getting the GTIN Migration Status."
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:19
+#: js/build/business-profile-share.js:19
+#: js/build/commons.js:75
+#: js/build/index.js:19
+#: js/build/notifications-system.js:19
+#: js/build/woo-marketing-notifications-slot.js:19
+msgid "There was an error getting the enhanced conversions status."
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:19
+#: js/build/business-profile-share.js:19
+#: js/build/commons.js:75
+#: js/build/index.js:19
+#: js/build/notifications-system.js:19
+#: js/build/woo-marketing-notifications-slot.js:19
+msgid "There was an error getting the ads settings."
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:19
+#: js/build/business-profile-share.js:19
+#: js/build/commons.js:75
+#: js/build/index.js:19
+#: js/build/notifications-system.js:19
+#: js/build/woo-marketing-notifications-slot.js:19
+msgid "There was an error getting the price benchmark summary."
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:19
+#: js/build/business-profile-share.js:19
+#: js/build/commons.js:75
+#: js/build/index.js:19
+#: js/build/notifications-system.js:19
+#: js/build/woo-marketing-notifications-slot.js:19
+msgid "There was an error getting the price benchmark suggestions."
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:19
+#: js/build/business-profile-share.js:19
+#: js/build/commons.js:75
+#: js/build/index.js:19
+#: js/build/notifications-system.js:19
+#: js/build/woo-marketing-notifications-slot.js:19
+msgid "There was an error getting the Ads recommendations."
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:19
+#: js/build/business-profile-share.js:19
+#: js/build/commons.js:75
+#: js/build/index.js:19
+#: js/build/notifications-system.js:19
+#: js/build/woo-marketing-notifications-slot.js:19
+msgid "There was an error getting the CYO incentives."
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:19
+#: js/build/business-profile-share.js:19
+#: js/build/commons.js:75
+#: js/build/index.js:19
+#: js/build/notifications-system.js:19
+#: js/build/woo-marketing-notifications-slot.js:19
+msgid "There was an error loading supported languages and currencies."
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:19
+#: js/build/business-profile-share.js:19
+#: js/build/commons.js:75
+#: js/build/index.js:19
+#: js/build/notifications-system.js:19
+#: js/build/woo-marketing-notifications-slot.js:19
+msgid "There was an error loading notifications."
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:19
+#: js/build/business-profile-share.js:19
+msgid "Place critical promotional copy within the first 80–100 characters."
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:19
+#: js/build/business-profile-share.js:19
+msgid "Summary"
+msgstr ""
+
+#. translators: 1: number of characters used, 2: character limit.
+#. translators: 1: number of character count. 2: the maximum number of character count.
+#. translators: %1$d: current character count, %2$d: maximum allowed characters.
+#: js/build/business-profile-share-meta-box.js:20
+#: js/build/business-profile-share.js:20
+#: js/build/commons.js:7
+#: js/build/commons.js:23
+#, js-format
+msgid "%1$d/%2$d characters"
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:20
+#: js/build/business-profile-share.js:20
+msgid "Generate from post"
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:20
+#: js/build/business-profile-share.js:20
+msgid "Replace your text?"
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:20
+#: js/build/business-profile-share.js:20
+msgid "Replace"
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:20
+#: js/build/business-profile-share.js:20
+msgid "Your edits will be replaced with a new version from your post."
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:20
+#: js/build/business-profile-share.js:20
+msgid "Sending to Google Business Profile…"
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:20
+#: js/build/business-profile-share.js:20
+msgid "Removing from Google Business Profile…"
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:20
+#: js/build/business-profile-share.js:20
+msgid "We couldn’t check whether this post still exists on Google Business Profile. Reconnect your Google account to check it."
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:20
+#: js/build/business-profile-share.js:20
+msgid "We couldn’t check whether this post still exists on Google Business Profile."
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:20
+#: js/build/business-profile-share.js:20
+msgid "Turn off sharing?"
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:20
+#: js/build/business-profile-share.js:20
+msgid "Turn off sharing"
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:20
+#: js/build/business-profile-share.js:20
+msgid "This removes the update from your Business Profile. The post stays published on your store."
+msgstr ""
+
+#. translators: %s: the connected Google Business Profile location's name.
+#: js/build/business-profile-share-meta-box.js:21
+#: js/build/business-profile-share.js:21
+#, js-format
+msgid "Shared to %s. To change the post, edit it in your Business Profile."
+msgstr ""
+
+#. translators: %s: the connected Google Business Profile location's name.
+#: js/build/business-profile-share-meta-box.js:22
+#: js/build/business-profile-share.js:22
+#, js-format
+msgid "Share to %s as an update when you publish."
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:22
+#: js/build/business-profile-share.js:22
+msgid "Checking Google Business Profile…"
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:22
+#: js/build/business-profile-share.js:22
+msgid "Share on my Business Profile"
+msgstr ""
+
+#: js/build/business-profile-share-meta-box.js:22
+#: js/build/business-profile-share.js:22
+msgid "View on Google Business Profile"
+msgstr ""
+
 #: js/build/channel-visibility-google-ads-promo.js:1
 #: js/build/commons.js:1
 #: js/build/commons.js:69
@@ -3269,6 +4881,10 @@ msgid "YouTube Logo"
 msgstr ""
 
 #: js/build/commons.js:1
+msgid "Google Business Profile Logo"
+msgstr ""
+
+#: js/build/commons.js:1
 msgid "Google Tag Manager Logo"
 msgstr ""
 
@@ -3299,7 +4915,7 @@ msgid "Required to set up conversion measurement and create campaigns."
 msgstr ""
 
 #: js/build/commons.js:1
-#: js/build/settings.js:6
+#: js/build/settings.js:7
 msgid "Store address"
 msgstr ""
 
@@ -3309,7 +4925,7 @@ msgid "YouTube"
 msgstr ""
 
 #: js/build/commons.js:1
-#: js/build/settings.js:5
+#: js/build/settings.js:6
 msgid "Google Tag Manager"
 msgstr ""
 
@@ -3329,14 +4945,6 @@ msgstr ""
 #: js/build/settings.js:5
 #, js-format
 msgid "%1$s (%2$s)"
-msgstr ""
-
-#. translators: 1: number of character count. 2: the maximum number of character count.
-#. translators: %1$d: current character count, %2$d: maximum allowed characters.
-#: js/build/commons.js:7
-#: js/build/commons.js:23
-#, js-format
-msgid "%1$d/%2$d characters"
 msgstr ""
 
 #: js/build/commons.js:7
@@ -3596,6 +5204,7 @@ msgstr ""
 #: js/build/reports.js:7
 #: js/build/settings.js:1
 #: js/build/settings.js:5
+#: js/build/settings.js:6
 msgid "Connect"
 msgstr ""
 
@@ -4350,538 +5959,6 @@ msgstr ""
 msgid "Save changes"
 msgstr ""
 
-#: js/build/commons.js:23
-#: js/build/index.js:1
-#: js/build/notifications-system.js:1
-#: js/build/woo-marketing-notifications-slot.js:1
-msgctxt "Capitalized asset field name as the start of an error message"
-msgid "The first display URL path"
-msgstr ""
-
-#: js/build/commons.js:23
-#: js/build/index.js:1
-#: js/build/notifications-system.js:1
-#: js/build/woo-marketing-notifications-slot.js:1
-msgctxt "Capitalized asset field name as the start of an error message"
-msgid "The second display URL path"
-msgstr ""
-
-#: js/build/commons.js:23
-#: js/build/index.js:1
-#: js/build/notifications-system.js:1
-#: js/build/woo-marketing-notifications-slot.js:1
-msgctxt "Plural asset field name as the heading"
-msgid "Landscape images"
-msgstr ""
-
-#: js/build/commons.js:23
-#: js/build/index.js:1
-#: js/build/notifications-system.js:1
-#: js/build/woo-marketing-notifications-slot.js:1
-msgid "We recommend adding at least 4 landscape images. A single image is required."
-msgstr ""
-
-#: js/build/commons.js:23
-#: js/build/index.js:1
-#: js/build/notifications-system.js:1
-#: js/build/woo-marketing-notifications-slot.js:1
-msgctxt "Asset field name with its aspect ratio as the subheading within a help tip"
-msgid "Landscape image (1.91:1)"
-msgstr ""
-
-#: js/build/commons.js:23
-#: js/build/index.js:1
-#: js/build/notifications-system.js:1
-#: js/build/woo-marketing-notifications-slot.js:1
-msgctxt "Lowercase asset field name"
-msgid "landscape"
-msgstr ""
-
-#: js/build/commons.js:23
-#: js/build/index.js:1
-#: js/build/notifications-system.js:1
-#: js/build/woo-marketing-notifications-slot.js:1
-msgid "Generate landscape images"
-msgstr ""
-
-#: js/build/commons.js:23
-#: js/build/index.js:1
-#: js/build/notifications-system.js:1
-#: js/build/woo-marketing-notifications-slot.js:1
-msgid "Generate more landscape images"
-msgstr ""
-
-#: js/build/commons.js:23
-#: js/build/index.js:1
-#: js/build/notifications-system.js:1
-#: js/build/woo-marketing-notifications-slot.js:1
-msgid "Generate with prompt"
-msgstr ""
-
-#: js/build/commons.js:23
-#: js/build/index.js:1
-#: js/build/notifications-system.js:1
-#: js/build/woo-marketing-notifications-slot.js:1
-msgid "Generate a landscape image with prompt"
-msgstr ""
-
-#: js/build/commons.js:23
-#: js/build/index.js:1
-#: js/build/notifications-system.js:1
-#: js/build/woo-marketing-notifications-slot.js:1
-msgctxt "Plural asset field name as the heading"
-msgid "Square images"
-msgstr ""
-
-#: js/build/commons.js:23
-#: js/build/index.js:1
-#: js/build/notifications-system.js:1
-#: js/build/woo-marketing-notifications-slot.js:1
-msgid "We recommend adding at least 4 square images. A single image is required."
-msgstr ""
-
-#: js/build/commons.js:23
-#: js/build/index.js:1
-#: js/build/notifications-system.js:1
-#: js/build/woo-marketing-notifications-slot.js:1
-msgctxt "Asset field name with its aspect ratio as the subheading within a help tip"
-msgid "Square image (1:1)"
-msgstr ""
-
-#: js/build/commons.js:23
-#: js/build/index.js:1
-#: js/build/notifications-system.js:1
-#: js/build/woo-marketing-notifications-slot.js:1
-msgctxt "Lowercase asset field name"
-msgid "square"
-msgstr ""
-
-#: js/build/commons.js:23
-#: js/build/index.js:1
-#: js/build/notifications-system.js:1
-#: js/build/woo-marketing-notifications-slot.js:1
-msgid "Generate square images"
-msgstr ""
-
-#: js/build/commons.js:23
-#: js/build/index.js:1
-#: js/build/notifications-system.js:1
-#: js/build/woo-marketing-notifications-slot.js:1
-msgid "Generate more square images"
-msgstr ""
-
-#: js/build/commons.js:23
-#: js/build/index.js:1
-#: js/build/notifications-system.js:1
-#: js/build/woo-marketing-notifications-slot.js:1
-msgid "Generate a square image with prompt"
-msgstr ""
-
-#: js/build/commons.js:23
-#: js/build/index.js:1
-#: js/build/notifications-system.js:1
-#: js/build/woo-marketing-notifications-slot.js:1
-msgctxt "Plural asset field name as the heading"
-msgid "Portrait images"
-msgstr ""
-
-#: js/build/commons.js:23
-#: js/build/index.js:1
-#: js/build/notifications-system.js:1
-#: js/build/woo-marketing-notifications-slot.js:1
-msgid "Improve campaign performance with at least 2 portrait images."
-msgstr ""
-
-#: js/build/commons.js:23
-#: js/build/index.js:1
-#: js/build/notifications-system.js:1
-#: js/build/woo-marketing-notifications-slot.js:1
-msgctxt "Asset field name with its aspect ratio as the subheading within a help tip"
-msgid "Portrait image (4:5)"
-msgstr ""
-
-#: js/build/commons.js:23
-#: js/build/index.js:1
-#: js/build/notifications-system.js:1
-#: js/build/woo-marketing-notifications-slot.js:1
-msgctxt "Lowercase asset field name"
-msgid "portrait"
-msgstr ""
-
-#: js/build/commons.js:23
-#: js/build/index.js:1
-#: js/build/notifications-system.js:1
-#: js/build/woo-marketing-notifications-slot.js:1
-msgid "Generate portrait images"
-msgstr ""
-
-#: js/build/commons.js:23
-#: js/build/index.js:1
-#: js/build/notifications-system.js:1
-#: js/build/woo-marketing-notifications-slot.js:1
-msgid "Generate more portrait images"
-msgstr ""
-
-#: js/build/commons.js:23
-#: js/build/index.js:1
-#: js/build/notifications-system.js:1
-#: js/build/woo-marketing-notifications-slot.js:1
-msgid "Generate a portrait image with prompt"
-msgstr ""
-
-#: js/build/commons.js:23
-#: js/build/index.js:1
-#: js/build/notifications-system.js:1
-#: js/build/woo-marketing-notifications-slot.js:1
-msgctxt "Plural asset field name as the heading"
-msgid "Logo"
-msgstr ""
-
-#: js/build/commons.js:23
-#: js/build/index.js:1
-#: js/build/notifications-system.js:1
-#: js/build/woo-marketing-notifications-slot.js:1
-msgid "At least 1 version of your logo is required."
-msgstr ""
-
-#: js/build/commons.js:23
-#: js/build/index.js:1
-#: js/build/notifications-system.js:1
-#: js/build/woo-marketing-notifications-slot.js:1
-msgctxt "Asset field name with its aspect ratio as the subheading within a help tip"
-msgid "Logo (1:1)"
-msgstr ""
-
-#: js/build/commons.js:23
-#: js/build/index.js:1
-#: js/build/notifications-system.js:1
-#: js/build/woo-marketing-notifications-slot.js:1
-msgctxt "Lowercase asset field name"
-msgid "logo"
-msgstr ""
-
-#: js/build/commons.js:23
-#: js/build/index.js:1
-#: js/build/notifications-system.js:1
-#: js/build/woo-marketing-notifications-slot.js:1
-msgctxt "Plural asset field name as the heading"
-msgid "Business name"
-msgstr ""
-
-#: js/build/commons.js:23
-#: js/build/index.js:1
-#: js/build/notifications-system.js:1
-#: js/build/woo-marketing-notifications-slot.js:1
-msgctxt "Capitalized asset field name as the placeholder or the start of an error message"
-msgid "Business name"
-msgstr ""
-
-#: js/build/commons.js:23
-#: js/build/index.js:1
-#: js/build/notifications-system.js:1
-#: js/build/woo-marketing-notifications-slot.js:1
-msgctxt "Singular and lowercase asset field name"
-msgid "business name"
-msgstr ""
-
-#: js/build/commons.js:23
-#: js/build/index.js:1
-#: js/build/notifications-system.js:1
-#: js/build/woo-marketing-notifications-slot.js:1
-msgid "The business name is the name of your business or brand. In certain layouts, it may appear in the text of your ad."
-msgstr ""
-
-#: js/build/commons.js:23
-#: js/build/index.js:1
-#: js/build/notifications-system.js:1
-#: js/build/woo-marketing-notifications-slot.js:1
-msgctxt "Plural asset field name as the heading"
-msgid "Headlines"
-msgstr ""
-
-#: js/build/commons.js:23
-#: js/build/index.js:1
-#: js/build/notifications-system.js:1
-#: js/build/woo-marketing-notifications-slot.js:1
-msgid "For the best results, add at least 5 headlines. A minimum of 3 are required."
-msgstr ""
-
-#: js/build/commons.js:23
-#: js/build/index.js:1
-#: js/build/notifications-system.js:1
-#: js/build/woo-marketing-notifications-slot.js:1
-msgid "Learn how to write effective ads"
-msgstr ""
-
-#: js/build/commons.js:23
-#: js/build/index.js:1
-#: js/build/notifications-system.js:1
-#: js/build/woo-marketing-notifications-slot.js:1
-msgid "Add headline"
-msgstr ""
-
-#: js/build/commons.js:23
-#: js/build/index.js:1
-#: js/build/notifications-system.js:1
-#: js/build/woo-marketing-notifications-slot.js:1
-msgctxt "Capitalized asset field name as the placeholder or the start of an error message"
-msgid "Headline"
-msgstr ""
-
-#: js/build/commons.js:23
-#: js/build/index.js:1
-#: js/build/notifications-system.js:1
-#: js/build/woo-marketing-notifications-slot.js:1
-msgctxt "Singular and lowercase asset field name"
-msgid "headline"
-msgstr ""
-
-#: js/build/commons.js:23
-#: js/build/index.js:1
-#: js/build/notifications-system.js:1
-#: js/build/woo-marketing-notifications-slot.js:1
-msgctxt "Plural and lowercase asset field name"
-msgid "headlines"
-msgstr ""
-
-#: js/build/commons.js:23
-#: js/build/index.js:1
-#: js/build/notifications-system.js:1
-#: js/build/woo-marketing-notifications-slot.js:1
-msgid "The headline is the first line of your ad and is most likely the first thing people notice, so consider including words that people may have entered in their Google search."
-msgstr ""
-
-#: js/build/commons.js:23
-#: js/build/index.js:1
-#: js/build/notifications-system.js:1
-#: js/build/woo-marketing-notifications-slot.js:1
-msgid "Generate headlines"
-msgstr ""
-
-#: js/build/commons.js:23
-#: js/build/index.js:1
-#: js/build/notifications-system.js:1
-#: js/build/woo-marketing-notifications-slot.js:1
-msgid "Generate headline"
-msgstr ""
-
-#: js/build/commons.js:23
-#: js/build/index.js:1
-#: js/build/notifications-system.js:1
-#: js/build/woo-marketing-notifications-slot.js:1
-msgctxt "Plural asset field name as the heading"
-msgid "Long headlines"
-msgstr ""
-
-#: js/build/commons.js:23
-#: js/build/index.js:1
-#: js/build/notifications-system.js:1
-#: js/build/woo-marketing-notifications-slot.js:1
-msgid "We recommend using 5 long headlines. A single long headline is required."
-msgstr ""
-
-#: js/build/commons.js:23
-#: js/build/index.js:1
-#: js/build/notifications-system.js:1
-#: js/build/woo-marketing-notifications-slot.js:1
-msgid "Add long headline"
-msgstr ""
-
-#: js/build/commons.js:23
-#: js/build/index.js:1
-#: js/build/notifications-system.js:1
-#: js/build/woo-marketing-notifications-slot.js:1
-msgctxt "Capitalized asset field name as the placeholder or the start of an error message"
-msgid "Long headline"
-msgstr ""
-
-#: js/build/commons.js:23
-#: js/build/index.js:1
-#: js/build/notifications-system.js:1
-#: js/build/woo-marketing-notifications-slot.js:1
-msgctxt "Singular and lowercase asset field name"
-msgid "long headline"
-msgstr ""
-
-#: js/build/commons.js:23
-#: js/build/index.js:1
-#: js/build/notifications-system.js:1
-#: js/build/woo-marketing-notifications-slot.js:1
-msgctxt "Plural and lowercase asset field name"
-msgid "long headlines"
-msgstr ""
-
-#: js/build/commons.js:23
-#: js/build/index.js:1
-#: js/build/notifications-system.js:1
-#: js/build/woo-marketing-notifications-slot.js:1
-msgid "The long headline is the first line of your ad, and appears instead of your short headline in larger ads. Long headlines can be up to 90 characters, and may appear with or without your description."
-msgstr ""
-
-#: js/build/commons.js:23
-#: js/build/index.js:1
-#: js/build/notifications-system.js:1
-#: js/build/woo-marketing-notifications-slot.js:1
-msgid "The length of the rendered headline will depend on the site it appears on. If shortened, it will end with an ellipsis(…)."
-msgstr ""
-
-#: js/build/commons.js:23
-#: js/build/index.js:1
-#: js/build/notifications-system.js:1
-#: js/build/woo-marketing-notifications-slot.js:1
-msgid "Generate long headlines"
-msgstr ""
-
-#: js/build/commons.js:23
-#: js/build/index.js:1
-#: js/build/notifications-system.js:1
-#: js/build/woo-marketing-notifications-slot.js:1
-msgid "Generate long headline"
-msgstr ""
-
-#: js/build/commons.js:23
-#: js/build/index.js:1
-#: js/build/notifications-system.js:1
-#: js/build/woo-marketing-notifications-slot.js:1
-msgctxt "Plural asset field name as the heading"
-msgid "Descriptions"
-msgstr ""
-
-#: js/build/commons.js:23
-#: js/build/index.js:1
-#: js/build/notifications-system.js:1
-#: js/build/woo-marketing-notifications-slot.js:1
-msgid "We recommend adding at least 5 different descriptions. At least 2 are required."
-msgstr ""
-
-#: js/build/commons.js:23
-#: js/build/index.js:1
-#: js/build/notifications-system.js:1
-#: js/build/woo-marketing-notifications-slot.js:1
-msgid "Add description"
-msgstr ""
-
-#: js/build/commons.js:23
-#: js/build/index.js:1
-#: js/build/notifications-system.js:1
-#: js/build/woo-marketing-notifications-slot.js:1
-msgctxt "Capitalized asset field name as the placeholder or the start of an error message"
-msgid "Description"
-msgstr ""
-
-#: js/build/commons.js:23
-#: js/build/index.js:1
-#: js/build/notifications-system.js:1
-#: js/build/woo-marketing-notifications-slot.js:1
-msgctxt "Singular and lowercase asset field name"
-msgid "description"
-msgstr ""
-
-#: js/build/commons.js:23
-#: js/build/index.js:1
-#: js/build/notifications-system.js:1
-#: js/build/woo-marketing-notifications-slot.js:1
-msgctxt "Plural and lowercase asset field name"
-msgid "descriptions"
-msgstr ""
-
-#: js/build/commons.js:23
-#: js/build/index.js:1
-#: js/build/notifications-system.js:1
-#: js/build/woo-marketing-notifications-slot.js:1
-msgid "The description adds to the headline and provides additional context or details. It can be up to 90 characters, and may appear after the headline."
-msgstr ""
-
-#: js/build/commons.js:23
-#: js/build/index.js:1
-#: js/build/notifications-system.js:1
-#: js/build/woo-marketing-notifications-slot.js:1
-msgid "The length of the rendered description will depend on the site it appears on. If it's shortened, it will end with an ellipsis(…). The description doesn't show in all sizes and formats."
-msgstr ""
-
-#: js/build/commons.js:23
-#: js/build/index.js:1
-#: js/build/notifications-system.js:1
-#: js/build/woo-marketing-notifications-slot.js:1
-msgid "Generate descriptions"
-msgstr ""
-
-#: js/build/commons.js:23
-#: js/build/index.js:1
-#: js/build/notifications-system.js:1
-#: js/build/woo-marketing-notifications-slot.js:1
-msgid "Generate description"
-msgstr ""
-
-#: js/build/commons.js:23
-#: js/build/index.js:1
-#: js/build/notifications-system.js:1
-#: js/build/woo-marketing-notifications-slot.js:1
-msgctxt "The separator for concatenating the types of assets"
-msgid ", "
-msgstr ""
-
-#. translators: 1: Concatenated text for the types of assets except for the last one. 2: The last type of assets.
-#: js/build/commons.js:26
-#: js/build/index.js:4
-#: js/build/notifications-system.js:4
-#: js/build/woo-marketing-notifications-slot.js:4
-#, js-format
-msgid "%1$s and %2$s"
-msgstr ""
-
-#. translators: 1: Recommended width. 2: Recommended height. 3: Minimal width. 4: Minimal height.
-#: js/build/commons.js:29
-#: js/build/index.js:7
-#: js/build/notifications-system.js:7
-#: js/build/woo-marketing-notifications-slot.js:7
-#, js-format
-msgid "<listItem>Recommended size: %1$d x %2$d</listItem><listItem>Min. size: %3$d x %4$d</listItem>"
-msgstr ""
-
-#. translators: 1: The maximum number of this image assets. 2: Text for the types of image assets.
-#: js/build/commons.js:32
-#: js/build/index.js:10
-#: js/build/notifications-system.js:10
-#: js/build/woo-marketing-notifications-slot.js:10
-#, js-format
-msgid "You can add up to a maximum of %1$d image assets, which can be a combination of %2$s images."
-msgstr ""
-
-#: js/build/commons.js:32
-#: js/build/index.js:10
-#: js/build/notifications-system.js:10
-#: js/build/woo-marketing-notifications-slot.js:10
-msgid "Add images that meet or can be cropped to the recommended sizes. Note: The maximum file size for any image is 5120 KB."
-msgstr ""
-
-#. translators: %d: The shared maximum number of the grouped types of image assets.
-#: js/build/commons.js:35
-#: js/build/index.js:13
-#: js/build/notifications-system.js:13
-#: js/build/woo-marketing-notifications-slot.js:13
-#, js-format
-msgid "The maximum number of images that can be uploaded is %d."
-msgstr ""
-
-#. translators: 1: The minimum number of this asset field. 2: Asset field name.
-#: js/build/commons.js:38
-#: js/build/index.js:16
-#: js/build/notifications-system.js:16
-#: js/build/woo-marketing-notifications-slot.js:16
-#, js-format
-msgid "%1$d %2$s"
-msgstr ""
-
-#. translators: 1: The shared maximum number of the grouped types of image assets. 2: Text for the minimum number and type of each image asset.
-#: js/build/commons.js:41
-#: js/build/index.js:19
-#: js/build/notifications-system.js:19
-#: js/build/woo-marketing-notifications-slot.js:19
-#, js-format
-msgid "Maximum %1$d images can be uploaded, with a minimum of %2$s image."
-msgstr ""
-
 #: js/build/commons.js:41
 msgid "This offer won’t last long!"
 msgstr ""
@@ -5073,7 +6150,7 @@ msgstr ""
 
 #: js/build/commons.js:69
 #: js/build/onboarding.js:29
-#: js/build/settings.js:6
+#: js/build/settings.js:7
 msgid "Read more"
 msgstr ""
 
@@ -5118,482 +6195,6 @@ msgstr ""
 
 #: js/build/commons.js:75
 msgid "Unable to connect your WordPress.com account. Please try again later."
-msgstr ""
-
-#: js/build/commons.js:75
-#: js/build/index.js:19
-#: js/build/notifications-system.js:19
-#: js/build/woo-marketing-notifications-slot.js:19
-msgid "There was an error loading shipping rates."
-msgstr ""
-
-#: js/build/commons.js:75
-#: js/build/index.js:19
-#: js/build/notifications-system.js:19
-#: js/build/woo-marketing-notifications-slot.js:19
-msgid "There was an error loading shipping times."
-msgstr ""
-
-#: js/build/commons.js:75
-#: js/build/index.js:19
-#: js/build/notifications-system.js:19
-#: js/build/woo-marketing-notifications-slot.js:19
-msgid "There was an error loading merchant center settings."
-msgstr ""
-
-#: js/build/commons.js:75
-#: js/build/index.js:19
-#: js/build/notifications-system.js:19
-#: js/build/woo-marketing-notifications-slot.js:19
-msgid "There was an error completing onboarding."
-msgstr ""
-
-#: js/build/commons.js:75
-#: js/build/index.js:19
-#: js/build/notifications-system.js:19
-#: js/build/woo-marketing-notifications-slot.js:19
-msgid "There was an error loading Jetpack account info."
-msgstr ""
-
-#: js/build/commons.js:75
-#: js/build/index.js:19
-#: js/build/notifications-system.js:19
-#: js/build/woo-marketing-notifications-slot.js:19
-msgid "There was an error loading Google account info."
-msgstr ""
-
-#: js/build/commons.js:75
-#: js/build/index.js:19
-#: js/build/notifications-system.js:19
-#: js/build/woo-marketing-notifications-slot.js:19
-msgid "There was an error loading Google Merchant Center account info."
-msgstr ""
-
-#: js/build/commons.js:75
-#: js/build/index.js:19
-#: js/build/notifications-system.js:19
-#: js/build/woo-marketing-notifications-slot.js:19
-msgid "There was an error getting your Google Merchant Center accounts."
-msgstr ""
-
-#: js/build/commons.js:75
-#: js/build/index.js:19
-#: js/build/notifications-system.js:19
-#: js/build/woo-marketing-notifications-slot.js:19
-msgid "There was an error loading Google Ads account info."
-msgstr ""
-
-#: js/build/commons.js:75
-#: js/build/index.js:19
-#: js/build/notifications-system.js:19
-#: js/build/woo-marketing-notifications-slot.js:19
-msgid "Unable to disconnect your Google account."
-msgstr ""
-
-#: js/build/commons.js:75
-#: js/build/index.js:19
-#: js/build/notifications-system.js:19
-#: js/build/woo-marketing-notifications-slot.js:19
-msgid "Unable to disconnect your Google Ads account."
-msgstr ""
-
-#: js/build/commons.js:75
-#: js/build/index.js:19
-#: js/build/notifications-system.js:19
-#: js/build/woo-marketing-notifications-slot.js:19
-msgid "Unable to disconnect all your accounts."
-msgstr ""
-
-#: js/build/commons.js:75
-#: js/build/index.js:19
-#: js/build/notifications-system.js:19
-#: js/build/woo-marketing-notifications-slot.js:19
-msgid "There was an error getting the billing status of your Google Ads account."
-msgstr ""
-
-#: js/build/commons.js:75
-#: js/build/index.js:19
-#: js/build/notifications-system.js:19
-#: js/build/woo-marketing-notifications-slot.js:19
-msgid "There was an error getting your Google Ads accounts."
-msgstr ""
-
-#: js/build/commons.js:75
-#: js/build/index.js:19
-#: js/build/notifications-system.js:19
-#: js/build/woo-marketing-notifications-slot.js:19
-msgid "Unable to update your Google Merchant Center contact information."
-msgstr ""
-
-#: js/build/commons.js:75
-#: js/build/index.js:19
-#: js/build/notifications-system.js:19
-#: js/build/woo-marketing-notifications-slot.js:19
-msgid "There was an error loading target audience."
-msgstr ""
-
-#: js/build/commons.js:75
-#: js/build/index.js:19
-#: js/build/notifications-system.js:19
-#: js/build/woo-marketing-notifications-slot.js:19
-msgid "There was an error updating the enhanced conversions status."
-msgstr ""
-
-#: js/build/commons.js:75
-#: js/build/index.js:19
-#: js/build/notifications-system.js:19
-#: js/build/woo-marketing-notifications-slot.js:19
-msgid "There was an error creating the assets of the campaign."
-msgstr ""
-
-#: js/build/commons.js:75
-#: js/build/index.js:19
-#: js/build/notifications-system.js:19
-#: js/build/woo-marketing-notifications-slot.js:19
-msgid "There was an error updating the assets of the campaign."
-msgstr ""
-
-#: js/build/commons.js:75
-#: js/build/index.js:19
-#: js/build/notifications-system.js:19
-#: js/build/woo-marketing-notifications-slot.js:19
-msgid "There was an error loading your merchant center setup status."
-msgstr ""
-
-#: js/build/commons.js:75
-#: js/build/index.js:19
-#: js/build/notifications-system.js:19
-#: js/build/woo-marketing-notifications-slot.js:19
-msgid "Unable to update the channel visibility of products."
-msgstr ""
-
-#: js/build/commons.js:75
-#: js/build/index.js:19
-#: js/build/notifications-system.js:19
-#: js/build/woo-marketing-notifications-slot.js:19
-msgid "There was an error creating the rule."
-msgstr ""
-
-#: js/build/commons.js:75
-#: js/build/index.js:19
-#: js/build/notifications-system.js:19
-#: js/build/woo-marketing-notifications-slot.js:19
-msgid "There was an error updating the rule."
-msgstr ""
-
-#: js/build/commons.js:75
-#: js/build/index.js:19
-#: js/build/notifications-system.js:19
-#: js/build/woo-marketing-notifications-slot.js:19
-msgid "There was an error deleting the rule."
-msgstr ""
-
-#: js/build/commons.js:75
-#: js/build/index.js:19
-#: js/build/notifications-system.js:19
-#: js/build/woo-marketing-notifications-slot.js:19
-msgid "There was an error updating the tour."
-msgstr ""
-
-#: js/build/commons.js:75
-#: js/build/index.js:19
-#: js/build/notifications-system.js:19
-#: js/build/woo-marketing-notifications-slot.js:19
-msgid "There was an error getting the status of your Google Ads account."
-msgstr ""
-
-#: js/build/commons.js:75
-#: js/build/index.js:19
-#: js/build/notifications-system.js:19
-#: js/build/woo-marketing-notifications-slot.js:19
-msgid "There was an error loading YouTube account info."
-msgstr ""
-
-#: js/build/commons.js:75
-#: js/build/index.js:19
-#: js/build/notifications-system.js:19
-#: js/build/woo-marketing-notifications-slot.js:19
-msgid "There was an error loading Google Search Console account info."
-msgstr ""
-
-#: js/build/commons.js:75
-#: js/build/index.js:19
-#: js/build/notifications-system.js:19
-#: js/build/woo-marketing-notifications-slot.js:19
-msgid "There was an error loading Google Search Console properties."
-msgstr ""
-
-#: js/build/commons.js:75
-#: js/build/index.js:19
-#: js/build/notifications-system.js:19
-#: js/build/woo-marketing-notifications-slot.js:19
-msgid "Unable to disconnect your YouTube account."
-msgstr ""
-
-#: js/build/commons.js:75
-#: js/build/index.js:19
-#: js/build/notifications-system.js:19
-#: js/build/woo-marketing-notifications-slot.js:19
-msgid "There was an error loading Google Tag Manager account info."
-msgstr ""
-
-#: js/build/commons.js:75
-#: js/build/index.js:19
-#: js/build/notifications-system.js:19
-#: js/build/woo-marketing-notifications-slot.js:19
-msgid "There was an error getting your Google Tag Manager accounts."
-msgstr ""
-
-#: js/build/commons.js:75
-#: js/build/index.js:19
-#: js/build/notifications-system.js:19
-#: js/build/woo-marketing-notifications-slot.js:19
-msgid "There was an error getting your Google Tag Manager containers."
-msgstr ""
-
-#: js/build/commons.js:75
-#: js/build/index.js:19
-#: js/build/notifications-system.js:19
-#: js/build/woo-marketing-notifications-slot.js:19
-msgid "Unable to disconnect your Google Tag Manager account."
-msgstr ""
-
-#: js/build/commons.js:75
-#: js/build/index.js:19
-#: js/build/notifications-system.js:19
-#: js/build/woo-marketing-notifications-slot.js:19
-msgid "Unable to disconnect your Google Search Console account."
-msgstr ""
-
-#: js/build/commons.js:75
-#: js/build/index.js:19
-#: js/build/notifications-system.js:19
-#: js/build/woo-marketing-notifications-slot.js:19
-msgid "There was an error dismissing the notification."
-msgstr ""
-
-#: js/build/commons.js:75
-#: js/build/index.js:19
-#: js/build/notifications-system.js:19
-#: js/build/woo-marketing-notifications-slot.js:19
-msgid "There was an error loading Google account access info."
-msgstr ""
-
-#: js/build/commons.js:75
-#: js/build/index.js:19
-#: js/build/notifications-system.js:19
-#: js/build/woo-marketing-notifications-slot.js:19
-msgid "There was an error loading Google Merchant Center contact information."
-msgstr ""
-
-#: js/build/commons.js:75
-#: js/build/index.js:19
-#: js/build/notifications-system.js:19
-#: js/build/woo-marketing-notifications-slot.js:19
-msgid "There was an error loading supported country details."
-msgstr ""
-
-#: js/build/commons.js:75
-#: js/build/index.js:19
-#: js/build/notifications-system.js:19
-#: js/build/woo-marketing-notifications-slot.js:19
-msgid "There was an error loading ads campaigns."
-msgstr ""
-
-#: js/build/commons.js:75
-#: js/build/index.js:19
-#: js/build/notifications-system.js:19
-#: js/build/woo-marketing-notifications-slot.js:19
-msgid "There was an error loading campaigns missing EU political declaration."
-msgstr ""
-
-#: js/build/commons.js:75
-#: js/build/index.js:19
-#: js/build/notifications-system.js:19
-#: js/build/woo-marketing-notifications-slot.js:19
-msgid "There was an error loading the assets of the campaign."
-msgstr ""
-
-#: js/build/commons.js:75
-#: js/build/index.js:19
-#: js/build/notifications-system.js:19
-#: js/build/woo-marketing-notifications-slot.js:19
-msgid "There was an error loading your merchant center product statistics."
-msgstr ""
-
-#: js/build/commons.js:75
-#: js/build/index.js:19
-#: js/build/notifications-system.js:19
-#: js/build/woo-marketing-notifications-slot.js:19
-msgid "There was an error loading your merchant center product review request status."
-msgstr ""
-
-#: js/build/commons.js:75
-#: js/build/index.js:19
-#: js/build/notifications-system.js:19
-#: js/build/woo-marketing-notifications-slot.js:19
-msgid "There was an error loading issues to resolve."
-msgstr ""
-
-#: js/build/commons.js:75
-#: js/build/index.js:19
-#: js/build/notifications-system.js:19
-#: js/build/woo-marketing-notifications-slot.js:19
-msgid "There was an error loading product feed."
-msgstr ""
-
-#: js/build/commons.js:75
-#: js/build/index.js:19
-#: js/build/notifications-system.js:19
-#: js/build/woo-marketing-notifications-slot.js:19
-msgid "There was an error loading report."
-msgstr ""
-
-#: js/build/commons.js:75
-#: js/build/index.js:19
-#: js/build/notifications-system.js:19
-#: js/build/woo-marketing-notifications-slot.js:19
-msgid "There was an error loading report statistics."
-msgstr ""
-
-#: js/build/commons.js:75
-#: js/build/index.js:19
-#: js/build/notifications-system.js:19
-#: js/build/woo-marketing-notifications-slot.js:19
-msgid "There was an error loading the top search queries."
-msgstr ""
-
-#: js/build/commons.js:75
-#: js/build/index.js:19
-#: js/build/notifications-system.js:19
-#: js/build/woo-marketing-notifications-slot.js:19
-msgid "There was an error loading the organic search overview."
-msgstr ""
-
-#: js/build/commons.js:75
-#: js/build/index.js:19
-#: js/build/notifications-system.js:19
-#: js/build/woo-marketing-notifications-slot.js:19
-msgid "There was an error loading the top product pages."
-msgstr ""
-
-#: js/build/commons.js:75
-#: js/build/index.js:19
-#: js/build/notifications-system.js:19
-#: js/build/woo-marketing-notifications-slot.js:19
-msgid "There was an error loading the top store pages."
-msgstr ""
-
-#: js/build/commons.js:75
-#: js/build/index.js:19
-#: js/build/notifications-system.js:19
-#: js/build/woo-marketing-notifications-slot.js:19
-msgid "There was an error loading the mapping attributes."
-msgstr ""
-
-#: js/build/commons.js:75
-#: js/build/index.js:19
-#: js/build/notifications-system.js:19
-#: js/build/woo-marketing-notifications-slot.js:19
-msgid "There was an error loading the mapping sources for the selected attribute."
-msgstr ""
-
-#: js/build/commons.js:75
-#: js/build/index.js:19
-#: js/build/notifications-system.js:19
-#: js/build/woo-marketing-notifications-slot.js:19
-msgid "There was an error loading the mapping rules."
-msgstr ""
-
-#: js/build/commons.js:75
-#: js/build/index.js:19
-#: js/build/notifications-system.js:19
-#: js/build/woo-marketing-notifications-slot.js:19
-msgid "There was an error getting the store categories."
-msgstr ""
-
-#: js/build/commons.js:75
-#: js/build/index.js:19
-#: js/build/notifications-system.js:19
-#: js/build/woo-marketing-notifications-slot.js:19
-msgid "There was an error getting the tours."
-msgstr ""
-
-#: js/build/commons.js:75
-#: js/build/index.js:19
-#: js/build/notifications-system.js:19
-#: js/build/woo-marketing-notifications-slot.js:19
-msgid "There was an error getting the budget recommendation."
-msgstr ""
-
-#: js/build/commons.js:75
-#: js/build/index.js:19
-#: js/build/notifications-system.js:19
-#: js/build/woo-marketing-notifications-slot.js:19
-msgid "There was an error getting the budget metrics."
-msgstr ""
-
-#: js/build/commons.js:75
-#: js/build/index.js:19
-#: js/build/notifications-system.js:19
-#: js/build/woo-marketing-notifications-slot.js:19
-msgid "There was an error getting the GTIN Migration Status."
-msgstr ""
-
-#: js/build/commons.js:75
-#: js/build/index.js:19
-#: js/build/notifications-system.js:19
-#: js/build/woo-marketing-notifications-slot.js:19
-msgid "There was an error getting the enhanced conversions status."
-msgstr ""
-
-#: js/build/commons.js:75
-#: js/build/index.js:19
-#: js/build/notifications-system.js:19
-#: js/build/woo-marketing-notifications-slot.js:19
-msgid "There was an error getting the ads settings."
-msgstr ""
-
-#: js/build/commons.js:75
-#: js/build/index.js:19
-#: js/build/notifications-system.js:19
-#: js/build/woo-marketing-notifications-slot.js:19
-msgid "There was an error getting the price benchmark summary."
-msgstr ""
-
-#: js/build/commons.js:75
-#: js/build/index.js:19
-#: js/build/notifications-system.js:19
-#: js/build/woo-marketing-notifications-slot.js:19
-msgid "There was an error getting the price benchmark suggestions."
-msgstr ""
-
-#: js/build/commons.js:75
-#: js/build/index.js:19
-#: js/build/notifications-system.js:19
-#: js/build/woo-marketing-notifications-slot.js:19
-msgid "There was an error getting the Ads recommendations."
-msgstr ""
-
-#: js/build/commons.js:75
-#: js/build/index.js:19
-#: js/build/notifications-system.js:19
-#: js/build/woo-marketing-notifications-slot.js:19
-msgid "There was an error getting the CYO incentives."
-msgstr ""
-
-#: js/build/commons.js:75
-#: js/build/index.js:19
-#: js/build/notifications-system.js:19
-#: js/build/woo-marketing-notifications-slot.js:19
-msgid "There was an error loading supported languages and currencies."
-msgstr ""
-
-#: js/build/commons.js:75
-#: js/build/index.js:19
-#: js/build/notifications-system.js:19
-#: js/build/woo-marketing-notifications-slot.js:19
-msgid "There was an error loading notifications."
 msgstr ""
 
 #: js/build/commons.js:75
@@ -5642,21 +6243,6 @@ msgstr ""
 
 #: js/build/commons.js:75
 msgid "Successfully connected through Jetpack"
-msgstr ""
-
-#: js/build/commons.js:75
-#: js/build/index.js:19
-#: js/build/notifications-system.js:1
-#: js/build/woo-marketing-notifications-slot.js:1
-msgid "Unknown error occurred."
-msgstr ""
-
-#: js/build/commons.js:75
-#: js/build/index.js:19
-#: js/build/notifications-system.js:1
-#: js/build/woo-marketing-notifications-slot.js:1
-msgctxt "The spacing between sentences. It's a space in English. Please use an empty string if no spacing is needed in that language."
-msgid " "
 msgstr ""
 
 #: js/build/commons.js:75
@@ -6563,6 +7149,7 @@ msgstr ""
 
 #: js/build/markets.js:16
 #: js/build/settings.js:5
+#: js/build/settings.js:6
 msgid "Save"
 msgstr ""
 
@@ -6724,6 +7311,14 @@ msgid "Connect now"
 msgstr ""
 
 #: js/build/notifications-system.js:19
+msgid "Share your WordPress posts on Google"
+msgstr ""
+
+#: js/build/notifications-system.js:19
+msgid "Connect your Google Business Profile to publish WordPress posts to your selected business location on Google."
+msgstr ""
+
+#: js/build/notifications-system.js:19
 msgid "Discover how shoppers find you on Google"
 msgstr ""
 
@@ -6768,7 +7363,7 @@ msgid "Collect Google Reviews after purchase"
 msgstr ""
 
 #: js/build/notifications-system.js:19
-#: js/build/settings.js:6
+#: js/build/settings.js:7
 msgid "Google Reviews provide free social proof, increased organic visibility, and a boost to advertising performance."
 msgstr ""
 
@@ -8229,6 +8824,7 @@ msgid "See how your store performs in Google Search."
 msgstr ""
 
 #: js/build/settings.js:1
+#: js/build/settings.js:7
 msgid "Disconnect"
 msgstr ""
 
@@ -8247,7 +8843,7 @@ msgid "We connected and verified a property for you. Your search data will start
 msgstr ""
 
 #: js/build/settings.js:2
-#: js/build/settings.js:5
+#: js/build/settings.js:6
 msgid "Action needed"
 msgstr ""
 
@@ -8308,7 +8904,7 @@ msgid "Pick one to connect."
 msgstr ""
 
 #: js/build/settings.js:5
-#: js/build/settings.js:6
+#: js/build/settings.js:7
 msgid "Pick one to connect, or create a new one."
 msgstr ""
 
@@ -8385,377 +8981,456 @@ msgid "YouTube Merchant Terms"
 msgstr ""
 
 #: js/build/settings.js:5
-msgid "Where tracking and marketing tags are managed across your store."
+msgid "Where your business appears on Google Search and Maps."
 msgstr ""
 
 #: js/build/settings.js:5
-msgid "Your Google account doesn't have permission to create containers in this Google Tag Manager account."
+msgid "Google Business Profile access wasn't granted"
 msgstr ""
 
 #: js/build/settings.js:5
-msgid "The Google connection for this store has read-only access to Google Tag Manager, so containers can't be created from here."
+msgid "Click Connect to try again, and allow access when Google asks."
 msgstr ""
 
 #: js/build/settings.js:5
-msgid "The container was created, but its connection couldn't be confirmed. Please try again."
+msgid "There was an error connecting your Google Business Profile account."
 msgstr ""
 
 #: js/build/settings.js:5
-msgid "Google needs your permission before this store can connect to your Google Tag Manager account."
+msgid "View Google Business Profile"
 msgstr ""
 
 #: js/build/settings.js:5
-msgid "There was an error connecting your Google Tag Manager account."
+msgid "We couldn't connect Google Business Profile"
 msgstr ""
 
 #: js/build/settings.js:5
-msgid "Allow access"
-msgstr ""
-
-#: js/build/settings.js:5
-msgid "Open Google Tag Manager"
-msgstr ""
-
-#: js/build/settings.js:5
-msgid "Container"
-msgstr ""
-
-#: js/build/settings.js:5
-msgid "Your Google Tag Manager container already has a Google Ads tag, so Google for WooCommerce doesn't add its own."
-msgstr ""
-
-#: js/build/settings.js:5
-msgid "The Google Tag Manager snippet has been successfully added to your site."
-msgstr ""
-
-#: js/build/settings.js:5
-msgid "There was an error connecting your Google Tag Manager container."
-msgstr ""
-
-#: js/build/settings.js:5
-msgid "Your Google connection doesn't allow creating Google Tag Manager containers."
-msgstr ""
-
-#: js/build/settings.js:5
-msgid "Google Tag Manager has reached its request limit. Please try again later."
-msgstr ""
-
-#: js/build/settings.js:5
-msgid "Unable to create the Google Tag Manager container. Please try again."
-msgstr ""
-
-#: js/build/settings.js:5
-msgid "Create a Google Tag Manager container"
+#: js/build/settings.js:7
+msgid "Something went wrong. Check that you're signed in to the right Google account, then try again."
 msgstr ""
 
 #: js/build/settings.js:5
 #: js/build/settings.js:6
+#: js/build/settings.js:7
 msgid "Try again"
 msgstr ""
 
 #: js/build/settings.js:5
-msgid "Create container"
-msgstr ""
-
-#: js/build/settings.js:5
-msgid "Container name"
-msgstr ""
-
-#: js/build/settings.js:5
-msgid "Create new container"
-msgstr ""
-
-#: js/build/settings.js:5
-msgid "No container found"
-msgstr ""
-
-#: js/build/settings.js:5
+#: js/build/settings.js:6
 msgid "Not connected"
 msgstr ""
 
 #: js/build/settings.js:5
+msgid "We couldn't load your Google Business Profile locations."
+msgstr ""
+
+#: js/build/settings.js:5
+#: js/build/settings.js:6
 msgid "Create new account"
+msgstr ""
+
+#: js/build/settings.js:5
+msgid "Create new location"
+msgstr ""
+
+#: js/build/settings.js:5
+msgid "Refresh the page to see your new account."
+msgstr ""
+
+#: js/build/settings.js:5
+msgid "Refresh the page to see your new location."
 msgstr ""
 
 #. translators: %s: the connected Google account's email address, or "Google" if not set.
 #: js/build/settings.js:6
 #, js-format
-msgid "We couldn't find a Google Tag Manager account associated with your %s account. If you have already created an account, click the 'Check again' button to fetch your account details."
+msgid "We couldn't find a Google Business Profile associated with your %s account. If you have already created an account, click the 'Check again' button to fetch your account details."
 msgstr ""
 
 #: js/build/settings.js:6
+#: js/build/settings.js:7
 msgid "Check again"
 msgstr ""
 
 #: js/build/settings.js:6
+msgid "We found a Google Business Profile location."
+msgstr ""
+
+#: js/build/settings.js:6
+msgid "We found multiple Google Business Profile locations. Pick one to connect."
+msgstr ""
+
+#: js/build/settings.js:6
+msgid "Select a location"
+msgstr ""
+
+#: js/build/settings.js:6
+msgid "We couldn't load your Google Business Profile connection status."
+msgstr ""
+
+#: js/build/settings.js:6
+msgid "Where tracking and marketing tags are managed across your store."
+msgstr ""
+
+#: js/build/settings.js:6
+msgid "Your Google account doesn't have permission to create containers in this Google Tag Manager account."
+msgstr ""
+
+#: js/build/settings.js:6
+msgid "The Google connection for this store has read-only access to Google Tag Manager, so containers can't be created from here."
+msgstr ""
+
+#: js/build/settings.js:6
+msgid "The container was created, but its connection couldn't be confirmed. Please try again."
+msgstr ""
+
+#: js/build/settings.js:6
+msgid "Google needs your permission before this store can connect to your Google Tag Manager account."
+msgstr ""
+
+#: js/build/settings.js:6
+msgid "There was an error connecting your Google Tag Manager account."
+msgstr ""
+
+#: js/build/settings.js:6
+msgid "Allow access"
+msgstr ""
+
+#: js/build/settings.js:6
+msgid "Open Google Tag Manager"
+msgstr ""
+
+#: js/build/settings.js:6
+msgid "Container"
+msgstr ""
+
+#: js/build/settings.js:6
+msgid "Your Google Tag Manager container already has a Google Ads tag, so Google for WooCommerce doesn't add its own."
+msgstr ""
+
+#: js/build/settings.js:6
+msgid "The Google Tag Manager snippet has been successfully added to your site."
+msgstr ""
+
+#: js/build/settings.js:6
+msgid "There was an error connecting your Google Tag Manager container."
+msgstr ""
+
+#: js/build/settings.js:6
+msgid "Your Google connection doesn't allow creating Google Tag Manager containers."
+msgstr ""
+
+#: js/build/settings.js:6
+msgid "Google Tag Manager has reached its request limit. Please try again later."
+msgstr ""
+
+#: js/build/settings.js:6
+msgid "Unable to create the Google Tag Manager container. Please try again."
+msgstr ""
+
+#: js/build/settings.js:6
+msgid "Create a Google Tag Manager container"
+msgstr ""
+
+#: js/build/settings.js:6
+msgid "Create container"
+msgstr ""
+
+#: js/build/settings.js:6
+msgid "Container name"
+msgstr ""
+
+#: js/build/settings.js:6
+msgid "Create new container"
+msgstr ""
+
+#: js/build/settings.js:6
+msgid "No container found"
+msgstr ""
+
+#. translators: %s: the connected Google account's email address, or "Google" if not set.
+#: js/build/settings.js:7
+#, js-format
+msgid "We couldn't find a Google Tag Manager account associated with your %s account. If you have already created an account, click the 'Check again' button to fetch your account details."
+msgstr ""
+
+#: js/build/settings.js:7
 msgid "We found your existing Google Tag Manager account."
 msgstr ""
 
-#: js/build/settings.js:6
+#: js/build/settings.js:7
 msgid "We found multiple Google Tag Manager accounts."
 msgstr ""
 
-#: js/build/settings.js:6
+#: js/build/settings.js:7
 msgid "Select an account"
 msgstr ""
 
-#: js/build/settings.js:6
+#: js/build/settings.js:7
 msgid "We couldn't connect Google Tag Manager"
 msgstr ""
 
-#: js/build/settings.js:6
-msgid "Something went wrong. Check that you're signed in to the right Google account, then try again."
-msgstr ""
-
-#: js/build/settings.js:6
+#: js/build/settings.js:7
 msgid "Get help"
 msgstr ""
 
-#: js/build/settings.js:6
+#: js/build/settings.js:7
 msgid "Disconnect all accounts?"
 msgstr ""
 
-#: js/build/settings.js:6
+#: js/build/settings.js:7
 msgid "Disconnect all accounts"
 msgstr ""
 
-#: js/build/settings.js:6
+#: js/build/settings.js:7
 msgid "Yes, I want to disconnect all my accounts."
 msgstr ""
 
-#: js/build/settings.js:6
+#: js/build/settings.js:7
 msgid "Your WordPress.com, Google, Merchant Center, and Google Ads accounts will be disconnected from your WooCommerce store. Some settings created in WooCommerce may be lost and can’t be restored."
 msgstr ""
 
-#: js/build/settings.js:6
+#: js/build/settings.js:7
 msgid "Your product listings will keep showing on Google, and your campaigns will keep running. To pause, edit, or delete them, go to Google Merchant Center (merchants.google.com) and Google Ads (ads.google.com)."
 msgstr ""
 
-#: js/build/settings.js:6
+#: js/build/settings.js:7
 msgid "Your WordPress.com, Google, and Google Ads accounts will be disconnected from your WooCommerce store. Some settings created in WooCommerce may be lost and can’t be restored."
 msgstr ""
 
-#: js/build/settings.js:6
+#: js/build/settings.js:7
 msgid "Your campaigns will keep running. To pause, edit, or delete them, go to Google Ads (ads.google.com)."
 msgstr ""
 
-#: js/build/settings.js:6
+#: js/build/settings.js:7
 msgid "Disconnect YouTube account?"
 msgstr ""
 
-#: js/build/settings.js:6
+#: js/build/settings.js:7
 msgid "Disconnect YouTube account"
 msgstr ""
 
-#: js/build/settings.js:6
+#: js/build/settings.js:7
 msgid "Yes, I want to disconnect my YouTube account."
 msgstr ""
 
-#: js/build/settings.js:6
+#: js/build/settings.js:7
 msgid "Your YouTube account will be disconnected from your WooCommerce store."
 msgstr ""
 
-#: js/build/settings.js:6
+#: js/build/settings.js:7
 msgid "Your products will no longer be promoted on YouTube through Shopping ads. You can reconnect at any time."
 msgstr ""
 
-#: js/build/settings.js:6
+#: js/build/settings.js:7
 msgid "Disconnect Google Tag Manager account?"
 msgstr ""
 
-#: js/build/settings.js:6
+#: js/build/settings.js:7
 msgid "Disconnect Google Tag Manager account"
 msgstr ""
 
-#: js/build/settings.js:6
+#: js/build/settings.js:7
 msgid "Yes, I want to disconnect my Google Tag Manager account."
 msgstr ""
 
-#: js/build/settings.js:6
+#: js/build/settings.js:7
 msgid "Your Google Tag Manager account will be disconnected from your WooCommerce store."
 msgstr ""
 
-#: js/build/settings.js:6
+#: js/build/settings.js:7
 msgid "Tags managed through Google Tag Manager will stop being injected into your store. You can reconnect at any time."
 msgstr ""
 
-#: js/build/settings.js:6
+#: js/build/settings.js:7
 msgid "Disconnect Google Search Console account?"
 msgstr ""
 
-#: js/build/settings.js:6
+#: js/build/settings.js:7
 msgid "Disconnect Google Search Console account"
 msgstr ""
 
-#: js/build/settings.js:6
+#: js/build/settings.js:7
 msgid "Yes, I want to disconnect my Google Search Console account."
 msgstr ""
 
-#: js/build/settings.js:6
+#: js/build/settings.js:7
 msgid "Your Google Search Console account will be disconnected from your WooCommerce store."
 msgstr ""
 
-#: js/build/settings.js:6
+#: js/build/settings.js:7
 msgid "Your data stays in Google Search Console, and you can reconnect at any time."
 msgstr ""
 
-#: js/build/settings.js:6
+#: js/build/settings.js:7
+msgid "Disconnect Google Business Profile?"
+msgstr ""
+
+#: js/build/settings.js:7
+msgid "Yes, I want to disconnect my Google Business Profile."
+msgstr ""
+
+#: js/build/settings.js:7
+msgid "Posts you already shared stay on Google. Your other Google accounts stay connected."
+msgstr ""
+
+#: js/build/settings.js:7
 msgid "Required"
 msgstr ""
 
-#: js/build/settings.js:6
+#: js/build/settings.js:7
 msgid "The extension needs these to run."
 msgstr ""
 
-#: js/build/settings.js:6
+#: js/build/settings.js:7
 msgid "Grow your reach"
 msgstr ""
 
-#: js/build/settings.js:6
+#: js/build/settings.js:7
 msgid "Optional. Connect more Google services to your store."
 msgstr ""
 
-#: js/build/settings.js:6
+#: js/build/settings.js:7
 msgid "Tracking and site tools"
 msgstr ""
 
-#: js/build/settings.js:6
+#: js/build/settings.js:7
 msgid "Optional. Measure your traffic and manage how your store is tagged and indexed."
 msgstr ""
 
-#: js/build/settings.js:6
+#: js/build/settings.js:7
 msgid "Disconnect from all accounts"
 msgstr ""
 
-#: js/build/settings.js:6
+#: js/build/settings.js:7
 msgid "General"
 msgstr ""
 
-#: js/build/settings.js:6
+#: js/build/settings.js:7
 msgid "Accounts"
 msgstr ""
 
-#: js/build/settings.js:6
+#: js/build/settings.js:7
 msgid "A WordPress.com account, Google account, Google Merchant Center account, and Google Ads account are required to use this extension in WooCommerce."
 msgstr ""
 
-#: js/build/settings.js:6
+#: js/build/settings.js:7
 msgid "A WordPress.com account, Google account and Google Ads account are required to use this extension in WooCommerce."
 msgstr ""
 
-#: js/build/settings.js:6
+#: js/build/settings.js:7
 msgid "Linked accounts"
 msgstr ""
 
-#: js/build/settings.js:6
+#: js/build/settings.js:7
 msgid "Your WordPress.com account has been disconnected."
 msgstr ""
 
-#: js/build/settings.js:6
+#: js/build/settings.js:7
 msgid "Connect your WordPress.com account to ensure your products stay listed on Google. If you do not re-connect, your products can’t be automatically synced to Google, and any existing listings may be removed from Google."
 msgstr ""
 
-#: js/build/settings.js:6
+#: js/build/settings.js:7
 msgid "This Google account, <accountEmail />, was not the Google account previously connected to this integration."
 msgstr ""
 
-#: js/build/settings.js:6
+#: js/build/settings.js:7
 msgid "Thus, it doesn‘t have access to the Google Merchant Center and/or Google Ads account currently connected to this WooCommerce store."
 msgstr ""
 
-#: js/build/settings.js:6
+#: js/build/settings.js:7
 msgid "Try connecting with a different Google account, or completely disconnect all your connected accounts."
 msgstr ""
 
-#: js/build/settings.js:6
+#: js/build/settings.js:7
 msgid "Try another Google account"
 msgstr ""
 
-#: js/build/settings.js:6
+#: js/build/settings.js:7
 msgid "Connect account"
 msgstr ""
 
-#: js/build/settings.js:6
+#: js/build/settings.js:7
 msgid "Edit store address"
 msgstr ""
 
-#: js/build/settings.js:6
+#: js/build/settings.js:7
 msgid "Your store address is required by Google for verification purposes. It will be shared with the Google Merchant Center and will not be displayed to customers."
 msgstr ""
 
-#: js/build/settings.js:6
+#: js/build/settings.js:7
 msgid "Save details"
 msgstr ""
 
-#: js/build/settings.js:6
+#: js/build/settings.js:7
 msgid "Please make sure to follow the documentation to enable Enhanced Conversions. The feature needs to be enabled both here on WooCommerce and on your Google Ads account."
 msgstr ""
 
-#: js/build/settings.js:6
+#: js/build/settings.js:7
 msgid "Please connect your Google Ads account in order to use Enhanced Conversions data."
 msgstr ""
 
-#: js/build/settings.js:6
+#: js/build/settings.js:7
 msgid "Improve conversion accuracy"
 msgstr ""
 
-#: js/build/settings.js:6
+#: js/build/settings.js:7
 msgid "Enhanced Conversions is a feature designed to improve your measurement accuracy by collecting privacy-conscious data without the need for third-party cookies."
 msgstr ""
 
-#: js/build/settings.js:6
+#: js/build/settings.js:7
 msgid "Send Enhanced Conversions data to Google Ads"
 msgstr ""
 
-#: js/build/settings.js:6
+#: js/build/settings.js:7
 msgid "Enhanced Conversions status updated successfully."
 msgstr ""
 
-#: js/build/settings.js:6
+#: js/build/settings.js:7
 msgid "Right bottom"
 msgstr ""
 
-#: js/build/settings.js:6
+#: js/build/settings.js:7
 msgid "Left bottom"
 msgstr ""
 
-#: js/build/settings.js:6
+#: js/build/settings.js:7
 msgid "Shoppers rely heavily on reviews to navigate consumer skepticism; having a strong Google rating directly drives higher conversion rates and builds trust with new buyers."
 msgstr ""
 
-#: js/build/settings.js:6
+#: js/build/settings.js:7
 msgid "Google Customer Reviews"
 msgstr ""
 
-#: js/build/settings.js:6
+#: js/build/settings.js:7
 msgid "There was an error updating the setting."
 msgstr ""
 
-#: js/build/settings.js:6
+#: js/build/settings.js:7
 msgid "This setting will only take effect if you're enrolled in Google Customer Reviews in the Merchant Center."
 msgstr ""
 
-#: js/build/settings.js:6
+#: js/build/settings.js:7
 msgid "Learn how"
 msgstr ""
 
-#: js/build/settings.js:6
+#: js/build/settings.js:7
 msgid "Collect reviews after purchase"
 msgstr ""
 
-#: js/build/settings.js:6
+#: js/build/settings.js:7
 msgid "Google asks customers on the order confirmation page if they would like to review your store. Customers who opt in receive an email from Google once their order arrives."
 msgstr ""
 
-#: js/build/settings.js:6
+#: js/build/settings.js:7
 msgid "Google store widget"
 msgstr ""
 
-#: js/build/settings.js:6
+#: js/build/settings.js:7
 msgid "Enable the Google store widget to display your store ratings and reviews."
 msgstr ""
 
-#: js/build/settings.js:6
+#: js/build/settings.js:7
 msgid "Widget position"
 msgstr ""
 

@@ -130,8 +130,7 @@ class FiboSearchWidget extends Widget_Base {
 
 
 	public function get_custom_help_url(): string {
-		// TODO Sprecyzować link do strony z opisem dla Elementora.
-		return 'https://fibosearch.com/documentation/';
+		return 'https://fibosearch.com/documentation/plugins-integrations/elementor/';
 	}
 
 	protected function register_controls() {

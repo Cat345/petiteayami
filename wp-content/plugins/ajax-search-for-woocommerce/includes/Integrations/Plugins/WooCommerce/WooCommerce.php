@@ -42,6 +42,8 @@ class WooCommerce extends AbstractPluginIntegration {
 		$this->brandsSupport();
 
 		add_filter( 'woocommerce_short_description', [ $this, 'removeShortDescriptionAutop' ], 5 );
+
+		( new UcpCatalogSearch() )->init();
 	}
 
 	/**

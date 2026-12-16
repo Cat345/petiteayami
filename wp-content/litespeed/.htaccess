@@ -18,7 +18,7 @@ Options -Indexes
     RewriteRule ^robots\.txt$ - [L]
 
     # Pre-generated public asset folders: serve as-is, 404 if missing
-    RewriteRule ^(css|js|ucss|ccss|lqip|optimax|crawler)(/|$) - [L]
+    RewriteRule ^(css|js|ucss|ccss|lqip|fpo|crawler)(/|$) - [L]
 
     # Lazy-gen folders: serve existing files directly
     RewriteCond %{REQUEST_FILENAME} -f

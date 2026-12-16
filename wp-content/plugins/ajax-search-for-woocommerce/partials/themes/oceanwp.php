@@ -41,7 +41,6 @@ add_action(
 		}
 
 		$search_style = oceanwp_mobile_menu_search_style(); // Search Icon Style.
-		// TODO
 		// phpcs:ignore WordPress.PHP.DisallowShortTernary.Found
 		$search_style = $search_style ?: 'disabled';
 		$header_style = oceanwp_header_style();

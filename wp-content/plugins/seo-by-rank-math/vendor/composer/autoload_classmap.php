@@ -10,6 +10,7 @@ return array(
     'RankMath\\ACF\\ACF' => $baseDir . '/includes/modules/acf/class-acf.php',
     'RankMath\\AI_Visibility\\AI_Visibility' => $baseDir . '/includes/modules/ai-visibility/class-ai-visibility.php',
     'RankMath\\AI_Visibility\\Admin' => $baseDir . '/includes/modules/ai-visibility/Admin/class-admin.php',
+    'RankMath\\AI_Visibility\\Api\\Account_Controller' => $baseDir . '/includes/modules/ai-visibility/Api/class-account-controller.php',
     'RankMath\\AI_Visibility\\Api\\Base_Controller' => $baseDir . '/includes/modules/ai-visibility/Api/class-base-controller.php',
     'RankMath\\AI_Visibility\\Api\\Brands_Controller' => $baseDir . '/includes/modules/ai-visibility/Api/class-brands-controller.php',
     'RankMath\\AI_Visibility\\Api\\Checkout_Controller' => $baseDir . '/includes/modules/ai-visibility/Api/class-checkout-controller.php',

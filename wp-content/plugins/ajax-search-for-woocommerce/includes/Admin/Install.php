@@ -210,9 +210,8 @@ class Install {
      */
     public static function checkVersion() {
         if ( !defined( 'IFRAME_REQUEST' ) ) {
-            // One-time removal of Freemius sticky notices that older versions may have stored with
-            // unescaped request data. The escaping filters in fs/config.php only
-            // affect notices written after the update, so previously stored ones are cleared here.
+            // One-time removal of stored Freemius sticky notices. The escaping filters in fs/config.php
+            // apply to notices written from now on, so notices stored before them are cleared here.
             if ( get_option( 'dgwt_wcas_security_notices_cleaned' ) !== 'yes' ) {
                 dgoraAsfwFs()->remove_sticky( ['plan_purchased', 'activation_pending'], false );
                 // The call above always targets the current site's storage (also from the network admin). On multisite

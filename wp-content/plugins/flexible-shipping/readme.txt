@@ -4,7 +4,7 @@ Donate link: https://octol.io/fs-repo-up
 Tags: WooCommerce shipping, weight based shipping, Table Rate Shipping, conditional shipping, advanced shipping
 Requires at least: 5.8
 Tested up to: 7.2
-Stable tag: 6.13.10
+Stable tag: 6.13.11
 Requires PHP: 7.4
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
@@ -311,11 +311,7 @@ If you are upgrading from the old Flexible Shipping version (1.3.2, woo-flexible
 
 == Changelog ==
 
-= 6.13.10 - 2026-12-01 =
-* Added support for WordPress 7.2
-* Added support for WooCommerce 11.4
-
-= 6.13.9 - 2026-11-18 =
-* Removed the rating request pop-up.
+= 6.13.11 - 2026-12-09 =
+* Shipping method descriptions in the Checkout block now display as plain text with correct character encoding and spacing. The classic checkout still displays HTML formatting.
 
 For older changelog entries, see the [changelog.txt file](https://plugins.svn.wordpress.org/flexible-shipping/trunk/changelog.txt).

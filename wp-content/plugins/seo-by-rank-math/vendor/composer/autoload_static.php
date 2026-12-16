@@ -4,7 +4,7 @@
 
 namespace Composer\Autoload;
 
-class ComposerStaticInite759bd67959cdb8c60651a3c2b96223f
+class ComposerStaticInitfbe255fa972558c8913715056acbd703
 {
     public static $files = array (
         '6c592737b91137905268e9a0eb968869' => __DIR__ . '/..' . '/wp-media/apply-filters-typed/functions.php',
@@ -55,6 +55,7 @@ class ComposerStaticInite759bd67959cdb8c60651a3c2b96223f
         'RankMath\\ACF\\ACF' => __DIR__ . '/../..' . '/includes/modules/acf/class-acf.php',
         'RankMath\\AI_Visibility\\AI_Visibility' => __DIR__ . '/../..' . '/includes/modules/ai-visibility/class-ai-visibility.php',
         'RankMath\\AI_Visibility\\Admin' => __DIR__ . '/../..' . '/includes/modules/ai-visibility/Admin/class-admin.php',
+        'RankMath\\AI_Visibility\\Api\\Account_Controller' => __DIR__ . '/../..' . '/includes/modules/ai-visibility/Api/class-account-controller.php',
         'RankMath\\AI_Visibility\\Api\\Base_Controller' => __DIR__ . '/../..' . '/includes/modules/ai-visibility/Api/class-base-controller.php',
         'RankMath\\AI_Visibility\\Api\\Brands_Controller' => __DIR__ . '/../..' . '/includes/modules/ai-visibility/Api/class-brands-controller.php',
         'RankMath\\AI_Visibility\\Api\\Checkout_Controller' => __DIR__ . '/../..' . '/includes/modules/ai-visibility/Api/class-checkout-controller.php',
@@ -504,9 +505,9 @@ class ComposerStaticInite759bd67959cdb8c60651a3c2b96223f
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->prefixLengthsPsr4 = ComposerStaticInite759bd67959cdb8c60651a3c2b96223f::$prefixLengthsPsr4;
-            $loader->prefixDirsPsr4 = ComposerStaticInite759bd67959cdb8c60651a3c2b96223f::$prefixDirsPsr4;
-            $loader->classMap = ComposerStaticInite759bd67959cdb8c60651a3c2b96223f::$classMap;
+            $loader->prefixLengthsPsr4 = ComposerStaticInitfbe255fa972558c8913715056acbd703::$prefixLengthsPsr4;
+            $loader->prefixDirsPsr4 = ComposerStaticInitfbe255fa972558c8913715056acbd703::$prefixDirsPsr4;
+            $loader->classMap = ComposerStaticInitfbe255fa972558c8913715056acbd703::$classMap;
 
         }, null, ClassLoader::class);
     }

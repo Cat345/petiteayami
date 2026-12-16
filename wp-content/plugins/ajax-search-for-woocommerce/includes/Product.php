@@ -406,9 +406,6 @@ class Product {
                         }
                     }
                 }
-                //phpcs:ignore Generic.CodeAnalysis.EmptyStatement.DetectedElse
-            } else {
-                // @TODO future use
             }
         }
         return apply_filters(
@@ -530,7 +527,6 @@ class Product {
         // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
         $optValue = $wpdb->get_var( $sql );
         if ( !empty( $optValue ) && strpos( $optValue, 'a:' ) === 0 ) {
-            // TODO
             //phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.serialize_unserialize
             $rawAttributes = unserialize( $optValue );
             if ( is_array( $rawAttributes ) && !empty( $rawAttributes ) ) {

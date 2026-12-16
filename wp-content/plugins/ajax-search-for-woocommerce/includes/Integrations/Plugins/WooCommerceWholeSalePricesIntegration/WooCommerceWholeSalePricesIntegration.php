@@ -25,7 +25,6 @@ class WooCommerceWholeSalePricesIntegration extends AbstractPluginIntegration {
     public function init() : void {
         add_filter( 'dgwt/wcas/search_query/args', [$this, 'filterSearchQueryArgs'] );
         add_filter( 'dgwt/wcas/search/product_cat/args', [$this, 'filterProductCatArgs'] );
-        add_filter( 'dgwt/wcas/troubleshooting/renamed_plugins', [$this, 'getFolderRenameInfo'] );
     }
 
     /**

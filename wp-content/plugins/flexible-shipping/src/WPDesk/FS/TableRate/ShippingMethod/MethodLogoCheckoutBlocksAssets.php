@@ -7,6 +7,7 @@
 
 namespace WPDesk\FS\TableRate\ShippingMethod;
 
+use Automattic\WooCommerce\Blocks\Utils\CartCheckoutUtils;
 use FSVendor\WPDesk\PluginBuilder\Plugin\Hookable;
 use WPDesk\FS\TableRate\ShippingMethodSingle;
 use WPDesk_Flexible_Shipping;
@@ -47,7 +48,12 @@ class MethodLogoCheckoutBlocksAssets implements Hookable {
 	 * @return void
 	 */
 	public function enqueue_scripts(): void {
-		if ( ! $this->should_enqueue_assets() ) {
+		if ( ! is_checkout() ) {
+			return;
+		}
+
+		$render_logo = ! function_exists( 'has_block' ) || has_block( 'woocommerce/checkout' );
+		if ( ! $render_logo && ! CartCheckoutUtils::is_checkout_block_default() ) {
 			return;
 		}
 
@@ -75,22 +81,7 @@ class MethodLogoCheckoutBlocksAssets implements Hookable {
 				'description_encoded_key' => RateCalculator::DESCRIPTION_BASE64ENCODED,
 				'description_class'       => 'shipping-method-description flexible-shipping-method-description-block wc-block-components-radio-control__secondary-description',
 				'wrapper_class'           => 'flexible-shipping-method-logo-block',
-			]
+			] + ( $render_logo ? [] : [ 'render_logo' => false ] )
 		);
-	}
-
-	/**
-	 * @return bool
-	 */
-	private function should_enqueue_assets(): bool {
-		if ( ! is_checkout() ) {
-			return false;
-		}
-
-		if ( function_exists( 'has_block' ) ) {
-			return has_block( 'woocommerce/checkout' );
-		}
-
-		return true;
 	}
 }

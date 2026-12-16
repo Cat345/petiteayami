@@ -827,17 +827,23 @@ class Flexible_Shipping_Plugin extends AbstractPlugin implements HookableCollect
 			'fs_rules_settings',
 			trailingslashit( $this->get_plugin_assets_url() ) . 'js/rules-settings.js',
 			[ 'wp-i18n' ],
-			$this->scripts_version
+			$this->get_rules_asset_version( 'js/rules-settings.js' )
 		);
 		wp_enqueue_script( 'fs_rules_settings' );
 		wp_enqueue_style(
 			'fs_rules_settings',
 			trailingslashit( $this->get_plugin_assets_url() ) . 'css/rules-settings.css',
 			[],
-			$this->scripts_version
+			$this->get_rules_asset_version( 'css/rules-settings.css' )
 		);
 		wp_set_script_translations( 'fs_rules_settings', 'flexible-shipping', $this->plugin_path . '/lang/' );
+	}
 
+	private function get_rules_asset_version( string $asset ): string {
+		$path          = $this->plugin_path . '/assets/' . $asset;
+		$modified_time = is_file( $path ) ? filemtime( $path ) : false;
+
+		return false === $modified_time ? $this->scripts_version : $this->scripts_version . '.' . $modified_time;
 	}
 
 	/**

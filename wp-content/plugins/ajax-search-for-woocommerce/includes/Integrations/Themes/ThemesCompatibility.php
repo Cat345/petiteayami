@@ -410,6 +410,24 @@ class ThemesCompatibility {
 					'alwaysEnabled' => true,
 				],
 			],
+			'greenmart'        => [
+				'slug' => 'greenmart',
+				'name' => 'GreenMart',
+				'args' => [
+					'forceMobileOverlay'           => true,
+					'forceMobileOverlayBreakpoint' => 992,
+					'forceLayoutBreakpoint'        => 992,
+				],
+			],
+			'purple'           => [
+				'slug' => 'purple',
+				'name' => 'Purple',
+				'args' => [
+					'forceMobileOverlay'           => true,
+					'forceMobileOverlayBreakpoint' => 782,
+					'forceLayoutBreakpoint'        => 782,
+				],
+			],
 		];
 	}
 

@@ -17,7 +17,6 @@ if ( ! function_exists( 'avia_append_search_nav' ) ) {
 			return $items;
 		}
 
-		// TODO
 		// phpcs:ignore Squiz.PHP.DisallowMultipleAssignments.FoundInControlStructure,WordPress.CodeAnalysis.AssignmentInCondition.Found
 		if ( ( is_object( $args ) && $args->theme_location == 'avia' ) || ( is_string( $args ) && $args = 'fallback_menu' ) ) {
 			ob_start();

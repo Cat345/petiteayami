@@ -1,5 +1,6 @@
 ( function() {
 	const config = window.__fsShippingMethodLogoBlocks || {};
+	const nativeDescriptionSelector = '[id$="__secondary-description"]';
 
 	const ensureArray = ( value ) => ( Array.isArray( value ) ? value : [] );
 
@@ -18,7 +19,8 @@
 		}
 
 		try {
-			return window.atob( value );
+			const bytes = Uint8Array.from( window.atob( value ), ( character ) => character.charCodeAt( 0 ) );
+			return new TextDecoder( 'utf-8', { fatal: true } ).decode( bytes );
 		} catch ( error ) {
 			return '';
 		}
@@ -40,13 +42,16 @@
 		return getMetaValue( rate.meta_data, config.description_key || 'description' ) || '';
 	};
 
-	const getNormalizedText = ( value ) => ( value || '' ).replace( /\s+/g, ' ' ).trim();
+	const getDescriptionText = ( description ) => {
+		const template = document.createElement( 'template' );
+		template.innerHTML = description;
+		template.content.querySelectorAll( 'br' ).forEach( ( element ) => element.replaceWith( ' ' ) );
+		template.content.querySelectorAll( 'p' ).forEach( ( element ) => {
+			element.before( ' ' );
+			element.after( ' ' );
+		} );
 
-	const getNormalizedHtmlText = ( value ) => {
-		const wrapper = document.createElement( 'div' );
-		wrapper.innerHTML = value || '';
-
-		return getNormalizedText( wrapper.textContent || '' );
+		return template.content.textContent.replace( /\s+/g, ' ' ).trim();
 	};
 
 	const isVisible = ( element ) => {
@@ -63,16 +68,6 @@
 		}
 
 		return Boolean( element );
-	};
-
-	const descriptionMatchesElement = ( description, element ) => {
-		if ( ! description || ! isVisible( element ) ) {
-			return false;
-		}
-
-		const descriptionText = getNormalizedHtmlText( description );
-
-		return '' !== descriptionText && getNormalizedText( element.textContent || '' ).includes( descriptionText );
 	};
 
 	const getRateId = ( rate ) => rate?.rate_id || rate?.id || '';
@@ -105,7 +100,7 @@
 	};
 
 	const findDescriptionElement = ( option, input ) => {
-		const selector = '[id$="__secondary-description"], [id$="__description"]';
+		const selector = `${ nativeDescriptionSelector }, [id$="__description"]`;
 
 		if ( input ) {
 			const describedBy = input.getAttribute( 'aria-describedby' );
@@ -158,7 +153,7 @@
 	const createDescriptionNode = ( description ) => {
 		const wrapper = document.createElement( 'div' );
 		wrapper.className = config.description_class || 'shipping-method-description flexible-shipping-method-description-block wc-block-components-radio-control__secondary-description';
-		wrapper.innerHTML = description;
+		wrapper.textContent = description;
 
 		return wrapper;
 	};
@@ -198,8 +193,9 @@
 				return;
 			}
 
-			const description = getRateDescription( rate );
-			const logoUrl = getMetaValue( rate.meta_data, config.logo_url_key || 'method_logo_url' );
+			const logoUrl = ( config.render_logo ?? true )
+				? getMetaValue( rate.meta_data, config.logo_url_key || 'method_logo_url' )
+				: null;
 			const option = getOptionForRate( getRateId( rate ) );
 			if ( ! option ) {
 				return;
@@ -217,16 +213,14 @@
 			const nativeDescription = findDescriptionElement( option, input );
 			const insertionAnchor = getInsertionAnchor( option, input );
 			const logoAlt = getMetaValue( rate.meta_data, config.logo_alt_key || 'method_logo_alt' ) || '';
-			const hasNativeDescription = descriptionMatchesElement( description, nativeDescription );
+			const hasNativeDescription = 'string' === typeof rate.description && rate.description.trim()
+				&& isVisible( option.querySelector( nativeDescriptionSelector ) );
+			const description = hasNativeDescription ? '' : getDescriptionText( getRateDescription( rate ) );
 
 			if ( description ) {
-				if ( hasNativeDescription ) {
-					if ( existingDescription ) {
-						existingDescription.remove();
-					}
-				} else if ( existingDescription ) {
-					if ( existingDescription.innerHTML !== description ) {
-						existingDescription.innerHTML = description;
+				if ( existingDescription ) {
+					if ( existingDescription.textContent !== description ) {
+						existingDescription.textContent = description;
 					}
 				} else if ( insertionAnchor ) {
 					insertionAnchor.insertAdjacentElement( 'afterend', createDescriptionNode( description ) );

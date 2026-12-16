@@ -796,6 +796,36 @@ class Troubleshooting {
     }
 
     /**
+     * Absolute URL of the search endpoint used by the front, for a server-side request.
+     *
+     * @return string Empty string when there is no endpoint.
+     */
+    private function getSearchEndpointUrl() {
+        $scriptsSettings = Helpers::getScriptsSettings();
+        $endpoint = ( isset( $scriptsSettings['ajax_search_endpoint'] ) ? (string) $scriptsSettings['ajax_search_endpoint'] : '' );
+        return Helpers::makeAbsoluteUrl( $endpoint, home_url() );
+    }
+
+    /**
+     * Check if the URL is the full WP search endpoint (?wc-ajax=dgwt_wcas_ajax_search).
+     *
+     * The front uses it instead of the Pro endpoint when the index is not valid or a product-visibility
+     * integration is active.
+     *
+     * @param string $url Endpoint URL.
+     *
+     * @return bool
+     */
+    private function isFreeSearchEndpoint( $url ) {
+        $query = wp_parse_url( (string) $url, PHP_URL_QUERY );
+        if ( !is_string( $query ) || $query === '' ) {
+            return false;
+        }
+        wp_parse_str( $query, $args );
+        return isset( $args['wc-ajax'] ) && $args['wc-ajax'] === DGWT_WCAS_SEARCH_ACTION;
+    }
+
+    /**
      * Return a set of tests
      *
      * @return array The list of tests to run.
