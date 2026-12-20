@@ -12,6 +12,7 @@ import { ModuleStyles } from './styles';
 import { moduleClassnames } from './module-classnames';
 import { ModuleScriptData } from './module-script-data';
 import defaultRenderAttributes from './module-default-render-attributes.json';
+import { sanitizeHTML } from '../../utils/sanitize';
 
 /**
  * Checkout Form Module edit component of visual builder.
@@ -228,7 +229,7 @@ export const CheckoutFormEdit = (props: CheckoutFormEditProps): ReactElement => 
         <div
           className="wfacp-checkout-form-container"
           data-module-id={id}
-          dangerouslySetInnerHTML={{ __html: renderedHtml }}
+          dangerouslySetInnerHTML={{ __html: sanitizeHTML(renderedHtml) }}
         />
       ) : (
         <div style={{ padding: '20px', textAlign: 'center', color: '#999' }}>

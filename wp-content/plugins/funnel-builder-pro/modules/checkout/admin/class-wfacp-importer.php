@@ -103,7 +103,7 @@ if ( ! class_exists( 'WFACP_Importer' ) ) {
 					$acp_post = get_post( $acp_id );
 				}
 
-				$acp_title = $acp['title'];
+				$acp_title = isset( $acp['title'] ) ? sanitize_text_field( $acp['title'] ) : '';
 				if ( null !== $acp_post && $acp_title === $acp_post->post_title ) {
 					$acp_title = $acp_title . ' Copy';
 				}

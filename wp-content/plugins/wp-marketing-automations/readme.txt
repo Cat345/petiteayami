@@ -2,9 +2,9 @@
 Contributors: amans2k, teamfunnelkit
 Tags: cart abandonment, follow up emails, email marketing, newsletter, marketing automation
 Requires at least: 6.5
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 3.10.0
+Stable tag: 3.10.0.1
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -425,6 +425,10 @@ FunnelKit may connect to the following external services, only when the related 
 * **YouTube** may embed tutorial videos on FunnelKit screens. [Terms](https://www.youtube.com/t/terms) and [Privacy Policy](https://policies.google.com/privacy)
 
 == Change log ==
+
+= 3.10.0.1 (Dec 16, 2026) =
+* Improved: Enhanced email editor error messages to display the specific reason when email content cannot be saved, making troubleshooting easier. (#5321)
+* Fixed: Transactional emails can now be saved correctly in the email editor. (#5321)
 
 = 3.10.0 (Dec 11, 2026) =
 * Added: Klaviyo contacts importer to import profiles from Klaviyo lists and segments, with their subscription status and address fields. (#4972)

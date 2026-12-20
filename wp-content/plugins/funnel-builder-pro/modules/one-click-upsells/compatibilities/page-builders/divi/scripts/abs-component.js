@@ -1,4 +1,5 @@
 import React from "react";
+import sanitizeHTML from "./sanitize-html";
 
 class WFOCU_Component extends React.Component {
     static style_data=[];
@@ -66,7 +67,7 @@ class WFOCU_Component extends React.Component {
         return React.createElement("div", {
             className: this.c_slug + " wfacp_divi_loader",
             dangerouslySetInnerHTML: {
-                __html: this.state.formData
+                __html: sanitizeHTML(this.state.formData)
             }
         });
     }

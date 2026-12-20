@@ -3733,7 +3733,9 @@ if ( ! class_exists( 'WFACP_Common_Helper' ) ) {
 				return;
 			}
 			$order->update_meta_data( '_wfacp_post_id', $wfacp_id );
-			$order->update_meta_data( '_wfacp_source', $posted_data['wfacp_source'] );
+			if ( isset( $posted_data['wfacp_source'] ) ) {
+				$order->update_meta_data( '_wfacp_source', $posted_data['wfacp_source'] );
+			}
 
 			$timezone = $posted_data['wfacp_timezone'] ?? ( $_POST['wfacp_timezone'] ?? null );
 			if ( ! is_null( $timezone ) ) {

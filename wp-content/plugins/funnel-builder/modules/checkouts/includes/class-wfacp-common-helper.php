@@ -2746,7 +2746,9 @@ if ( ! class_exists( 'WFACP_Common_Helper' ) ) {
 				return;
 			}
 			$order->update_meta_data( '_wfacp_post_id', $wfacp_id );
-			$order->update_meta_data( '_wfacp_source', $posted_data['wfacp_source'] );
+			if ( isset( $posted_data['wfacp_source'] ) ) {
+				$order->update_meta_data( '_wfacp_source', $posted_data['wfacp_source'] );
+			}
 
 			$timezone = $posted_data['wfacp_timezone'] ?? ( isset( $_POST['wfacp_timezone'] ) ? sanitize_text_field( wp_unslash( $_POST['wfacp_timezone'] ) ) : null ); // phpcs:ignore WordPress.Security.NonceVerification.Missing,FunnelBuilder.CodeAnalysis.FunnelBuilderSpecific.MissingCapabilityCheck -- WooCommerce checkout handles nonce verification
 			if ( ! is_null( $timezone ) ) {

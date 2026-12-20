@@ -21,6 +21,7 @@ use WPDesk\FS\TableRate\Rule\Cost\RuleAdditionalCostFactory;
 use WPDesk\FS\TableRate\Rule\Cost\RuleCostFieldsFactory;
 use WPDesk\FS\TableRate\ShippingMethod\CommonMethodSettings;
 use WPDesk\FS\TableRate\ShippingMethod\FreeShippingThresholdRuleValidator;
+use WPDesk\FS\TableRate\ShippingMethod\PostedRules;
 use WPDesk\FS\TableRate\ShippingMethod\RateCalculatorFactory;
 use WPDesk\FS\TableRate\ShippingMethod\SingleMethodSettings;
 use WPDesk\FS\TableRate\Tax\TaxCalculator;
@@ -322,14 +323,23 @@ class ShippingMethodSingle extends WC_Shipping_Method {
 	}
 
 	/**
-	 * @param string $key   .
-	 * @param array  $value .
+	 * @param string $key   Field key.
+	 * @param mixed  $value Posted rules table.
 	 *
-	 * @return string
+	 * @return string|array
 	 */
 	public function validate_shipping_rules_field( $key, $value ) {
+		try {
+			$rules = PostedRules::decode( $value );
+		} catch ( \InvalidArgumentException $exception ) {
+			$this->add_error( $exception->getMessage() );
+
+			// init_instance_settings() decodes the rules. Preserve their original storage format on error.
+			return get_option( $this->get_instance_option_key(), [] )[ $key ] ?? '[]';
+		}
+
 		$rules_settings_processor = new Rule\Settings\SettingsProcessor(
-			( null === $value || ! is_array( $value ) ) ? [] : $value,
+			$rules,
 			( new ConditionsFactory() )->get_conditions(),
 			( new RuleCostFieldsFactory() )->get_fields(),
 			( new Rule\Cost\RuleAdditionalCostFieldsFactory( ( new RuleAdditionalCostFactory() )->get_additional_costs() ) )->get_fields(),

@@ -107,3 +107,14 @@ add_filter(
 		return $classes;
 	}
 );
+
+/**
+ * The core copy that wins arbitration can be older than the one Funnel Builder ships and
+ * lack helpers Funnel Builder calls. Fill those gaps once that core has loaded its own.
+ */
+add_action(
+	'woofunnels_loaded',
+	static function () {
+		require_once __DIR__ . '/core-fallbacks.php';
+	}
+);

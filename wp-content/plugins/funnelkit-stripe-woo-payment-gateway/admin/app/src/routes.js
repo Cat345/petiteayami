@@ -24,23 +24,23 @@ const StripeWebhook   = lazy( () => import( './stripe-gateway/enable-webhook' ) 
 const routerList = [
 	{
 		path: '/',
-		render: (props) => < StripeDashboard {...props} / > ,
+		render: () => < StripeDashboard / > ,
 	},
 	{
 		path: '/gateways',
-		render: (props) => < StripeGateway {...props} / > ,
+		render: () => < StripeGateway / > ,
 	},
 	{
 		path: '/webhook',
-		render: (props) => < StripeWebhook {...props} / > ,
+		render: () => < StripeWebhook / > ,
 	},
 	{
 		path: '/failed',
-		render: (props) => < StripeFailed {...props} / > ,
+		render: () => < StripeFailed / > ,
 	},
 	{
 		path: '/success',
-		render: (props) => < SuccessPage {...props} / > ,
+		render: () => < SuccessPage / > ,
 	},
 	];
 	export default routerList;

@@ -153,12 +153,13 @@ class API extends Base {
 			 * Marketing API (Catalog Batch API)
 			 *
 			 * 80004 - There have been too many calls to this ad-account
+			 * 80009 - There have been too many calls to this Catalog account
 			 *
 			 * @link https://developers.facebook.com/docs/graph-api/using-graph-api/error-handling#errorcodes
 			 * @link https://developers.facebook.com/docs/graph-api/using-graph-api/error-handling#rate-limiting-error-codes
 			 * @link https://developers.facebook.com/docs/marketing-api/reference/product-catalog/batch/#validation-rules
 			 */
-			if ( in_array( $code, array( 4, 17, 32, 613, 80001, 80004 ), true ) ) {
+			if ( in_array( $code, array( 4, 17, 32, 613, 80001, 80004, 80009 ), true ) ) {
 				$delay_in_seconds = $this->calculate_rate_limit_delay( $response, $this->get_response_headers() );
 				if ( $delay_in_seconds > 0 ) {
 					$rate_limit_id = $request::get_rate_limit_id();
@@ -263,22 +264,6 @@ class API extends Base {
 
 
 	/**
-	 * Gets a Page object from Facebook.
-	 *
-	 * @since 2.0.0
-	 *
-	 * @param string $page_id page ID
-	 * @return API\Response|API\Pages\Read\Response
-	 * @throws ApiException In case of a general API error or rate limit error.
-	 */
-	public function get_page( $page_id ): API\Pages\Read\Response {
-		$request = new API\Pages\Read\Request( $page_id );
-		$this->set_response_handler( API\Pages\Read\Response::class );
-		return $this->perform_request( $request );
-	}
-
-
-	/**
 	 * Gets a Catalog object from Facebook.
 	 *
 	 * @param string $catalog_id Facebook catalog id.
@@ -288,20 +273,6 @@ class API extends Base {
 	public function get_catalog( string $catalog_id ): API\Catalog\Response {
 		$request = new API\Catalog\Request( $catalog_id );
 		$this->set_response_handler( API\Catalog\Response::class );
-		return $this->perform_request( $request );
-	}
-
-
-	/**
-	 * Gets a user object from Facebook.
-	 *
-	 * @param string $user_id user ID. Defaults to the currently authenticated user
-	 * @return API\Response|API\User\Response
-	 * @throws ApiException In case of a general API error or rate limit error.
-	 */
-	public function get_user( string $user_id = '' ): API\User\Response {
-		$request = new API\User\Request( $user_id );
-		$this->set_response_handler( API\User\Response::class );
 		return $this->perform_request( $request );
 	}
 
@@ -992,6 +963,23 @@ class API extends Base {
 			$installation_status
 		);
 		$this->set_response_handler( API\CommerceIntegration\Configuration\Update\Response::class );
+		return $this->perform_request( $request );
+	}
+
+	/**
+	 * Sets the checkout URL for one country and publishes the shop.
+	 *
+	 * @since 3.7.8
+	 *
+	 * @param string $commerce_merchant_settings_id Commerce Merchant Settings ID.
+	 * @param string $checkout_url Base checkout URL; Meta appends the cart parameters.
+	 * @param string $country_code ISO country code the checkout URL applies to.
+	 * @return API\Response
+	 * @throws ApiException In case of a general API error or rate limit error.
+	 */
+	public function set_up_checkout( string $commerce_merchant_settings_id, string $checkout_url, string $country_code ): API\Response {
+		$request = new API\CommerceMerchantSettings\Checkout\Request( $commerce_merchant_settings_id, $checkout_url, $country_code );
+		$this->set_response_handler( API\Response::class );
 		return $this->perform_request( $request );
 	}
 }

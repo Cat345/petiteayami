@@ -67,7 +67,7 @@ if ( ! class_exists( 'WFFN_Funnel' ) ) {
 		}
 
 		public function set_title( $title ) {
-			$this->title = $title;
+			$this->title = sanitize_text_field( $title );
 		}
 
 		public function set_global() {

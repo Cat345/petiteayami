@@ -219,7 +219,7 @@ class SettingsProcessor {
 		$shipping_method['method_enabled']    = $this->get_value_of_yes_no( 'method_enabled', $posted_data );
 
 		$shipping_method[ WPDesk_Flexible_Shipping::SETTING_METHOD_RULES ] = $this->get_normalized_rules(
-			isset( $posted_data[ WPDesk_Flexible_Shipping::SETTING_METHOD_RULES ] ) ? $posted_data[ WPDesk_Flexible_Shipping::SETTING_METHOD_RULES ] : []
+			PostedRules::decode( $posted_data[ WPDesk_Flexible_Shipping::SETTING_METHOD_RULES ] ?? null )
 		);
 
 		return apply_filters( 'flexible_shipping_process_admin_options', $shipping_method );

@@ -365,6 +365,11 @@ if ( ! class_exists( 'WFFN_Thank_You_WC_Pages' ) ) {
 					return;
 				}
 
+				// Do not load an order the visitor is not entitled to see, so a wrong key cannot reveal that the order exists.
+				if ( ! WFFN_Common::current_request_can_view_order( $get_order_id ) ) {
+					return;
+				}
+
 				$order = $this->data->get_order( $get_order_id );
 
 				if ( ! $order instanceof WC_Order ) {

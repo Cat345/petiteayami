@@ -840,7 +840,7 @@ if ( ! class_exists( 'WFFN_REST_Store_Checkout' ) ) {
 			$funnel_id = $request->get_param( 'funnel_id' );
 			$funnel_id = ! empty( $funnel_id ) ? $funnel_id : 0;
 
-			if ( $funnel_id > 0 ) {
+			if ( $funnel_id > 0 && absint( $funnel_id ) === WFFN_Common::get_store_checkout_id() ) {
 				$get_status    = WFFN_Core()->get_dB()->get_meta( $funnel_id, 'status' );
 				$funnel_status = wffn_string_to_bool( $get_status ) ? false : true;
 				WFFN_Core()->get_dB()->update_meta( $funnel_id, 'status', $funnel_status );

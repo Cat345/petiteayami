@@ -238,14 +238,14 @@ if ( ! class_exists( 'WFOCU_Plugin_Integration_Fkwcs_Stripe' ) && class_exists( 
 			$intent     = (object) $stripe_api->payment_intents( 'create', array( $request ) );
 
 			if ( ! empty( $intent->error ) ) {
-				WFOCU_Core()->log->log( 'Order #' . $order->get_id() . ' - Offer payment intent create failed, Reason: ' . print_r( $intent->error, true ) ); //phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_print_r
+				WFOCU_Core()->log->log( 'Order #' . $order->get_id() . ' - Offer payment intent create failed, Reason: ' . wp_json_encode( Helper::redact_for_log( $intent->error ) ) );
 
 				return $intent;
 			}
 
 			$order_id = $order->get_id();
 
-			WFOCU_Core()->log->log( '#Order: ' . $order_id . ' Stripe payment intent created. ' . print_r( $intent, true ) ); //phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_print_r
+			WFOCU_Core()->log->log( '#Order: ' . $order_id . ' Stripe payment intent created. ID: ' . ( isset( $intent->data->id ) ? $intent->data->id : '' ) . ', status: ' . ( isset( $intent->data->status ) ? $intent->data->status : '' ) );
 			$this->current_intent = $intent;
 
 			return $intent;
@@ -289,7 +289,7 @@ if ( ! class_exists( 'WFOCU_Plugin_Integration_Fkwcs_Stripe' ) && class_exists( 
 
 				WFOCU_Core()->log->log( '#Order: ' . $order_id . ' Stripe PaymentIntent' . $intent->data->id . ' requires authentication for order' );
 			} else {
-				WFOCU_Core()->log->log( '#Order: ' . $order_id . ' Stripe PaymentIntent' . $intent->data->id . ' confirmIntent Response: ' . print_r( $confirmed_intent, true ) ); //phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_print_r
+				WFOCU_Core()->log->log( '#Order: ' . $order_id . ' Stripe PaymentIntent' . $intent->data->id . ' confirmIntent Response: ' . wp_json_encode( Helper::redact_for_log( $confirmed_intent ) ) );
 			}
 			$this->current_intent = $confirmed_intent;
 
@@ -559,7 +559,7 @@ if ( ! class_exists( 'WFOCU_Plugin_Integration_Fkwcs_Stripe' ) && class_exists( 
 				/**
 				 * get intent ID from the data session
 				 */
-				$get_intent_id_from_posted_secret = WFOCU_Core()->data->get( 'c_intent_secret_' . $intent_secret_from_posted, '', 'gateway' );
+				$get_intent_id_from_posted_secret = Helper::claim_upsell_intent( $intent_secret_from_posted );
 				if ( empty( $get_intent_id_from_posted_secret ) ) {
 					$this->handle_api_error( esc_attr__( 'Offer payment failed. Reason: Unable to find matching ID for the secret', 'funnelkit-stripe-woo-payment-gateway' ), 'Unable to find matching ID for the secret', $get_order, true );
 				}
@@ -607,7 +607,7 @@ if ( ! class_exists( 'WFOCU_Plugin_Integration_Fkwcs_Stripe' ) && class_exists( 
 				 * Save the is in the session
 				 */
 				if ( isset( $intent->data->client_secret ) ) {
-					WFOCU_Core()->data->set( 'c_intent_secret_' . $intent->data->client_secret, $intent->data->id, 'gateway' );
+					Helper::remember_upsell_intent( $intent->data->client_secret, $intent->data->id );
 				}
 
 				WFOCU_Core()->data->save( 'gateway' );
@@ -670,6 +670,7 @@ if ( ! class_exists( 'WFOCU_Plugin_Integration_Fkwcs_Stripe' ) && class_exists( 
 		}
 
 		public function create_payment() {
+			check_ajax_referer( 'wfocu_front_charge', 'nonce' );
 
 			/**
 			 * Prepare and populate client collected data to process further.
@@ -719,7 +720,7 @@ if ( ! class_exists( 'WFOCU_Plugin_Integration_Fkwcs_Stripe' ) && class_exists( 
 			 * Save the is in the session
 			 */
 			if ( isset( $intent->data->client_secret ) ) {
-				WFOCU_Core()->data->set( 'c_intent_secret_' . $intent->data->client_secret, $intent->data->id, 'gateway' );
+				Helper::remember_upsell_intent( $intent->data->client_secret, $intent->data->id );
 			}
 
 			WFOCU_Core()->data->save( 'gateway' );
@@ -1378,7 +1379,7 @@ if ( ! class_exists( 'WFOCU_Plugin_Integration_Fkwcs_Stripe' ) && class_exists( 
 										/** move to order received page */
 										if (typeof wfocu_vars.order_received_url !== 'undefined') {
 											self.reject();
-											this.mayBeRedirect(wfocu_vars.order_received_url + '&ec=stripe_error' + strip_error, 0);
+											this.mayBeRedirect(wfocu_vars.order_received_url + '&ec=stripe_error', 0);
 										}
 									}
 								}

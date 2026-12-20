@@ -3,7 +3,7 @@
  * Plugin Name: FunnelKit Automations
  * Plugin URI: https://funnelkit.com/wordpress-marketing-automation-autonami/
  * Description: Recover lost revenue with Abandoned Cart Recovery for WooCommerce. Increase retention with Post Purchase Follow-Up Emails. Send beautiful Newsletters.
- * Version: 3.10.0
+ * Version: 3.10.0.1
  * Author: FunnelKit
  * Author URI: https://funnelkit.com
  * License: GPLv3 or later
@@ -11,7 +11,7 @@
  * Text Domain: wp-marketing-automations
  * Requires at least: 6.5
  * Requires PHP: 7.4
- * Tested up to: 7.1
+ * Tested up to: 7.2
  * WooFunnels: true
  *
  * FunnelKit Automations is free software.
@@ -279,7 +279,7 @@ final class BWFAN_Core {
 	 * Defining constants
 	 */
 	public function define_plugin_properties() {
-		define( 'BWFAN_VERSION', '3.10.0' );
+		define( 'BWFAN_VERSION', '3.10.0.1' );
 		define( 'BWFAN_MIN_PRO_VERSION', '3.9.0.2' );
 		define( 'BWFAN_MIN_WC_VERSION', '5.0' );
 		define( 'BWFAN_SLUG', 'bwfan' );

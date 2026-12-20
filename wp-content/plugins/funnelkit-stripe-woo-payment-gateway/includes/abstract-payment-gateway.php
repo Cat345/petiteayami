@@ -399,33 +399,7 @@ abstract class Abstract_Payment_Gateway extends WC_Payment_Gateway {
 	 * @return \WC_Order|false
 	 */
 	public function get_verified_order_pay_order() {
-		global $wp;
-
-		$order_id = isset( $wp->query_vars['order-pay'] ) ? absint( $wp->query_vars['order-pay'] ) : 0;
-		if ( empty( $order_id ) ) {
-			return false;
-		}
-
-		$order_key = isset( $_GET['key'] ) ? wc_clean( wp_unslash( $_GET['key'] ) ) : ''; //phpcs:ignore WordPress.Security.NonceVerification.Recommended
-		if ( empty( $order_key ) || ! is_string( $order_key ) ) {
-			return false;
-		}
-
-		$order = wc_get_order( $order_id );
-		if ( ! $order instanceof \WC_Order || ! hash_equals( $order->get_order_key(), $order_key ) ) {
-			return false;
-		}
-
-		/**
-		 * Orders owned by a registered customer are only exposed to that same logged-in customer.
-		 * A valid order key alone must not bypass this (e.g. a leaked pay link while logged out).
-		 */
-		$order_user_id = absint( $order->get_user_id() );
-		if ( $order_user_id > 0 && ( ! is_user_logged_in() || get_current_user_id() !== $order_user_id ) ) {
-			return false;
-		}
-
-		return $order;
+		return Helper::get_verified_order_pay_order();
 	}
 
 	/**
@@ -2181,6 +2155,7 @@ abstract class Abstract_Payment_Gateway extends WC_Payment_Gateway {
 				'afterpay_clearpay' => '<img src="' . FKWCS_URL . 'assets/icons/afterpay.png" class="stripe-afterpay-icon stripe-icon" alt="afterpay" style="width:auto;height:24px" />',
 				'mobilepay'         => '<img src="' . FKWCS_URL . 'assets/icons/mobilepay.svg" class="stripe-afterpay-icon stripe-icon" alt="mobilepay" style="width:auto;height:24px" />',
 				'mb_way'            => '<img src="' . FKWCS_URL . 'assets/icons/mbway.svg" class="stripe-mbway-icon stripe-icon" alt="MB WAY" style="width:auto;height:24px" />',
+				'bizum'             => '<img src="' . FKWCS_URL . 'assets/icons/bizum.svg" class="stripe-bizum-icon stripe-icon" alt="Bizum" style="width:auto;height:24px" />',
 				'cashapp'           => '<img src="' . FKWCS_URL . 'assets/icons/cashapp.svg" class="stripe-cashapp-icon stripe-icon" alt="pix" style="width:auto;height:24px" />',
 				'pix'               => '<img src="' . FKWCS_URL . 'assets/icons/pix.svg" class="stripe-pix-icon stripe-icon" alt="pix" style="width:auto;height:24px" />',
 				'multibanco'        => '<img src="' . FKWCS_URL . 'assets/icons/multibanco.svg" class="stripe-multibanco-icon stripe-icon" alt="multibanco" style="width:auto;height:24px" />',
@@ -2214,13 +2189,13 @@ abstract class Abstract_Payment_Gateway extends WC_Payment_Gateway {
 				'order_id'       => $order_id,
 			);
 			$return_url = $this->get_return_url( $order );
-			Helper::log( "Return URL: $return_url" );
+			Helper::log( 'Return URL: ' . remove_query_arg( array( 'key', 'order_key' ), $return_url ) );
 
 			return wp_sanitize_redirect( esc_url_raw( add_query_arg( $args, $return_url ) ) );
 		}
 
 		$return_url = $this->get_return_url();
-		Helper::log( "Return URL: $return_url" );
+		Helper::log( 'Return URL: ' . remove_query_arg( array( 'key', 'order_key' ), $return_url ) );
 
 		return wp_sanitize_redirect( esc_url_raw( add_query_arg( array( 'utm_nooverride' => '1' ), $this->get_return_url() ) ) );
 	}
@@ -2234,7 +2209,7 @@ abstract class Abstract_Payment_Gateway extends WC_Payment_Gateway {
 		global $wp;
 
 		if ( isset( $wp->query_vars['order-pay'] ) ) {
-			$order = wc_get_order( absint( $wp->query_vars['order-pay'] ) );
+			$order = $this->get_verified_order_pay_order();
 			if ( $order instanceof \WC_Order ) {
 				return $order->get_currency();
 			}
@@ -2254,7 +2229,7 @@ abstract class Abstract_Payment_Gateway extends WC_Payment_Gateway {
 		$billing_country = null;
 
 		if ( isset( $wp->query_vars['order-pay'] ) ) {
-			$order = wc_get_order( absint( $wp->query_vars['order-pay'] ) );
+			$order = $this->get_verified_order_pay_order();
 			if ( $order instanceof \WC_Order ) {
 				$billing_country = $order->get_billing_country();
 			}
@@ -2733,7 +2708,7 @@ abstract class Abstract_Payment_Gateway extends WC_Payment_Gateway {
 		$is_token_used = isset( $result['token_used'] ) && $result['token_used'] === 'yes' ? 'yes' : 'no';
 
 		if ( isset( $_GET['wfacp_id'] ) && isset( $_GET['wfacp_is_checkout_override'] ) && 'no' === $_GET['wfacp_is_checkout_override'] ) { //phpcs:ignore WordPress.Security.NonceVerification.Recommended
-			$output['wfacp_id']                   = wc_clean( wp_unslash( $_GET['wfacp_id'] ) ); //phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			$output['wfacp_id']                   = rawurlencode( wc_clean( wp_unslash( $_GET['wfacp_id'] ) ) ); //phpcs:ignore WordPress.Security.NonceVerification.Recommended
 			$output['wfacp_is_checkout_override'] = wc_clean( wp_unslash( $_GET['wfacp_is_checkout_override'] ) ); //phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		}
 
@@ -2773,7 +2748,7 @@ abstract class Abstract_Payment_Gateway extends WC_Payment_Gateway {
 			WC()->cart->empty_cart();
 		}
 		$return_url = $this->get_return_url( $order );
-		Helper::log( "Return URL: $return_url" );
+		Helper::log( 'Return URL: ' . remove_query_arg( array( 'key', 'order_key' ), $return_url ) );
 
 		return $return_url;
 	}
@@ -2809,7 +2784,7 @@ abstract class Abstract_Payment_Gateway extends WC_Payment_Gateway {
 		$charge_object = $this->get_client()->charges( 'retrieve', array( $charge_id ) );
 
 		if ( $charge_object['success'] === false ) {
-			throw new \Exception( $charge_object['success'] ); //phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped,WordPress.Security.EscapeOutput.OutputNotEscaped
+			throw new \Exception( $charge_object['message'] ); //phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped,WordPress.Security.EscapeOutput.OutputNotEscaped
 		}
 
 		return $charge_object['data'];
@@ -2830,7 +2805,7 @@ abstract class Abstract_Payment_Gateway extends WC_Payment_Gateway {
 	 * @return string
 	 */
 	public function get_paid_order_redirect_url( $order ) {
-		if ( $order->has_status( 'wfocu-pri-order' ) && did_action( 'wfocu_loaded' ) ) {
+		if ( did_action( 'wfocu_loaded' ) ) {
 			$current_offer = WFOCU_Core()->data->get_current_offer();
 			if ( ! empty( $current_offer ) && absint( WFOCU_Core()->data->get( 'porder', 0, 'orders' ) ) === $order->get_id() && ! empty( WFOCU_Core()->offers->get_the_link( $current_offer ) ) ) {
 				return WFOCU_Core()->public->get_the_upsell_url( $current_offer );
@@ -2952,7 +2927,7 @@ abstract class Abstract_Payment_Gateway extends WC_Payment_Gateway {
 
 			}
 
-			Helper::log( 'Redirecting to :' . $redirect_url );
+			Helper::log( 'Redirecting to :' . remove_query_arg( array( 'key', 'order_key' ), $redirect_url ) );
 		} catch ( \Exception $e ) {
 			$redirect_url = $woocommerce->cart->is_empty() ? get_permalink( wc_get_page_id( 'shop' ) ) : wc_get_checkout_url();
 			Helper::log( 'Payment exception: ' . $e->getMessage() );
@@ -3426,7 +3401,7 @@ abstract class Abstract_Payment_Gateway extends WC_Payment_Gateway {
 		 * amount_too_small against the account currency. Use the order total instead.
 		 */
 		if ( isset( $wp->query_vars['order-pay'] ) ) {
-			$order = wc_get_order( absint( $wp->query_vars['order-pay'] ) );
+			$order = $this->get_verified_order_pay_order();
 			if ( $order instanceof \WC_Order ) {
 				$order_amount = Helper::get_formatted_amount( $order->get_total(), $charge_currency );
 				if ( $order_amount > $amount ) {
@@ -3466,8 +3441,7 @@ abstract class Abstract_Payment_Gateway extends WC_Payment_Gateway {
 		}
 
 		if ( is_checkout_pay_page() ) {
-			global $wp;
-			$order = wc_get_order( absint( $wp->query_vars['order-pay'] ) );
+			$order = $this->get_verified_order_pay_order();
 
 			return $order && wcs_order_contains_subscription( $order ) && $order->get_total() == 0; //phpcs:ignore WordPress.PHP.StrictComparisons.LooseComparison,Universal.Operators.StrictComparisons.LooseEqual
 		}

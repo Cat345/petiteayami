@@ -86,6 +86,29 @@ function flrt_variations_listed_as_products() {
     return $result;
 }
 
+/**
+ * Meta query clause that selects the variations matching a «Use for variations» attribute
+ * filter. A variation that does not define the attribute — the product does not use it for
+ * variations (only on the product, e.g. a colour next to size variations), or «Any …» — takes
+ * any value in WooCommerce, i.e. the product's own terms, which the product-level tax query
+ * already checks. Requiring attribute_pa_… IN (values) hid such products while the counters
+ * (PluginPro::replaceProductIdsWithVariationIdsForTerms) counted them.
+ *
+ * @param string $taxonomy pa_… attribute taxonomy
+ * @param array  $values   queried term slugs
+ * @return array
+ */
+function flrt_variation_attribute_meta_clause( $taxonomy, $values ) {
+    $key = 'attribute_' . $taxonomy;
+
+    return array(
+        'relation' => 'OR',
+        array( 'key' => $key, 'value' => $values, 'compare' => 'IN' ),
+        array( 'key' => $key, 'compare' => 'NOT EXISTS' ),
+        array( 'key' => $key, 'value' => '', 'compare' => '=' ),
+    );
+}
+
 function flrt_build_variations_meta_query( $parent_ids, $meta_query = [] ) {
     global $wpdb;
     $variations_sql = [];
@@ -403,7 +426,7 @@ function flrt_get_stock_status_filter_emulation()
 
 function flrt_display_products_in_stock_only_pro( $filtered_query )
 {
-    if ( $filtered_query->get('wc_query') === 'product_query' || $filtered_query->get('post_type') === 'product' ) {
+    if ( flrt_is_product_query( $filtered_query ) ) {
         $meta_query = $filtered_query->get('meta_query');
         $add_in_stock = true;
 
@@ -483,7 +506,7 @@ function flrt_all_set_wp_queried_in_stock_only_pro( $set_wp_query )
      * Set In Stock products by default
      * For correct term count calculations
      */
-    if ( $set_wp_query->get('wc_query') === 'product_query' || $set_wp_query->get('post_type') === 'product' ) {
+    if ( flrt_is_product_query( $set_wp_query ) ) {
         $meta_query = $set_wp_query->get('meta_query');
         $add_in_stock = true;
 

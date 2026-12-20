@@ -251,7 +251,8 @@
 
 .wpc-msg__body {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 240px;
+    /* The offer column grows with a long button label instead of cutting it off. */
+    grid-template-columns: minmax(0, 1fr) minmax(240px, max-content);
     gap: 24px;
     padding: 18px 20px;
     align-items: center;
@@ -316,6 +317,15 @@
 
 .wpc-msg__offer .wpc-msg__cta--button {
     padding: 9px 26px;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+@media (max-width: 960px) {
+    /* One column: a label wider than the screen wraps. */
+    .wpc-msg__offer .wpc-msg__cta--button {
+        white-space: normal;
+    }
 }
 
 /* 4. Layout: tip ---------------------------------------------------------- */

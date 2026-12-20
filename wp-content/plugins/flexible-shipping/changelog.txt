@@ -1,5 +1,8 @@
 === Flexible Shipping Changelog ===
 
+= 6.13.11 - 2026-12-09 =
+* Shipping method descriptions in the Checkout block now display as plain text with correct character encoding and spacing. The classic checkout still displays HTML formatting.
+
 = 6.13.10 - 2026-12-01 =
 * Added support for WordPress 7.2
 * Added support for WooCommerce 11.4

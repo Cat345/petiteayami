@@ -2,176 +2,1156 @@
 # This file is distributed under the same license as the Plugins - FiboSearch &#8211; Ajax Search for WooCommerce - Stable (latest release) package.
 msgid ""
 msgstr ""
-"PO-Revision-Date: 2025-12-16 10:48:31+0000\n"
+"PO-Revision-Date: 2026-12-16 15:11:34+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n % 10 == 1 && n % 100 != 11) ? 0 : ((n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)) ? 1 : 2);\n"
-"X-Generator: GlotPress/4.0.3\n"
+"X-Generator: GlotPress/4.1.0\n"
 "Language: ru\n"
 "Project-Id-Version: Plugins - FiboSearch &#8211; Ajax Search for WooCommerce - Stable (latest release)\n"
 
-#: partials/admin/stats/stats.php:59 partials/admin/stats/stats.php:194
-#: partials/admin/stats/stats.php:249
+#: includes/Admin/Promo/FiboSearch2Teaser.php:61
+#: includes/Admin/Promo/FiboSearch2Teaser.php:75
+msgid "FiboSearch 2 search suggestions in a store"
+msgstr "Поисковые подсказки FiboSearch 2 в магазине"
+
+#: includes/Admin/Promo/FiboSearch2Teaser.php:58
+msgid "Enlarge the FiboSearch 2 preview"
+msgstr "Увеличить предпросмотр FiboSearch 2"
+
+#: includes/Admin/Promo/FiboSearch2Teaser.php:53
+msgid "Sign up for early access"
+msgstr "Записаться на ранний доступ"
+
+#: includes/Admin/Promo/FiboSearch2Teaser.php:50
+msgid "FiboSearch 2 brings a new look and new ways to help shoppers find products. We're inviting the first stores in small groups. Join early to discover the new features before everyone else. Once you switch, our team will personally check your store to make sure it works great."
+msgstr "FiboSearch 2 предлагает новый дизайн и новые способы помочь покупателям находить товары. Мы приглашаем первые магазины небольшими группами. Присоединяйтесь раньше остальных, чтобы первыми оценить новые функции. После переключения наша команда лично проверит ваш магазин, чтобы убедиться, что всё работает отлично."
+
+#: includes/Admin/Promo/FiboSearch2Teaser.php:49
+msgid "Get early access to FiboSearch 2"
+msgstr "Получите ранний доступ к FiboSearch 2"
+
+#: fs/config.php:26
+msgid "A purchase notification from Freemius was hidden because it contained unexpected content."
+msgstr "Уведомление о покупке от Freemius было скрыто, так как содержало непредвиденное содержимое."
+
+#: includes/Admin/Promo/FiboFiltersTeaser.php:58
+msgid "Faster search. Faster filtering."
+msgstr "Быстрее поиск. Быстрее фильтрация."
+
+#: includes/Admin/Promo/FiboFiltersTeaser.php:52
+msgid "FiboFilters"
+msgstr "FiboFilters"
+
+#: includes/Admin/Promo/FiboFiltersTeaser.php:46
+#: includes/Admin/Promo/FiboFiltersTeaser.php:60
+msgid "Try FiboFilters"
+msgstr "Попробовать FiboFilters"
+
+#: partials/admin/debug/active-integrations.php:21
+msgid "Version"
+msgstr "Версия"
+
+#: partials/admin/debug/active-integrations.php:20
+msgid "Plugin name"
+msgstr "Название плагина"
+
+#: includes/Admin/Troubleshooting.php:877
+msgid "Remove Actions Before Filtering option is enabled"
+msgstr "Включена опция Remove Actions Before Filtering"
+
+#: includes/Admin/Troubleshooting.php:735
+msgid "Save the settings and test filtering again."
+msgstr "Сохраните настройки и снова проверьте фильтрацию."
+
+#: includes/Admin/Troubleshooting.php:734
+msgid "Turn off the %s option."
+msgstr "Отключите опцию %s."
+
+#: includes/Admin/Troubleshooting.php:733
+msgid "Open the settings of the relevant filter in Product Filter by WBW."
+msgstr "Откройте настройки соответствующего фильтра в Product Filter by WBW."
+
+#: includes/Admin/Troubleshooting.php:731
+msgid "To make everything work properly, turn this option off."
+msgstr "Чтобы всё работало корректно, отключите эту опцию."
+
+#: includes/Admin/Troubleshooting.php:730
+msgid "We detected that Product Filter by WBW has the %s option enabled. With filtering active, this can cause filtering to return 0 results."
+msgstr "Мы обнаружили, что в Product Filter by WBW включена опция %s. При активной фильтрации это может приводить к тому, что фильтр возвращает 0 результатов."
+
+#: includes/Admin/Troubleshooting.php:729
+msgid "WBW Product Filter: Option %s is enabled"
+msgstr "WBW Product Filter: включена опция %s"
+
+#: includes/Admin/Troubleshooting.php:728
+msgid "Remove Actions Before Filtering"
+msgstr "Remove Actions Before Filtering"
+
+#: partials/search-form.php:34
+msgid "Open search bar"
+msgstr "Открыть строку поиска"
+
+#: partials/admin/how-to-use.php:19
+msgid "As an Elementor widget named “FiboSearch”"
+msgstr "В виде виджета Elementor под названием «FiboSearch»"
+
+#: includes/Admin/Troubleshooting.php:873
+msgid "Minimum theme versions"
+msgstr "Минимальные версии тем"
+
+#: includes/Admin/Troubleshooting.php:869
+msgid "Minimum theme version"
+msgstr "Минимальная версия темы"
+
+#: includes/Admin/Troubleshooting.php:674
+msgid "The integrations will not be activated unless the plugins are updated to the minimum required versions."
+msgstr "Интеграции не будут активированы, пока плагины не будут обновлены до минимально требуемых версий."
+
+#: includes/Admin/Troubleshooting.php:667
+msgid "%1$s, current version: %2$s, minimum version: %3$s"
+msgstr "%1$s, текущая версия: %2$s, минимальная версия: %3$s"
+
+#: includes/Admin/Troubleshooting.php:663
+msgid "We have detected that you are using plugins that we integrate with, but in versions that we do not support:"
+msgstr "Мы обнаружили, что вы используете плагины, с которыми мы интегрируемся, но в версиях, которые мы не поддерживаем:"
+
+#: includes/Admin/Troubleshooting.php:662
+msgid "Unsupported plugin versions"
+msgstr "Неподдерживаемые версии плагинов"
+
+#: includes/Admin/Troubleshooting.php:637
+msgid "We’ve detected that you’re using the %1$s theme, which we support, but your current version (%2$s) is not compatible with our integration. To activate and use our integration properly, please update the theme to at least version %3$s."
+msgstr "Мы обнаружили, что вы используете тему %1$s, которую мы поддерживаем, но ваша текущая версия (%2$s) несовместима с нашей интеграцией. Чтобы активировать и корректно использовать нашу интеграцию, пожалуйста, обновите тему как минимум до версии %3$s."
+
+#: includes/Admin/Troubleshooting.php:635
+msgid "Unsupported theme version"
+msgstr "Неподдерживаемая версия темы"
+
+#: includes/Settings.php:582
+msgid "Searching in variable products GUID is available only in <a target=\"_blank\" href=\"%s\">the pro version</a>."
+msgstr "Поиск по GUID вариативных товаров доступен только в <a target=\"_blank\" href=\"%s\">Pro-версии</a>."
+
+#: includes/Settings.php:582
+msgid "searching also in variable products GUID"
+msgstr "поиск также по GUID вариативных товаров"
+
+#: includes/Settings.php:580
+msgid "Make your products searchable by their Global Unique Identifier (GTIN, UPC, EAN or ISBN)."
+msgstr "Сделайте товары доступными для поиска по их глобальному уникальному идентификатору (GTIN, UPC, EAN или ISBN)."
+
+#: includes/Settings.php:580
+msgid "Search in GUID"
+msgstr "Искать по GUID"
+
+#: includes/Settings.php:504
+msgid "User search history"
+msgstr "История поиска пользователя"
+
+#: includes/Helpers.php:1272
+msgid "Open search in the mobile overlay"
+msgstr "Открыть поиск в мобильном оверлее"
+
+#: includes/EmbeddingViaMenu.php:346
+msgid "Go to <a href=\"%s\">Appearance -> Menus</a> to configure the FiboSearch bar."
+msgstr "Перейдите в <a href=\"%s\">Внешний вид -> Меню</a>, чтобы настроить строку поиска FiboSearch."
+
+#: includes/Admin/Promo/FeedbackNotice.php:87
+#: includes/Admin/Promo/FiboSearch2Teaser.php:67
+#: includes/Admin/Promo/FiboSearch2Teaser.php:78
+msgid "Close"
+msgstr "Закрыть"
+
+#: includes/Admin/Troubleshooting.php:265
+#: includes/Admin/Troubleshooting.php:269
+msgid "You use the %s plugin, which may cause errors in the search results returned by our plugin."
+msgstr "Вы используете плагин %s, который может вызывать ошибки в результатах поиска, возвращаемых нашим плагином."
+
+#: includes/Settings.php:266
+msgctxt "Pirx (compact) is proper name."
+msgid "Pirx (compact version)"
+msgstr "Pirx (компактная версия)"
+
+#: includes/Admin/Troubleshooting.php:509
+msgid "Go to <code>WooCommerce -> Settings -> <a href=\"%s\" target=\"_blank\">Products Filter (tab)</a> -> Advanced (tab) -> Options (tab)</code> -> scroll to the bottom to <code>Forcing disabling of functionality</code> option -> enter the value <code>by_text</code> and save changes."
+msgstr "Перейдите в <code>WooCommerce -> Настройки -> <a href=\"%s\" target=\"_blank\">Products Filter (вкладка)</a> -> Advanced (вкладка) -> Options (вкладка)</code> -> прокрутите вниз до опции <code>Forcing disabling of functionality</code> -> введите значение <code>by_text</code> и сохраните изменения."
+
+#: includes/Admin/Troubleshooting.php:507
+msgid "Incompatible \"HUSKY - Advanced searching by Text\" extension from \"HUSKY - Products Filter Professional for WooCommerce\" is active"
+msgstr "Активно несовместимое расширение «HUSKY - Advanced searching by Text» из «HUSKY - Products Filter Professional for WooCommerce»"
+
+#. Translators: %s PHP constant name.
+#: partials/admin/stats/stats.php:264
+msgid "You have defined %s constant and it's set to <code>true</code>. It means only critical searches will be stored in the database. Other modules than Critical Searches are not visible in this mode."
+msgstr "Вы определили константу %s и установили для неё значение <code>true</code>. Это означает, что в базе данных будут сохраняться только критические поисковые запросы. В этом режиме другие модули, кроме критических запросов, не отображаются."
+
+#: partials/admin/stats/stats.php:261
+msgid "Warning:"
+msgstr "Предупреждение:"
+
+#: includes/Settings.php:334
+msgid "Search bar underlay"
+msgstr "Подложка строки поиска"
+
+#: includes/Analytics/UserInterface.php:371
+msgid "This phrase returns some results."
+msgstr "По этой фразе найдены результаты."
+
+#: ajax-search-for-woocommerce.php:316
+msgid "No interaction! This is only a preview."
+msgstr "Без взаимодействия! Это только предпросмотр."
+
+#: partials/themes/flatsome.php:300
+msgid "(Flatsome settings) Go to <code>Appearance -> <a href=\"%s\" target=\"_blank\">Customize</a> -> Header -> Cart</code> and change <code>Cart Style</code> option to <code>Dropdown</code> or <code>Link only</code>."
+msgstr "(Настройки Flatsome) Перейдите в <code>Внешний вид -> <a href=\"%s\" target=\"_blank\">Настроить</a> -> Header -> Cart</code> и измените опцию <code>Cart Style</code> на <code>Dropdown</code> или <code>Link only</code>."
+
+#: partials/themes/flatsome.php:299
+msgid "(Flatsome settings) Go to <code>Appearance -> <a href=\"%s\" target=\"_blank\">Customize</a> -> Header -> Search</code> and change <code>Search Icon Type</code> option to <code>Dropdown</code>."
+msgstr "(Настройки Flatsome) Перейдите в <code>Внешний вид -> <a href=\"%s\" target=\"_blank\">Настроить</a> -> Header -> Search</code> и измените опцию <code>Search Icon Type</code> на <code>Dropdown</code>."
+
+#: partials/themes/flatsome.php:298
+msgid "(FiboSearch settings) Go to <code>Autocomplete</code> tab and disable <code>Show Details Panel</code> option."
+msgstr "(Настройки FiboSearch) Перейдите на вкладку <code>Автозаполнение</code> и отключите опцию <code>Показывать панель подробностей</code>."
+
+#: partials/themes/flatsome.php:297
+msgid "Solutions (you only need to use one of them)"
+msgstr "Решения (достаточно применить одно из них)"
+
+#: partials/themes/flatsome.php:296
+msgid "There is a rare combination of <b>FiboSearch</b> and <b>Flatsome</b> settings that might cause issues when adding a product to the cart from the autocomplete search results. Unfortunately, you have this combination. You can't use <b>Off-Canvas Sidebar</b> as <b>Cart Style (Flatsome)</b>, <b>Search Icon Type</b> as <b>Search Icon Type (Flatsome)</b>, and <b>Details Panel (FiboSearch)</b> at the same time. The solution is to resign from one of these options."
+msgstr "Существует редкое сочетание настроек <b>FiboSearch</b> и <b>Flatsome</b>, которое может вызывать проблемы при добавлении товара в корзину из результатов автозаполнения поиска. К сожалению, у вас используется именно это сочетание. Нельзя одновременно использовать <b>Off-Canvas Sidebar</b> в качестве <b>Cart Style (Flatsome)</b>, <b>Search Icon Type</b> в качестве <b>Search Icon Type (Flatsome)</b> и <b>Панель подробностей (FiboSearch)</b>. Решение — отказаться от одной из этих опций."
+
+#: partials/themes/flatsome.php:295
+msgid "There is a conflict between Flatsome theme settings and our plugin"
+msgstr "Обнаружен конфликт между настройками темы Flatsome и нашим плагином"
+
+#: includes/Settings.php:398
+msgid "See an example of a more complex \"No results\" message in <a href=\"%s\" target=\"_blank\">our documentation</a>."
+msgstr "Посмотрите пример более сложного сообщения «Нет результатов» в <a href=\"%s\" target=\"_blank\">нашей документации</a>."
+
+#: includes/Settings.php:398
+msgid "The following HTML tags are allowed:<br /> %s."
+msgstr "Разрешены следующие HTML-теги:<br /> %s."
+
+#: partials/admin/stats/stats.php:58 partials/admin/stats/stats.php:193
+#: partials/admin/stats/stats.php:248
 msgid "Export CSV"
 msgstr "Экспорт CSV"
 
-#: includes/Helpers.php:1274
+#: includes/Settings.php:504
+msgid "The current search history is presented when the user clicked/taped on the search bar, but hasn't yet typed the query. The history includes the last searched products and phrases."
+msgstr "Текущая история поиска отображается, когда пользователь нажимает на строку поиска, но ещё не ввёл запрос. История включает последние просмотренные товары и поисковые фразы."
+
+#: includes/Settings.php:491
+msgid "Extra views"
+msgstr "Дополнительные представления"
+
+#: includes/Settings.php:267
+msgctxt "Solaris is proper name."
+msgid "Solaris"
+msgstr "Solaris"
+
+#: includes/Helpers.php:1271
 msgid "Clear"
 msgstr "Очистить"
+
+#: includes/Helpers.php:1270
+msgid "Your search history"
+msgstr "Ваша история поиска"
+
+#: includes/Analytics/Widget.php:131
+msgid "Analytics tab"
+msgstr "вкладка «Аналитика»"
+
+#: includes/Analytics/Widget.php:131
+msgid "Go to FiboSearch Settings page → %s to see more."
+msgstr "Перейдите на страницу настроек FiboSearch → %s, чтобы узнать больше."
+
+#: includes/Analytics/Widget.php:59
+msgid "FiboSearch - Search Analytics"
+msgstr "FiboSearch — Аналитика поиска"
+
+#: includes/Analytics/UserInterface.php:115
+msgid "Show widget with critical searches in Dashboard"
+msgstr "Показывать виджет с критическими поисковыми запросами в Консоли"
+
+#: includes/Analytics/UserInterface.php:107
+msgid "Search analytics system helps to eliminate search phrases that don’t return any results. Also, allows to explore trending keywords. <a target=\"_blank\" href=\"%s\">Find our more</a> how to use and customize FiboSearch Analytics."
+msgstr "Система аналитики поиска помогает устранять поисковые фразы, которые не возвращают результатов, а также позволяет изучать популярные ключевые слова. <a target=\"_blank\" href=\"%s\">Узнайте больше</a> о том, как использовать и настраивать аналитику FiboSearch."
 
 #: includes/Analytics/UserInterface.php:84
 msgid "Analytics"
 msgstr "Аналитика"
 
-#: includes/Settings.php:235
-msgid "Background color"
-msgstr "Фоновый цвет"
+#: partials/admin/how-to-use.php:22
+msgid "As a block"
+msgstr "В виде блока"
 
-#: includes/Integrations/Plugins/Elementor/FiboSearchWidget.php:141
+#: partials/admin/how-to-use.php:12
+msgid "learn how to use blocks"
+msgstr "узнайте, как использовать блоки"
+
+#: includes/Settings.php:265
+msgctxt "Pirx is proper name."
+msgid "Pirx"
+msgstr "Pirx"
+
+#: includes/Admin/Troubleshooting.php:882
+msgid "Not regenerated images"
+msgstr "Изображения не пересозданы"
+
+#: includes/Admin/Troubleshooting.php:791
+msgid "If you have regenerated the images or do not think it is necessary, you can ignore and dismiss this message: %s"
+msgstr "Если вы уже пересоздали изображения или не считаете это необходимым, вы можете проигнорировать и закрыть это сообщение: %s"
+
+#: includes/Admin/Troubleshooting.php:789
+msgid "You can do it by clicking %1$s or use an external plugin such as %2$s."
+msgstr "Вы можете сделать это, нажав %1$s, или воспользоваться сторонним плагином, например %2$s."
+
+#: includes/Admin/Troubleshooting.php:788
+msgid "It is recommended to generate a special small image size for existing products to ensure a better user experience. This is a one-time action."
+msgstr "Рекомендуется создать специальный малый размер изображений для существующих товаров для улучшения удобства пользователей. Это разовое действие."
+
+#: includes/Admin/Troubleshooting.php:787
+msgid "Regenerate images"
+msgstr "Пересоздать изображения"
+
+#: build/blocks/search/block.json src/blocks/search/block.json
+msgctxt "block title"
+msgid "FiboSearch"
+msgstr "FiboSearch"
+
+#: build/blocks/search-nav/block.json build/blocks/search/block.json
+#: src/blocks/search-nav/block.json src/blocks/search/block.json
+msgctxt "block keyword"
+msgid "product"
+msgstr "товар"
+
+#: build/blocks/search-nav/block.json build/blocks/search/block.json
+#: src/blocks/search-nav/block.json src/blocks/search/block.json
+msgctxt "block keyword"
+msgid "search"
+msgstr "поиск"
+
+#: build/blocks/search-nav/block.json build/blocks/search/block.json
+#: src/blocks/search-nav/block.json src/blocks/search/block.json
+msgctxt "block description"
+msgid "AJAX (live) search form for WooCommerce"
+msgstr "Форма AJAX (живого) поиска для WooCommerce"
+
+#: build/blocks/search-nav/block.json src/blocks/search-nav/block.json
+msgctxt "block title"
+msgid "FiboSearch navigation item"
+msgstr "Элемент навигации FiboSearch"
+
+#: partials/admin/stats/stats.php:275
+msgctxt "The last placeholder is a button with text \"reset your stats\""
+msgid "The stats older than %1$d days are removed from your database on a daily basis. Now you have %2$d records in the DB that weigh %3$.2fMB. You can %4$s now and start collecting them all over again."
+msgstr "Статистика старше %1$d дней ежедневно удаляется из вашей базы данных. Сейчас в БД хранится %2$d записей общим объёмом %3$.2f МБ. Вы можете %4$s сейчас и начать сбор заново."
+
+#: partials/admin/stats/stats.php:270
+msgid "reset your stats"
+msgstr "сбросить статистику"
+
+#: partials/admin/stats/stats.php:258
+msgid "Maintenance"
+msgstr "Обслуживание"
+
+#: includes/Analytics/Widget.php:148 partials/admin/stats/stats.php:18
+msgid "These phrases don`t return any search results. It's time to fix it."
+msgstr "Эти фразы не возвращают результатов поиска. Пора это исправить."
+
+#: includes/Analytics/Widget.php:146 partials/admin/stats/stats.php:16
+msgid "These phrases have been typed by users over the last 1 day."
+msgid_plural "These phrases have been typed by users over the last %d days."
+msgstr[0] "Эти фразы вводились пользователями за последний %d день."
+msgstr[1] "Эти фразы вводились пользователями за последние %d дня."
+msgstr[2] "Эти фразы вводились пользователями за последние %d дней."
+
+#: includes/Analytics/Widget.php:143 partials/admin/stats/stats.php:13
+msgid "The FiboSearch analyzer found <b>1 critical search phrase</b>."
+msgid_plural "The FiboSearch analyzer found <b>%d critical search phrases</b>."
+msgstr[0] "Анализатор FiboSearch обнаружил <b>%d критическую поисковую фразу</b>."
+msgstr[1] "Анализатор FiboSearch обнаружил <b>%d критические поисковые фразы</b>."
+msgstr[2] "Анализатор FiboSearch обнаружил <b>%d критических поисковых фраз</b>."
+
+#: includes/Analytics/UserInterface.php:149
+msgid "Are you sure you want to reset stats?"
+msgstr "Вы уверены, что хотите сбросить статистику?"
+
+#: includes/Admin/Troubleshooting.php:463
+msgid "Incompatible \"Searching by Text\" extension from \"WOOF - WooCommerce Products Filter plugin\" is active"
+msgstr "Активно несовместимое расширение «Searching by Text» из плагина «WOOF - WooCommerce Products Filter»"
+
+#: partials/admin/stats/stats.php:201
+msgid "Here is the list of phrases that were typed by users who followed the pattern: type the phrase into the bar → clicked “See all results” or just hit enter/return (for Mac users)"
+msgstr "Здесь представлен список фраз, введённых пользователями по сценарию: ввод фразы в строку → нажатие «Посмотреть все результаты» или клавиши Enter/Return (для пользователей Mac)"
+
+#: partials/admin/stats/stats.php:200
+msgid "Top searches - WooCommerce search results page"
+msgstr "Популярные запросы — страница результатов поиска WooCommerce"
+
+#: partials/admin/stats/stats.php:147
+msgid "The list of phrases with results is displayed to users as a drop down list with auto suggestions."
+msgstr "Список фраз с результатами отображается пользователям в виде выпадающего списка с автоподсказками."
+
+#: partials/admin/stats/stats.php:146
+msgid "Top searches - autocomplete"
+msgstr "Популярные запросы — автозаполнение"
+
+#: partials/admin/search-preview.php:36 partials/admin/search-preview.php:98
+msgid "On desktop"
+msgstr "На компьютере"
+
+#: partials/admin/search-preview.php:33 partials/admin/search-preview.php:95
+msgid "On mobile"
+msgstr "На мобильных"
+
+#: partials/admin/debug/debug.php:21
+msgid "Debug page"
+msgstr "Страница отладки"
+
+#: includes/Settings.php:936
+msgid "You have selected the <b>Appearance -> Style -> Pirx</b> option. Pirx style forces a submit button to be enabled. You can find this option a few rows below. That's why this option is blocked."
+msgstr "Вы выбрали опцию <b>Внешний вид -> Стиль -> Pirx</b>. Стиль Pirx принудительно включает кнопку отправки. Вы можете найти эту опцию на несколько строк ниже. Поэтому данная опция заблокирована."
+
+#: includes/Settings.php:634
+msgid "The synonyms feature allows your users to find more relevant results. If your products have alternative names and users often misspell them, consider adding synonyms. <a target=\"_blank\" href=\"%s\">Read more</a> about this feature."
+msgstr "Функция синонимов позволяет пользователям находить более релевантные результаты. Если у ваших товаров есть альтернативные названия или пользователи часто делают в них опечатки, добавьте синонимы. <a target=\"_blank\" href=\"%s\">Подробнее</a> об этой функции."
+
+#: includes/Settings.php:609
+msgid "Make your custom fields searchable from our search bar."
+msgstr "Сделайте произвольные поля доступными для поиска через нашу строку поиска."
+
+#: includes/Settings.php:328
+msgid "Other colors"
+msgstr "Другие цвета"
+
+#: includes/Settings.php:303
+msgid "Covers anything that is displayed on the screen and simplifies the view to search bar + results."
+msgstr "Перекрывает всё содержимое экрана и упрощает отображение до строки поиска и результатов."
+
+#: includes/Settings.php:287 includes/Settings.php:311
+msgid "Breakpoint"
+msgstr "Точка перехода"
+
+#: includes/Settings.php:274
+msgid "See what each of these layouts looks like"
+msgstr "Посмотрите, как выглядит каждый из этих макетов"
+
+#: includes/Settings.php:274
+msgid "FiboSearch might be displayed as a search bar, icon, or mixed of them."
+msgstr "FiboSearch может отображаться в виде строки поиска, иконки или их сочетания."
+
+#: includes/Settings.php:262
+msgid "FiboSearch provides two different styles of search bars: Solaris and Pirx. Solaris has a rectangular shape while Pirx is a bean-shaped bar with curvy and smooth edges. <a target=\"_blank\" href=\"%s\">See the differences</a> between Solaris and Pirx style."
+msgstr "FiboSearch предлагает два разных стиля строки поиска: Solaris и Pirx. Solaris имеет прямоугольную форму, а Pirx — закруглённую форму с плавными краями. <a target=\"_blank\" href=\"%s\">Посмотрите различия</a> между стилями Solaris и Pirx."
+
+#: includes/Integrations/Plugins/Elementor/FiboSearchWidget.php:140
 #: includes/Settings.php:256
 msgid "Appearance"
 msgstr "Внешний вид"
 
+#: includes/Settings.php:235
+msgid "Background color"
+msgstr "Фоновый цвет"
+
+#: includes/Settings.php:228
+msgid "Label"
+msgstr "Метка"
+
+#: includes/Settings.php:174
+msgid "<a target=\"_blank\" href=\"%s\">Read more</a> about this feature."
+msgstr "<a target=\"_blank\" href=\"%s\">Подробнее</a> об этой функции."
+
+#: includes/EmbeddingViaMenu.php:203
+#: includes/Integrations/Plugins/Elementor/FiboSearchWidget.php:155
+#: includes/Settings.php:280 widget.php:44 build/blocks/search-nav/index.js:1
+#: build/blocks/search/index.js:1 src/blocks/search-nav/edit.js:113
+#: src/blocks/search/edit.js:94
+msgid "Icon on desktop, search bar on mobile"
+msgstr "Иконка на компьютере, строка поиска на мобильных"
+
+#: includes/Analytics/UserInterface.php:378
+msgid "Poor!"
+msgstr "Плохо!"
+
+#: includes/Admin/Troubleshooting.php:861
+msgid "Incompatible \"Try to ajaxify the shop\" option in WOOF - WooCommerce Products Filter"
+msgstr "Несовместимая опция «Try to ajaxify the shop» в WOOF - WooCommerce Products Filter"
+
+#: includes/Admin/Troubleshooting.php:857
+msgid "Incompatible \"HUSKY - Advanced searching by Text\" extension in WOOF - WooCommerce Products Filter"
+msgstr "Несовместимое расширение «HUSKY - Advanced searching by Text» в WOOF - WooCommerce Products Filter"
+
+#: includes/Admin/Troubleshooting.php:549
+msgid "Go to <code>WooCommerce -> Settings -> <a href=\"%s\" target=\"_blank\">Products Filter (tab)</a> -> Options (tab)</code>, set <code>Try to ajaxify the shop</code> option to <code>No</code> and save changes."
+msgstr "Перейдите в <code>WooCommerce -> Настройки -> <a href=\"%s\" target=\"_blank\">Products Filter (вкладка)</a> -> Options (вкладка)</code>, установите для опции <code>Try to ajaxify the shop</code> значение <code>No</code> и сохраните изменения."
+
+#: includes/Admin/Troubleshooting.php:547
+msgid "Incompatible \"Try to ajaxify the shop\" option from WOOF - WooCommerce Products Filter plugin is enabled"
+msgstr "Включена несовместимая опция «Try to ajaxify the shop» в плагине WOOF - WooCommerce Products Filter"
+
+#: includes/Admin/Troubleshooting.php:514
+msgid "Go to <code>WooCommerce -> Settings -> <a href=\"%s\" target=\"_blank\">Products Filter (tab)</a> -> Extensions (tab)</code>, uncheck <code>HUSKY - Advanced searching by Text</code> extension and save changes."
+msgstr "Перейдите в <code>WooCommerce -> Настройки -> <a href=\"%s\" target=\"_blank\">Products Filter (вкладка)</a> -> Extensions (вкладка)</code>, снимите флажок с расширения <code>HUSKY - Advanced searching by Text</code> и сохраните изменения."
+
+#: includes/Admin/Troubleshooting.php:391
+msgid "Install the latest version of WordPress for our plugin for optimal performance!"
+msgstr "Установите последнюю версию WordPress для оптимальной работы нашего плагина!"
+
+#: includes/Abstracts/ThemeIntegration.php:99
+msgid "Search bars"
+msgstr "Строки поиска"
+
+#: includes/Abstracts/ThemeIntegration.php:93
+msgid "Replace them"
+msgstr "Заменить их"
+
+#: includes/Abstracts/ThemeIntegration.php:91
+msgid "Replace your theme's default search bars."
+msgstr "Заменить стандартные строки поиска вашей темы."
+
+#: ajax-search-for-woocommerce.php:220
+msgid "%s is enabled but not effective. It is missing core files. Please reinstall the plugin."
+msgstr "Плагин %s активирован, но не работает. Отсутствуют основные файлы. Пожалуйста, переустановите плагин."
+
+#: partials/admin/troubleshooting.php:22
+msgid "Recheck the status"
+msgstr "Проверить статус повторно"
+
+#: partials/admin/stats/stats.php:185 partials/admin/stats/stats.php:240
+msgid "0 searches with results"
+msgstr "0 поисков с результатами"
+
+#: partials/admin/stats/stats.php:174 partials/admin/stats/stats.php:229
+msgid "show top 100 phrases"
+msgstr "показать топ-100 фраз"
+
+#: partials/admin/stats/stats.php:124
+msgid "returning results"
+msgstr "с результатами"
+
+#: partials/admin/stats/stats.php:123
+msgid "Searches"
+msgstr "Поисковые запросы"
+
+#: partials/admin/stats/stats.php:113
+msgid "search results page"
+msgstr "страница результатов поиска"
+
+#: partials/admin/stats/stats.php:102
+msgid "autocomplete"
+msgstr "автозаполнение"
+
+#: partials/admin/stats/stats.php:101 partials/admin/stats/stats.php:112
+msgid "Total searches"
+msgstr "Всего поисков"
+
+#: partials/admin/stats/stats.php:96
+msgid "Searches stats (last %d days)"
+msgstr "Статистика поиска (за последние %d дн.)"
+
+#: includes/Analytics/Widget.php:179 partials/admin/stats/stats.php:88
+msgid "Fantastic! The FiboSearch analyzer hasn't found any critical search phrases for the last %d days."
+msgstr "Отлично! Анализатор FiboSearch не обнаружил критических поисковых фраз за последние %d дн."
+
+#: partials/admin/stats/stats.php:73
+msgid "<b>Varied naming convention</b> - this issue occurs when users may type a phrase in several different way – eg. you have SKU \"CB-978-8-7290\", but users might type it in a different way: \"CB978 8 7290\", \"CB/978/8/7290\", \"CB97887290\" and so on. To solve such problems, contact our <a href=\"%s\" target=\"_blank\">technical support</a>, because the solution may be different for each case."
+msgstr "<b>Различные форматы написания</b> — эта проблема возникает, когда пользователи могут вводить фразу по-разному: например, у вас артикул «CB-978-8-7290», а пользователи вводят «CB978 8 7290», «CB/978/8/7290», «CB97887290» и т. д. Чтобы решить такие проблемы, обратитесь в нашу <a href=\"%s\" target=\"_blank\">техническую поддержку</a>, так как решение может отличаться для каждого случая."
+
+#: partials/admin/stats/stats.php:68
+msgid "<b>Synonyms</b> - if the phrase is an alternate version of any other words, add it as a synonym. Learn more about <a href=\"%s\" target=\"_blank\">the synonyms feature."
+msgstr "<b>Синонимы</b> — если фраза является альтернативным вариантом других слов, добавьте её как синоним. Узнайте больше о <a href=\"%s\" target=\"_blank\">функции синонимов."
+
+#: partials/admin/stats/stats.php:67
+msgid "<b>Adding the phrase to the product name</b> - just add the phrase to the product name, description, SKU, custom field, tag or anything else that's in your current search scope"
+msgstr "<b>Добавление фразы в название товара</b> — просто добавьте фразу в название товара, описание, артикул, произвольное поле, метку или любое другое поле из текущей области поиска"
+
+#: partials/admin/stats/stats.php:65
+msgid "There are several ways to solve these problems. Every phrase may require a different approach. See what methods you could use:"
+msgstr "Существует несколько способов решения этих проблем. Для каждой фразы может потребоваться свой подход. Посмотрите, какие методы можно использовать:"
+
+#: partials/admin/stats/stats.php:63
+msgid "How to fix it?"
+msgstr "Как это исправить?"
+
+#: partials/admin/stats/stats.php:29
+msgid "Check if it's been solved"
+msgstr "Проверить, решена ли проблема"
+
+#: includes/Analytics/Widget.php:156 partials/admin/stats/stats.php:28
+#: partials/admin/stats/stats.php:154 partials/admin/stats/stats.php:209
+msgid "Repetitions"
+msgstr "Повторения"
+
+#: includes/Analytics/Widget.php:155 partials/admin/stats/stats.php:27
+#: partials/admin/stats/stats.php:153 partials/admin/stats/stats.php:208
+msgid "Phrase"
+msgstr "Фраза"
+
+#: includes/Analytics/Widget.php:95 partials/admin/stats/stats.php:8
+msgid "Critical searches without result"
+msgstr "Критические запросы без результатов"
+
+#: partials/admin/stats/langs.php:11
+msgid "Shows stats only for the selected language."
+msgstr "Показывает статистику только для выбранного языка."
+
 #: includes/Analytics/Widget.php:98 partials/admin/stats/langs.php:10
 msgid "Language"
 msgstr "Язык"
+
+#: partials/admin/stats/critical-searches-row.php:12
+msgid "Check"
+msgstr "Проверить"
+
+#: includes/Settings.php:724
+msgid "Returns suggestions based on likely relevance, even though a search keyword may not exactly match. E.g if you type “ipho<b>m</b>e” you get the same results as for “iphone”. <a target=\"_blank\" href=\"%s\">Read more</a> about the fuzzy search feature."
+msgstr "Возвращает подсказки на основе вероятной релевантности, даже если ключевое слово не совпадает точно. Например, при вводе «ipho<b>m</b>e» вы получите те же результаты, что и для «iphone». <a target=\"_blank\" href=\"%s\">Подробнее</a> о функции нечёткого поиска."
+
+#: includes/Analytics/UserInterface.php:415
+msgid "This phrase has been resolved! This row will disappear after refreshing the page."
+msgstr "Эта фраза отмечена как решённая! Строка исчезнет после обновления страницы."
+
+#: includes/Analytics/UserInterface.php:390
+msgid "Something went wrong"
+msgstr "Что-то пошло не так"
+
+#: includes/Analytics/UserInterface.php:385
+msgid "Check the indexer status"
+msgstr "Проверить статус индексатора"
+
+#: includes/Analytics/UserInterface.php:384
+msgid "Can't check the status. The search index hasn't been completed. Go to the Indexer tab and wait until the search index is completed."
+msgstr "Не удалось проверить статус. Поисковый индекс ещё не завершён. Перейдите на вкладку «Индексатор» и дождитесь завершения индексации."
+
+#: includes/Analytics/UserInterface.php:379
+msgid "Still this phrase doesn't return any results. Learn how to fix it."
+msgstr "Эта фраза по-прежнему не возвращает результатов. Узнайте, как это исправить."
+
+#: includes/Analytics/UserInterface.php:373
+msgid "Mark this phrase as resolved"
+msgstr "Отметить эту фразу как решённую"
+
+#: includes/Analytics/UserInterface.php:372
+msgid "Click the button below to remove this phrase from the list."
+msgstr "Нажмите кнопку ниже, чтобы удалить эту фразу из списка."
+
+#: includes/Analytics/UserInterface.php:370
+msgid "It's sorted."
+msgstr "Проблема решена."
+
+#: includes/Analytics/UserInterface.php:369
+msgid "Perfect!"
+msgstr "Отлично!"
+
+#: includes/Analytics/UserInterface.php:245 partials/admin/stats/stats.php:46
+msgid "load another %d phrase"
+msgid_plural "load another %d phrases"
+msgstr[0] "загрузить ещё %d фразу"
+msgstr[1] "загрузить ещё %d фразы"
+msgstr[2] "загрузить ещё %d фраз"
+
+#: includes/Analytics/UserInterface.php:107
+msgid "Enable search analytics"
+msgstr "Включить аналитику поиска"
+
+#: includes/Analytics/UserInterface.php:101
+msgid "Search Analytics"
+msgstr "Аналитика поиска"
+
+#: includes/Settings.php:320
+msgid "Darkening the page background while autocomplete is active gives it stronger emphasis, minimizing elements (e.g., ads, carousels, and other page content) that could distract users from considering autocomplete suggestions."
+msgstr "Затемнение фона страницы во время работы автозаполнения усиливает акцент на нём, минимизируя элементы (например, рекламу, карусели и другое содержимое страницы), которые могут отвлекать пользователей от подсказок автозаполнения."
+
+#: includes/Settings.php:320 build/blocks/search-nav/index.js:1
+#: build/blocks/search/index.js:1 src/blocks/search-nav/edit.js:133
+#: src/blocks/search/edit.js:114
+msgid "Darkened background"
+msgstr "Затемнённый фон"
+
+#: includes/Helpers.php:1147
+msgid "Furthermore, you can override this option for a specific search bar via shortcode params. <a href=\"%s\" target=\"_blank\">Learn more about shortcodes parameters</a>."
+msgstr "Кроме того, вы можете переопределить эту опцию для конкретной строки поиска с помощью параметров шорткода. <a href=\"%s\" target=\"_blank\">Узнайте больше о параметрах шорткодов</a>."
+
+#: includes/Helpers.php:1146
+msgid "This option is <b>overridden</b> by the seamless integration with the %s theme. If you want to change the value of this option, disable the integration in <br /><b>WooCommerce -> FiboSearch -> Starting (tab)</b>."
+msgstr "Эта опция <b>переопределена</b> бесшовной интеграцией с темой %s. Если вы хотите изменить значение этой опции, отключите интеграцию в <br /><b>WooCommerce -> FiboSearch -> Начало работы (вкладка)</b>."
+
+#: includes/Admin/Troubleshooting.php:865
+msgid "Elementor search results template"
+msgstr "Шаблон результатов поиска Elementor"
+
+#: includes/Admin/Troubleshooting.php:614
+msgid "If you think the search results page is displaying your products correctly, you can ignore and dismiss this message: %s"
+msgstr "Если вы считаете, что страница результатов поиска отображает ваши товары корректно, вы можете проигнорировать и закрыть это сообщение: %s"
+
+#: includes/Admin/Troubleshooting.php:612
+msgid "Add <strong>Archive Products</strong> widget to the template <strong>%1$s</strong> or create a new template dedicated to the WooCommerce search results page. Learn how to do it in <a href=\"%2$s\" target=\"_blank\">our documentation</a>."
+msgstr "Добавьте виджет <strong>Archive Products</strong> в шаблон <strong>%1$s</strong> или создайте новый шаблон, предназначенный для страницы результатов поиска WooCommerce. Узнайте, как это сделать, в <a href=\"%2$s\" target=\"_blank\">нашей документации</a>."
+
+#: includes/Admin/Troubleshooting.php:610
+msgid "You are using Elementor and we noticed that the template used in the search results page titled <strong>%s</strong> does not include the <strong>Archive Products</strong> widget."
+msgstr "Вы используете Elementor, и мы заметили, что шаблон, используемый на странице результатов поиска с заголовком <strong>%s</strong>, не содержит виджет <strong>Archive Products</strong>."
+
+#: includes/Admin/Troubleshooting.php:609
+msgid "There is no correct template in the Elementor Theme Builder for the WooCommerce search results page."
+msgstr "В конструкторе тем Elementor отсутствует корректный шаблон для страницы результатов поиска WooCommerce."
 
 #: includes/Admin/Troubleshooting.php:600
 #: includes/Admin/Troubleshooting.php:769
 msgid "Dismiss"
 msgstr "Закрыть"
 
-#: includes/Settings.php:656
+#: includes/Settings.php:666
+msgid "Filters that specify the product group and taxonomy that will be affected by the above mode"
+msgstr "Фильтры, определяющие группу товаров и таксономию, к которым будет применяться указанный выше режим"
+
+#: includes/Settings.php:658
+msgid "Include"
+msgstr "Включить"
+
+#: includes/Settings.php:657
 msgid "Exclude"
 msgstr "Исключить"
 
-#: includes/Settings.php:657
-msgid "Include"
-msgstr "Включить"
+#: includes/Settings.php:650
+msgid "Exclude the product group from the search results or allow search only among the indicated product group."
+msgstr "Исключите группу товаров из результатов поиска или разрешите поиск только среди указанной группы товаров."
+
+#: includes/Settings.php:648
+msgid "Filtering mode"
+msgstr "Режим фильтрации"
+
+#: includes/Settings.php:642
+msgid "Exclude/include products"
+msgstr "Исключить/включить товары"
 
 #: includes/Integrations/Brands.php:240 includes/Integrations/Brands.php:244
 #: includes/Settings.php:459 includes/Settings.php:463
 msgid "show images"
 msgstr "показывать изображения"
 
+#. Author of the plugin
+#: ajax-search-for-woocommerce.php
+msgid "FiboSearch Team"
+msgstr "FiboSearch Team"
+
+#: includes/Admin/Troubleshooting.php:343
+msgid "Is your website publicly available only for whitelisted IPs? <b>Add your server IP to the whitelist</b>. That’s all. This is a common mistake when access is blocked by a <code>.htaccess</code> file. Developers add a list of allowed IPs, but they forget to add the IP of the server to allow it to make HTTP requests to itself."
+msgstr "Ваш сайт доступен публично только для IP-адресов из белого списка? <b>Добавьте IP-адрес вашего сервера в белый список</b>. Вот и всё. Это частая ошибка, когда доступ блокируется файлом <code>.htaccess</code>. Разработчики добавляют список разрешённых IP, но забывают добавить IP самого сервера, чтобы разрешить ему выполнять HTTP-запросы к самому себе."
+
+#: includes/Admin/Troubleshooting.php:342
+msgid "Go to <a href=\"%s\" target=\"_blank\">Tools -> Site Health</a> in your WordPress. You should see issues related to REST API or Loopback request. Expand descriptions of these errors and follow the instructions. Probably you will need to contact your hosting provider to solve it."
+msgstr "Перейдите в <a href=\"%s\" target=\"_blank\">Инструменты -> Здоровье сайта</a> в вашем WordPress. Вы должны увидеть проблемы, связанные с REST API или петлевыми запросами (Loopback). Разверните описания этих ошибок и следуйте инструкциям. Вероятно, вам потребуется обратиться к хостинг-провайдеру для их решения."
+
+#: includes/Admin/Troubleshooting.php:341
+msgid "Your server can't send an HTTP request to itself"
+msgstr "Ваш сервер не может отправить HTTP-запрос самому себе"
+
+#: includes/Settings.php:715
+msgid "Schedule time"
+msgstr "Время по расписанию"
+
+#: includes/Settings.php:144
+msgid "with simple tricks"
+msgstr "с помощью простых приёмов"
+
+#: includes/EmbeddingViaMenu.php:162
+msgid "Add FiboSearch as a menu item."
+msgstr "Добавить FiboSearch как пункт меню."
+
+#: includes/Integrations/Themes/DFDRonneby/DFDRonneby.php:18
+msgid "Note: We currently only support the header type: \"Header 10\""
+msgstr "Примечание: в настоящее время мы поддерживаем только тип заголовка «Header 10»"
+
+#: includes/Admin/Troubleshooting.php:889
+msgid "TranslatePress"
+msgstr "TranslatePress"
+
+#: includes/Admin/Troubleshooting.php:294
+msgid "Due to the way the TranslatePress - Multilingual plugin works, we can only provide support for it in the <a href=\"%s\" target=\"_blank\">Pro version</a>."
+msgstr "Из-за особенностей работы плагина TranslatePress - Multilingual мы можем обеспечить его поддержку только в <a href=\"%s\" target=\"_blank\">Pro-версии</a>."
+
+#: includes/Admin/Troubleshooting.php:285
+msgid "You are using TranslatePress with Free version of our plugin"
+msgstr "Вы используете TranslatePress с бесплатной версией нашего плагина"
+
+#: includes/Admin/Troubleshooting.php:257
+#: includes/Admin/Troubleshooting.php:261
+msgid "You are using the %1$s plugin. The %2$s does not support this plugin."
+msgstr "Вы используете плагин %1$s. %2$s не поддерживает этот плагин."
+
+#: includes/Admin/Promo/Upgrade.php:50
+msgid "FiboSearch Pro - Upgrade Now"
+msgstr "FiboSearch Pro — Обновиться сейчас"
+
+#: includes/Admin/Promo/Upgrade.php:48
+msgid "Individual tips and support from the FiboSearch team"
+msgstr "Индивидуальные советы и поддержка от команды FiboSearch"
+
+#: includes/Admin/Promo/Upgrade.php:44
+msgid "Modern search engine based on an inverted index and advanced matching algorithms"
+msgstr "Современная поисковая система на основе инвертированного индекса и продвинутых алгоритмов сопоставления"
+
+#: includes/Admin/AdminMenu.php:38 includes/Admin/AdminMenu.php:39
+#: includes/Integrations/Plugins/Elementor/FiboSearchWidget.php:116
+msgid "FiboSearch"
+msgstr "FiboSearch"
+
+#: ajax-search-for-woocommerce.php:203
+msgid "%1$s is enabled but not effective. It requires %2$s in order to work."
+msgstr "Плагин %1$s активирован, но не работает. Для его работы требуется %2$s."
+
+#: ajax-search-for-woocommerce.php:186
+msgid "%1$s: You need PHP version at least 7.0 to run this plugin. You are currently using PHP version %2$s."
+msgstr "%1$s: для работы этого плагина требуется версия PHP не ниже 7.0. Сейчас вы используете PHP версии %2$s."
+
+#: includes/EmbeddingViaMenu.php:61 includes/EmbeddingViaMenu.php:169
+#: includes/EmbeddingViaMenu.php:345 widget.php:29
+msgid "FiboSearch bar"
+msgstr "Строка поиска FiboSearch"
+
+#: partials/admin/how-to-use.php:25
+msgid "Using PHP - %s"
+msgstr "С помощью PHP — %s"
+
 #: partials/admin/settings.php:27 build/blocks/search-nav/index.js:1
-#: build/blocks/search/index.js:1 src/blocks/search-nav/edit.js:90
-#: src/blocks/search/edit.js:70
+#: build/blocks/search/index.js:1 src/blocks/search-nav/edit.js:84
+#: src/blocks/search/edit.js:65
 msgid "Settings"
 msgstr "Настройки"
+
+#. Plugin Name of the plugin
+#: ajax-search-for-woocommerce.php
+msgid "FiboSearch - AJAX Search for WooCommerce"
+msgstr "FiboSearch — AJAX-поиск для WooCommerce"
+
+#: includes/Admin/Troubleshooting.php:1005
+msgid "Server environment"
+msgstr "Окружение сервера"
 
 #: includes/Admin/SettingsAPI.php:621
 msgid "Add new rule"
 msgstr "Добавить новое правило"
 
-#: includes/Settings.php:663
+#: includes/Admin/SettingsAPI.php:616
+msgid "No rules"
+msgstr "Нет правил"
+
+#: includes/Settings.php:664
 msgid "Filters"
 msgstr "Фильтры"
 
-#: includes/Helpers.php:1259
-msgid "Vendor"
-msgstr "Продавец"
-
-#: includes/Helpers.php:1260
+#: includes/Helpers.php:1258
 msgid "Vendors"
 msgstr "Продавцы"
 
-#: includes/Admin/Troubleshooting.php:975
-msgid "Server environment"
-msgstr "Окружение сервера"
+#: includes/Helpers.php:1257
+msgid "Vendor"
+msgstr "Продавец"
 
-#: includes/Admin/Troubleshooting.php:412
-msgid "Redirect to the cart page after successful addition"
-msgstr "Перенаправить в корзину после успешного добавления"
+#: includes/Admin/Troubleshooting.php:853
+msgid "Incompatible \"Searching by Text\" extension in WOOF - WooCommerce Products Filter"
+msgstr "Несовместимое расширение «Searching by Text» в WOOF - WooCommerce Products Filter"
 
-#: includes/Integrations/Themes/Shopkeeper/Shopkeeper.php:34
-msgid "Warning!"
-msgstr "Внимание!"
+#: includes/Admin/Troubleshooting.php:466
+#: includes/Admin/Troubleshooting.php:515
+msgid "Extensions should looks like the picture below:"
+msgstr "Расширения должны выглядеть так, как показано на изображении ниже:"
 
-#: includes/Admin/Troubleshooting.php:380
-#: includes/Admin/Troubleshooting.php:807
-msgid "WordPress version"
-msgstr "Версия WordPress"
+#: includes/Admin/Troubleshooting.php:465
+msgid "Go to <code>WooCommerce -> Settings -> <a href=\"%s\" target=\"_blank\">Products Filter (tab)</a> -> Extensions (tab)</code>, uncheck <code>Searching by Text</code> extension and save changes."
+msgstr "Перейдите в <code>WooCommerce -> Настройки -> <a href=\"%s\" target=\"_blank\">Products Filter (вкладка)</a> -> Extensions (вкладка)</code>, снимите флажок с расширения <code>Searching by Text</code> и сохраните изменения."
 
-#: includes/Admin/Troubleshooting.php:811
+#: includes/Admin/Troubleshooting.php:512
+msgid "Incompatible \"HUSKY - Advanced searching by Text\" extension from \"WOOF - WooCommerce Products Filter plugin\" is active"
+msgstr "Активно несовместимое расширение «HUSKY - Advanced searching by Text» из плагина «WOOF - WooCommerce Products Filter»"
+
+#: includes/EmbeddingViaMenu.php:96 includes/Settings.php:242
+#: includes/Settings.php:296
+msgid "Search icon color"
+msgstr "Цвет иконки поиска"
+
+#: includes/Admin/Troubleshooting.php:845
+msgid "Incompatible plugins"
+msgstr "Несовместимые плагины"
+
+#: includes/Admin/Troubleshooting.php:841
 msgid "PHP extensions"
 msgstr "Расширения PHP"
+
+#: includes/Admin/Troubleshooting.php:423
+msgid "Your settings should look like the picture below:"
+msgstr "Ваши настройки должны выглядеть так, как показано на изображении ниже:"
+
+#: includes/Admin/Troubleshooting.php:418
+msgid "Go to <code>WooCommerce -> Settings -> <a href=\"%1$s\" target=\"_blank\">Products (tab)</a></code> and check option <code>%2$s</code> and uncheck option <code>%3$s</code>."
+msgstr "Перейдите в <code>WooCommerce -> Настройки -> <a href=\"%1$s\" target=\"_blank\">Товары (вкладка)</a></code>, отметьте опцию <code>%2$s</code> и снимите флажок с опции <code>%3$s</code>."
+
+#: includes/Admin/Troubleshooting.php:416
+#: includes/Admin/Troubleshooting.php:464
+#: includes/Admin/Troubleshooting.php:508
+#: includes/Admin/Troubleshooting.php:513
+#: includes/Admin/Troubleshooting.php:548
+#: includes/Admin/Troubleshooting.php:611
+msgid "Solution"
+msgstr "Решение"
+
+#: includes/Admin/Troubleshooting.php:415
+#: includes/Admin/Troubleshooting.php:849
+msgid "Incorrect \"Add to cart\" behaviour in WooCommerce settings"
+msgstr "Некорректное поведение «Добавить в корзину» в настройках WooCommerce"
 
 #: includes/Admin/Troubleshooting.php:413
 msgid "Enable AJAX add to cart buttons on archives"
 msgstr "Включить Ajax для кнопки добавления в корзину из архивов"
 
+#: includes/Admin/Troubleshooting.php:412
+msgid "Redirect to the cart page after successful addition"
+msgstr "Перенаправить в корзину после успешного добавления"
+
+#: includes/Admin/Troubleshooting.php:388
+msgid "Great! Our plugin works great with this version of WordPress."
+msgstr "Отлично! Наш плагин прекрасно работает с этой версией WordPress."
+
+#: includes/Admin/Troubleshooting.php:380
+#: includes/Admin/Troubleshooting.php:837
+msgid "WordPress version"
+msgstr "Версия WordPress"
+
+#: includes/Admin/Troubleshooting.php:356
+msgid "One or more required PHP extensions are missing on your server"
+msgstr "На вашем сервере отсутствует одно или несколько обязательных расширений PHP"
+
+#: includes/Admin/Troubleshooting.php:340
+msgid "Solutions:"
+msgstr "Решения:"
+
+#: includes/Admin/Troubleshooting.php:339
+msgid "Your site could not complete a loopback request"
+msgstr "Ваш сайт не смог выполнить петлевой запрос"
+
+#: includes/Admin/Troubleshooting.php:306
+msgid "Your site can perform loopback requests"
+msgstr "Ваш сайт может выполнять петлевые запросы"
+
+#: includes/Admin/Troubleshooting.php:248
+msgid "You are using one or more incompatible plugins"
+msgstr "Вы используете один или несколько несовместимых плагинов"
+
+#: includes/Integrations/Themes/Shopkeeper/Shopkeeper.php:34
+msgid "Warning!"
+msgstr "Внимание!"
+
+#: includes/Integrations/Themes/Shopkeeper/Shopkeeper.php:30
+msgid "Go to <code>Appearance -> <a target=\"_blank\" href=\"%s\">Customize</a> -> Header -> Search</code> and enable <code>Predictive Search</code>"
+msgstr "Перейдите в <code>Внешний вид -> <a target=\"_blank\" href=\"%s\">Настроить</a> -> Header -> Search</code> и включите <code>Predictive Search</code>"
+
+#: includes/Integrations/Themes/Shopkeeper/Shopkeeper.php:29
+msgid "To replace the search bar you have to enable the \"Predictive Search\" option in the Shopkeeper settings."
+msgstr "Чтобы заменить строку поиска, необходимо включить опцию «Predictive Search» в настройках Shopkeeper."
+
+#: partials/themes/salient.php:18
+msgid "Hit enter to search or ESC to close"
+msgstr "Нажмите Enter для поиска или ESC для закрытия"
+
+#: partials/admin/troubleshooting.php:18
+msgid "Great! We have not detected any problems that could affect the correct functioning of our plugin."
+msgstr "Отлично! Мы не обнаружили проблем, которые могли бы повлиять на корректную работу нашего плагина."
+
+#: partials/admin/troubleshooting.php:11
+msgid "Processing asynchronous tests..."
+msgstr "Выполняются асинхронные тесты..."
+
 #: includes/Settings.php:288 includes/Settings.php:312
 msgid "px"
 msgstr "px"
 
-#: includes/EmbeddingViaMenu.php:200
-#: includes/Integrations/Plugins/Elementor/FiboSearchWidget.php:152
-#: widget.php:40
-msgid "Default"
-msgstr "По умолчанию"
+#: includes/Settings.php:304
+msgid "The search will open as an overlay on mobile"
+msgstr "Поиск откроется в виде оверлея на мобильных устройствах"
+
+#: includes/Integrations/Plugins/Elementor/FiboSearchWidget.php:165
+#: includes/Settings.php:303 widget.php:51 build/blocks/search-nav/index.js:1
+#: build/blocks/search/index.js:1 src/blocks/search-nav/edit.js:145
+#: src/blocks/search/edit.js:126
+msgid "Overlay on mobile"
+msgstr "Оверлей на мобильных"
+
+#: includes/Integrations/Themes/Impreza/Impreza.php:20
+msgid "Here is <a href=\"%s\" target=\"_blank\">article</a> about how to do it using Impreza child-theme."
+msgstr "Вот <a href=\"%s\" target=\"_blank\">статья</a> о том, как сделать это с помощью дочерней темы Impreza."
 
 #: includes/Abstracts/ThemeIntegration.php:78
 msgid "%s Theme"
 msgstr "%s Тема"
 
+#: includes/Abstracts/ThemeIntegration.php:70
+msgid "Replace the search bars"
+msgstr "Заменить строки поиска"
+
 #: includes/EmbeddingViaMenu.php:84
-#: includes/Integrations/Plugins/Elementor/FiboSearchWidget.php:150
+#: includes/Integrations/Plugins/Elementor/FiboSearchWidget.php:149
 #: includes/Settings.php:274 widget.php:46 build/blocks/search-nav/index.js:1
-#: build/blocks/search/index.js:1 src/blocks/search-nav/edit.js:103
-#: src/blocks/search/edit.js:83
+#: build/blocks/search/index.js:1 src/blocks/search-nav/edit.js:97
+#: src/blocks/search/edit.js:78
 msgid "Layout"
 msgstr "Макет"
 
 #: includes/EmbeddingViaMenu.php:202
 #: includes/Integrations/Plugins/Elementor/FiboSearchWidget.php:154
+#: includes/Settings.php:279 widget.php:43 build/blocks/search-nav/index.js:1
+#: build/blocks/search/index.js:1 src/blocks/search-nav/edit.js:109
+#: src/blocks/search/edit.js:90
+msgid "Icon on mobile, search bar on desktop"
+msgstr "Иконка на мобильных, строка поиска на компьютере"
+
+#: includes/EmbeddingViaMenu.php:201
+#: includes/Integrations/Plugins/Elementor/FiboSearchWidget.php:153
 #: includes/Settings.php:278 widget.php:42 build/blocks/search-nav/index.js:1
-#: build/blocks/search/index.js:1 src/blocks/search-nav/edit.js:111
-#: src/blocks/search/edit.js:91
+#: build/blocks/search/index.js:1 src/blocks/search-nav/edit.js:105
+#: src/blocks/search/edit.js:86
 msgid "Search icon"
 msgstr "Значок поиска"
+
+#: includes/EmbeddingViaMenu.php:199
+#: includes/Integrations/Plugins/Elementor/FiboSearchWidget.php:151
+#: widget.php:40
+msgid "Default"
+msgstr "По умолчанию"
+
+#: includes/Admin/Troubleshooting.php:104
+msgid "Regeneration of images started. The process will continue in the background."
+msgstr "Пересоздание изображений запущено. Процесс продолжится в фоновом режиме."
+
+#: includes/Admin/Troubleshooting.php:778
+msgid "Regenerate WooCommerce images"
+msgstr "Пересоздать изображения WooCommerce"
+
+#: partials/admin/search-preview.php:371
+msgid "Add to cart"
+msgstr "В корзину"
+
+#: partials/admin/how-to-use.php:28
+msgid "Are there any difficulties? <b>We will do it for you!</b> We offer free of charge search bar implementation for Pro users. <a target=\"_blank\" href=\"%s\">Become one now!</a>"
+msgstr "Возникли трудности? <b>Мы сделаем это за вас!</b> Мы предлагаем бесплатное внедрение строки поиска для пользователей Pro. <a target=\"_blank\" href=\"%s\">Станьте одним из них сейчас!</a>"
+
+#: partials/admin/how-to-use.php:23
+msgid "Using a shortcode - %s"
+msgstr "С помощью шорткода — %s"
+
+#: partials/admin/features.php:30
+msgid "Individual customization of the search bar (simple CSS improvements)"
+msgstr "Индивидуальная настройка строки поиска (простые улучшения CSS)"
 
 #: partials/admin/features.php:28
 msgid "Search for posts and pages"
 msgstr "Искать записи и страницы"
 
-#: partials/admin/search-preview.php:371
-msgid "Add to cart"
-msgstr "В корзину"
+#: partials/admin/features.php:27
+msgid "Search in brands (WooCommerce Brands or YITH WooCommerce Brands)"
+msgstr "Поиск по брендам (WooCommerce Brands или YITH WooCommerce Brands)"
+
+#: partials/admin/features.php:26
+msgid "Search by variation product SKU"
+msgstr "Поиск по артикулу вариативного товара"
+
+#: partials/admin/features.php:20
+msgid "Professional and fast <b>help to embed</b> or <b>replacing</b> the search bar in your theme"
+msgstr "Профессиональная и быстрая <b>помощь во внедрении</b> или <b>замене</b> строки поиска в вашей теме"
+
+#: partials/admin/features.php:19
+msgid "<b>New Ultra-Fast Search Engine</b> – works very fast even with 100,000+ products "
+msgstr "<b>Новый сверхбыстрый поисковый движок</b> — работает очень быстро даже при наличии более 100 000 товаров "
+
+#: partials/admin/features.php:16
+msgid "Update now and boost your sales. You will receive a <b>30-day satisfaction guarantee</b>.  A return on investment will come very quickly."
+msgstr "Обновитесь сейчас и увеличьте продажи. Вы получите <b>30-дневную гарантию возврата средств</b>. Вложения окупятся очень быстро."
+
+#: includes/Helpers.php:1263
+msgid "continue reading"
+msgstr "читать далее"
+
+#: includes/Settings.php:636
+msgid "Synonyms should be separated by a comma. Each new synonyms group is entered in a new line. You can use a phrase instead of a single word. <br /> <br />Sample list:<br /> <br /><span class=\"dgwt-wcas-synonyms-sample\">sofa, couch, davenport, divan, settee<br />big, grand, great, large, outsize</span>"
+msgstr "Синонимы следует разделять запятой. Каждая новая группа синонимов вводится с новой строки. Вместо одного слова можно использовать фразу. <br /> <br />Пример списка:<br /> <br /><span class=\"dgwt-wcas-synonyms-sample\">диван, софа, кушетка, тахта, канапе<br />большой, крупный, огромный, великий, габаритный</span>"
 
 #: includes/Admin/Promo/Upgrade.php:46 includes/Settings.php:628
 #: includes/Settings.php:634 partials/admin/features.php:29
 msgid "Synonyms"
 msgstr "Синонимы"
 
-#: includes/Settings.php:695
+#: includes/Settings.php:602 partials/admin/features.php:25
+msgid "Search in tags"
+msgstr "Искать в метках"
+
+#. Description of the plugin
+#: ajax-search-for-woocommerce.php
+msgid "The most popular WooCommerce product search. Gives your users a well-designed advanced AJAX search bar with live search suggestions."
+msgstr "Самый популярный поиск товаров для WooCommerce. Предоставляет пользователям продуманную расширенную строку AJAX-поиска с живыми подсказками."
+
+#: includes/EmbeddingViaMenu.php:191
+msgid "FiboSearch bar will be displayed here."
+msgstr "Здесь будет отображаться строка поиска FiboSearch."
+
+#: includes/EmbeddingViaMenu.php:179 includes/EmbeddingViaMenu.php:180
+msgid "Add to menu"
+msgstr "Добавить в меню"
+
+#: includes/Settings.php:709
+msgid "weekly"
+msgstr "еженедельно"
+
+#: includes/Settings.php:708
+msgid "daily"
+msgstr "ежедневно"
+
+#: includes/Settings.php:704
+msgid "Interval"
+msgstr "Интервал"
+
+#: includes/Settings.php:696
+msgid "In most cases, you don't need to use the scheduler because the search index updates when you edit products. If you use import tools or custom code to refresh prices or bulk add/edit products, the indexing scheduler will be helpful."
+msgstr "В большинстве случаев использовать планировщик не требуется, так как поисковый индекс обновляется при редактировании товаров. Если вы используете инструменты импорта или пользовательский код для обновления цен либо массового добавления/редактирования товаров, планировщик индексации будет полезен."
+
+#: includes/Settings.php:696
 msgid "Enable Scheduler"
 msgstr "Включить расписание"
+
+#: includes/Settings.php:690
+msgid "Scheduling indexing"
+msgstr "Планирование индексации"
 
 #: includes/Settings.php:185
 msgid "How to add?"
 msgstr "Как добавить?"
 
-#: includes/EmbeddingViaMenu.php:180 includes/EmbeddingViaMenu.php:181
-msgid "Add to menu"
-msgstr "Добавить в меню"
+#: partials/admin/how-to-use.php:21
+msgid "Menu Screen"
+msgstr "Страница меню"
 
-#: includes/Settings.php:703
-msgid "Interval"
-msgstr "Интервал"
+#: partials/admin/how-to-use.php:21
+msgid "As a menu item - go to the %s and add the menu item “FiboSearch bar”. Done!"
+msgstr "В виде пункта меню — перейдите на %s и добавьте пункт меню «Строка поиска FiboSearch». Готово!"
 
-#: includes/Settings.php:707
-msgid "daily"
-msgstr "ежедневно"
+#: includes/Settings.php:723
+msgid "Increases sales conversions."
+msgstr "Увеличивает конверсию продаж."
 
-#: includes/Settings.php:708
-msgid "weekly"
-msgstr "еженедельно"
+#: includes/Settings.php:595 partials/admin/features.php:24
+msgid "Search in categories"
+msgstr "Искать в категориях"
 
 #: includes/Settings.php:512
 msgid "Suggestions colors"
 msgstr "Предлагаемые цвета"
+
+#: includes/Settings.php:497
+msgid "Show Details Panel"
+msgstr "Показывать панель подробностей"
 
 #: includes/Settings.php:484
 msgid "Show pages"
@@ -181,32 +1161,146 @@ msgstr "Показывать страницы"
 msgid "Show posts"
 msgstr "Показывать записи"
 
+#: includes/Settings.php:469
+msgid "Show tags"
+msgstr "Показать метки"
+
+#: includes/Settings.php:451
+msgid "Show categories"
+msgstr "Отображать категории"
+
+#: includes/Settings.php:445
+msgid "Non-products in autocomplete"
+msgstr "Нетоварные элементы в автозаполнении"
+
+#: includes/Settings.php:438
+msgid "More results label"
+msgstr "Метка «Больше результатов»"
+
+#: includes/Settings.php:398
+msgctxt "admin"
+msgid "No results label"
+msgstr "Метка «Нет результатов»"
+
 #: includes/Settings.php:390
 msgid "Limit"
 msgstr "Лимит"
 
-#: includes/Helpers.php:1264
+#: includes/Settings.php:206
+msgid "Min characters to show autocomplete"
+msgstr "Минимум символов для показа автозаполнения"
+
+#: includes/Settings.php:179
+msgid "How to add search bar in your theme?"
+msgstr "Как добавить строку поиска в вашу тему?"
+
+#: includes/Settings.php:139
+msgid "Indexer"
+msgstr "Индексатор"
+
+#: includes/Settings.php:121
+msgid "Search config"
+msgstr "Настройки поиска"
+
+#: includes/Settings.php:109
+msgid "Starting"
+msgstr "Начало работы"
+
+#: includes/Helpers.php:1261
 msgid "Featured"
 msgstr "Рекомендуемое"
 
-#: includes/Helpers.php:1262
+#: includes/Helpers.php:1260
 msgid "Sale"
 msgstr "Распродажа"
+
+#: includes/Abstracts/ThemeIntegration.php:108
+msgid "Alternative ways to embed a search bar"
+msgstr "Альтернативные способы встраивания строки поиска"
+
+#: includes/Integrations/Brands.php:230
+msgid "Show brands"
+msgstr "Показать бренды"
+
+#: partials/admin/embedding-in-theme.php:23
+msgid "We support this theme so you can easily replace all default search bars."
+msgstr "Мы поддерживаем эту тему, поэтому вы можете легко заменить все стандартные строки поиска."
+
+#: partials/admin/embedding-in-theme.php:22
+msgid "You are using the <b>%1$s</b> theme%2$s. Fantastic!"
+msgstr "Вы используете тему <b>%1$s</b>%2$s. Отлично!"
+
+#: partials/admin/embedding-in-theme.php:18
+msgid "child theme of <b>%s</b>"
+msgstr "дочерняя тема для <b>%s</b>"
+
+#: partials/admin/search-preview.php:335
+msgid "Sample product name"
+msgstr "Пример названия товара"
+
+#: partials/admin/search-preview.php:291 partials/admin/search-preview.php:350
+msgid "Lorem <strong>ipsum</strong> dolor sit amet, consectetur adipiscing elit. Quisque gravida lacus nec diam porttitor pharetra. Nulla facilisi. Proin pharetra imperdiet neque, non varius."
+msgstr "Lorem <strong>ipsum</strong> dolor sit amet, consectetur adipiscing elit. Quisque gravida lacus nec diam porttitor pharetra. Nulla facilisi. Proin pharetra imperdiet neque, non varius."
+
+#: includes/Helpers.php:1259
+msgid "SKU"
+msgstr "Артикул"
+
+#: partials/admin/search-preview.php:283
+msgid "Sample product <strong>name</strong>"
+msgstr "Пример <strong>названия</strong> товара"
+
+#: includes/Helpers.php:1256 includes/Settings.php:407
+msgid "Products"
+msgstr "Товары"
+
+#: partials/admin/search-preview.php:257
+msgid "Sample %s <strong>name</strong>"
+msgstr "Пример <strong>названия</strong> %s"
+
+#: partials/admin/search-preview.php:219
+msgid "Sample tag <strong>name</strong>"
+msgstr "Пример <strong>названия</strong> метки"
+
+#: includes/Engines/WordPressNative/Search.php:997
+msgid "Tags"
+msgstr "Метки"
+
+#: partials/admin/search-preview.php:203
+msgid "Sample category <strong>name</strong>"
+msgstr "Пример <strong>названия</strong> категории"
+
+#: includes/Engines/WordPressNative/Search.php:995
+msgid "Categories"
+msgstr "Категории"
+
+#: partials/admin/search-preview.php:182
+msgid "Sample brand <strong>name</strong>"
+msgstr "Пример <strong>названия</strong> бренда"
+
+#: includes/Integrations/Brands.php:334
+#: includes/Integrations/Plugins/WooCommerce/WooCommerce.php:227
+msgid "Brands"
+msgstr "Бренды"
 
 #: includes/Settings.php:117 partials/admin/search-preview.php:25
 msgid "Autocomplete"
 msgstr "Автозаполнение"
 
-#: includes/EmbeddingViaMenu.php:201 includes/EmbeddingViaMenu.php:262
-#: includes/Integrations/Plugins/Elementor/FiboSearchWidget.php:153
+#: includes/EmbeddingViaMenu.php:200 includes/EmbeddingViaMenu.php:261
+#: includes/Integrations/Plugins/Elementor/FiboSearchWidget.php:152
 #: includes/Settings.php:113 includes/Settings.php:277
 #: partials/admin/search-preview.php:21 widget.php:41
 #: build/blocks/search-nav/index.js:1 build/blocks/search/index.js:1
-#: src/blocks/search-nav/edit.js:107 src/blocks/search/edit.js:87
+#: src/blocks/search-nav/edit.js:101 src/blocks/search/edit.js:82
 msgid "Search bar"
 msgstr "Панель поиска"
 
-#: includes/Helpers.php:1256 includes/Settings.php:441
+#: partials/admin/search-preview.php:17
+msgid "Preview"
+msgstr "Предпросмотр"
+
+#: includes/Helpers.php:1254 includes/Settings.php:441
 msgid "See all products..."
 msgstr "Посмотреть все товары.."
 
@@ -220,51 +1314,46 @@ msgstr "Показать дополнительные настройки"
 msgid "https://fibosearch.com?utm_source=wp-admin&utm_medium=referral&utm_campaign=author_uri&utm_gen=utmdc"
 msgstr "https://ajaxsearch.pro?utm_source=wp-admin&utm_medium=referral&utm_campaign=author_uri&utm_gen=utmdc"
 
-#: partials/admin/search-preview.php:17
-msgid "Preview"
-msgstr "Предпросмотр"
+#: partials/admin/how-to-use.php:24
+msgid "As a widget - go to the %s and choose “FiboSearch bar”"
+msgstr "В виде виджета — перейдите в %s и выберите «Строка поиска FiboSearch»"
 
-#: includes/Helpers.php:1258 includes/Settings.php:407
-msgid "Products"
-msgstr "Товары"
+#: partials/admin/how-to-use.php:16
+msgid "There are %s easy ways to display the search bar in your theme"
+msgstr "Существует %s простых способа отобразить строку поиска в вашей теме"
 
-#: includes/Engines/WordPressNative/Search.php:964
-msgid "Categories"
-msgstr "Категории"
-
-#: includes/Integrations/Brands.php:334
-#: includes/Integrations/Plugins/WooCommerce/WooCommerce.php:225
-msgid "Brands"
-msgstr "Бренды"
-
-#: includes/Integrations/Brands.php:230
-msgid "Show brands"
-msgstr "Показать бренды"
-
-#: includes/Engines/WordPressNative/Search.php:966
-msgid "Tags"
-msgstr "Метки"
-
-#: includes/Settings.php:469
-msgid "Show tags"
-msgstr "Показать метки"
-
-#: includes/Helpers.php:1261
-msgid "SKU"
-msgstr "Артикул"
-
-#: includes/Settings.php:451
-msgid "Show categories"
-msgstr "Отображать категории"
+#: includes/Integrations/Brands.php:200 includes/Integrations/Brands.php:225
+msgid "Based on the plugin %s"
+msgstr "На основе плагина %s"
 
 #: includes/Integrations/Brands.php:205
 msgid "Search in brands"
 msgstr "Поиск по брендам"
 
+#: includes/Settings.php:609 partials/admin/features.php:22
+msgid "Search in custom fields"
+msgstr "Искать в произвольных полях"
+
+#: includes/Settings.php:555
+msgid "Products search scope"
+msgstr "Область поиска товаров"
+
+#: includes/Admin/Promo/Upgrade.php:59 partials/admin/features.php:31
+msgid "See a comparison of all free and premium features!"
+msgstr "Посмотрите сравнение всех бесплатных и премиум-функций!"
+
+#: includes/Admin/SettingsAPI.php:791
+msgid "Showcase"
+msgstr "Примеры"
+
 #: includes/Integrations/Brands.php:335
-#: includes/Integrations/Plugins/WooCommerce/WooCommerce.php:226
+#: includes/Integrations/Plugins/WooCommerce/WooCommerce.php:228
 msgid "Brand"
 msgstr "Бренд"
+
+#: includes/Settings.php:575
+msgid "Searching in variable products SKU is available only in <a target=\"_blank\" href=\"%s\">the pro version</a>."
+msgstr "Поиск по артикулу вариативных товаров доступен только в <a target=\"_blank\" href=\"%s\">Pro-версии</a>."
 
 #: partials/admin/indexer-header-demo.php:18
 msgid "Show details"
@@ -282,31 +1371,35 @@ msgstr "Обновить!"
 msgid "And more..."
 msgstr "и больше..."
 
-#: includes/Settings.php:744
+#: partials/admin/features.php:14
+msgid "If users can’t find the product they’re searching for, they can’t buy it. Help your customers to find the right products even <span>10× faster</span>."
+msgstr "Если пользователи не могут найти продукт, который ищут, они не могут его купить. Помогите своим клиентам найти нужные продукты в <span>10 раз быстрее</span>."
+
+#: includes/Settings.php:745
 msgid "Index status"
 msgstr "Статус индекса"
 
-#: includes/Settings.php:737
+#: includes/Settings.php:738
 msgid "Hard"
 msgstr "Точно"
 
-#: includes/Settings.php:736
+#: includes/Settings.php:737
 msgid "Normal"
 msgstr "Нормально"
 
-#: includes/Settings.php:735
+#: includes/Settings.php:736
 msgid "Soft"
 msgstr "Примерно"
 
-#: includes/Settings.php:734
+#: includes/Settings.php:735
 msgid "-- Disabled"
 msgstr "-- Отключить"
 
-#: includes/Settings.php:729
+#: includes/Settings.php:730
 msgid "Fuzzy matching"
 msgstr "Неточное совпадение"
 
-#: includes/Settings.php:683
+#: includes/Settings.php:684
 msgid "Speed up search!"
 msgstr "Ускорьте поиск!"
 
@@ -314,7 +1407,7 @@ msgstr "Ускорьте поиск!"
 msgid "Fuzziness"
 msgstr "Точность"
 
-#: includes/Settings.php:677
+#: includes/Settings.php:678
 msgid "Pro features"
 msgstr "Особенности Pro версии"
 
@@ -350,6 +1443,10 @@ msgstr "Требуемое расширение PHP: %s"
 msgid "Upgrade Now"
 msgstr "Обновить сейчас"
 
+#: includes/Admin/Promo/Upgrade.php:54
+msgid "Update now and increase your sales. You will receive a 30-day satisfaction guarantee.  A return on investment will come very quickly."
+msgstr "Обновитесь сейчас и увеличьте продажи. Вы получите 30-дневную гарантию возврата средств. Вложения окупятся очень быстро."
+
 #: includes/Admin/Promo/Upgrade.php:59
 msgid "and more..."
 msgstr "и больше..."
@@ -370,14 +1467,10 @@ msgstr "Ускорьте поиск! (даже в 10 раз быстрее) - п
 msgid "Contact"
 msgstr "Контакты"
 
-#: includes/Helpers.php:1265
+#: includes/Helpers.php:1262
 msgctxt "in categories fe. in Books > Crime stories"
 msgid "in"
 msgstr "в"
-
-#: partials/admin/features.php:14
-msgid "If users can’t find the product they’re searching for, they can’t buy it. Help your customers to find the right products even <span>10× faster</span>."
-msgstr "Если пользователи не могут найти продукт, который ищут, они не могут его купить. Помогите своим клиентам найти нужные продукты в <span>10 раз быстрее</span>."
 
 #: partials/admin/indexer-header-demo.php:17
 msgid "Build index"
@@ -399,19 +1492,23 @@ msgstr "Pro"
 msgid "Troubleshooting"
 msgstr "Поиск проблемы"
 
-#: includes/Admin/Promo/FeedbackNotice.php:96
+#: includes/Admin/Promo/FeedbackNotice.php:83
 msgid "No thanks"
 msgstr "Нет, спасибо"
 
-#: includes/Admin/Promo/FeedbackNotice.php:92
+#: includes/Admin/Promo/FeedbackNotice.php:79
 msgid "Review %s"
 msgstr "Отзывов %s"
 
-#: includes/Admin/Promo/FeedbackNotice.php:76
+#: includes/Admin/Promo/FeedbackNotice.php:71
+msgid "The FiboSearch team have spent countless hours developing it, and it would mean a lot to me if you %1$ssupport it with a quick review on WordPress.org.%2$s"
+msgstr "Команда FiboSearch потратила бесчисленное количество часов на его разработку, и для нас будет очень важно, если вы %1$sподдержите его коротким отзывом на WordPress.org.%2$s"
+
+#: includes/Admin/Promo/FeedbackNotice.php:63
 msgid "Hey %1$s, it's Damian Góra from %2$s. You have used this free plugin for some time now, and I hope you like it!"
 msgstr "Привет, %1$s, это Дамиан Гора из %2$s. Вы уже некоторое время пользуетесь этим бесплатным плагином, и я надеюсь, что он Вам нравится!"
 
-#: includes/Helpers.php:1252 includes/Helpers.php:1268
+#: includes/Helpers.php:1251 includes/Helpers.php:1265
 #: includes/Settings.php:403
 msgid "No results"
 msgstr "Ничего не найдено"
@@ -424,17 +1521,46 @@ msgstr "Показывать артикул"
 msgid "Exclude “out of stock” products"
 msgstr "Исключить продукты со статусом \"нет в наличии\""
 
-#: includes/Settings.php:200
-msgid "Minimum characters"
-msgstr "Минимум символов"
+#: widget.php:34
+msgid "Title"
+msgstr "Наименование"
 
-#: includes/Engines/WordPressNative/Search.php:967
+#: widget.php:27
+msgid "AJAX (live) search form for WooCommerce"
+msgstr "Ajax поиск для WooCommerce"
+
+#: partials/admin/search-preview.php:55 partials/admin/search-preview.php:123
+#: partials/search-form.php:43
+msgid "Products search"
+msgstr "Поиск товаров"
+
+#: includes/Engines/WordPressNative/Search.php:998
 msgid "Tag"
 msgstr "Метка"
+
+#: includes/Engines/WordPressNative/Search.php:996
+msgid "Category"
+msgstr "Категория"
 
 #: partials/admin/how-to-use.php:24
 msgid "Widgets Screen"
 msgstr "Виджеты"
+
+#: includes/Settings.php:375
+msgid "Upload preloader image"
+msgstr "Изображение загрузчика"
+
+#: includes/Settings.php:368
+msgid "Show preloader"
+msgstr "Показывать загрузку"
+
+#: includes/Settings.php:362
+msgid "Preloader"
+msgstr "Анимация загрузки"
+
+#: includes/Settings.php:546
+msgid "Border color"
+msgstr "Цвет рамки"
 
 #: includes/Settings.php:539
 msgid "Highlight color"
@@ -444,42 +1570,49 @@ msgstr "Цвет выделенного текста"
 msgid "Text color"
 msgstr "Цвет текста"
 
+#: includes/Settings.php:525
+msgid "Suggestion selected"
+msgstr "Выбранный результат"
+
+#: includes/Settings.php:518
+msgid "Suggestion background"
+msgstr "Фон результатов"
+
+#: includes/Settings.php:355
+msgid "Search input border"
+msgstr "Цвет рамки поля ввода"
+
 #: includes/Settings.php:348
 msgid "Search input text"
 msgstr "Текст в поле \"Поиск\""
+
+#: includes/Settings.php:341
+msgid "Search input background"
+msgstr "Фон поля ввода"
 
 #: includes/Settings.php:425
 msgid "Show product description"
 msgstr "Показать описание товара"
 
-#: includes/Admin/SettingsAPI.php:518
-msgid "Choose File"
-msgstr "Выбрать файл"
+#: includes/Settings.php:419
+msgid "Show price"
+msgstr "Отображать цену"
 
-#: includes/Settings.php:194 includes/Settings.php:384
-msgid "Basic"
-msgstr "Основное "
+#: includes/Settings.php:413
+msgid "Show product image"
+msgstr "Показывать фото товара"
 
-#: partials/admin/search-preview.php:55 partials/admin/search-preview.php:123
-#: partials/search-form.php:43
-msgid "Products search"
-msgstr "Поиск товаров"
+#: includes/Settings.php:497
+msgid "The Details Panel is an additional container for extended information. The details change dynamically when the cursor hovers over one of the suggestions."
+msgstr "Панель подробностей — это дополнительный контейнер для расширенной информации. Сведения динамически меняются при наведении курсора на одну из подсказок."
 
-#: includes/Helpers.php:1271 includes/Settings.php:252
+#: includes/Helpers.php:1268 includes/Settings.php:252
 msgid "Search for products..."
 msgstr "Поиск товаров..."
 
-#: includes/Settings.php:262
-msgid "Style"
-msgstr "Стиль"
-
-#: includes/Settings.php:220
-msgid "Show submit button"
-msgstr "Показывать кнопку"
-
-#: includes/Settings.php:228
-msgid "To display the magnifier icon leave this field empty."
-msgstr "Чтобы отображать лупу оставьте это поле пустым."
+#: includes/Settings.php:249
+msgid "Search input placeholder"
+msgstr "Подсказка в поле поиска"
 
 #: includes/Settings.php:231 partials/search-form.php:66
 #: partials/themes/ekommart.php:37 partials/themes/storefront.php:70
@@ -487,58 +1620,30 @@ msgstr "Чтобы отображать лупу оставьте это пол�
 msgid "Search"
 msgstr "Поиск"
 
-#: includes/Settings.php:249
-msgid "Search input placeholder"
-msgstr "Подсказка в поле поиска"
+#: includes/Settings.php:228
+msgid "To display the magnifier icon leave this field empty."
+msgstr "Чтобы отображать лупу оставьте это поле пустым."
 
-#: includes/Settings.php:413
-msgid "Show product image"
-msgstr "Показывать фото товара"
+#: includes/Settings.php:220
+msgid "Show submit button"
+msgstr "Показывать кнопку"
 
-#: includes/Settings.php:341
-msgid "Search input background"
-msgstr "Фон поля ввода"
+#: includes/Settings.php:200
+msgid "Minimum characters"
+msgstr "Минимум символов"
 
-#: includes/Settings.php:355
-msgid "Search input border"
-msgstr "Цвет рамки поля ввода"
+#: includes/Settings.php:393
+msgid "maximum number of suggestions"
+msgstr "максимальное количество подсказок"
 
-#: includes/Settings.php:518
-msgid "Suggestion background"
-msgstr "Фон результатов"
+#: includes/Settings.php:262
+msgid "Style"
+msgstr "Стиль"
 
-#: includes/Settings.php:525
-msgid "Suggestion selected"
-msgstr "Выбранный результат"
+#: includes/Settings.php:194 includes/Settings.php:384
+msgid "Basic"
+msgstr "Основное "
 
-#: includes/Settings.php:546
-msgid "Border color"
-msgstr "Цвет рамки"
-
-#: includes/Settings.php:362
-msgid "Preloader"
-msgstr "Анимация загрузки"
-
-#: includes/Settings.php:368
-msgid "Show preloader"
-msgstr "Показывать загрузку"
-
-#: includes/Settings.php:375
-msgid "Upload preloader image"
-msgstr "Изображение загрузчика"
-
-#: widget.php:27
-msgid "AJAX (live) search form for WooCommerce"
-msgstr "Ajax поиск для WooCommerce"
-
-#: widget.php:34
-msgid "Title"
-msgstr "Наименование"
-
-#: includes/Engines/WordPressNative/Search.php:965
-msgid "Category"
-msgstr "Категория"
-
-#: includes/Settings.php:419
-msgid "Show price"
-msgstr "Отображать цену"
+#: includes/Admin/SettingsAPI.php:518
+msgid "Choose File"
+msgstr "Выбрать файл"

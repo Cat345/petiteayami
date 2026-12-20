@@ -131,7 +131,7 @@ if ( ! class_exists( 'WFOCU_Plugin_Integration_Fkwcs_Cashapp' ) && class_exists(
 			}
 
 			// Get intent ID from session
-			$intent_id = WFOCU_Core()->data->get( 'c_intent_secret_' . $intent_secret, '', 'gateway' );
+			$intent_id = Helper::claim_upsell_intent( $intent_secret );
 			if ( empty( $intent_id ) ) {
 				return $this->send_error_response( 'Unable to find matching intent ID', $order );
 			}
@@ -247,7 +247,7 @@ if ( ! class_exists( 'WFOCU_Plugin_Integration_Fkwcs_Cashapp' ) && class_exists(
 					return array(
 						'success'       => false,
 						'error_message' => 'Cash App Pay upsell payment failed: ' . $intent['error']['message'],
-						'error_details' => print_r( $intent['error'], true ),
+						'error_details' => wp_json_encode( Helper::redact_for_log( $intent['error'] ) ),
 						'error_data'    => $intent['error'],
 					);
 				}
@@ -301,7 +301,7 @@ if ( ! class_exists( 'WFOCU_Plugin_Integration_Fkwcs_Cashapp' ) && class_exists(
 		private function handle_payment_intent_response( $intent_data, $order ) {
 			// Save intent secret for potential authentication
 			if ( ! empty( $intent_data['client_secret'] ) ) {
-				WFOCU_Core()->data->set( 'c_intent_secret_' . $intent_data['client_secret'], $intent_data['id'], 'gateway' );
+				Helper::remember_upsell_intent( $intent_data['client_secret'], $intent_data['id'] );
 				WFOCU_Core()->data->save( 'gateway' );
 			}
 

@@ -305,13 +305,21 @@ class LanguageFeedData {
 					continue;
 				}
 
-				// Now iterate through variations and create a row for each with the same content
-				$variations = $original_product->get_children();
+				// Now iterate through variations and create a row for each with the same content.
+				// Read in every language: the original's variations are not in the request's language.
+				$variations = \WC_Facebookcommerce_Utils::get_children_in_every_language( $original_product );
 
 				foreach ( $variations as $variation_id ) {
 					$variation = wc_get_product( $variation_id );
 					if ( ! $variation ) {
 						continue; // Skip invalid variations
+					}
+
+					// The check above was on the variable product. A variation can be left out of the
+					// catalog on its own, for one without a price, and Meta fails a row whose ID
+					// the catalog does not have. This is the check the product feed makes per row.
+					if ( function_exists( 'facebook_for_woocommerce' ) && ! facebook_for_woocommerce()->get_product_sync_validator( $variation )->passes_all_checks() ) {
+						continue;
 					}
 
 					// Get product ID based on content ID migration rollout switch

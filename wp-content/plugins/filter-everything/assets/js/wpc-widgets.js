@@ -1,5 +1,5 @@
 /*!
- * Filter Everything widgets 1.9.8
+ * Filter Everything widgets 1.9.9
  */
 (function($) {
     "use strict";

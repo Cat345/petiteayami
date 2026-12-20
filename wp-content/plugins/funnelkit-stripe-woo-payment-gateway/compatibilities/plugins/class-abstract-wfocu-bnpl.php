@@ -97,6 +97,7 @@ if ( class_exists( 'WFOCU_Gateway' ) ) {
 		}
 
 		public function process_client_payment() {
+			check_ajax_referer( 'wfocu_front_charge', 'nonce' );
 			$get_current_offer      = WFOCU_Core()->data->get( 'current_offer' );
 			$get_current_offer_meta = WFOCU_Core()->offers->get_offer_meta( $get_current_offer );
 			WFOCU_Core()->data->set( '_offer_result', true );
@@ -188,6 +189,7 @@ if ( class_exists( 'WFOCU_Gateway' ) ) {
 				$upsell_charge_data['redirect_url'] = $verification_url;
 				$order->update_meta_data( '_fkwcs_localgateway_upsell_payment_intent', $intent_data['id'] );
 				$order->save();
+				$this->remember_offer_intent( $intent_data['id'] );
 				$payment_Details = array(
 					'billing_details' => array(
 						'name'    => trim( $order->get_formatted_billing_full_name() ),
@@ -354,10 +356,16 @@ if ( class_exists( 'WFOCU_Gateway' ) ) {
 				$existing_package = WFOCU_Core()->data->get( 'upsell_package', '', 'gateway' );
 				WFOCU_Core()->data->set( '_upsell_package', $existing_package );
 
-				$order_id       = isset( $_GET['order'] ) ? sanitize_text_field( wp_unslash( $_GET['order'] ) ) : 0; //phpcs:ignore WordPress.Security.NonceVerification.Recommended
-				$order          = wc_get_order( $order_id );
+				// The upsell intent is stored on the session's parent order, so the order comes from the session, never from the URL.
+				$order = WFOCU_Core()->data->get_parent_order();
+				if ( ! $order instanceof WC_Order ) {
+					throw new Exception( 'Order does not belong to this upsell session' );
+				}
+
+				// Only the intent this session created for the current offer may pay for it.
 				$payment_intent = $order->get_meta( '_fkwcs_localgateway_upsell_payment_intent' );
-				if ( empty( $payment_intent ) ) {
+				$offer_intent   = WFOCU_Core()->data->get( 'fkwcs_offer_intent', array(), 'gateway' );
+				if ( empty( $payment_intent ) || ! is_array( $offer_intent ) || empty( $offer_intent['id'] ) || ! hash_equals( (string) $offer_intent['id'], (string) $payment_intent ) || (string) $offer_intent['offer'] !== (string) $offer ) {
 					throw new Exception( 'Payment intent not found' );
 				}
 				$gateway  = $this->get_wc_gateway();
@@ -365,7 +373,11 @@ if ( class_exists( 'WFOCU_Gateway' ) ) {
 				$response = $client->payment_intents( 'retrieve', array( $payment_intent ) );
 				$intent   = $gateway->handle_client_response( $response );
 				if ( 'payment_intent' === $intent->object && 'succeeded' === $intent->status ) {
-					// Remove cart.
+					$order->delete_meta_data( '_fkwcs_localgateway_upsell_payment_intent' );
+					$order->save_meta_data();
+					WFOCU_Core()->data->set( 'fkwcs_offer_intent', array(), 'gateway' );
+					WFOCU_Core()->data->save( 'gateway' );
+
 					$response = end( $intent->charges->data );
 					WFOCU_Core()->data->set( '_transaction_id', $response->id );
 
@@ -377,13 +389,33 @@ if ( class_exists( 'WFOCU_Gateway' ) ) {
 				} else {
 					throw new Exception( 'Payment intent not verified' );
 				}
-			} catch ( Exception $e ) {
+			} catch ( Throwable $e ) {
 				/* translators: Error message text */
 				$upsell_charge_data = WFOCU_Core()->process_offer->_handle_upsell_charge( false );
 				$redirect_url       = $upsell_charge_data['redirect_url'];
 			}
 			wp_safe_redirect( $redirect_url );
 			exit;
+		}
+
+		/**
+		 * Record the PaymentIntent created for the current offer in the upsell session, so
+		 * verify_intent() accepts that intent only, for that offer only, and only once.
+		 *
+		 * @param string $intent_id Stripe PaymentIntent ID.
+		 *
+		 * @return void
+		 */
+		protected function remember_offer_intent( $intent_id ) {
+			WFOCU_Core()->data->set(
+				'fkwcs_offer_intent',
+				array(
+					'id'    => (string) $intent_id,
+					'offer' => (string) WFOCU_Core()->data->get( 'current_offer' ),
+				),
+				'gateway'
+			);
+			WFOCU_Core()->data->save( 'gateway' );
 		}
 
 		public function maybe_render_in_offer_transaction_scripts() {

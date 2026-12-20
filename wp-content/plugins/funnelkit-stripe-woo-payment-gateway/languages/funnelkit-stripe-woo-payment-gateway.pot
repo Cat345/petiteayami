@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv3 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: FunnelKit Payment Gateway for Stripe WooCommerce 1.17.0.1\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/3411e9a8-96a4-4092-b161-1ecfb4ca0dab\n"
+"Project-Id-Version: FunnelKit Payment Gateway for Stripe WooCommerce 1.18.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/722fa40b-c9a6-451c-b4e6-5936fa2b695f\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-03T18:47:43+00:00\n"
+"POT-Creation-Date: 2026-12-19T06:01:30+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: funnelkit-stripe-woo-payment-gateway\n"
@@ -39,58 +39,63 @@ msgstr ""
 msgid "https://funnelkit.com/"
 msgstr ""
 
-#: admin/admin.php:309
+#: admin/admin.php:308
 #: admin/admin.php:744
 msgid "Express Checkout"
 msgstr ""
 
-#: admin/admin.php:314
+#: admin/admin.php:313
 #: admin/admin.php:377
 msgid "Stripe Settings"
 msgstr ""
 
-#: admin/admin.php:315
+#: admin/admin.php:314
 msgid "Credit Cards"
 msgstr ""
 
-#: admin/admin.php:317
+#: admin/admin.php:316
 #: gateways/googlepay.php:135
 #: gateways/googlepay.php:329
 msgid "Google Pay"
 msgstr ""
 
-#: admin/admin.php:318
+#: admin/admin.php:317
 #: gateways/applepay.php:79
 #: gateways/applepay.php:210
 msgid "Apple Pay"
 msgstr ""
 
-#: admin/admin.php:319
+#: admin/admin.php:318
 msgid "Link"
 msgstr ""
 
-#: admin/admin.php:320
+#: admin/admin.php:319
 #: gateways/amazonpay.php:120
 #: gateways/amazonpay.php:302
 msgid "Amazon Pay"
 msgstr ""
 
-#: admin/admin.php:321
+#: admin/admin.php:320
 #: gateways/affirm.php:43
 msgid "Affirm"
 msgstr ""
 
-#: admin/admin.php:322
+#: admin/admin.php:321
 msgid "Afterpay"
 msgstr ""
 
-#: admin/admin.php:323
+#: admin/admin.php:322
 msgid "Mobilepay"
 msgstr ""
 
-#: admin/admin.php:324
+#: admin/admin.php:323
 #: gateways/mbway.php:104
 msgid "MB WAY"
+msgstr ""
+
+#: admin/admin.php:324
+#: gateways/bizum.php:98
+msgid "Bizum"
 msgstr ""
 
 #: admin/admin.php:325
@@ -222,7 +227,7 @@ msgid "Your test secret key is used to authenticate Stripe requests for testing 
 msgstr ""
 
 #: admin/admin.php:454
-#: admin/admin.php:1906
+#: admin/admin.php:1863
 msgid "Test Connection"
 msgstr ""
 
@@ -346,181 +351,181 @@ msgstr ""
 msgid "Express Checkout settings have been moved to the individual payment method settings. Please configure each method separately: %1$s | %2$s | %3$s<br>"
 msgstr ""
 
-#: admin/admin.php:934
+#: admin/admin.php:891
 msgid "Pay Now"
 msgstr ""
 
-#: admin/admin.php:935
+#: admin/admin.php:892
 msgid "NOTE: Title and Tagline appears only on Checkout page."
 msgstr ""
 
 #. translators: 1: Opening anchor tag, 2: Closing anchor tag
-#: admin/admin.php:937
+#: admin/admin.php:894
 #, php-format
 msgid "No payment method detected. Either your browser is not supported or you do not have save cards. For more details read %1$1sdocument$2$2s."
 msgstr ""
 
-#: admin/admin.php:947
+#: admin/admin.php:904
 msgid "Something went wrong! Please reload the page and try again."
 msgstr ""
 
-#: admin/admin.php:948
+#: admin/admin.php:905
 msgid "Save changes"
 msgstr ""
 
-#: admin/admin.php:949
+#: admin/admin.php:906
 msgid "Please enter all keys to connect to stripe."
 msgstr ""
 
-#: admin/admin.php:950
+#: admin/admin.php:907
 msgid "You must enter your API keys or connect the plugin before performing a connection test. Mode:"
 msgstr ""
 
-#: admin/admin.php:951
+#: admin/admin.php:908
 msgid "Keys Unavailable."
 msgstr ""
 
-#: admin/admin.php:952
+#: admin/admin.php:909
 msgid "Your Stripe account has been disconnected."
 msgstr ""
 
-#: admin/admin.php:953
+#: admin/admin.php:910
 msgid "You can connect other Stripe account now."
 msgstr ""
 
-#: admin/admin.php:954
+#: admin/admin.php:911
 msgid "Sorry, we are unable to re-verify domain at the moment. "
 msgstr ""
 
-#: admin/admin.php:955
+#: admin/admin.php:912
 msgid "<p class=\"description\">This will enable Test mode only for the admin users. While other users will continue to process payments in Live mode. </p><p class=\"description\"> <strong>Please note that this setting should always be switched back to live mode once testing is completed to avoid such issues in the future.</strong></br>"
 msgstr ""
 
-#: admin/admin.php:988
+#: admin/admin.php:945
 msgid "This fee, Stripe collects for the transaction."
 msgstr ""
 
-#: admin/admin.php:989
+#: admin/admin.php:946
 msgid "Stripe Fee:"
 msgstr ""
 
-#: admin/admin.php:1037
+#: admin/admin.php:994
 msgid "This net total that will be credited to your stripe bank account."
 msgstr ""
 
-#: admin/admin.php:1038
+#: admin/admin.php:995
 msgid "Stripe Payout:"
 msgstr ""
 
-#: admin/admin.php:1067
+#: admin/admin.php:1024
 msgid "Settings"
 msgstr ""
 
-#: admin/admin.php:1068
+#: admin/admin.php:1025
 msgid "Documentation"
 msgstr ""
 
-#: admin/admin.php:1084
+#: admin/admin.php:1041
 msgid "Learn more"
 msgstr ""
 
-#: admin/admin.php:1128
+#: admin/admin.php:1085
 msgid "Test Visibility"
 msgstr ""
 
-#: admin/admin.php:1133
+#: admin/admin.php:1090
 msgid "Apple Pay is not supported on this browser. "
 msgstr ""
 
-#: admin/admin.php:1134
+#: admin/admin.php:1091
 msgid "Apple Pay is supported on this browser. "
 msgstr ""
 
-#: admin/admin.php:1138
+#: admin/admin.php:1095
 msgid "Google Pay is not  supported on this browser. "
 msgstr ""
 
-#: admin/admin.php:1139
+#: admin/admin.php:1096
 msgid "Google Pay is supported on this browser. "
 msgstr ""
 
-#: admin/admin.php:1274
+#: admin/admin.php:1231
 msgid "FunnelKit Stripe Payment Gateway requires the PHP cURL extension to be installed and enabled. Please contact your hosting provider or server administrator to enable the cURL extension for PHP."
 msgstr ""
 
 #. translators: %1$1s %2$2s %3$3s: HTML Markup
-#: admin/admin.php:1344
+#: admin/admin.php:1301
 msgid "Your manually managed API keys are valid."
 msgstr ""
 
-#: admin/admin.php:1347
+#: admin/admin.php:1304
 msgid "It is highly recommended to Connect with Stripe for easier setup and improved security."
 msgstr ""
 
-#: admin/admin.php:1348
+#: admin/admin.php:1305
 #: admin/parts/connect.php:9
-#: admin/app/dist/3.54f845ac99fd248a67ec.js:1
+#: admin/app/dist/25.a5e436d3278af797.js:3
 #: admin/app/src/stripe-gateway/pages/dashboard.js:58
 msgid "Connect with Stripe"
 msgstr ""
 
 #. translators: $1s Account name, $2s html markup, $3s account id, $4s html markup
-#: admin/admin.php:1352
+#: admin/admin.php:1309
 #, php-format
 msgid "Account %2$1s is connected."
 msgstr ""
 
-#: admin/admin.php:1361
+#: admin/admin.php:1318
 msgid "Disconnect &amp; connect other account?"
 msgstr ""
 
-#: admin/admin.php:1366
+#: admin/admin.php:1323
 msgid "Manage API keys manually"
 msgstr ""
 
 #. translators: 1 - 4 html entities
-#: admin/admin.php:1520
+#: admin/admin.php:1477
 #, php-format
 msgid "Unable to create domain association folder to domain root due to file permissions. Please create %1$1s.well-known%2$2s directory under domain root and place %3$3sdomain verification file%4$4s under it and refresh."
 msgstr ""
 
-#: admin/admin.php:1528
+#: admin/admin.php:1485
 msgid "Unable to copy domain association file to domain root."
 msgstr ""
 
-#: admin/admin.php:1645
+#: admin/admin.php:1602
 msgid "No SSL was detected, Stripe live mode requires SSL."
 msgstr ""
 
 #. translators: 1: Opening strong tag, 2: Closing strong tag, 3: date/time of last received webhook
-#: admin/admin.php:1771
+#: admin/admin.php:1728
 #, php-format
 msgid "%1$sStripe Payment Gateway for WooCommerce%2$s: Your store is not receiving payment related webhooks since %3$s. While the payments are working fine, we strongly recommend checking webhook configuration to sync payment statuses with your store more accurately."
 msgstr ""
 
 #. translators: 1: Opening strong tag, 2: Closing strong tag
-#: admin/admin.php:1779
+#: admin/admin.php:1736
 #, php-format
 msgid "%1$sStripe Payment Gateway for WooCommerce%2$s: Your store has not received any payment related webhooks, while the payments are working fine. Check your webhook configuration to sync payment statuses with your store more accurately."
 msgstr ""
 
-#: admin/admin.php:1792
+#: admin/admin.php:1749
 msgid "Check webhook settings"
 msgstr ""
 
-#: admin/admin.php:1794
-#: admin/admin.php:3019
+#: admin/admin.php:1751
+#: admin/admin.php:2976
 msgid "Dismiss"
 msgstr ""
 
 #. translators: %1$s Webhook secret page link, %2$s Webhook guide page link
-#: admin/admin.php:1805
+#: admin/admin.php:1762
 #, php-format
 msgid "Stripe requires using the %1$swebhook%2$s. %3$sWebhook Guide%4$s "
 msgstr ""
 
 #. translators: 1: File path, 2: Support URL
-#: admin/admin.php:1818
+#: admin/admin.php:1775
 #, php-format
 msgid ""
 "Unable to verify domain. The path <b>%1$s</b> does not have write permissions. <br/> <strong>Solution:</strong> To verify domain, please contact your host to provide write permission and re-verify again.  Alternatively, you can also manually verify the domain by following this guide. For further help, <a target=\"_blank\" href=\"%2$s\"> contact support.</a>\n"
@@ -529,216 +534,219 @@ msgid ""
 "<a href=\"javascript:void(0)\" class=\"button button-primary fkwcs_apple_pay_domain_verification\" > I have given file writing permission, re-verify </a>  <a href=\"javascript:void(0)\" class=\"button fkwcs_dismiss_notice\" data-notice=\"fkwcs_apple_pay\"> I will verify manually </a> <a href=\"javascript:void(0)\" class=\"fkwcs_dismiss_notice\" data-notice=\"fkwcs_apple_pay\"> Dismiss </a> "
 msgstr ""
 
-#: admin/admin.php:1837
+#: admin/admin.php:1794
 msgid "Stripe Payment Gateway for WooCommerce requires PHP version 7.0+. Please reach out to your host to upgrade the PHP version."
 msgstr ""
 
 #. translators: 1: Opening strong tag, 2: Closing strong tag
-#: admin/admin.php:1847
+#: admin/admin.php:1804
 #, php-format
 msgid "%1$sStripe Payment Gateway for WooCommerce%2$s is in Test mode, please ensure it is switched to Live mode after testing."
 msgstr ""
 
-#: admin/admin.php:1851
+#: admin/admin.php:1808
 msgid "Switch to Live mode"
 msgstr ""
 
-#: admin/admin.php:1851
+#: admin/admin.php:1808
 msgid "I'll do it later"
 msgstr ""
 
-#: admin/admin.php:1931
+#: admin/admin.php:1888
 msgid "Stripe keys are reset successfully."
 msgstr ""
 
-#: admin/admin.php:1946
+#: admin/admin.php:1903
 msgid "Webhook could not be created"
 msgstr ""
 
-#: admin/admin.php:1981
+#: admin/admin.php:1938
 msgid "Webhook created Successfully"
 msgstr ""
 
-#: admin/admin.php:1998
+#: admin/admin.php:1955
 msgid "Domain verification successful"
 msgstr ""
 
-#: admin/admin.php:2001
+#: admin/admin.php:1958
 msgid "Domain verification failed. Please check logs for more info."
 msgstr ""
 
-#: admin/admin.php:2128
-#: admin/admin.php:2137
+#: admin/admin.php:2085
+#: admin/admin.php:2094
 msgid "Webhook Deleted successfully"
 msgstr ""
 
-#: admin/admin.php:2132
+#: admin/admin.php:2089
 msgid "Webhook could not be deleted"
 msgstr ""
 
-#: admin/admin.php:2155
-#: admin/admin.php:2218
+#: admin/admin.php:2112
+#: admin/admin.php:2175
 msgid "Test Mode:"
 msgstr ""
 
-#: admin/admin.php:2157
+#: admin/admin.php:2114
 msgid "Please enter secret key to test."
 msgstr ""
 
-#: admin/admin.php:2163
-#: admin/admin.php:2221
+#: admin/admin.php:2120
+#: admin/admin.php:2178
 msgid "Live Mode:"
 msgstr ""
 
-#: admin/admin.php:2165
+#: admin/admin.php:2122
 msgid "Please enter secret key to live."
 msgstr ""
 
-#: admin/admin.php:2169
+#: admin/admin.php:2126
 msgid "Error: Empty String provided for keys"
 msgstr ""
 
 #. translators: %1$1s mode
-#: admin/admin.php:2178
+#: admin/admin.php:2135
 #, php-format
 msgid "My first %1s customer (created for API docs)"
 msgstr ""
 
-#: admin/admin.php:2183
+#: admin/admin.php:2140
 msgid "Connected to Stripe successfully"
 msgstr ""
 
-#: admin/admin.php:2283
+#: admin/admin.php:2240
 msgid "An Error occurred while creating webhook. Error: "
 msgstr ""
 
-#: admin/admin.php:2465
+#: admin/admin.php:2422
 msgid "Invalid amount"
 msgstr ""
 
 #. translators: %s: error message
-#: admin/admin.php:2553
-#: admin/admin.php:2563
+#: admin/admin.php:2510
+#: admin/admin.php:2520
 #, php-format
 msgid "Auto-capture on status change failed: %s"
 msgstr ""
 
 #. translators: %s: error message
-#: admin/admin.php:2553
-#: admin/admin.php:3278
+#: admin/admin.php:2510
+#: admin/admin.php:3232
 msgid "Unknown error"
 msgstr ""
 
-#: admin/admin.php:2805
+#: admin/admin.php:2762
 msgid "Something went wrong. Please try again."
 msgstr ""
 
-#: admin/admin.php:2806
+#: admin/admin.php:2763
 msgid "Please select a payment method."
 msgstr ""
 
-#: admin/admin.php:2836
+#: admin/admin.php:2793
 msgid "Unable to find order."
 msgstr ""
 
-#: admin/admin.php:2841
+#: admin/admin.php:2798
 msgid "Stripe gateway is not available."
 msgstr ""
 
-#: admin/admin.php:2857
+#: admin/admin.php:2814
 msgid "This order can no longer be paid for — it may already be paid or its status has changed. Please reload the page and try again."
 msgstr ""
 
-#: admin/admin.php:2870
+#: admin/admin.php:2827
 msgid "Please choose a payment method."
 msgstr ""
 
-#: admin/admin.php:2935
+#: admin/admin.php:2892
 msgid "Payment could not be completed."
 msgstr ""
 
-#: admin/admin.php:3019
+#: admin/admin.php:2976
 msgid " Switch to classic cart/checkout"
 msgstr ""
 
-#: admin/admin.php:3025
+#: admin/admin.php:2982
 msgid "Checkout Incompatibility With Stripe!"
 msgstr ""
 
-#: admin/admin.php:3026
+#: admin/admin.php:2983
 msgid "We noticed that you're using the new Cart/Checkout experience in WooCommerce. Full compatibility is in the works with FunnelKit Stripe. We suggest switching to the Classic Checkout experience in the meantime, it's well tested and 100% compatible with our plugin and others as well."
 msgstr ""
 
-#: admin/admin.php:3140
+#: admin/admin.php:3097
 msgid "Cards & Express Checkouts"
 msgstr ""
 
-#: admin/admin.php:3144
-#: admin/admin.php:3168
+#: admin/admin.php:3101
+#: admin/admin.php:3125
 msgid "Transaction"
 msgstr ""
 
-#: admin/admin.php:3145
-#: admin/admin.php:3169
+#: admin/admin.php:3102
+#: admin/admin.php:3126
 #: admin/parts/html-stripe-charge-info-modal.php:39
-#: includes/webhook.php:369
+#: includes/webhook.php:366
 msgid "Amount"
 msgstr ""
 
-#: admin/admin.php:3164
+#: admin/admin.php:3121
 msgid "All payment methods"
 msgstr ""
 
-#: admin/admin.php:3228
+#: admin/admin.php:3185
 msgid "Order not found"
 msgstr ""
 
-#: admin/admin.php:3233
+#: admin/admin.php:3190
 msgid "Payment cannot be captured for partially or fully refunded orders."
 msgstr ""
 
-#: admin/admin.php:3250
-#: admin/admin.php:3268
+#: admin/admin.php:3207
 msgid "No Payment Intent found."
 msgstr ""
 
-#: admin/admin.php:3255
+#: admin/admin.php:3212
 msgid "The payment cannot be captured"
 msgstr ""
 
-#: admin/admin.php:3260
+#: admin/admin.php:3217
 msgid "WooCommerce Stripe In-Person Payments"
 msgstr ""
 
+#: admin/admin.php:3223
+msgid "Unable to capture charge."
+msgstr ""
+
 #. translators: %s: the error message.
-#: admin/admin.php:3277
+#: admin/admin.php:3231
 #, php-format
 msgid "Payment capture failed to complete with the following message: %s"
 msgstr ""
 
-#: admin/admin.php:3368
+#: admin/admin.php:3322
 msgid "FunnelKit Stripe Notice: "
 msgstr ""
 
 #. translators: 1: Country name, 2: Country name, 3: Learn More link
-#: admin/admin.php:3370
+#: admin/admin.php:3324
 #, php-format
 msgid "Your Stripe account address is in %1$s. Express Checkout is unfortunately not supported in %2$s. %3$s"
 msgstr ""
 
-#: admin/admin.php:3373
+#: admin/admin.php:3327
 msgid "Learn More"
 msgstr ""
 
 #. translators: %s: Support link HTML
-#: admin/admin.php:3450
+#: admin/admin.php:3404
 #, php-format
 msgid "Need Help? %s"
 msgstr ""
 
 #. translators: %s: Support link HTML
-#: admin/admin.php:3450
-#: admin/app/dist/4.dc4c174a60a507b4e40d.js:1
+#: admin/admin.php:3404
+#: admin/app/dist/60.145ac40785f955fa.js:3
 #: admin/app/src/stripe-gateway/pages/failed-page.js:64
 msgid "Contact Support"
 msgstr ""
@@ -867,7 +875,7 @@ msgid "Test"
 msgstr ""
 
 #: admin/parts/html-stripe-charge-info-modal.php:21
-#: includes/webhook.php:368
+#: includes/webhook.php:365
 msgid "Status"
 msgstr ""
 
@@ -891,6 +899,7 @@ msgstr ""
 #: gateways/amazonpay.php:299
 #: gateways/applepay.php:207
 #: gateways/bancontact.php:97
+#: gateways/bizum.php:118
 #: gateways/blik.php:114
 #: gateways/cashapp.php:77
 #: gateways/creditcard.php:159
@@ -905,7 +914,7 @@ msgstr ""
 #: gateways/pix.php:64
 #: gateways/sepa.php:149
 #: gateways/twint.php:42
-#: includes/abstract-payment-gateway.php:2307
+#: includes/abstract-payment-gateway.php:2282
 msgid "Title"
 msgstr ""
 
@@ -982,9 +991,10 @@ msgstr ""
 #. translators: 1: Site name, 2: Order number, 3: Current offer name
 #. translators: %1$s: Site name, %2$s: Order number, %3$s: Offer name
 #. translators: 1: site name, 2: order number, 3: offer ID.
-#: compatibilities/plugins/class-abstract-wfocu-bnpl.php:136
+#: compatibilities/plugins/class-abstract-wfocu-bnpl.php:137
+#: compatibilities/plugins/class-wfocu-plugin-integration-fkwcs-bizum.php:109
 #: compatibilities/plugins/class-wfocu-plugin-integration-fkwcs-blik.php:91
-#: compatibilities/plugins/class-wfocu-plugin-integration-fkwcs-eps.php:75
+#: compatibilities/plugins/class-wfocu-plugin-integration-fkwcs-eps.php:76
 #: compatibilities/plugins/class-wfocu-plugin-integration-fkwcs-mbway.php:110
 #: compatibilities/plugins/class-wfocu-plugin-integration-fkwcs-multibanco.php:305
 #: compatibilities/plugins/class-wfocu-plugin-integration-fkwcs-pix.php:69
@@ -997,7 +1007,8 @@ msgstr ""
 #. translators: 1: Payment method title, 2: Order ID, 3: Order total
 #. translators: %1$s: Payment method title, %2$s: Order ID, %3$s: Amount
 #. translators: 1: payment method title, 2: order ID, 3: order total.
-#: compatibilities/plugins/class-abstract-wfocu-bnpl.php:174
+#: compatibilities/plugins/class-abstract-wfocu-bnpl.php:175
+#: compatibilities/plugins/class-wfocu-plugin-integration-fkwcs-bizum.php:138
 #: compatibilities/plugins/class-wfocu-plugin-integration-fkwcs-blik.php:136
 #: compatibilities/plugins/class-wfocu-plugin-integration-fkwcs-mbway.php:139
 #: compatibilities/plugins/class-wfocu-plugin-integration-fkwcs-pix.php:113
@@ -1005,27 +1016,27 @@ msgstr ""
 msgid "Begin processing payment with %1$s for order %2$s for the amount of %3$s"
 msgstr ""
 
-#: compatibilities/plugins/class-abstract-wfocu-bnpl.php:274
-#: compatibilities/plugins/class-wfocu-plugin-integration-fkwcs-stripe.php:947
-#: includes/abstract-payment-gateway.php:515
-#: includes/abstract-payment-gateway.php:516
-#: includes/abstract-payment-gateway.php:520
-#: includes/webhook.php:595
+#: compatibilities/plugins/class-abstract-wfocu-bnpl.php:276
+#: compatibilities/plugins/class-wfocu-plugin-integration-fkwcs-stripe.php:948
+#: includes/abstract-payment-gateway.php:489
+#: includes/abstract-payment-gateway.php:490
+#: includes/abstract-payment-gateway.php:494
+#: includes/webhook.php:592
 msgid "Reason : "
 msgstr ""
 
-#: compatibilities/plugins/class-abstract-wfocu-bnpl.php:274
-#: compatibilities/plugins/class-wfocu-plugin-integration-fkwcs-stripe.php:947
-#: includes/abstract-payment-gateway.php:515
-#: includes/abstract-payment-gateway.php:516
-#: includes/abstract-payment-gateway.php:520
-#: includes/webhook.php:595
+#: compatibilities/plugins/class-abstract-wfocu-bnpl.php:276
+#: compatibilities/plugins/class-wfocu-plugin-integration-fkwcs-stripe.php:948
+#: includes/abstract-payment-gateway.php:489
+#: includes/abstract-payment-gateway.php:490
+#: includes/abstract-payment-gateway.php:494
+#: includes/webhook.php:592
 msgid "Amount : "
 msgstr ""
 
-#: compatibilities/plugins/class-abstract-wfocu-bnpl.php:274
-#: compatibilities/plugins/class-wfocu-plugin-integration-fkwcs-stripe.php:947
-#: includes/abstract-payment-gateway.php:520
+#: compatibilities/plugins/class-abstract-wfocu-bnpl.php:276
+#: compatibilities/plugins/class-wfocu-plugin-integration-fkwcs-stripe.php:948
+#: includes/abstract-payment-gateway.php:494
 msgid " Status : Failed "
 msgstr ""
 
@@ -1037,7 +1048,7 @@ msgid "Stripe Payment Request"
 msgstr ""
 
 #: compatibilities/plugins/class-wfocu-plugin-integration-fkwcs-blik.php:79
-#: compatibilities/plugins/class-wfocu-plugin-integration-fkwcs-blik.php:345
+#: compatibilities/plugins/class-wfocu-plugin-integration-fkwcs-blik.php:346
 #: gateways/blik.php:220
 msgid "Please enter a valid 6-digit BLIK code."
 msgstr ""
@@ -1046,20 +1057,20 @@ msgstr ""
 msgid "Failed to create payment intent. Please try again."
 msgstr ""
 
-#: compatibilities/plugins/class-wfocu-plugin-integration-fkwcs-blik.php:214
+#: compatibilities/plugins/class-wfocu-plugin-integration-fkwcs-blik.php:215
 msgid "Please enter the 6-digit BLIK code from your mobile banking app."
 msgstr ""
 
-#: compatibilities/plugins/class-wfocu-plugin-integration-fkwcs-blik.php:218
+#: compatibilities/plugins/class-wfocu-plugin-integration-fkwcs-blik.php:219
 msgid "Enter BLIK Code"
 msgstr ""
 
-#: compatibilities/plugins/class-wfocu-plugin-integration-fkwcs-blik.php:221
+#: compatibilities/plugins/class-wfocu-plugin-integration-fkwcs-blik.php:222
 msgid "Continue"
 msgstr ""
 
-#: compatibilities/plugins/class-wfocu-plugin-integration-fkwcs-blik.php:222
-#: admin/app/dist/1.846df390a7c80cfd0917.js:1
+#: compatibilities/plugins/class-wfocu-plugin-integration-fkwcs-blik.php:223
+#: admin/app/dist/512.1c7252f0e5c99ea6.js:26
 #: admin/app/src/stripe-gateway/enable-webhook/manual-modal.js:190
 msgid "Cancel"
 msgstr ""
@@ -1074,18 +1085,18 @@ msgstr ""
 msgid "Refund failed - Reason: %1$s, Amount: %2$s%3$s"
 msgstr ""
 
-#: compatibilities/plugins/class-wfocu-plugin-integration-fkwcs-eps.php:48
+#: compatibilities/plugins/class-wfocu-plugin-integration-fkwcs-eps.php:49
 msgid "Invalid charge request"
 msgstr ""
 
 #. translators: %1$s: Order ID, %2$s: Amount
-#: compatibilities/plugins/class-wfocu-plugin-integration-fkwcs-eps.php:111
+#: compatibilities/plugins/class-wfocu-plugin-integration-fkwcs-eps.php:112
 #, php-format
 msgid "Begin processing EPS upsell payment for order %1$s for the amount of %2$s"
 msgstr ""
 
 #: compatibilities/plugins/class-wfocu-plugin-integration-fkwcs-mbway.php:99
-#: compatibilities/plugins/class-wfocu-plugin-integration-fkwcs-mbway.php:186
+#: compatibilities/plugins/class-wfocu-plugin-integration-fkwcs-mbway.php:187
 msgid "Phone number not found. Please contact support."
 msgstr ""
 
@@ -1095,7 +1106,7 @@ msgstr ""
 #: compatibilities/plugins/class-wfocu-plugin-integration-fkwcs-multibanco.php:300
 #: compatibilities/plugins/class-wfocu-plugin-integration-fkwcs-sepa.php:199
 #: compatibilities/plugins/class-wfocu-plugin-integration-fkwcs-stripe.php:135
-#: includes/abstract-payment-gateway.php:571
+#: includes/abstract-payment-gateway.php:545
 #, php-format
 msgid "Sorry, the minimum allowed order total is %1$s to use this payment method."
 msgstr ""
@@ -1139,7 +1150,7 @@ msgstr ""
 
 #: compatibilities/plugins/class-wfocu-plugin-integration-fkwcs-sepa.php:703
 #: compatibilities/plugins/class-wfocu-plugin-integration-fkwcs-stripe.php:602
-#: compatibilities/plugins/class-wfocu-plugin-integration-fkwcs-stripe.php:714
+#: compatibilities/plugins/class-wfocu-plugin-integration-fkwcs-stripe.php:715
 msgid "Offer payment failed. Reason: "
 msgstr ""
 
@@ -1188,6 +1199,7 @@ msgstr ""
 #: gateways/amazonpay.php:301
 #: gateways/applepay.php:209
 #: gateways/bancontact.php:99
+#: gateways/bizum.php:120
 #: gateways/blik.php:116
 #: gateways/cashapp.php:79
 #: gateways/creditcard.php:161
@@ -1211,6 +1223,7 @@ msgstr ""
 #: gateways/amazonpay.php:306
 #: gateways/applepay.php:214
 #: gateways/bancontact.php:104
+#: gateways/bizum.php:125
 #: gateways/blik.php:121
 #: gateways/cashapp.php:85
 #: gateways/creditcard.php:166
@@ -1225,7 +1238,7 @@ msgstr ""
 #: gateways/pix.php:72
 #: gateways/sepa.php:156
 #: gateways/twint.php:49
-#: includes/abstract-payment-gateway.php:2315
+#: includes/abstract-payment-gateway.php:2290
 msgid "Description"
 msgstr ""
 
@@ -1236,6 +1249,7 @@ msgstr ""
 #: gateways/amazonpay.php:309
 #: gateways/applepay.php:217
 #: gateways/bancontact.php:107
+#: gateways/bizum.php:128
 #: gateways/blik.php:124
 #: gateways/cashapp.php:88
 #: gateways/creditcard.php:169
@@ -1281,7 +1295,7 @@ msgstr ""
 #: gateways/multibanco.php:303
 #: gateways/sepa.php:521
 #: includes/traits/wc-subscriptions-trait.php:558
-#: includes/webhook.php:1140
+#: includes/webhook.php:1181
 msgid "Payment will be completed once payment_intent.succeeded webhook received from Stripe."
 msgstr ""
 
@@ -1293,7 +1307,7 @@ msgstr ""
 #: gateways/multibanco.php:306
 #: gateways/sepa.php:523
 #: includes/traits/wc-subscriptions-trait.php:561
-#: includes/webhook.php:1143
+#: includes/webhook.php:1184
 #, php-format
 msgid "Stripe charge awaiting payment: %1$s. %2$s"
 msgstr ""
@@ -1322,14 +1336,14 @@ msgstr ""
 #: gateways/ach.php:392
 #: gateways/bancontact.php:297
 #: gateways/cashapp.php:277
-#: gateways/creditcard.php:1678
+#: gateways/creditcard.php:1688
 #: gateways/eps.php:166
 #: gateways/localgateway.php:303
 #: gateways/multibanco.php:232
 #: gateways/p24.php:80
 #: gateways/sepa.php:442
 #: gateways/twint.php:146
-#: includes/abstract-payment-gateway.php:2858
+#: includes/abstract-payment-gateway.php:2833
 msgid "Invalid Order Key."
 msgstr ""
 
@@ -1337,29 +1351,30 @@ msgstr ""
 #: gateways/ach.php:397
 #: gateways/bancontact.php:302
 #: gateways/cashapp.php:282
-#: gateways/creditcard.php:1683
+#: gateways/creditcard.php:1693
 #: gateways/eps.php:171
 #: gateways/localgateway.php:307
 #: gateways/multibanco.php:237
 #: gateways/p24.php:84
 #: gateways/twint.php:150
-#: includes/abstract-payment-gateway.php:2863
+#: includes/abstract-payment-gateway.php:2838
 #, php-format
 msgid "Payment verification error: %s"
 msgstr ""
 
 #: gateways/ach.php:436
 #: gateways/bancontact.php:339
+#: gateways/bizum.php:334
 #: gateways/cashapp.php:321
-#: gateways/creditcard.php:1768
+#: gateways/creditcard.php:1778
 #: gateways/eps.php:206
 #: gateways/klarna.php:80
 #: gateways/localgateway.php:343
 #: gateways/multibanco.php:276
 #: gateways/p24.php:140
 #: gateways/sepa.php:490
-#: gateways/twint.php:181
-#: includes/abstract-payment-gateway.php:2936
+#: gateways/twint.php:189
+#: includes/abstract-payment-gateway.php:2911
 msgid "Unable to process this payment, please try again or use alternative method."
 msgstr ""
 
@@ -1368,14 +1383,14 @@ msgstr ""
 #: gateways/bancontact.php:346
 #: gateways/cashapp.php:337
 #: gateways/creditcard.php:660
-#: gateways/creditcard.php:1782
+#: gateways/creditcard.php:1792
 #: gateways/eps.php:222
 #: gateways/localgateway.php:357
 #: gateways/multibanco.php:291
 #: gateways/p24.php:154
 #: gateways/sepa.php:502
-#: gateways/twint.php:191
-#: includes/abstract-payment-gateway.php:2950
+#: gateways/twint.php:199
+#: includes/abstract-payment-gateway.php:2925
 #, php-format
 msgid "Stripe SCA authentication failed. Reason: %s"
 msgstr ""
@@ -1385,14 +1400,14 @@ msgstr ""
 #: gateways/bancontact.php:346
 #: gateways/cashapp.php:337
 #: gateways/creditcard.php:660
-#: gateways/creditcard.php:1782
+#: gateways/creditcard.php:1792
 #: gateways/eps.php:222
 #: gateways/localgateway.php:357
 #: gateways/multibanco.php:291
 #: gateways/p24.php:154
 #: gateways/sepa.php:502
-#: gateways/twint.php:191
-#: includes/abstract-payment-gateway.php:2950
+#: gateways/twint.php:199
+#: includes/abstract-payment-gateway.php:2925
 msgid "Stripe SCA authentication failed."
 msgstr ""
 
@@ -1477,7 +1492,7 @@ msgstr ""
 #. translators: gateway title
 #: gateways/affirm.php:107
 #: gateways/afterpay.php:91
-#: includes/abstract-payment-gateway.php:2346
+#: includes/abstract-payment-gateway.php:2321
 #, php-format
 msgid "This option lets you limit the %1$s to which countries you are willing to sell to."
 msgstr ""
@@ -1625,21 +1640,21 @@ msgstr ""
 msgid "Amazon Pay authorization is missing. Please try again."
 msgstr ""
 
-#: gateways/amazonpay.php:387
+#: gateways/amazonpay.php:397
 msgid "Amazon Pay payment could not be processed."
 msgstr ""
 
-#: gateways/amazonpay.php:414
-#: gateways/amazonpay.php:511
+#: gateways/amazonpay.php:424
+#: gateways/amazonpay.php:521
 msgid "Awaiting Amazon Pay authorization."
 msgstr ""
 
-#: gateways/amazonpay.php:432
+#: gateways/amazonpay.php:442
 msgid "Amazon Pay could not be processed. Please try again."
 msgstr ""
 
-#: gateways/amazonpay.php:480
-#: gateways/amazonpay.php:529
+#: gateways/amazonpay.php:490
+#: gateways/amazonpay.php:539
 msgid "Amazon Pay could not be set up. Please try again."
 msgstr ""
 
@@ -1849,6 +1864,42 @@ msgstr ""
 msgid "Charge authorized (Charge ID: %s). Process order to take payment, or cancel to remove the pre-authorization. Attempting to refund the order in part or in full will release the authorization and cancel the payment."
 msgstr ""
 
+#: gateways/bizum.php:77
+msgid "Bizum Gateway"
+msgstr ""
+
+#: gateways/bizum.php:78
+msgid "Accepts payments via Bizum (Spain). In live mode Stripe must approve your account for Bizum: request it in your Stripe Dashboard under <a href=\"https://dashboard.stripe.com/account/payments/settings\" target=\"_blank\">payment methods</a>. Stripe asks for your tax ID, your business type and a website that shows your business registration number. <br/>Supported Currency: <strong>EUR</strong> | Supported Country: <strong>Spain</strong> | Order total: <strong>0.50 to 5,000.00 EUR</strong>"
+msgstr ""
+
+#: gateways/bizum.php:79
+msgid "Bizum lets your customers in Spain pay with their phone number and approve the payment in their banking app"
+msgstr ""
+
+#: gateways/bizum.php:97
+msgid "Enable Bizum Gateway"
+msgstr ""
+
+#: gateways/bizum.php:99
+msgid "Pay securely with Bizum. After you place the order, approve the payment in your banking app within 4 minutes."
+msgstr ""
+
+#: gateways/bizum.php:230
+msgid "Bizum needs your mobile number. Enter the Spanish mobile number that is registered with Bizum in the billing phone field."
+msgstr ""
+
+#: gateways/bizum.php:328
+msgid "Approve the payment in your banking app. Your order will update when the payment is approved."
+msgstr ""
+
+#: gateways/bizum.php:336
+msgid "Bizum payment was canceled or not approved in time."
+msgstr ""
+
+#: gateways/bizum.php:391
+msgid "Open your banking app and approve the Bizum payment within 4 minutes. Keep this page open."
+msgstr ""
+
 #: gateways/blik.php:65
 msgid "BLIK Gateway"
 msgstr ""
@@ -2014,37 +2065,37 @@ msgid "Accepts payments using selected cads. Please select atleast one card bran
 msgstr ""
 
 #: gateways/creditcard.php:241
-#: includes/helper.php:978
+#: includes/helper.php:1034
 msgid "MasterCard"
 msgstr ""
 
 #: gateways/creditcard.php:242
-#: includes/helper.php:979
+#: includes/helper.php:1035
 msgid "Visa"
 msgstr ""
 
 #: gateways/creditcard.php:243
-#: includes/helper.php:980
+#: includes/helper.php:1036
 msgid "American Express"
 msgstr ""
 
 #: gateways/creditcard.php:244
-#: includes/helper.php:981
+#: includes/helper.php:1037
 msgid "Discover"
 msgstr ""
 
 #: gateways/creditcard.php:245
-#: includes/helper.php:982
+#: includes/helper.php:1038
 msgid "JCB"
 msgstr ""
 
 #: gateways/creditcard.php:246
-#: includes/helper.php:983
+#: includes/helper.php:1039
 msgid "Diners Club"
 msgstr ""
 
 #: gateways/creditcard.php:247
-#: includes/helper.php:984
+#: includes/helper.php:1040
 msgid "UnionPay"
 msgstr ""
 
@@ -2062,12 +2113,12 @@ msgstr ""
 
 #: gateways/creditcard.php:546
 #: includes/traits/wc-subscriptions-trait.php:166
-#: includes/webhook.php:1157
+#: includes/webhook.php:1198
 msgid "Payment processing failed. Please retry."
 msgstr ""
 
 #: gateways/creditcard.php:655
-#: gateways/creditcard.php:1759
+#: gateways/creditcard.php:1769
 msgid "Payment is still processing. Please try again or use an alternative payment method."
 msgstr ""
 
@@ -2102,7 +2153,7 @@ msgstr ""
 #. translators: transaction id
 #. translators: %s: Charge ID
 #: gateways/creditcard.php:976
-#: gateways/creditcard.php:1656
+#: gateways/creditcard.php:1666
 #, php-format
 msgid "Charge authorized (Charge ID: %s). Move this order to Processing or Completed to capture the payment, or use the eye icon next to Transaction Data to capture/void it manually."
 msgstr ""
@@ -2113,31 +2164,31 @@ msgstr ""
 msgid "%1$1s Test Mode Enabled:%2$2s Use demo card 4242424242424242 with any future date and CVV. Check more %3$3sdemo cards%4$4s"
 msgstr ""
 
-#: gateways/creditcard.php:1763
+#: gateways/creditcard.php:1773
 msgid "Payment failed: Unexpected \"processing\" status from Stripe for credit card payment."
 msgstr ""
 
-#: gateways/creditcard.php:1812
+#: gateways/creditcard.php:1822
 msgid "Button Shape"
 msgstr ""
 
-#: gateways/creditcard.php:1815
+#: gateways/creditcard.php:1825
 msgid "Pill"
 msgstr ""
 
-#: gateways/creditcard.php:1816
+#: gateways/creditcard.php:1826
 msgid "Rectangle"
 msgstr ""
 
-#: gateways/creditcard.php:1819
+#: gateways/creditcard.php:1829
 msgid "Applies to all express wallet buttons (Apple Pay, Google Pay, Link, Amazon Pay)."
 msgstr ""
 
-#: gateways/creditcard.php:1825
+#: gateways/creditcard.php:1835
 msgid "Button Height"
 msgstr ""
 
-#: gateways/creditcard.php:1827
+#: gateways/creditcard.php:1837
 msgid "Set the height of the express wallet buttons (Apple Pay, Google Pay, Link, Amazon Pay)."
 msgstr ""
 
@@ -2225,45 +2276,45 @@ msgstr ""
 
 #: gateways/googlepay.php:437
 #: gateways/googlepay.php:551
-#: gateways/googlepay.php:796
-#: gateways/googlepay.php:816
+#: gateways/googlepay.php:798
+#: gateways/googlepay.php:818
 #: gateways/smart-buttons.php:876
 #: includes/traits/wc-smart-button-functions.php:121
 #: includes/traits/wc-smart-button-functions.php:189
-#: includes/traits/wc-smart-button-functions.php:1321
+#: includes/traits/wc-smart-button-functions.php:1360
 msgid "Total"
 msgstr ""
 
 #: gateways/googlepay.php:527
-#: includes/traits/wc-smart-button-functions.php:531
-#: includes/traits/wc-smart-button-functions.php:1376
+#: includes/traits/wc-smart-button-functions.php:570
+#: includes/traits/wc-smart-button-functions.php:1415
 msgid "Your shipping address is not serviceable."
 msgstr ""
 
-#: gateways/googlepay.php:719
-#: gateways/googlepay.php:780
+#: gateways/googlepay.php:721
+#: gateways/googlepay.php:782
 #: gateways/smart-buttons.php:861
 #: includes/traits/wc-smart-button-functions.php:103
 #: includes/traits/wc-smart-button-functions.php:173
-#: includes/traits/wc-smart-button-functions.php:455
+#: includes/traits/wc-smart-button-functions.php:494
 msgid "Shipping"
 msgstr ""
 
-#: gateways/googlepay.php:722
-#: gateways/googlepay.php:784
+#: gateways/googlepay.php:724
+#: gateways/googlepay.php:786
 #: includes/traits/wc-smart-button-functions.php:177
 msgid "Discount"
 msgstr ""
 
-#: gateways/googlepay.php:729
+#: gateways/googlepay.php:731
 msgid "Fees"
 msgstr ""
 
-#: gateways/googlepay.php:776
+#: gateways/googlepay.php:778
 #: gateways/smart-buttons.php:853
 #: includes/traits/wc-smart-button-functions.php:94
 #: includes/traits/wc-smart-button-functions.php:169
-#: includes/traits/wc-smart-button-functions.php:447
+#: includes/traits/wc-smart-button-functions.php:486
 msgid "Tax"
 msgstr ""
 
@@ -2477,7 +2528,7 @@ msgstr ""
 
 #: gateways/multibanco.php:333
 #: gateways/multibanco.php:335
-#: includes/abstract-payment-gateway.php:534
+#: includes/abstract-payment-gateway.php:508
 msgid "Your refund process is "
 msgstr ""
 
@@ -2610,7 +2661,7 @@ msgid "TEST MODE ENABLED. In test mode, you can use IBAN number DE89370400440532
 msgstr ""
 
 #: gateways/smart-buttons.php:269
-#: includes/helper.php:1013
+#: includes/helper.php:1069
 msgid "Stripe enabled Payment Request is not available in this browser"
 msgstr ""
 
@@ -2621,7 +2672,7 @@ msgstr ""
 
 #: gateways/smart-buttons.php:868
 #: includes/traits/wc-smart-button-functions.php:110
-#: includes/traits/wc-smart-button-functions.php:462
+#: includes/traits/wc-smart-button-functions.php:501
 msgid "Pending"
 msgstr ""
 
@@ -2643,172 +2694,172 @@ msgstr ""
 msgid "Please use the %s button to complete your payment."
 msgstr ""
 
-#: includes/abstract-payment-gateway.php:467
+#: includes/abstract-payment-gateway.php:441
 msgid "Stripe is not configured properly."
 msgstr ""
 
-#: includes/abstract-payment-gateway.php:499
+#: includes/abstract-payment-gateway.php:473
 msgid "Refund by user : "
 msgstr ""
 
-#: includes/abstract-payment-gateway.php:515
-#: includes/abstract-payment-gateway.php:516
-#: includes/webhook.php:595
+#: includes/abstract-payment-gateway.php:489
+#: includes/abstract-payment-gateway.php:490
+#: includes/webhook.php:592
 msgid "Status : "
 msgstr ""
 
-#: includes/abstract-payment-gateway.php:515
-#: includes/abstract-payment-gateway.php:516
-#: includes/webhook.php:595
+#: includes/abstract-payment-gateway.php:489
+#: includes/abstract-payment-gateway.php:490
+#: includes/webhook.php:592
 msgid "Transaction ID : "
 msgstr ""
 
-#: includes/abstract-payment-gateway.php:516
+#: includes/abstract-payment-gateway.php:490
 msgid "Refund initiated: "
 msgstr ""
 
-#: includes/abstract-payment-gateway.php:906
+#: includes/abstract-payment-gateway.php:880
 msgid "Payment aborted: the Stripe customer could not be created. The server was unable to reach Stripe (usually a connection timeout / outbound network issue). Please check that the server can connect to api.stripe.com."
 msgstr ""
 
-#: includes/abstract-payment-gateway.php:909
+#: includes/abstract-payment-gateway.php:883
 msgid "Sorry, we were unable to process your payment right now. Please try again in a few moments."
 msgstr ""
 
 #. translators: %1$s First name, %2$s Second name, %3$s Username.
 #. translators: 1: First name, 2: Last name, 3: Username
-#: includes/abstract-payment-gateway.php:945
-#: includes/abstract-payment-gateway.php:1002
-#: includes/abstract-payment-gateway.php:1070
-#: includes/abstract-payment-gateway.php:1132
+#: includes/abstract-payment-gateway.php:919
+#: includes/abstract-payment-gateway.php:976
+#: includes/abstract-payment-gateway.php:1044
+#: includes/abstract-payment-gateway.php:1106
 #, php-format
 msgid "Name: %1$s %2$s, Username: %3$s"
 msgstr ""
 
 #. translators: 1: Order number, 2: Customer description
-#: includes/abstract-payment-gateway.php:949
-#: includes/abstract-payment-gateway.php:971
-#: includes/abstract-payment-gateway.php:1078
-#: includes/abstract-payment-gateway.php:1100
+#: includes/abstract-payment-gateway.php:923
+#: includes/abstract-payment-gateway.php:945
+#: includes/abstract-payment-gateway.php:1052
+#: includes/abstract-payment-gateway.php:1074
 #, php-format
 msgid "Customer for Order #%1$s %2$s"
 msgstr ""
 
 #. translators: 1: First name, 2: Last name
-#: includes/abstract-payment-gateway.php:967
-#: includes/abstract-payment-gateway.php:1096
+#: includes/abstract-payment-gateway.php:941
+#: includes/abstract-payment-gateway.php:1070
 #, php-format
 msgid "Name: %1$s %2$s, Guest"
 msgstr ""
 
 #. translators: %1$s First name, %2$s Second name.
-#: includes/abstract-payment-gateway.php:1074
+#: includes/abstract-payment-gateway.php:1048
 #, php-format
 msgid "Name: %1$s, Guest"
 msgstr ""
 
-#: includes/abstract-payment-gateway.php:1146
+#: includes/abstract-payment-gateway.php:1120
 msgid "Guest Customer"
 msgstr ""
 
 #. translators: %s: Error message
-#: includes/abstract-payment-gateway.php:1509
+#: includes/abstract-payment-gateway.php:1483
 #, php-format
 msgid "Unable to verify dispute status due to Stripe API error: %s. Payment allowed to complete."
 msgstr ""
 
 #. translators: %s: supported currency.
-#: includes/abstract-payment-gateway.php:2284
+#: includes/abstract-payment-gateway.php:2259
 #, php-format
 msgid "This gateway supports the following currencies only : <strong>%s</strong>."
 msgstr ""
 
 #. translators: %s: Method title.
-#: includes/abstract-payment-gateway.php:2303
+#: includes/abstract-payment-gateway.php:2278
 #, php-format
 msgid "Enable %s"
 msgstr ""
 
 #. translators: %s: Method title.
-#: includes/abstract-payment-gateway.php:2310
+#: includes/abstract-payment-gateway.php:2285
 #, php-format
 msgid "Title of the %s gateway."
 msgstr ""
 
 #. translators: gateway title
-#: includes/abstract-payment-gateway.php:2319
+#: includes/abstract-payment-gateway.php:2294
 #, php-format
 msgid "Description of the %1s gateway."
 msgstr ""
 
-#: includes/abstract-payment-gateway.php:2339
+#: includes/abstract-payment-gateway.php:2314
 msgid "Selling location(s)"
 msgstr ""
 
-#: includes/abstract-payment-gateway.php:2348
+#: includes/abstract-payment-gateway.php:2323
 msgid "Sell to all countries"
 msgstr ""
 
-#: includes/abstract-payment-gateway.php:2349
-#: includes/abstract-payment-gateway.php:2354
+#: includes/abstract-payment-gateway.php:2324
+#: includes/abstract-payment-gateway.php:2329
 msgid "Sell to all countries, except for&hellip;"
 msgstr ""
 
-#: includes/abstract-payment-gateway.php:2350
-#: includes/abstract-payment-gateway.php:2365
+#: includes/abstract-payment-gateway.php:2325
+#: includes/abstract-payment-gateway.php:2340
 msgid "Sell to specific countries"
 msgstr ""
 
-#: includes/abstract-payment-gateway.php:2361
+#: includes/abstract-payment-gateway.php:2336
 msgid "If any of the selected countries matches with the customer's billing country, then this payment method will not be visible on the checkout page."
 msgstr ""
 
-#: includes/abstract-payment-gateway.php:2372
+#: includes/abstract-payment-gateway.php:2347
 msgid "If any of the selected countries matches with the customer's billing country, then this payment method will be visible on the checkout page."
 msgstr ""
 
-#: includes/abstract-payment-gateway.php:2959
+#: includes/abstract-payment-gateway.php:2934
 msgid "Payment failed. Please try again or contact support."
 msgstr ""
 
-#: includes/abstract-payment-gateway.php:3077
+#: includes/abstract-payment-gateway.php:3052
 msgid "Choose countries / regions&hellip;"
 msgstr ""
 
-#: includes/abstract-payment-gateway.php:3078
+#: includes/abstract-payment-gateway.php:3053
 msgid "Country / Region"
 msgstr ""
 
-#: includes/abstract-payment-gateway.php:3089
+#: includes/abstract-payment-gateway.php:3064
 msgid "Select all"
 msgstr ""
 
-#: includes/abstract-payment-gateway.php:3090
+#: includes/abstract-payment-gateway.php:3065
 msgid "Select none"
 msgstr ""
 
 #. translators: %s is the stripe charge Id
 #. translators: %s is the charge Id
-#: includes/abstract-payment-gateway.php:3297
-#: includes/traits/wc-pre-orders-trait.php:455
+#: includes/abstract-payment-gateway.php:3272
+#: includes/traits/wc-pre-orders-trait.php:456
 #: includes/traits/wc-subscriptions-trait.php:526
 #: includes/traits/wc-subscriptions-trait.php:991
 #, php-format
 msgid "Stripe charge awaiting authentication by user: %s."
 msgstr ""
 
-#: includes/abstract-payment-gateway.php:3532
-#: includes/abstract-payment-gateway.php:3611
+#: includes/abstract-payment-gateway.php:3506
+#: includes/abstract-payment-gateway.php:3585
 msgid "View this in Stripe dashboard"
 msgstr ""
 
 #. translators: %s: raw Stripe decline code
-#: includes/abstract-payment-gateway.php:3583
+#: includes/abstract-payment-gateway.php:3557
 #, php-format
 msgid "Stripe decline code: %s"
 msgstr ""
 
-#: includes/abstract-payment-gateway.php:3628
+#: includes/abstract-payment-gateway.php:3602
 msgid "<strong>Recommendation:</strong> Use \"Charge\" for immediate payment (recommended for most stores) or \"Authorize\" to hold funds and manually capture later. Note: Authorized orders will be placed on hold until manually captured."
 msgstr ""
 
@@ -2820,25 +2871,25 @@ msgstr ""
 
 #: includes/ajax.php:73
 #: includes/ajax.php:79
-#: includes/ajax.php:338
+#: includes/ajax.php:353
 msgid "Invalid payment gateway."
 msgstr ""
 
-#: includes/ajax.php:233
+#: includes/ajax.php:242
 msgid "invalid nonce"
 msgstr ""
 
-#: includes/ajax.php:279
-#: includes/webhook.php:875
-#: includes/webhook.php:934
+#: includes/ajax.php:294
+#: includes/webhook.php:872
+#: includes/webhook.php:948
 msgid "Intent ID"
 msgstr ""
 
-#: includes/ajax.php:329
+#: includes/ajax.php:344
 msgid "Invalid order ID."
 msgstr ""
 
-#: includes/ajax.php:333
+#: includes/ajax.php:348
 msgid "Invalid order. Please refresh the page and try again."
 msgstr ""
 
@@ -3180,19 +3231,19 @@ msgstr ""
 msgid "The customer has exceeded the balance or credit limit available on their card. The customer should use an alternative payment method."
 msgstr ""
 
-#: includes/helper.php:986
+#: includes/helper.php:1042
 msgid "is not allowed"
 msgstr ""
 
-#: includes/helper.php:998
+#: includes/helper.php:1054
 msgid "Please enter a IBAN number to proceed."
 msgstr ""
 
-#: includes/helper.php:999
+#: includes/helper.php:1055
 msgid "Please select a bank to proceed."
 msgstr ""
 
-#: includes/helper.php:1040
+#: includes/helper.php:1096
 msgid "Shipping address is invalid or no shipping methods are available. Please update your address."
 msgstr ""
 
@@ -3214,8 +3265,8 @@ msgstr ""
 #: includes/traits/wc-pre-orders-trait.php:330
 #: includes/traits/wc-pre-orders-trait.php:359
 #: includes/traits/wc-pre-orders-trait.php:426
-#: includes/traits/wc-pre-orders-trait.php:559
-#: includes/traits/wc-pre-orders-trait.php:659
+#: includes/traits/wc-pre-orders-trait.php:560
+#: includes/traits/wc-pre-orders-trait.php:665
 msgid "Order not found."
 msgstr ""
 
@@ -3231,35 +3282,51 @@ msgstr ""
 msgid "Failed to create payment intent."
 msgstr ""
 
-#: includes/traits/wc-pre-orders-trait.php:471
+#: includes/traits/wc-pre-orders-trait.php:465
+msgid "The customer must authenticate this payment."
+msgstr ""
+
+#: includes/traits/wc-pre-orders-trait.php:472
 msgid "No charge found in payment intent."
 msgstr ""
 
 #. translators: error message
-#: includes/traits/wc-pre-orders-trait.php:479
+#: includes/traits/wc-pre-orders-trait.php:480
 #, php-format
 msgid "Stripe Transaction Failed (%s)"
 msgstr ""
 
-#: includes/traits/wc-pre-orders-trait.php:563
+#: includes/traits/wc-pre-orders-trait.php:564
 msgid "Invalid payment source."
 msgstr ""
 
-#: includes/traits/wc-pre-orders-trait.php:663
+#: includes/traits/wc-pre-orders-trait.php:669
 msgid "Invalid payment response."
 msgstr ""
 
 #. translators: %s: Charge ID
+#: includes/traits/wc-pre-orders-trait.php:675
+#, php-format
+msgid "Stripe charge awaiting payment: %s."
+msgstr ""
+
+#. translators: 1: Charge ID, 2: Stripe charge status
+#: includes/traits/wc-pre-orders-trait.php:681
+#, php-format
+msgid "Stripe charge %1$s was not successful (status: %2$s)."
+msgstr ""
+
+#. translators: %s: Charge ID
 #. translators: transaction id
-#: includes/traits/wc-pre-orders-trait.php:668
-#: includes/webhook.php:474
-#: includes/webhook.php:1151
+#: includes/traits/wc-pre-orders-trait.php:686
+#: includes/webhook.php:471
+#: includes/webhook.php:1192
 #, php-format
 msgid "Stripe charge complete (Charge ID: %s)"
 msgstr ""
 
 #. translators: %s: Error message
-#: includes/traits/wc-pre-orders-trait.php:674
+#: includes/traits/wc-pre-orders-trait.php:692
 #, php-format
 msgid "Payment processing error: %s"
 msgstr ""
@@ -3269,30 +3336,30 @@ msgid "Invalid product."
 msgstr ""
 
 #. translators: %d is the product Id
-#: includes/traits/wc-smart-button-functions.php:410
+#: includes/traits/wc-smart-button-functions.php:449
 #, php-format
 msgid "Product with the ID (%d) cannot be found."
 msgstr ""
 
 #. translators: 1: product name 2: quantity in stock
-#: includes/traits/wc-smart-button-functions.php:431
+#: includes/traits/wc-smart-button-functions.php:470
 #, php-format
 msgid "You cannot add that amount of \"%1$s\"; to the cart because there is not enough stock (%2$s remaining)."
 msgstr ""
 
-#: includes/traits/wc-smart-button-functions.php:623
+#: includes/traits/wc-smart-button-functions.php:662
 msgid "Waiting..."
 msgstr ""
 
-#: includes/traits/wc-smart-button-functions.php:624
+#: includes/traits/wc-smart-button-functions.php:663
 msgid "loading shipping methods..."
 msgstr ""
 
-#: includes/traits/wc-smart-button-functions.php:972
+#: includes/traits/wc-smart-button-functions.php:1011
 msgid "Empty cart"
 msgstr ""
 
-#: includes/traits/wc-smart-button-functions.php:1079
+#: includes/traits/wc-smart-button-functions.php:1118
 msgid "Email address"
 msgstr ""
 
@@ -3391,264 +3458,264 @@ msgstr ""
 msgid "No webhook call since %1s."
 msgstr ""
 
-#: includes/webhook.php:201
+#: includes/webhook.php:198
 msgid "Stripe Object found to be null in payload"
 msgstr ""
 
-#: includes/webhook.php:367
+#: includes/webhook.php:364
 msgid "Refund Status Update"
 msgstr ""
 
-#: includes/webhook.php:368
+#: includes/webhook.php:365
 msgid "Succeeded"
 msgstr ""
 
-#: includes/webhook.php:370
+#: includes/webhook.php:367
 msgid "Transaction ID"
 msgstr ""
 
-#: includes/webhook.php:376
+#: includes/webhook.php:373
 msgid "Multibanco Reference"
 msgstr ""
 
-#: includes/webhook.php:393
-#: includes/webhook.php:399
+#: includes/webhook.php:390
+#: includes/webhook.php:396
 msgid "Order fully refunded via Stripe webhook."
 msgstr ""
 
 #. translators: order id
-#: includes/webhook.php:466
+#: includes/webhook.php:463
 #, php-format
 msgid "Stripe charge partially captured with amount %1$1s Order id - %2$2s"
 msgstr ""
 
 #. translators: partial captured amount
-#: includes/webhook.php:468
+#: includes/webhook.php:465
 #, php-format
 msgid "This charge was partially captured via Stripe Dashboard with the amount : %s"
 msgstr ""
 
 #. translators: order id
-#: includes/webhook.php:472
+#: includes/webhook.php:469
 #, php-format
 msgid "Stripe charge completely captured Order id - %1s"
 msgstr ""
 
 #. translators: amount (including currency symbol)
-#: includes/webhook.php:553
+#: includes/webhook.php:550
 #, php-format
 msgid "Pre-Authorization for %s voided from the Stripe Dashboard."
 msgstr ""
 
-#: includes/webhook.php:569
+#: includes/webhook.php:566
 msgid "Refunded via Stripe dashboard"
 msgstr ""
 
-#: includes/webhook.php:593
+#: includes/webhook.php:590
 msgid "Pending to Success"
 msgstr ""
 
-#: includes/webhook.php:593
+#: includes/webhook.php:590
 msgid "Success"
 msgstr ""
 
-#: includes/webhook.php:630
+#: includes/webhook.php:627
 msgid "This order is under dispute. Please respond via Stripe dashboard."
 msgstr ""
 
-#: includes/webhook.php:669
+#: includes/webhook.php:666
 msgid "The disputed order lost or accepted."
 msgstr ""
 
-#: includes/webhook.php:673
+#: includes/webhook.php:670
 msgid "The disputed order resolved in your favour."
 msgstr ""
 
-#: includes/webhook.php:677
+#: includes/webhook.php:674
 msgid "The inquiry or retrieval closed."
 msgstr ""
 
-#: includes/webhook.php:981
+#: includes/webhook.php:995
 msgid "This order is under review. Please respond via stripe dashboard."
 msgstr ""
 
 #. translators: Review reason from Stripe
-#: includes/webhook.php:1009
+#: includes/webhook.php:1023
 #, php-format
 msgid "Review for this order has been resolved. Reason: %s"
 msgstr ""
 
 #. translators: transaction id
-#: includes/webhook.php:1169
+#: includes/webhook.php:1210
 #, php-format
 msgid "Stripe charge awaiting payment: %1$s. Payment will be completed once payment_intent.succeeded webhook received from Stripe."
 msgstr ""
 
 #. translators: transaction id
-#: includes/webhook.php:1169
+#: includes/webhook.php:1210
 #, php-format
 msgid "Stripe charge authorized (Charge ID: %s). Process order to take payment, or cancel to remove the pre-authorization. Attempting to refund the order in part or in full will release the authorization and cancel the payment."
 msgstr ""
 
-#: plugin.php:431
+#: plugin.php:434
 msgid "<strong> Attention: </strong>WooCommerce is not installed or activated. Funnelkit Stripe Plugin is a WooCommerce Payment Gateway and would only work if WooCommerce is activated. Please install the WooCommerce Plugin first."
 msgstr ""
 
-#: plugin.php:442
+#: plugin.php:445
 msgid "<strong>FunnelKit Stripe:</strong> The Stripe PHP SDK is missing. This usually happens during a plugin update. Please deactivate and reactivate the FunnelKit Stripe plugin to complete the update."
 msgstr ""
 
-#: admin/app/dist/1.846df390a7c80cfd0917.js:1
-#: admin/app/src/stripe-gateway/enable-webhook/manual-modal.js:80
-msgid "Enable Webhook"
-msgstr ""
-
-#: admin/app/dist/1.846df390a7c80cfd0917.js:1
-#: admin/app/src/stripe-gateway/enable-webhook/manual-modal.js:105
-msgid "WEB URL is called by stripe, when event occur in your account, like a source becomes chargeable. Webhook guide or create secret on stripe dashboard"
-msgstr ""
-
-#: admin/app/dist/1.846df390a7c80cfd0917.js:1
-#: admin/app/src/stripe-gateway/enable-webhook/manual-modal.js:110
-msgid "Copy Webhook URL"
-msgstr ""
-
-#: admin/app/dist/1.846df390a7c80cfd0917.js:1
-#: admin/app/src/stripe-gateway/enable-webhook/manual-modal.js:139
-msgid "Select Mode"
-msgstr ""
-
-#: admin/app/dist/1.846df390a7c80cfd0917.js:1
-#: admin/app/src/stripe-gateway/enable-webhook/manual-modal.js:165
-msgid "Secret Key"
-msgstr ""
-
-#: admin/app/dist/1.846df390a7c80cfd0917.js:1
-#: admin/app/src/stripe-gateway/enable-webhook/manual-modal.js:181
-msgid "secret key is used to authenticate webhooks sent from stripe. It ensure nobody else can send you events pretending to be stripe."
-msgstr ""
-
-#: admin/app/dist/1.846df390a7c80cfd0917.js:1
-#: admin/app/src/stripe-gateway/enable-webhook/manual-modal.js:199
-msgid "Save"
-msgstr ""
-
-#: admin/app/dist/1.846df390a7c80cfd0917.js:1
-#: admin/app/src/stripe-gateway/enable-webhook/index.js:92
-msgid "Setup Webhook"
-msgstr ""
-
-#: admin/app/dist/1.846df390a7c80cfd0917.js:1
-#: admin/app/src/stripe-gateway/enable-webhook/index.js:95
-msgid "Create Webhook automatically and set up to listen to various Events with a single click."
-msgstr ""
-
-#: admin/app/dist/1.846df390a7c80cfd0917.js:1
-#: admin/app/src/stripe-gateway/enable-webhook/index.js:99
-msgid "This is the list of the supported webhook events:"
-msgstr ""
-
-#: admin/app/dist/1.846df390a7c80cfd0917.js:1
-#: admin/app/src/stripe-gateway/enable-webhook/index.js:126
-msgid "Setup Webhook Now"
-msgstr ""
-
-#: admin/app/dist/1.846df390a7c80cfd0917.js:1
-#: admin/app/src/stripe-gateway/enable-webhook/index.js:147
-msgid "Do it Manually"
-msgstr ""
-
-#: admin/app/dist/1.846df390a7c80cfd0917.js:1
-#: admin/app/src/stripe-gateway/enable-webhook/index.js:154
-msgid "Retry"
-msgstr ""
-
-#: admin/app/dist/1.846df390a7c80cfd0917.js:1
-#: admin/app/src/stripe-gateway/enable-webhook/index.js:162
-msgid "Skip this Step"
-msgstr ""
-
-#: admin/app/dist/2.7209ca3697b541102b90.js:1
-#: admin/app/src/stripe-gateway/gateway/index.js:123
-msgid "Activate the payment methods"
-msgstr ""
-
-#: admin/app/dist/2.7209ca3697b541102b90.js:1
-#: admin/app/src/stripe-gateway/gateway/index.js:126
-msgid "Following payment methods are available in your Stripe account that matches the currency of your store. Enable the methods from which you want to accept payments."
-msgstr ""
-
-#: admin/app/dist/2.7209ca3697b541102b90.js:1
-#: admin/app/src/stripe-gateway/gateway/index.js:148
-msgid "Recommended"
-msgstr ""
-
-#: admin/app/dist/2.7209ca3697b541102b90.js:1
-#: admin/app/src/stripe-gateway/gateway/index.js:179
-msgid "Save and Continue"
-msgstr ""
-
-#: admin/app/dist/3.54f845ac99fd248a67ec.js:1
+#: admin/app/dist/25.a5e436d3278af797.js:3
 #: admin/app/src/stripe-gateway/pages/dashboard.js:30
 msgid "Connect Your Store With Stripe"
 msgstr ""
 
-#: admin/app/dist/3.54f845ac99fd248a67ec.js:1
+#: admin/app/dist/25.a5e436d3278af797.js:3
 #: admin/app/src/stripe-gateway/pages/dashboard.js:36
 msgid "Click the button below to start the onboarding process."
 msgstr ""
 
-#: admin/app/dist/3.54f845ac99fd248a67ec.js:1
+#: admin/app/dist/25.a5e436d3278af797.js:3
 #: admin/app/src/stripe-gateway/pages/dashboard.js:65
 msgid "You will be redirected to Stripe for Secure Onboarding"
 msgstr ""
 
-#: admin/app/dist/4.dc4c174a60a507b4e40d.js:1
+#: admin/app/dist/60.145ac40785f955fa.js:3
 #: admin/app/src/stripe-gateway/pages/failed-page.js:44
 msgid "Oops! Unable to connect"
 msgstr ""
 
-#: admin/app/dist/4.dc4c174a60a507b4e40d.js:1
+#: admin/app/dist/60.145ac40785f955fa.js:3
 #: admin/app/src/stripe-gateway/pages/failed-page.js:47
 msgid "Please give it another try!"
 msgstr ""
 
-#: admin/app/dist/4.dc4c174a60a507b4e40d.js:1
+#: admin/app/dist/60.145ac40785f955fa.js:3
 #: admin/app/src/stripe-gateway/pages/failed-page.js:57
 msgid "Try Again"
 msgstr ""
 
-#: admin/app/dist/4.dc4c174a60a507b4e40d.js:1
+#: admin/app/dist/60.145ac40785f955fa.js:3
 #: admin/app/src/stripe-gateway/pages/failed-page.js:62
 msgid "Need help? "
 msgstr ""
 
-#: admin/app/dist/5.8c9f023a616f859bd2c0.js:1
+#: admin/app/dist/512.1c7252f0e5c99ea6.js:26
+#: admin/app/src/stripe-gateway/enable-webhook/manual-modal.js:80
+msgid "Enable Webhook"
+msgstr ""
+
+#: admin/app/dist/512.1c7252f0e5c99ea6.js:26
+#: admin/app/src/stripe-gateway/enable-webhook/manual-modal.js:105
+msgid "WEB URL is called by stripe, when event occur in your account, like a source becomes chargeable. Webhook guide or create secret on stripe dashboard"
+msgstr ""
+
+#: admin/app/dist/512.1c7252f0e5c99ea6.js:26
+#: admin/app/src/stripe-gateway/enable-webhook/manual-modal.js:110
+msgid "Copy Webhook URL"
+msgstr ""
+
+#: admin/app/dist/512.1c7252f0e5c99ea6.js:26
+#: admin/app/src/stripe-gateway/enable-webhook/manual-modal.js:139
+msgid "Select Mode"
+msgstr ""
+
+#: admin/app/dist/512.1c7252f0e5c99ea6.js:26
+#: admin/app/src/stripe-gateway/enable-webhook/manual-modal.js:165
+msgid "Secret Key"
+msgstr ""
+
+#: admin/app/dist/512.1c7252f0e5c99ea6.js:26
+#: admin/app/src/stripe-gateway/enable-webhook/manual-modal.js:181
+msgid "secret key is used to authenticate webhooks sent from stripe. It ensure nobody else can send you events pretending to be stripe."
+msgstr ""
+
+#: admin/app/dist/512.1c7252f0e5c99ea6.js:26
+#: admin/app/src/stripe-gateway/enable-webhook/manual-modal.js:199
+msgid "Save"
+msgstr ""
+
+#: admin/app/dist/512.1c7252f0e5c99ea6.js:27
+#: admin/app/src/stripe-gateway/enable-webhook/index.js:88
+msgid "Setup Webhook"
+msgstr ""
+
+#: admin/app/dist/512.1c7252f0e5c99ea6.js:27
+#: admin/app/src/stripe-gateway/enable-webhook/index.js:91
+msgid "Create Webhook automatically and set up to listen to various Events with a single click."
+msgstr ""
+
+#: admin/app/dist/512.1c7252f0e5c99ea6.js:27
+#: admin/app/src/stripe-gateway/enable-webhook/index.js:95
+msgid "This is the list of the supported webhook events:"
+msgstr ""
+
+#: admin/app/dist/512.1c7252f0e5c99ea6.js:27
+#: admin/app/src/stripe-gateway/enable-webhook/index.js:122
+msgid "Setup Webhook Now"
+msgstr ""
+
+#: admin/app/dist/512.1c7252f0e5c99ea6.js:27
+#: admin/app/src/stripe-gateway/enable-webhook/index.js:143
+msgid "Do it Manually"
+msgstr ""
+
+#: admin/app/dist/512.1c7252f0e5c99ea6.js:27
+#: admin/app/src/stripe-gateway/enable-webhook/index.js:150
+msgid "Retry"
+msgstr ""
+
+#: admin/app/dist/512.1c7252f0e5c99ea6.js:27
+#: admin/app/src/stripe-gateway/enable-webhook/index.js:158
+msgid "Skip this Step"
+msgstr ""
+
+#: admin/app/dist/786.d2b89b6401708a32.js:7
+#: admin/app/src/stripe-gateway/gateway/index.js:119
+msgid "Activate the payment methods"
+msgstr ""
+
+#: admin/app/dist/786.d2b89b6401708a32.js:7
+#: admin/app/src/stripe-gateway/gateway/index.js:122
+msgid "Following payment methods are available in your Stripe account that matches the currency of your store. Enable the methods from which you want to accept payments."
+msgstr ""
+
+#: admin/app/dist/786.d2b89b6401708a32.js:7
+#: admin/app/src/stripe-gateway/gateway/index.js:144
+msgid "Recommended"
+msgstr ""
+
+#: admin/app/dist/786.d2b89b6401708a32.js:7
+#: admin/app/src/stripe-gateway/gateway/index.js:175
+msgid "Save and Continue"
+msgstr ""
+
+#: admin/app/dist/904.3499628d0f3a8039.js:3
 #: admin/app/src/stripe-gateway/pages/success-page.js:55
 msgid "Stripe Setup Completed Successfully"
 msgstr ""
 
-#: admin/app/dist/5.8c9f023a616f859bd2c0.js:1
+#: admin/app/dist/904.3499628d0f3a8039.js:3
 #: admin/app/src/stripe-gateway/pages/success-page.js:58
 msgid "You are ready to accept payments via Stripe"
 msgstr ""
 
-#: admin/app/dist/5.8c9f023a616f859bd2c0.js:1
+#: admin/app/dist/904.3499628d0f3a8039.js:3
 #: admin/app/src/stripe-gateway/pages/success-page.js:62
 msgid "Current Stripe Mode"
 msgstr ""
 
-#: admin/app/dist/5.8c9f023a616f859bd2c0.js:1
+#: admin/app/dist/904.3499628d0f3a8039.js:3
 #: admin/app/src/stripe-gateway/pages/success-page.js:82
 msgid "You're in Test Mode "
 msgstr ""
 
-#: admin/app/dist/5.8c9f023a616f859bd2c0.js:1
+#: admin/app/dist/904.3499628d0f3a8039.js:3
 #: admin/app/src/stripe-gateway/pages/success-page.js:83
 msgid "Make sure to switch to Live Mode once you're done testing"
 msgstr ""
 
-#: admin/app/dist/5.8c9f023a616f859bd2c0.js:1
+#: admin/app/dist/904.3499628d0f3a8039.js:3
 #: admin/app/src/stripe-gateway/pages/success-page.js:96
 msgid "Save and Review Settings"
 msgstr ""

@@ -472,8 +472,64 @@ abstract class Helper {
 			if ( is_array( $message ) || is_object( $message ) ) {
 				$message = wp_json_encode( $message ); //phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_print_r
 			}
-			wc_get_logger()->log( $level, \WC_Geolocation::get_ip_address() . '::' . $message . "\n", array( 'source' => $source ) );
+			wc_get_logger()->log( $level, \WC_Geolocation::get_ip_address() . '::' . self::scrub_log_message( $message ) . "\n", array( 'source' => $source ) );
 		}
+	}
+
+	/**
+	 * Mask what must never reach the log, whatever line writes it: PaymentIntent and SetupIntent
+	 * client secrets, and WooCommerce order keys, also when they sit URL-encoded inside a redirect.
+	 *
+	 * @param string $message Log message.
+	 *
+	 * @return string
+	 */
+	public static function scrub_log_message( $message ) {
+		return preg_replace(
+			array( '/((?:pi|seti)_[A-Za-z0-9]+_secret_)[A-Za-z0-9]+/', '/wc_order_[A-Za-z0-9]+/' ),
+			array( '$1[redacted]', 'wc_order_[redacted]' ),
+			(string) $message
+		);
+	}
+
+	/**
+	 * Store, in the upsell session, the PaymentIntent created for the current upsell offer,
+	 * keyed by its client secret and tied to that offer.
+	 *
+	 * @param string $client_secret PaymentIntent client secret.
+	 * @param string $intent_id     PaymentIntent ID.
+	 *
+	 * @return void
+	 */
+	public static function remember_upsell_intent( $client_secret, $intent_id ) {
+		WFOCU_Core()->data->set( 'c_intent_secret_' . $client_secret, $intent_id, 'gateway' );
+		WFOCU_Core()->data->set( 'c_intent_offer_' . $intent_id, (string) WFOCU_Core()->data->get( 'current_offer' ), 'gateway' );
+	}
+
+	/**
+	 * Return the PaymentIntent ID stored for a client secret, only when it was created for the
+	 * current upsell offer. The entry is removed on read, so one intent pays for one offer once.
+	 *
+	 * @param string $client_secret PaymentIntent client secret posted back by the offer page.
+	 *
+	 * @return string PaymentIntent ID, or an empty string.
+	 */
+	public static function claim_upsell_intent( $client_secret ) {
+		$intent_id = WFOCU_Core()->data->get( 'c_intent_secret_' . $client_secret, '', 'gateway' );
+		if ( empty( $intent_id ) ) {
+			return '';
+		}
+
+		$offer = (string) WFOCU_Core()->data->get( 'c_intent_offer_' . $intent_id, '', 'gateway' );
+		WFOCU_Core()->data->set( 'c_intent_secret_' . $client_secret, '', 'gateway' );
+		WFOCU_Core()->data->set( 'c_intent_offer_' . $intent_id, '', 'gateway' );
+		WFOCU_Core()->data->save( 'gateway' );
+
+		if ( '' === $offer || (string) WFOCU_Core()->data->get( 'current_offer' ) !== $offer ) {
+			return '';
+		}
+
+		return $intent_id;
 	}
 
 	/**
@@ -1409,12 +1465,50 @@ abstract class Helper {
 		return wp_script_is( 'stripe', 'registered' ) ? 'stripe' : 'fkwcs-stripe-external';
 	}
 
+	/**
+	 * Get the order on the order-pay endpoint only if the request is authorized to pay for it.
+	 *
+	 * The order key from the URL must always match. Additionally, an order belonging to a
+	 * registered customer is only returned when that exact customer is logged in.
+	 * Prevents leaking order data (billing PII, line items) via sequential order IDs.
+	 *
+	 * @return \WC_Order|false
+	 */
+	public static function get_verified_order_pay_order() {
+		global $wp;
+
+		$order_id = isset( $wp->query_vars['order-pay'] ) ? absint( $wp->query_vars['order-pay'] ) : 0;
+		if ( empty( $order_id ) ) {
+			return false;
+		}
+
+		$order_key = isset( $_GET['key'] ) ? wc_clean( wp_unslash( $_GET['key'] ) ) : ''; //phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		if ( empty( $order_key ) || ! is_string( $order_key ) ) {
+			return false;
+		}
+
+		$order = wc_get_order( $order_id );
+		if ( ! $order instanceof \WC_Order || ! hash_equals( $order->get_order_key(), $order_key ) ) {
+			return false;
+		}
+
+		/**
+		 * Orders owned by a registered customer are only exposed to that same logged-in customer.
+		 * A valid order key alone must not bypass this (e.g. a leaked pay link while logged out).
+		 */
+		$order_user_id = absint( $order->get_user_id() );
+		if ( $order_user_id > 0 && ( ! is_user_logged_in() || get_current_user_id() !== $order_user_id ) ) {
+			return false;
+		}
+
+		return $order;
+	}
+
 	public static function localize_global_data() {
 		$data = array();
 
 		if ( is_wc_endpoint_url( 'order-pay' ) ) {
-			$order_id = isset( $_GET['key'] ) ? wc_get_order_id_by_order_key( sanitize_text_field( $_GET['key'] ) ) : 0; // @codingStandardsIgnoreLine
-			$order    = wc_get_order( $order_id );
+			$order = self::get_verified_order_pay_order();
 
 			// Return early if order is not valid
 			if ( ! $order || ! is_a( $order, '\WC_Order' ) ) {

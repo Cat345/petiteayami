@@ -360,7 +360,7 @@ class ApplePay extends CreditCard {
 		// can arm the ECE once on init. Shape mirrors SmartButtons::merge_cart_details().
 		global $wp;
 		if ( ! empty( $wp->query_vars['order-pay'] ) ) {
-			$order = wc_get_order( absint( $wp->query_vars['order-pay'] ) );
+			$order = $this->get_verified_order_pay_order();
 			if ( $order instanceof \WC_Order ) {
 				$localize_data['fkwcs_apple_pay_order_pay_data'] = array(
 					'order_data' => array(

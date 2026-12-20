@@ -853,6 +853,13 @@ add_action( 'admin_post_wpc_seo_settings', function() {
     update_option( 'wpc_seo_rules_settings', $seo_rules_settings );
     update_option( 'wpc_indexing_deep_settings', $wpc_indexing_deep_settings );
 
+    // Validation errors (e.g. duplicate prefixes) would get lost in the redirect, and the
+    // screen would report success although nothing was saved. Pass them on like options.php.
+    $errors = get_settings_errors();
+    if ( ! empty( $errors ) ) {
+        set_transient( 'settings_errors', $errors, 30 );
+    }
+
     $redirect_url = add_query_arg( 'settings-updated', 'true', wp_get_referer() );
     wp_safe_redirect( $redirect_url );
     exit;

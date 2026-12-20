@@ -33,6 +33,7 @@ if ( ! class_exists( 'WFOCU_Plugin_Integration_Fkwcs_Eps' ) && class_exists( 'WF
 		 * @return void Outputs JSON response and exits
 		 */
 		public function process_client_payment() {
+			check_ajax_referer( 'wfocu_front_charge', 'nonce' );
 			$get_current_offer      = WFOCU_Core()->data->get( 'current_offer' );
 			$get_current_offer_meta = WFOCU_Core()->offers->get_offer_meta( $get_current_offer );
 			WFOCU_Core()->data->set( '_offer_result', true );
@@ -122,6 +123,7 @@ if ( ! class_exists( 'WFOCU_Plugin_Integration_Fkwcs_Eps' ) && class_exists( 'WF
 				$upsell_charge_data['redirect_url'] = $verification_url;
 				$order->update_meta_data( '_fkwcs_localgateway_upsell_payment_intent', $intent_data->id );
 				$order->save();
+				$this->remember_offer_intent( $intent_data->id );
 
 				$payment_Details = array(
 					'billing_details' => array(
@@ -318,6 +320,7 @@ if ( ! class_exists( 'WFOCU_Plugin_Integration_Fkwcs_Eps' ) && class_exists( 'WF
 								});
 
 								action.fail(function (jqXHR, textStatus, errorThrown) {
+									let data = (jqXHR && jqXHR.responseJSON) ? jqXHR.responseJSON : {};
 									wfocuStripeJS.bucket.swal.show({'text': wfocu_vars.messages.offer_msg_pop_failure, 'type': 'warning'});
 									if (typeof data.response !== "undefined" && typeof data.response.redirect_url !== 'undefined') {
 										setTimeout(() => window.location = data.response.redirect_url, 1500);

@@ -2208,7 +2208,9 @@ if ( ! class_exists( 'WFOCU_AJAX_Controller' ) ) {
 		public static function catch_error() {
 			check_ajax_referer( 'wfocu_front_catch_error', 'nonce' );
 			$get_order = WFOCU_Core()->data->get_current_order();
-			WFOCU_Core()->log->log( 'Order: #' . WFOCU_WC_Compatibility::get_order_id( $get_order ) . ' JS Error logged: ' . filter_input( INPUT_POST, 'message', FILTER_UNSAFE_RAW ) );
+			$message = preg_replace( '/[\x00-\x1F\x7F]+/', ' ', (string) filter_input( INPUT_POST, 'message', FILTER_UNSAFE_RAW ) );
+			$message = mb_substr( (string) $message, 0, 500 );
+			WFOCU_Core()->log->log( 'Order: #' . WFOCU_WC_Compatibility::get_order_id( $get_order ) . ' JS Error logged: ' . $message );
 		}
 
 		public static function save_template() {

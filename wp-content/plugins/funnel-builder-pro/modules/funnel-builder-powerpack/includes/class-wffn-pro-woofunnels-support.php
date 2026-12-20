@@ -32,8 +32,6 @@ if ( ! class_exists( 'WFFN_Pro_WooFunnels_Support' ) ) {
 			} );
 
 		add_action( 'admin_menu', array( $this, 'add_menus' ), 81 );
-		add_action( 'admin_init', array( $this, 'maybe_handle_onboarding_wizard_licence_check' ), 1 );
-		add_action( 'wffn_wizard_steps', array( $this, 'wizard_activation_step' ) );
 
 		// Register Pro usage collector filter hook with higher priority than Lite (10) and Basic (20)
 		// This ensures Pro can override Lite/Basic registration
@@ -312,85 +310,6 @@ if ( ! class_exists( 'WFFN_Pro_WooFunnels_Support' ) ) {
 				add_submenu_page( 'woofunnels', __( 'Licenses', 'funnel-builder' ), __( 'License', 'funnel-builder' ), 'manage_woocommerce', 'woofunnels' );
 				WooFunnels_dashboard::$is_core_menu = true;
 			}
-		}
-
-
-		public function maybe_handle_onboarding_wizard_licence_check() {
-			if ( filter_input( INPUT_POST, 'wffn_verify_license', FILTER_UNSAFE_RAW ) !== null ) {
-				$data = array(
-					'plugin_slug' => WFFN_PRO_PLUGIN_BASENAME,
-					'plugin_name' => WFFN_PRO_FULL_NAME,
-					'license_key' => filter_input( INPUT_POST, 'license_key', FILTER_UNSAFE_RAW ),
-					'product_id'  => $this->full_name,
-					'version'     => WFFN_PRO_VERSION,
-				);
-				$this->license_instance->setup_data( $data );
-				$data_response = $this->license_instance->activate_license();
-
-				if ( is_array( $data_response ) && $data_response['activated'] === true ) {
-					WFFN_Wizard::set_license_state( true );
-					do_action( 'wffn_license_activated', 'funnel-builder-pro' );
-					if ( filter_input( INPUT_POST, '_redirect_link', FILTER_UNSAFE_RAW ) !== null ) {
-						wp_redirect( filter_input( INPUT_POST, '_redirect_link', FILTER_UNSAFE_RAW ) );
-						exit;
-					}
-				} else {
-					WFFN_Wizard::set_license_state( false );
-					WFFN_Wizard::set_license_key( filter_input( INPUT_POST, 'license_key', FILTER_UNSAFE_RAW ) );
-				}
-			}
-		}
-
-
-		public function wizard_activation_step( $args ) {
-
-			if ( WFFN_PRO_Core()->support->is_license_present() === false ) {
-				$args['welcome'] = array(
-					'name' => __( 'Welcome', 'funnel-builder' ),
-					'view' => array( __CLASS__, 'wffn_setup_activate' ),
-				);
-			}
-
-			return $args;
-
-		}
-
-		public static function wffn_setup_activate() { ?>
-            <h2> <?php esc_html_e( 'Activate FunnelKit Funnel Builder Pro on your site', 'funnel-builder' ); ?></h2>
-            <form id="wffn_verify_license" action="" method="POST">
-                <input type="hidden" name="_step_name" value="license_key">
-                <div class="about-text">
-                    <p>
-						<?php
-						esc_html_e( 'You\'re all set! Get your license keys from your accounts page and paste them here below to get started.', 'funnel-builder' ); ?>
-                    </p>
-                    <p>
-                        <input style="width: 100%; padding: 10px;" type="text" required="required" class="regular-text" id="license_key" value="<?php echo esc_attr( WFFN_Wizard::$key ); ?>" name="license_key" placeholder="Enter Your License Key">
-						<?php
-						if ( WFFN_Wizard::$license_state === false ) {
-							echo '<span class="wffn_invalid_license">Invalid Key. Ensure that your are using valid license key. Try again.</span>';
-						}
-						?>
-                    </p>
-                    <input type="hidden" name="_wpnonce" value="<?php echo esc_attr( wp_create_nonce( 'woocommerce-settings' ) ); ?>"/>
-                    <input type="hidden" name="_redirect_link" value="<?php echo esc_url( WFFN_Wizard::get_next_step_link() ); ?>"/>
-                </div>
-                <div>
-                    <p class="wffn-setup-actions step">
-                        <input class="button-primary button button-large button-next" type="submit" value="Activate" name="wffn_verify_license">
-                    </p>
-                </div>
-
-                <p><?php esc_html_e( 'Unable to find license key?', 'funnel-builder' ); ?> <br/>
-					<?php esc_html_e( 'Follow', 'funnel-builder' ); ?>
-                    <a target="_blank" href="<?php echo esc_url( 'https://buildwoofunnels.com/docs/upstroke/getting-started/installation/' ) ?>"><?php esc_html_e( 'this step by step guide', 'funnel-builder' ); ?></a><?php esc_html_e( ' to find the license key.', 'funnel-builder' ); ?>
-                </p>
-
-                <p><strong><?php esc_html_e( 'Note:', 'woofunnels-flex-funnels' ); ?></strong> <?php esc_html_e( 'This is just a one time activation process.', 'funnel-builder' ); ?>
-                    <i><?php esc_html_e( 'You plugin would continue to work as it is even if your license key is expired.', 'funnel-builder' ); ?></i> <?php esc_html_e( ' Ofcourse,you would loose access to support and future updates if your license expires.', 'funnel-builder' ); ?>
-                </p>
-            </form>
-			<?php
 		}
 	}
 

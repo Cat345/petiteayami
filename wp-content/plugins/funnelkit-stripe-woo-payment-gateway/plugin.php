@@ -240,6 +240,7 @@ class Stripe {
 		$methods['fkwcs_alipay']            = 'FKWCS\Gateway\Stripe\Alipay';
 		$methods['fkwcs_mobilepay']         = 'FKWCS\Gateway\Stripe\Mobilepay';
 		$methods['fkwcs_stripe_mbway']      = 'FKWCS\Gateway\Stripe\MBWay';
+		$methods['fkwcs_stripe_bizum']      = 'FKWCS\Gateway\Stripe\Bizum';
 		$methods['fkwcs_stripe_pix']        = 'FKWCS\Gateway\Stripe\Pix';
 		$methods['fkwcs_cashapp']           = 'FKWCS\Gateway\Stripe\CashApp';
 		$methods['fkwcs_stripe_multibanco'] = 'FKWCS\Gateway\Stripe\Multibanco';
@@ -291,6 +292,7 @@ class Stripe {
 		include plugin_dir_path( FKWCS_FILE ) . '/includes/paylater.php';
 		include plugin_dir_path( FKWCS_FILE ) . '/gateways/mobilepay.php';
 		include plugin_dir_path( FKWCS_FILE ) . '/gateways/mbway.php';
+		include plugin_dir_path( FKWCS_FILE ) . '/gateways/bizum.php';
 		include plugin_dir_path( FKWCS_FILE ) . '/gateways/pix.php';
 		include plugin_dir_path( FKWCS_FILE ) . '/gateways/cashapp.php';
 		include plugin_dir_path( FKWCS_FILE ) . '/gateways/multibanco.php';
@@ -324,6 +326,7 @@ class Stripe {
 
 				include plugin_dir_path( FKWCS_FILE ) . 'compatibilities/plugins/class-wfocu-plugin-integration-fkwcs-cashapp.php';
 				include plugin_dir_path( FKWCS_FILE ) . 'compatibilities/plugins/class-wfocu-plugin-integration-fkwcs-mbway.php';
+				include plugin_dir_path( FKWCS_FILE ) . 'compatibilities/plugins/class-wfocu-plugin-integration-fkwcs-bizum.php';
 				include plugin_dir_path( FKWCS_FILE ) . 'compatibilities/plugins/class-wfocu-plugin-integration-fkwcs-blik.php';
 				include plugin_dir_path( FKWCS_FILE ) . 'compatibilities/plugins/class-wfocu-plugin-integration-fkwcs-eps.php';
 
@@ -467,6 +470,7 @@ class Stripe {
 		$gateways['fkwcs_stripe_cashapp']    = 'WFOCU_Plugin_Integration_Fkwcs_Cashapp';
 		$gateways['fkwcs_stripe_multibanco'] = 'WFOCU_Plugin_Integration_Fkwcs_Multibanco';
 		$gateways['fkwcs_stripe_mbway']      = 'WFOCU_Plugin_Integration_Fkwcs_Mbway';
+		$gateways['fkwcs_stripe_bizum']      = 'WFOCU_Plugin_Integration_Fkwcs_Bizum';
 		$gateways['fkwcs_stripe_twint']      = 'WFOCU_Plugin_Integration_Fkwcs_Twint';
 		$gateways['fkwcs_stripe_blik']       = 'WFOCU_Plugin_Integration_Fkwcs_Blik';
 		$gateways['fkwcs_stripe_eps']        = 'WFOCU_Plugin_Integration_Fkwcs_Eps';
@@ -545,6 +549,9 @@ class Stripe {
 		}
 		if ( isset( $resp['fkwcs_stripe_eps'] ) && true === $resp['fkwcs_stripe_eps'] ) {
 			array_push( $all_options['gateways'], 'fkwcs_stripe_eps' );
+		}
+		if ( isset( $resp['fkwcs_stripe_bizum'] ) && true === $resp['fkwcs_stripe_bizum'] ) {
+			array_push( $all_options['gateways'], 'fkwcs_stripe_bizum' );
 		}
 		WFOCU_Core()->data->update_options( $all_options );
 	}
@@ -703,10 +710,27 @@ class Stripe {
 			if ( ! isset( $_SERVER['REQUEST_METHOD'] ) || ( 'POST' !== $_SERVER['REQUEST_METHOD'] ) || ! isset( $_GET['wc-api'] ) || ( 'wc_stripe' !== $_GET['wc-api'] && 'wt_stripe' !== $_GET['wc-api'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 				return;
 			}
+
+			// The WooCommerce Stripe plugin, when active, hooks this URL too and must receive its own webhook.
+			global $wp_filter;
+			$callbacks = 0;
+			if ( isset( $wp_filter['woocommerce_api_wc_stripe'] ) && $wp_filter['woocommerce_api_wc_stripe'] instanceof \WP_Hook ) {
+				foreach ( $wp_filter['woocommerce_api_wc_stripe']->callbacks as $priority_callbacks ) {
+					$callbacks += count( $priority_callbacks );
+				}
+			}
+			if ( $callbacks > 1 ) {
+				return;
+			}
 		}
 
 		if ( current_filter() === 'rest_pre_dispatch' ) {
 			if ( $request->get_route() !== '/wc-stripe/v1/webhook' && $request->get_route() !== '/cpsw/v1/webhook' ) {
+				return $return;
+			}
+
+			// An active plugin that registered this route handles its own webhook.
+			if ( $rest instanceof \WP_REST_Server && array_key_exists( $request->get_route(), $rest->get_routes() ) ) {
 				return $return;
 			}
 		}
@@ -808,7 +832,8 @@ class Stripe {
 	private function maybe_prevent_change_method() {
 		$gateways = WC()->payment_gateways()->payment_gateways();
 
-		if ( current_action() === 'woocommerce_scheduled_subscription_payment' && ( ! isset( $gateways['fkwcs_stripe'] ) || ! $gateways['fkwcs_stripe']->is_configured() ) ) {
+		// doing_action() checks the whole hook stack. current_action() returns the filter name inside a filter callback, so it never matched here.
+		if ( doing_action( 'woocommerce_scheduled_subscription_payment' ) && ( ! isset( $gateways['fkwcs_stripe'] ) || ! $gateways['fkwcs_stripe']->is_configured() ) ) {
 			return true;
 		}
 

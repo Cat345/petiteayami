@@ -44,7 +44,7 @@ if ( ! class_exists( 'WFFN_WP_User_AutoLogin' ) ) {
 			$get_saved_hash = get_user_meta( $user_id, self::WP_USER_AUTOLOGIN_KEY, true ); //phpcs:ignore WordPressVIPMinimum.Functions.RestrictedFunctions.user_meta_get_user_meta
 			$get_time       = get_user_meta( $user_id, self::WP_USER_AUTOLOGIN_TIME, true );//phpcs:ignore WordPressVIPMinimum.Functions.RestrictedFunctions.user_meta_get_user_meta
 
-			if ( empty( $get_saved_hash ) || empty( $get_time ) ) {
+			if ( empty( $get_saved_hash ) || empty( $get_time ) || ( time() - $get_time ) > DAY_IN_SECONDS ) {
 				$get_saved_hash = $this->generate_autologin_key();
 				$this->save_autologin_link( $user_id, $get_saved_hash );
 			}
@@ -142,7 +142,7 @@ if ( ! class_exists( 'WFFN_WP_User_AutoLogin' ) ) {
 							if ( empty( $get_redirect_param ) ) {
 								$get_redirect_param = home_url();
 							}
-							wp_redirect( $get_redirect_param . $GETQuery );
+							wp_safe_redirect( wp_validate_redirect( $get_redirect_param . $GETQuery, home_url() ) );
 							exit;
 						}
 					}

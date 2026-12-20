@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-11T08:00:41+00:00\n"
+"POT-Creation-Date: 2026-12-18T07:50:05+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: funnel-builder-powerpack\n"
@@ -790,7 +790,6 @@ msgstr ""
 
 #: includes/optin-pro/actions/class-wffn-optin-action-assign-ld-course.php:204
 #: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:1
-#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:10
 msgid "None"
 msgstr ""
 
@@ -853,7 +852,6 @@ msgstr ""
 #: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/divi/modules/optin-form-popup.php:56
 #: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/elementor/widgets/class-elementor-wffn-pro-optin-popup-widget.php:269
 #: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:1
-#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:10
 msgid "Width"
 msgstr ""
 
@@ -916,7 +914,6 @@ msgstr ""
 #: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/oxygen/widgets/class-oxygen-wffn-pro-optin-popup-widget.php:69
 #: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/oxygen/widgets/class-oxygen-wffn-pro-optin-popup-widget.php:124
 #: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:1
-#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:10
 msgid "Text"
 msgstr ""
 
@@ -961,7 +958,7 @@ msgstr ""
 #: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/elementor/widgets/class-elementor-wffn-pro-optin-popup-widget.php:104
 #: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/elementor/widgets/class-elementor-wffn-pro-optin-popup-widget.php:106
 #: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/elementor/widgets/class-elementor-wffn-pro-optin-popup-widget.php:117
-#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:10
+#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:1
 msgid "Enable"
 msgstr ""
 
@@ -971,12 +968,12 @@ msgstr ""
 
 #: includes/optin-pro/modules/optin-pages/class-wffn-pro-optin-pages.php:256
 #: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/elementor/widgets/class-elementor-wffn-pro-optin-popup-widget.php:696
-#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:10
+#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:1
 msgid "Font Size"
 msgstr ""
 
 #: includes/optin-pro/modules/optin-pages/class-wffn-pro-optin-pages.php:268
-#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:10
+#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:1
 msgid "Font Family"
 msgstr ""
 
@@ -1101,7 +1098,7 @@ msgid "WF Optin Form Popup"
 msgstr ""
 
 #: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/divi/modules/optin-form-popup.php:24
-#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:10
+#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:1
 msgid "Popup Form"
 msgstr ""
 
@@ -1110,7 +1107,7 @@ msgstr ""
 #: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/elementor/widgets/class-elementor-wffn-pro-optin-popup-widget.php:220
 #: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/elementor/widgets/class-elementor-wffn-pro-optin-popup-widget.php:562
 #: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/oxygen/widgets/class-oxygen-wffn-pro-optin-popup-widget.php:143
-#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:10
+#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:1
 msgid "Popup"
 msgstr ""
 
@@ -1121,21 +1118,21 @@ msgstr ""
 #: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/divi/modules/optin-form-popup.php:43
 #: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/elementor/widgets/class-elementor-wffn-pro-optin-popup-widget.php:230
 #: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/oxygen/widgets/class-oxygen-wffn-pro-optin-popup-widget.php:146
-#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:10
+#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:1
 msgid "Fade"
 msgstr ""
 
 #: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/divi/modules/optin-form-popup.php:44
 #: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/elementor/widgets/class-elementor-wffn-pro-optin-popup-widget.php:231
 #: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/oxygen/widgets/class-oxygen-wffn-pro-optin-popup-widget.php:147
-#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:10
+#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:1
 msgid "Slide Up"
 msgstr ""
 
 #: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/divi/modules/optin-form-popup.php:45
 #: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/elementor/widgets/class-elementor-wffn-pro-optin-popup-widget.php:232
 #: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/oxygen/widgets/class-oxygen-wffn-pro-optin-popup-widget.php:148
-#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:10
+#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:1
 msgid "Slide Down"
 msgstr ""
 
@@ -1151,7 +1148,7 @@ msgstr ""
 #: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/divi/modules/optin-form-popup.php:69
 #: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/elementor/widgets/class-elementor-wffn-pro-optin-popup-widget.php:115
 #: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/oxygen/widgets/class-oxygen-wffn-pro-optin-popup-widget.php:67
-#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:10
+#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:1
 msgid "Show progress text above the bar"
 msgstr ""
 
@@ -1165,7 +1162,7 @@ msgstr ""
 #: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/divi/modules/optin-form-popup.php:254
 #: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/elementor/widgets/class-elementor-wffn-pro-optin-popup-widget.php:260
 #: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/elementor/widgets/class-elementor-wffn-pro-optin-popup-widget.php:692
-#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:10
+#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:1
 msgid "Size"
 msgstr ""
 
@@ -1197,7 +1194,7 @@ msgstr ""
 #: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/oxygen/widgets/class-oxygen-wffn-pro-optin-popup-widget.php:72
 #: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/oxygen/widgets/class-oxygen-wffn-pro-optin-popup-widget.php:122
 #: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/oxygen/widgets/class-oxygen-wffn-pro-optin-popup-widget.php:171
-#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:10
+#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:1
 msgid "Color"
 msgstr ""
 
@@ -1214,7 +1211,6 @@ msgstr ""
 #: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/elementor/widgets/class-elementor-wffn-pro-optin-popup-widget.php:838
 #: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/oxygen/widgets/class-oxygen-wffn-pro-optin-popup-widget.php:73
 #: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:1
-#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:10
 msgid "Background"
 msgstr ""
 
@@ -1230,7 +1226,6 @@ msgstr ""
 #: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/oxygen/widgets/class-oxygen-wffn-pro-optin-popup-widget.php:78
 #: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/oxygen/widgets/class-oxygen-wffn-pro-optin-popup-widget.php:79
 #: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:1
-#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:10
 msgid "Heading"
 msgstr ""
 
@@ -1240,7 +1235,6 @@ msgstr ""
 #: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/oxygen/widgets/class-oxygen-wffn-pro-optin-popup-widget.php:80
 #: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/oxygen/widgets/class-oxygen-wffn-pro-optin-popup-widget.php:138
 #: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:1
-#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:10
 msgid "Sub Heading"
 msgstr ""
 
@@ -1273,7 +1267,6 @@ msgstr ""
 #: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/divi/modules/optin-form-popup.php:159
 #: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/divi/modules/optin-form-popup.php:332
 #: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:1
-#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:10
 msgid "Submit Button"
 msgstr ""
 
@@ -1300,7 +1293,7 @@ msgstr ""
 #: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/divi/modules/optin-form-popup.php:325
 #: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/elementor/widgets/class-elementor-wffn-pro-optin-popup-widget.php:237
 #: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/elementor/widgets/class-elementor-wffn-pro-optin-popup-widget.php:567
-#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:10
+#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:1
 msgid "Text After Button"
 msgstr ""
 
@@ -1311,7 +1304,7 @@ msgstr ""
 
 #: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/divi/modules/optin-form-popup.php:171
 #: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/oxygen/widgets/class-oxygen-wffn-pro-optin-popup-widget.php:91
-#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:10
+#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:1
 msgid "Subtitle"
 msgstr ""
 
@@ -1360,7 +1353,6 @@ msgstr ""
 #: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/divi/modules/optin-form-popup.php:354
 #: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/elementor/widgets/class-elementor-wffn-pro-optin-popup-widget.php:831
 #: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:1
-#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:10
 msgid "Hover"
 msgstr ""
 
@@ -1380,7 +1372,7 @@ msgstr ""
 
 #: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/divi/modules/optin-form-popup.php:246
 #: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/elementor/widgets/class-elementor-wffn-pro-optin-popup-widget.php:623
-#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:10
+#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:1
 msgid "Position"
 msgstr ""
 
@@ -1406,7 +1398,6 @@ msgstr ""
 #: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/divi/modules/optin-form-popup.php:315
 #: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/oxygen/widgets/class-oxygen-wffn-pro-optin-popup-widget.php:179
 #: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:1
-#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:10
 msgid "Spacing"
 msgstr ""
 
@@ -1424,7 +1415,7 @@ msgid "Button width (in %)"
 msgstr ""
 
 #: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/divi/modules/optin-form-popup.php:340
-#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:10
+#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:1
 msgid "Alignment"
 msgstr ""
 
@@ -1487,20 +1478,18 @@ msgstr ""
 
 #: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/elementor/widgets/class-elementor-wffn-pro-optin-popup-widget.php:292
 #: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:1
-#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:10
 msgid "Height"
 msgstr ""
 
 #: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/elementor/widgets/class-elementor-wffn-pro-optin-popup-widget.php:316
 #: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/elementor/widgets/class-elementor-wffn-pro-optin-popup-widget.php:729
 #: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:1
-#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:10
 msgid "Padding"
 msgstr ""
 
 #: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/elementor/widgets/class-elementor-wffn-pro-optin-popup-widget.php:540
 #: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/oxygen/widgets/class-oxygen-wffn-pro-optin-popup-widget.php:168
-#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:10
+#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:1
 msgid "Typography"
 msgstr ""
 
@@ -1517,7 +1506,7 @@ msgid "Horizontal Position"
 msgstr ""
 
 #: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/elementor/widgets/class-elementor-wffn-pro-optin-popup-widget.php:762
-#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:10
+#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:1
 msgid "Border Radius"
 msgstr ""
 
@@ -1534,13 +1523,12 @@ msgid "Show Icon"
 msgstr ""
 
 #: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/oxygen/widgets/class-oxygen-wffn-pro-optin-popup-widget.php:127
-#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:10
+#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:1
 msgid "Text Hover"
 msgstr ""
 
 #: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/oxygen/widgets/class-oxygen-wffn-pro-optin-popup-widget.php:128
 #: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:1
-#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:10
 msgid "Background Hover"
 msgstr ""
 
@@ -2225,17 +2213,14 @@ msgid "Vivid purple"
 msgstr ""
 
 #: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:1
-#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:10
 msgid "Left"
 msgstr ""
 
 #: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:1
-#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:10
 msgid "Center"
 msgstr ""
 
 #: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:1
-#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:10
 msgid "Right"
 msgstr ""
 
@@ -2316,12 +2301,10 @@ msgid "Ultra-Bold 900"
 msgstr ""
 
 #: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:1
-#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:10
 msgid "Margin"
 msgstr ""
 
 #: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:1
-#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:10
 msgid "Border"
 msgstr ""
 
@@ -2330,7 +2313,6 @@ msgid "Button Color"
 msgstr ""
 
 #: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:1
-#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:10
 msgid "Color Hover"
 msgstr ""
 
@@ -2351,12 +2333,10 @@ msgid "Offer Price Color Hover"
 msgstr ""
 
 #: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:1
-#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:10
 msgid "Background Color"
 msgstr ""
 
 #: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:1
-#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:10
 msgid "Button Background"
 msgstr ""
 
@@ -2369,7 +2349,6 @@ msgid "Font"
 msgstr ""
 
 #: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:1
-#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:10
 msgid "Box Shadow"
 msgstr ""
 
@@ -2386,22 +2365,18 @@ msgid "Button Secondary Typography"
 msgstr ""
 
 #: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:1
-#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:10
 msgid "Call to Action Button"
 msgstr ""
 
 #: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:1
-#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:10
 msgid "Popup Heading"
 msgstr ""
 
 #: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:1
-#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:10
 msgid "Popup Sub Heading"
 msgstr ""
 
 #: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:1
-#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:10
 msgid "Popup Text After"
 msgstr ""
 
@@ -2414,12 +2389,10 @@ msgid "Popup Sub Heading Color"
 msgstr ""
 
 #: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:1
-#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:10
 msgid "Popup Progress Bar"
 msgstr ""
 
 #: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:1
-#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:10
 msgid "Popup Close Button"
 msgstr ""
 
@@ -2436,272 +2409,268 @@ msgid "Button Hover"
 msgstr ""
 
 #: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:1
-#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:10
 msgid "Min Width"
 msgstr ""
 
 #: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:1
-#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:10
 msgid "Max Width"
 msgstr ""
 
 #: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:1
-#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:10
 msgid "Min Height"
 msgstr ""
 
 #: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:1
-#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:10
 msgid "Max Height"
 msgstr ""
 
 #: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:1
-#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:10
 msgid "Box Shadow Hover"
 msgstr ""
 
 #. translators: %s: color hex code e.g: "#f00".
-#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:10
+#. translators: %s: The name of the color e.g: "vivid red".
+#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:1
 msgid " Color"
 msgstr ""
 
-#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:10
+#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:1
 msgid " Gradient"
 msgstr ""
 
-#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:10
+#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:1
 msgid " Image"
 msgstr ""
 
-#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:10
+#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:1
 msgid "Top"
 msgstr ""
 
-#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:10
+#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:1
 msgid "Bottom"
 msgstr ""
 
-#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:10
+#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:1
 msgid "Border Style"
 msgstr ""
 
-#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:10
+#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:1
 msgid "Not Set"
 msgstr ""
 
-#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:10
+#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:1
 msgid "Solid"
 msgstr ""
 
-#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:10
+#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:1
 msgid "Dotted"
 msgstr ""
 
-#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:10
+#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:1
 msgid "Double"
 msgstr ""
 
-#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:10
+#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:1
 msgid "Inset"
 msgstr ""
 
-#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:10
+#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:1
 msgid "Outset"
 msgstr ""
 
-#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:10
+#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:1
 msgid "Ridge"
 msgstr ""
 
-#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:10
+#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:1
 msgid "Dashed"
 msgstr ""
 
-#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:10
+#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:1
 msgid "Border Width"
 msgstr ""
 
-#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:10
+#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:1
 msgid "Border Color"
 msgstr ""
 
-#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:10
+#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:1
 msgid "All"
 msgstr ""
 
-#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:10
+#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:1
 msgid "Select a font family"
 msgstr ""
 
-#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:10
+#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:1
 msgid "Weight"
 msgstr ""
 
-#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:10
+#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:1
 msgid "Type to search icon"
 msgstr ""
 
-#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:10
+#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:1
 msgid "Upload SVG"
 msgstr ""
 
-#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:10
+#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:1
 msgid "Clear icon"
 msgstr ""
 
-#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:10
+#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:1
 msgid "No matches found"
 msgstr ""
 
-#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:10
+#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:1
 msgid "Reset"
 msgstr ""
 
-#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:10
+#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:1
 msgid "Icon"
 msgstr ""
 
-#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:10
+#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:1
 msgid "H Offset"
 msgstr ""
 
-#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:10
+#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:1
 msgid "V Offests"
 msgstr ""
 
-#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:10
+#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:1
 msgid "Blur"
 msgstr ""
 
-#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:10
+#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:1
 msgid "Spread"
 msgstr ""
 
-#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:10
+#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:1
 msgid "Enable Box Shadow Inset"
 msgstr ""
 
-#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:10
+#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:1
 msgid "Letter Spacing"
 msgstr ""
 
-#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:10
+#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:1
 msgid "Line Height"
 msgstr ""
 
-#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:10
+#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:1
 msgid "Text Decoration Line"
 msgstr ""
 
-#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:10
+#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:1
 msgid "Text Decoration Style"
 msgstr ""
 
-#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:10
+#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:1
 msgid "Text Decoration Color"
 msgstr ""
 
-#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:10
+#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:1
 msgid "Text Shadow"
 msgstr ""
 
-#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:10
+#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:1
 msgid "Opens in new tab"
 msgstr ""
 
-#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:10
+#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:1
 msgid "Nofollow link"
 msgstr ""
 
-#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:10
+#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:1
 msgid "Search or type url"
 msgstr ""
 
-#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:10
+#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:1
 msgid "Align Left"
 msgstr ""
 
-#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:10
+#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:1
 msgid "Align Center"
 msgstr ""
 
-#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:10
+#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:1
 msgid "Align Right"
 msgstr ""
 
-#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:10
+#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:1
 msgid "Align Top"
 msgstr ""
 
-#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:10
+#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:1
 msgid "Align Bottom"
 msgstr ""
 
-#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:10
+#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:1
 msgid "Stretch"
 msgstr ""
 
-#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:10
+#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:1
 msgid "Justified"
 msgstr ""
 
-#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:10
+#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:1
 msgid "Align"
 msgstr ""
 
-#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:10
+#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:1
 #, js-format
 msgid "%s Top"
 msgstr ""
 
-#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:10
+#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:1
 msgid "Enable Subtitle Text"
 msgstr ""
 
-#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:10
+#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:1
 msgid "Subtitle Text"
 msgstr ""
 
-#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:10
+#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:1
 msgid "Enable Progress bar Animation"
 msgstr ""
 
-#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:10
+#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:1
 msgid "Popup Effect"
 msgstr ""
 
-#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:10
+#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:1
 msgid "Effect"
 msgstr ""
 
-#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:10
+#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:1
 msgid "Sizing"
 msgstr ""
 
-#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:10
+#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:1
 msgid "Vertical"
 msgstr ""
 
-#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:10
+#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:1
 msgid "Horizontal"
 msgstr ""
 
-#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:10
+#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:1
 msgid "Subtitle Text Hover"
 msgstr ""
 
-#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:10
+#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:1
 msgid " Hover"
 msgstr ""
 
-#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:10
+#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:1
 msgid "Fill color"
 msgstr ""
 
-#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:10
+#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:1
 msgid "Text Color"
 msgstr ""
 
-#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:10
+#: includes/optin-pro/modules/optin-pages/compatibilities/page-builders/gutenberg/dist/optin-popup-block.js:1
 msgid "Background Color Hover"
 msgstr ""

@@ -673,6 +673,7 @@ return array(
     'WPDesk\\FS\\TableRate\\ShippingMethod\\MethodLogoSettingsField' => $baseDir . '/src/WPDesk/FS/TableRate/ShippingMethod/MethodLogoSettingsField.php',
     'WPDesk\\FS\\TableRate\\ShippingMethod\\MethodSettings' => $baseDir . '/src/WPDesk/FS/TableRate/ShippingMethod/MethodSettings.php',
     'WPDesk\\FS\\TableRate\\ShippingMethod\\MethodTitle' => $baseDir . '/src/WPDesk/FS/TableRate/ShippingMethod/MethodTitle.php',
+    'WPDesk\\FS\\TableRate\\ShippingMethod\\PostedRules' => $baseDir . '/src/WPDesk/FS/TableRate/ShippingMethod/PostedRules.php',
     'WPDesk\\FS\\TableRate\\ShippingMethod\\RateCalculator' => $baseDir . '/src/WPDesk/FS/TableRate/ShippingMethod/RateCalculator.php',
     'WPDesk\\FS\\TableRate\\ShippingMethod\\RateCalculatorFactory' => $baseDir . '/src/WPDesk/FS/TableRate/ShippingMethod/RateCalculatorFactory.php',
     'WPDesk\\FS\\TableRate\\ShippingMethod\\SettingsDisplayPreparer' => $baseDir . '/src/WPDesk/FS/TableRate/ShippingMethod/SettingsDisplayPreparer.php',

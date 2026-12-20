@@ -836,7 +836,7 @@ if ( ! class_exists( 'WFOB_AJAX_Controller' ) ) {
 			add_filter( 'woocommerce_add_cart_item', array( 'WFOB_Common', 'handle_swap_product' ), 10, 2 );
 			// A failed add drops only the notices it raised, not the shopper's others.
 			$notices_before = wc_get_notices();
-			$success        = WC()->cart->add_to_cart( $product_id, $quantity, $variation_id, $attributes, $custom_data );
+			$success        = WC()->cart->add_to_cart( $product_id, $quantity, $variation_id, $variation_id > 0 ? $attributes : array(), $custom_data );
 
 			if ( '' === $success || false === $success ) {
 

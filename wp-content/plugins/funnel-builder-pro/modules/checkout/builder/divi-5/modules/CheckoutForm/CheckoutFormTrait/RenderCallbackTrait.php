@@ -568,20 +568,18 @@ trait RenderCallbackTrait {
 						$form_file = $template->wfacp_get_form();
 						// SECURITY: Ensure file path is within allowed directories
 						if ( $form_file && is_string( $form_file ) ) {
-							// Normalize path and check it's within WordPress/plugin directories
-							$form_file = wp_normalize_path( $form_file );
-							$allowed_paths = [
-								wp_normalize_path( WP_CONTENT_DIR ),
-								wp_normalize_path( ABSPATH ),
-							];
-							$is_allowed = false;
+							// Resolve "..", and symlinks on both sides, before comparing: a plain prefix
+							// check let "wp-content/../x" through and refused a symlinked plugin folder.
+							$form_file     = realpath( $form_file );
+							$allowed_paths = array_filter( array_map( 'realpath', [ WP_CONTENT_DIR, ABSPATH, WFACP_PLUGIN_DIR ] ) );
+							$is_allowed    = false;
 							foreach ( $allowed_paths as $allowed_path ) {
-								if ( strpos( $form_file, $allowed_path ) === 0 ) {
+								if ( $form_file && 0 === strpos( wp_normalize_path( $form_file ), trailingslashit( wp_normalize_path( $allowed_path ) ) ) ) {
 									$is_allowed = true;
 									break;
 								}
 							}
-							if ( $is_allowed && file_exists( $form_file ) && is_file( $form_file ) ) {
+							if ( $is_allowed && is_file( $form_file ) ) {
 								include $form_file;
 							} else {
 								echo '<!-- Checkout form file not found or invalid path -->';

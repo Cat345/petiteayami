@@ -222,37 +222,6 @@ if ( ! class_exists( 'WFACP_REST_Funnels' ) ) {
 				)
 			);
 
-			register_rest_route(
-				$this->namespace,
-				'/' . $this->rest_base . '/products' . '/(?P<wfacp_id>[\d]+)',
-				array(
-					'args'   => array(
-						'wfacp_id' => array(
-							'description' => __( 'Current step id.', 'woofunnels-aero-checkout' ),
-							'type'        => 'integer',
-						),
-					),
-					array(
-						'methods'             => WP_REST_Server::EDITABLE,
-						'callback'            => array( $this, 'add_product' ),
-						'permission_callback' => array( $this, 'get_write_api_permission_check' ),
-					),
-					array(
-						'methods'             => WP_REST_Server::READABLE,
-						'callback'            => array( $this, 'get_page_products' ),
-						'permission_callback' => array( $this, 'get_read_api_permission_check' ),
-					),
-					array(
-						'methods'             => WP_REST_Server::DELETABLE,
-						'callback'            => array( $this, 'remove_product' ),
-						'permission_callback' => array( $this, 'get_write_api_permission_check' ),
-						'args'                => $this->get_delete_steps_collection(),
-					),
-
-					'schema' => array( $this, 'get_public_item_schema' ),
-				)
-			);
-
 			// Register routes to save Step State.
 			register_rest_route(
 				$this->namespace,
@@ -368,74 +337,6 @@ if ( ! class_exists( 'WFACP_REST_Funnels' ) ) {
 			}
 
 			return wffn_rest_api_helpers()->get_api_permission_check( 'funnel', 'write' );
-		}
-
-		// Remove product from Checkout.
-		public function remove_product( $options, $wfacp_id ) {
-			$resp            = array();
-			$resp['success'] = false;
-			$resp['msg']     = __( 'Failed', 'woofunnels-aero-checkout' );
-
-			if ( absint( $wfacp_id ) > 0 && ! empty( $options ) ) {
-
-				$posted_data = $this->sanitize_custom( $options );
-
-				$wfacp_id         = absint( $wfacp_id );
-				$product_key      = ! empty( $posted_data['product_key'] ) ? trim( $posted_data['product_key'] ) : '';
-				$existing_product = WFACP_Common::get_page_product( $wfacp_id );
-				if ( isset( $existing_product[ $product_key ] ) ) {
-					unset( $existing_product[ $product_key ] );
-					WFACP_Common::update_page_product( $wfacp_id, $existing_product );
-					$resp['msg']     = __( 'Product removed from checkout page' );
-					$resp['success'] = true;
-				}
-			}
-
-			return $resp;
-		}
-
-		// Save products for Checkout.
-		public function save_products( $options, $wfacp_id ) {
-			$resp            = array();
-			$resp['success'] = false;
-			$resp['msg']     = __( 'Failed', 'woofunnels-aero-checkout' );
-
-			if ( absint( $wfacp_id ) > 0 && ! empty( $options ) ) {
-
-				$posted_data = $this->sanitize_custom( $options );
-
-				$products = $posted_data['products'];
-				$wfacp_id = absint( $wfacp_id );
-				$settings = isset( $posted_data['settings'] ) ? $posted_data['settings'] : array();
-				foreach ( $products as $key => $val ) {
-					if ( isset( $products[ $key ]['variable'] ) ) {
-
-						$pro                = WFACP_Common::wc_get_product( $products[ $key ]['id'], $key );
-						$is_found_variation = WFACP_Common::get_default_variation( $pro );
-
-						if ( count( $is_found_variation ) > 0 ) {
-							$products[ $key ]['default_variation']      = $is_found_variation['variation_id'];
-							$products[ $key ]['default_variation_attr'] = $is_found_variation['attributes'];
-						}
-					}
-					$products[ $key ] = WFACP_Common::remove_product_keys( $products[ $key ] );
-				}
-
-				$old_settings = WFACP_Common::get_page_product_settings( $wfacp_id );
-				if ( isset( $old_settings['add_to_cart_setting'] ) && $old_settings['add_to_cart_setting'] !== $posted_data['settings']['add_to_cart_setting'] ) {
-					// unset default products
-					$s = get_post_meta( $wfacp_id, '_wfacp_product_switcher_setting', true );
-					if ( ! empty( $s ) ) {
-						$s['default_products'] = array();
-						update_post_meta( $wfacp_id, '_wfacp_product_switcher_setting', $s );
-					}
-				}
-				WFACP_Common::update_page_product( $wfacp_id, $products );
-				WFACP_Common::update_page_product_setting( $wfacp_id, $settings );
-				$resp['success'] = true;
-			}
-
-			return $resp;
 		}
 
 		public function get_post_table_data( $ids = false, $all = false, $posted_data = array() ) {
@@ -866,16 +767,6 @@ if ( ! class_exists( 'WFACP_REST_Funnels' ) ) {
 			return $edit_url;
 		}
 
-		public function get_delete_steps_collection() {
-			$params         = array();
-			$params['type'] = array(
-				'description' => __( 'Step type.', 'woofunnels-aero-checkout' ),
-				'type'        => 'string',
-				'required'    => true,
-			);
-
-			return apply_filters( 'wffn_rest_delete_steps_collection', $params );
-		}
 	}
 
 	if ( ! function_exists( 'WFACP_REST_Funnels' ) ) {

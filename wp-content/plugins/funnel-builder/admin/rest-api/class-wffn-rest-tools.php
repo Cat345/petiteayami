@@ -365,7 +365,13 @@ if ( ! class_exists( 'WFFN_REST_Tools' ) ) {
 				return rest_ensure_response( $resp );
 			}
 
-			$folder_prefix    = explode( '/', $selected_log_file );
+			$folder_prefix = is_string( $selected_log_file ) ? explode( '/', $selected_log_file ) : array();
+			$log_options   = class_exists( 'BWF_Logger' ) ? BWF_Logger::get_instance()->get_log_options() : array();
+
+			if ( 2 !== count( $folder_prefix ) || ! isset( $log_options[ $folder_prefix[0] ][ $folder_prefix[1] ] ) ) {
+				return rest_ensure_response( $resp );
+			}
+
 			$folder_file_name = $folder_prefix[1];
 			$folder_prefix    = $folder_prefix[0];
 			$file_api         = new WooFunnels_File_Api( $folder_prefix );
@@ -393,7 +399,13 @@ if ( ! class_exists( 'WFFN_REST_Tools' ) ) {
 				return rest_ensure_response( $resp );
 			}
 
-			$folder_prefix    = explode( '/', $selected_log_file );
+			$folder_prefix = is_string( $selected_log_file ) ? explode( '/', $selected_log_file ) : array();
+			$log_options   = class_exists( 'BWF_Logger' ) ? BWF_Logger::get_instance()->get_log_options() : array();
+
+			if ( 2 !== count( $folder_prefix ) || ! isset( $log_options[ $folder_prefix[0] ][ $folder_prefix[1] ] ) ) {
+				return rest_ensure_response( $resp );
+			}
+
 			$folder_file_name = $folder_prefix[1];
 			$folder_prefix    = $folder_prefix[0];
 			$file_api         = new WooFunnels_File_Api( $folder_prefix );

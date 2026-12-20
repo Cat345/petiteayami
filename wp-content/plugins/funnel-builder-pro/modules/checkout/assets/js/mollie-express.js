@@ -155,7 +155,7 @@
 		var generation = ++state.generation;
 		release();
 		state.fingerprint = current;
-		post('express/session', {}).then(function (result) {
+		post('express/session', {surface: component.surface}).then(function (result) {
 			if (generation !== state.generation) {
 				return;
 			}

@@ -640,7 +640,7 @@ class CreditCard extends Abstract_Payment_Gateway {
 						}
 					}
 					$redirect_url = $this->process_final_order( end( $intent_data->charges->data ), $order_id );
-					Helper::log( 'Redirect URL for ' . $order->get_id() . ' is ' . $redirect_url );
+					Helper::log( 'Redirect URL for ' . $order->get_id() . ' is ' . remove_query_arg( array( 'key', 'order_key' ), $redirect_url ) );
 
 					return array(
 						'result'   => 'success',
@@ -1570,6 +1570,11 @@ class CreditCard extends Abstract_Payment_Gateway {
 			if ( 'test' === $this->test_mode && is_admin() && 'production' !== wp_get_environment_type() ) {
 				return $token_id;
 			}
+
+			/** this hook runs for every gateway's saved method; another gateway's token (a PayPal vault ID, say) is not at Stripe */
+			if ( ! preg_match( '/^(pm|src|card)_/', (string) $token->get_token() ) ) {
+				return $token_id;
+			}
 			$client = $this->get_client();
 
 			$customer = $this->filter_customer_id( get_user_option( '_fkwcs_customer_id', $token->get_user_id() ) );
@@ -1608,7 +1613,12 @@ class CreditCard extends Abstract_Payment_Gateway {
 	public function woocommerce_payment_token_set_default( $token_id ) {
 
 		try {
-			$token    = Helper::get_cached_token( $token_id );
+			$token = Helper::get_cached_token( $token_id );
+
+			/** this hook runs for every gateway's saved method; another gateway's token (a PayPal vault ID, say) is not at Stripe */
+			if ( ! $token || ! preg_match( '/^(pm|src|card)_/', (string) $token->get_token() ) ) {
+				return array();
+			}
 			$client   = $this->get_client();
 			$customer = $this->filter_customer_id( get_user_option( '_fkwcs_customer_id', get_current_user_id() ) );
 			if ( empty( $customer ) ) {
@@ -1784,7 +1794,7 @@ class CreditCard extends Abstract_Payment_Gateway {
 
 			}
 
-			Helper::log( 'Redirecting to :' . $redirect_url );
+			Helper::log( 'Redirecting to :' . remove_query_arg( array( 'key', 'order_key' ), $redirect_url ) );
 		} catch ( \Exception $e ) {
 			$redirect_url = $woocommerce->cart->is_empty() ? get_permalink( wc_get_page_id( 'shop' ) ) : wc_get_checkout_url();
 			wc_add_notice( esc_html( $e->getMessage() ), 'error' );

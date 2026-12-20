@@ -237,6 +237,21 @@ function flrt_filters_widget_content_class($setId)
     }
 }
 
+/**
+ * Whether the «Appear as a Pop-up» mobile mode is on.
+ *
+ * The mode exists in PRO only. A site that went back to the free version keeps the stored
+ * value, but has neither the pop-up wrapper class nor its styles, so there the value must
+ * have no effect: the «Filters» button stayed hidden and the Apply button did nothing on
+ * phones. Call it at runtime, not while the plugin files are being included: PRO is
+ * announced after src/wpc-third-party.php is loaded.
+ */
+function flrt_is_mobile_popup_mode()
+{
+    return defined('FLRT_FILTERS_PRO') && FLRT_FILTERS_PRO
+        && flrt_get_option('mobile_filter_settings') === 'show_bottom_widget';
+}
+
 function flrt_filters_button($setId = 0, $class = '', $wrap_class = '')
 {
     /**
@@ -270,7 +285,7 @@ function flrt_filters_button($setId = 0, $class = '', $wrap_class = '')
         }
     }
 
-    if (flrt_get_option('mobile_filter_settings') === 'show_bottom_widget') {
+    if (flrt_is_mobile_popup_mode()) {
         $classes[] = 'wpc-filters-open-widget';
     } else {
         $classes[] = 'wpc-open-close-filters-button';

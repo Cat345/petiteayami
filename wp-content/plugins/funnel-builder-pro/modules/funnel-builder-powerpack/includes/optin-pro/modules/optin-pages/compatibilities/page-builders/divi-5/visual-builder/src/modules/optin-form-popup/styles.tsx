@@ -139,9 +139,7 @@ export const ModuleStyles = ({
 
         if (rules.length > 0) {
           return (
-            <style dangerouslySetInnerHTML={{
-              __html: rules.join('\n'),
-            }} />
+            <style>{rules.join('\n')}</style>
           );
         }
         return null;
@@ -198,9 +196,7 @@ export const ModuleStyles = ({
         const hasLineHeight = fontVal?.lineHeight && fontVal.lineHeight !== '';
         if (!hasLineHeight && orderClass) {
           return (
-            <style dangerouslySetInnerHTML={{
-              __html: `${orderClass} .bwf-custom-button a span:not(.bwf_subheading) { line-height: 1.5; }`,
-            }} />
+            <style>{`${orderClass} .bwf-custom-button a span:not(.bwf_subheading) { line-height: 1.5; }`}</style>
           );
         }
         return null;
@@ -327,9 +323,7 @@ export const ModuleStyles = ({
           if (pctValue > 0) {
             const pxWidth = Math.round((pctValue / 100) * parentWidth);
             return (
-              <style dangerouslySetInnerHTML={{
-                __html: `${sel} .bwf_pp_wrap { max-width: ${pxWidth}px; }`,
-              }} />
+              <style>{`${sel} .bwf_pp_wrap { max-width: ${pxWidth}px; }`}</style>
             );
           }
         } catch (e) { /* cross-origin or SSR */ }

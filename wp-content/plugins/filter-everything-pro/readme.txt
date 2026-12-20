@@ -1,19 +1,21 @@
 === Filter Everything PRO ===
 Contributors: stepasyuk
 Tags: woocommerce product filter, woocommerce filter, product filter, post filter, faceted search
-Stable tag: 1.9.8
+Stable tag: 1.9.9
 Requires at least: 6.0
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
 License: Envato split license
 License URI: https://codecanyon.net/licenses
 
-The most flexible filters for WooCommerce products & WordPress content. Includes everything needed, supports Elementor & builders, AJAX, quick setup.
+Instant filters that do it all for WooCommerce products & any content: quick setup, AJAX, Elementor & builders, mobile-ready, support. Real reviews.
 
 == Description ==
-Filter Everything is a versatile filtering plugin that works with any content, from WooCommerce products and blog posts to large catalogs. It handles virtually any filtering scenario and filters by any criterion, with 8 filter views and 25+ settings for each filter. It supports AJAX, sorting, search, and pagination, and it is compatible with page builders, themes, and other plugins. Actively developed for over 5 years, it comes with support from real people.
+Filter Everything is a filter plugin that does it all. It works with any content, from WooCommerce products and blog posts to large catalogs, and filters by any criterion. With 8 filter views and 25+ settings for each filter, it covers virtually every filtering scenario you can think of.
 
-_**Improve your site's navigation and drive more conversions with Filter Everything.**_
+It supports AJAX, sorting, search, and pagination, and it is compatible with page builders, themes, and other plugins. Actively developed for over 5 years, it comes with support from real people.
+
+_**Help visitors find exactly what they need and get more conversions with Filter Everything.**_
 
 Watch a video walkthrough by [WPTuts](https://www.youtube.com/watch?v=g1_qlJvNdsg):
 
@@ -133,6 +135,27 @@ The file lists our current notifications: security alerts, update warnings, usag
 The service is provided by Filter Everything (Andrii Stepasiuk): [Terms](https://filtereverything.pro/terms-and-conditions/), [Privacy Policy](https://filtereverything.pro/privacy-policy/).
 
 == Changelog ==
+
+= 1.9.9 =
+*Release Date - 15 December 2026*
+* Tweak - Faster pages with hierarchical taxonomy filters (OR logic) on stores with large category trees: the counters of parent terms are now combined in one pass (2 000 categories: 0.6 s → 2 ms per page)
+* Tweak - The plugin's scripts and the libraries bundled with it (tooltips, slider touch support, time picker) no longer use the calls deprecated in jQuery: event shorthands such as `.resize()`, `.click()` and `.submit()`, `.bind()`, `$.proxy()`, `$.trim()`, `$.isFunction()` and `.removeAttr()` for disabled/readonly. With SCRIPT_DEBUG on, the browser console no longer shows «JQMIGRATE: … is deprecated» warnings coming from the plugin
+* Tweak - Plugin notifications: a long button label in the card with a price no longer runs past the edge of the card, the price column now grows with the label
+* Fix   - Fixed the error log filling up with thousands of «Undefined array key» PHP warnings from the checkbox filters on sites that override the checkboxes template in their theme with a copy made before version 1.9.3
+* Fix   - Fixed product lists built by the Elementor Products widget and similar builder widgets: with «In stock» and a variation attribute such as a size selected, products whose matching variation was sold out still appeared, so the list did not match the filter counters, and search by SKU found nothing in these lists
+* Fix   - Fixed filtering on product category, tag and attribute archives and on the Shop page built with the Divi Theme Builder (Divi 4 and Divi 5), where the Shop module shows the current page: when «What to filter» pointed to the page's main query, the filter widget and counters reacted but the Shop module kept listing all products
+* Fix   - Fixed URL prefixes on the SEO tab that could not be changed: when two filters had the same prefix, every save was rejected while the page still said «SEO settings saved successfully». The error now names the duplicated prefix, renaming a prefix no longer renames the filters of other attributes that share it, and a filter can no longer be saved with a prefix already used by another filter
+* Fix   - Fixed URL prefixes of deleted filters staying in Filters → Settings → SEO → URL Prefixes and blocking these prefixes for new filters. This happened when WordPress deleted the Filter Sets itself (e.g. emptied the trash automatically after 30 days), when a Filter Set was a draft, and after importing filters from another site
+* Fix   - Fixed the «You have an error in your SQL syntax … near '-1'» database error and the filters showing without counters on sites where the theme or another plugin turns on paging for every product query: the query that collects all products of a Filter Set for the counters ended with «LIMIT 0, -1»
+* Fix   - Fixed «Load more» and infinite scroll of the Porto theme's product grids after AJAX filtering: the button kept adding products from the unfiltered list, because the theme still used the page counters and the next-page link of the unfiltered page
+* Fix   - Fixed Apply-button mode with instant counts not working on pages served from a page cache (WP Rocket, Cloudflare, etc.) after any product change: the cached page asked for a filter data file that had been replaced in the meantime. The plugin now loads the current file
+* Fix   - Fixed the Apply button with instant counts on search results pages, and with an «Alternative Location» that leads to the search results page, building the filtered URL without the search query (?s=…&post_type=…), so it opened filtered results of the whole site instead of the search results
+* Fix   - Fixed the «Search results page for selected Post Type» location adding the search for the letter «a» (?s=a) to the Apply button URL of a Filter Set with «Alternative Location»: it now opens the search results with an empty search, so products without this letter are not left out
+* Fix   - Fixed the «It appears that this page does not contain the container…» alert after Reset in a Filter Set shown on another page through «Alternative Location»: such a page has no results to update
+* Fix   - Fixed 404 on the preview of an out-of-stock product (?post_type=product&p=…&preview=true) with «Hide out of stock items from filtering results» enabled: the single product was treated as the product archive
+* Fix   - Fixed the page title after AJAX filtering with an SEO Rule getting extra text appended, e.g. «Anelli | oro rosaWhatsApp»: the plugin took the text of every <title> on the page, including the titles of inline SVG icons such as a WhatsApp chat button
+* Fix   - Fixed attribute filters with «Use for variations» hiding variable products whose variations do not define that attribute — it is set on the product only and not used for variations (e.g. a colour next to size variations), or the variation has «Any …» — while the filter counters counted them: such variations match any value of the attribute, as in WooCommerce
+* Fix   - Fixed the XML Sitemap leaving out the pages of SEO Rules for Custom Field filters: such rules added only the page without filters. Their filter pages are now in the sitemap, «Any …» values included, and combinations without posts are left out, as for taxonomy filters. A SEO Rule whose value no longer exists no longer adds the page without filters either
 
 = 1.9.8 =
 *Release Date - 2 November 2026*
@@ -373,25 +396,27 @@ The service is provided by Filter Everything (Andrii Stepasiuk): [Terms](https:/
 * Tweak - Added hook 'wpc_plugin_user_caps' to allow to modify user roles that can use the plugin
 * Tweak - Made AJAX loading circle thinner
 
-= 1.8.2 =
-*Release Date - 10 January 2024*
-* Fix   - Fixed issue with GET-style parameters in filter URLs after 1.8.0 update
-
 [See changelog for all versions](https://demo.filtereverything.pro/changelog.txt).
 
 == Upgrade Notice ==
 
-= 1.9.8 =
-*Release Date - 2 November 2026*
-* Security - A security fix related to how Filter Set and Filter data is stored and read, and to who is allowed to create or edit these items
-* Dev   - NEW: «Woo Discount Rules» option on the Settings tab, shown when that plugin is active — choose whether the Price and «On sale» filters should use the discounted prices (on by default, as before)
-* Fix   - Fixed very slow pages, including search results, on sites with Woo Discount Rules: a page with a Price or «On sale» filter made the plugin evaluate the discount rules for every product on every view (5–50 seconds on large catalogs); the discounted prices are now cached and recalculated only for the products or rules that changed
-* Fix   - Fixed the Range list counters of a numeric filter when the cheapest or the most expensive item has a fractional value (e.g. $1.75 with ranges 0–1.50 / 1.60–2.1): that item was counted in the wrong range, and the instant recount filtered it the same way, because the plugin replaced its value with the rounded slider bound
-* Fix   - Fixed the «On Sale» filter counters with Woo Discount Rules: a product discounted by a rule but without a sale price of its own was removed from «No» without being added to «Yes», so the two counters did not add up
-* Fix   - Fixed filtered category pages in a non-default Polylang language (e.g. /uk/product-category/…/) being 301-redirected to the default language as soon as a filter was applied — the plugin copied Polylang's internal language condition into its own tax query, so Polylang resolved the queried category in the wrong language
-* Fix   - Fixed filters on sites where Polylang uses a separate domain or sub-domain for each language: filter links, chips and the Reset link pointed to the default language's domain, and AJAX filtering returned «page not found» on the other languages' domains
-* Fix   - Fixed the «What to filter» field of a Filter Set staying empty when the selected page is on another domain than the admin — for example a Filter Set of a language that Polylang serves from its own domain or sub-domain
-* Fix   - Fixed the Range list of a numeric filter accepting whole numbers only: its Min and Max fields now follow the precision of the «Slider Step» setting, so with a step of 0.01 you can create ranges such as 0 – 1.49
-* Fix   - Fixed filtering on Divi Theme Builder category archive templates whose Blog module shows the «Current Category» (Divi 4 and Divi 5): the filter widget and its counters reacted, but the Blog module kept listing all posts of the category
-* Fix   - Fixed the XML sitemap generation failing with «No URLs were found» when a Filter Set works on the archive of a custom post type (e.g. /jobs/), on multisite sub-sites and on sub-directory installs; a Shop page with a custom slug was skipped the same way
-* Fix   - Fixed the XML sitemap missing indexable pages: posts without an author (e.g. created by an import or an API connector) were not counted, and neither were posts assigned only to a term more than one level below the filtered one
+= 1.9.9 =
+*Release Date - 15 December 2026*
+* Tweak - Faster pages with hierarchical taxonomy filters (OR logic) on stores with large category trees: the counters of parent terms are now combined in one pass (2 000 categories: 0.6 s → 2 ms per page)
+* Tweak - The plugin's scripts and the libraries bundled with it (tooltips, slider touch support, time picker) no longer use the calls deprecated in jQuery: event shorthands such as `.resize()`, `.click()` and `.submit()`, `.bind()`, `$.proxy()`, `$.trim()`, `$.isFunction()` and `.removeAttr()` for disabled/readonly. With SCRIPT_DEBUG on, the browser console no longer shows «JQMIGRATE: … is deprecated» warnings coming from the plugin
+* Tweak - Plugin notifications: a long button label in the card with a price no longer runs past the edge of the card, the price column now grows with the label
+* Fix   - Fixed the error log filling up with thousands of «Undefined array key» PHP warnings from the checkbox filters on sites that override the checkboxes template in their theme with a copy made before version 1.9.3
+* Fix   - Fixed product lists built by the Elementor Products widget and similar builder widgets: with «In stock» and a variation attribute such as a size selected, products whose matching variation was sold out still appeared, so the list did not match the filter counters, and search by SKU found nothing in these lists
+* Fix   - Fixed filtering on product category, tag and attribute archives and on the Shop page built with the Divi Theme Builder (Divi 4 and Divi 5), where the Shop module shows the current page: when «What to filter» pointed to the page's main query, the filter widget and counters reacted but the Shop module kept listing all products
+* Fix   - Fixed URL prefixes on the SEO tab that could not be changed: when two filters had the same prefix, every save was rejected while the page still said «SEO settings saved successfully». The error now names the duplicated prefix, renaming a prefix no longer renames the filters of other attributes that share it, and a filter can no longer be saved with a prefix already used by another filter
+* Fix   - Fixed URL prefixes of deleted filters staying in Filters → Settings → SEO → URL Prefixes and blocking these prefixes for new filters. This happened when WordPress deleted the Filter Sets itself (e.g. emptied the trash automatically after 30 days), when a Filter Set was a draft, and after importing filters from another site
+* Fix   - Fixed the «You have an error in your SQL syntax … near '-1'» database error and the filters showing without counters on sites where the theme or another plugin turns on paging for every product query: the query that collects all products of a Filter Set for the counters ended with «LIMIT 0, -1»
+* Fix   - Fixed «Load more» and infinite scroll of the Porto theme's product grids after AJAX filtering: the button kept adding products from the unfiltered list, because the theme still used the page counters and the next-page link of the unfiltered page
+* Fix   - Fixed Apply-button mode with instant counts not working on pages served from a page cache (WP Rocket, Cloudflare, etc.) after any product change: the cached page asked for a filter data file that had been replaced in the meantime. The plugin now loads the current file
+* Fix   - Fixed the Apply button with instant counts on search results pages, and with an «Alternative Location» that leads to the search results page, building the filtered URL without the search query (?s=…&post_type=…), so it opened filtered results of the whole site instead of the search results
+* Fix   - Fixed the «Search results page for selected Post Type» location adding the search for the letter «a» (?s=a) to the Apply button URL of a Filter Set with «Alternative Location»: it now opens the search results with an empty search, so products without this letter are not left out
+* Fix   - Fixed the «It appears that this page does not contain the container…» alert after Reset in a Filter Set shown on another page through «Alternative Location»: such a page has no results to update
+* Fix   - Fixed 404 on the preview of an out-of-stock product (?post_type=product&p=…&preview=true) with «Hide out of stock items from filtering results» enabled: the single product was treated as the product archive
+* Fix   - Fixed the page title after AJAX filtering with an SEO Rule getting extra text appended, e.g. «Anelli | oro rosaWhatsApp»: the plugin took the text of every <title> on the page, including the titles of inline SVG icons such as a WhatsApp chat button
+* Fix   - Fixed attribute filters with «Use for variations» hiding variable products whose variations do not define that attribute — it is set on the product only and not used for variations (e.g. a colour next to size variations), or the variation has «Any …» — while the filter counters counted them: such variations match any value of the attribute, as in WooCommerce
+* Fix   - Fixed the XML Sitemap leaving out the pages of SEO Rules for Custom Field filters: such rules added only the page without filters. Their filter pages are now in the sitemap, «Any …» values included, and combinations without posts are left out, as for taxonomy filters. A SEO Rule whose value no longer exists no longer adds the page without filters either

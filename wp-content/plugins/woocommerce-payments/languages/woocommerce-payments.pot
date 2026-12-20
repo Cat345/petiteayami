@@ -2,10 +2,10 @@
 # This file is distributed under the GPLv3 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: WooPayments 11.3.0\n"
+"Project-Id-Version: WooPayments 11.3.1\n"
 "Report-Msgid-Bugs-To: "
 "https://wordpress.org/support/plugin/woocommerce-payments\n"
-"POT-Creation-Date: 2026-11-11 12:16:16+00:00\n"
+"POT-Creation-Date: 2026-12-10 16:35:17+00:00\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -38,8 +38,8 @@ msgid ""
 msgstr ""
 
 #: includes/admin/class-wc-payments-admin-settings.php:166
-#: dist/index.js:1
 #: dist/settings.js:1
+#: dist/index.js:1
 #: client/components/sandbox-mode-switch-to-live-notice/modal/index.tsx:125
 #: client/overview/task-list/strings.tsx:290
 msgid "Activate payments"
@@ -59,8 +59,8 @@ msgid ""
 msgstr ""
 
 #: includes/admin/class-wc-payments-admin-settings.php:247
-#: dist/index.js:1
 #: dist/settings.js:1
+#: dist/index.js:1
 #: client/components/dev-mode-message/index.tsx:29
 msgid "Your store is in development mode, so payments are simulated."
 msgstr ""
@@ -737,8 +737,8 @@ msgstr ""
 #: includes/class-wc-payments-order-success-page.php:111
 #. translators: %s is the number of days left, e.g. 1 day.
 #. translators: %d: number of days
-#: dist/express-checkout.js:1
 #: dist/blocks-checkout.js:1
+#: dist/express-checkout.js:1
 #: client/express-checkout/compatibility/wc-subscriptions.js:212
 msgid "%d day"
 msgid_plural "%d days"
@@ -787,234 +787,234 @@ msgid ""
 msgstr ""
 
 #: includes/class-payment-information.php:293
-#: includes/class-wc-payment-gateway-wcpay.php:1460
-#: includes/class-wc-payment-gateway-wcpay.php:2240
-#: includes/class-wc-payment-gateway-wcpay.php:2681
-#: includes/class-wc-payment-gateway-wcpay.php:4568
-#: includes/class-wc-payment-gateway-wcpay.php:4606
-#: includes/class-wc-payment-gateway-wcpay.php:4619
-#: includes/class-wc-payment-gateway-wcpay.php:4631
+#: includes/class-wc-payment-gateway-wcpay.php:1461
+#: includes/class-wc-payment-gateway-wcpay.php:2245
+#: includes/class-wc-payment-gateway-wcpay.php:2686
+#: includes/class-wc-payment-gateway-wcpay.php:4573
+#: includes/class-wc-payment-gateway-wcpay.php:4611
+#: includes/class-wc-payment-gateway-wcpay.php:4624
+#: includes/class-wc-payment-gateway-wcpay.php:4636
 #: includes/class-wc-payments-order-service.php:627
 msgid "We're not able to process this payment. Please try again later."
 msgstr ""
 
-#: includes/class-wc-payment-gateway-wcpay.php:613
+#: includes/class-wc-payment-gateway-wcpay.php:614
 #: dist/settings.js:1
 #: client/settings/transactions/index.js:105
 msgid "Customer bank statement"
 msgstr ""
 
-#: includes/class-wc-payment-gateway-wcpay.php:615
+#: includes/class-wc-payment-gateway-wcpay.php:616
 msgid ""
 "Edit the way your store name appears on your customers’ bank statements "
 "(read more about requirements <a>here</a>)."
 msgstr ""
 
-#: includes/class-wc-payment-gateway-wcpay.php:620
+#: includes/class-wc-payment-gateway-wcpay.php:621
 msgid "Manual capture"
 msgstr ""
 
-#: includes/class-wc-payment-gateway-wcpay.php:621
+#: includes/class-wc-payment-gateway-wcpay.php:622
 msgid "Issue an authorization on checkout, and capture later."
 msgstr ""
 
-#: includes/class-wc-payment-gateway-wcpay.php:623
+#: includes/class-wc-payment-gateway-wcpay.php:624
 msgid ""
 "Charge must be captured within 7 days of authorization, otherwise the "
 "authorization and order will be canceled."
 msgstr ""
 
-#: includes/class-wc-payment-gateway-wcpay.php:627
+#: includes/class-wc-payment-gateway-wcpay.php:628
 msgid "Saved cards"
 msgstr ""
 
-#: includes/class-wc-payment-gateway-wcpay.php:628
+#: includes/class-wc-payment-gateway-wcpay.php:629
 msgid "Enable payment via saved cards"
 msgstr ""
 
-#: includes/class-wc-payment-gateway-wcpay.php:630
+#: includes/class-wc-payment-gateway-wcpay.php:631
 msgid ""
 "If enabled, users will be able to pay with a saved card during checkout. "
 "Card details are saved on our platform, not on your store."
 msgstr ""
 
-#: includes/class-wc-payment-gateway-wcpay.php:635
+#: includes/class-wc-payment-gateway-wcpay.php:636
 #: dist/settings.js:1
 #: client/settings/general-settings/index.js:62
 msgid "Test mode"
 msgstr ""
 
-#: includes/class-wc-payment-gateway-wcpay.php:636
+#: includes/class-wc-payment-gateway-wcpay.php:637
 #: dist/settings.js:1
 #: client/settings/general-settings/index.js:87
 #: client/settings/general-settings/test-mode-confirm-modal.tsx:25
 msgid "Enable test mode"
 msgstr ""
 
-#: includes/class-wc-payment-gateway-wcpay.php:638
+#: includes/class-wc-payment-gateway-wcpay.php:639
 msgid "Simulate transactions using test card numbers."
 msgstr ""
 
-#: includes/class-wc-payment-gateway-wcpay.php:643
+#: includes/class-wc-payment-gateway-wcpay.php:644
 msgid "Debug log"
 msgstr ""
 
-#: includes/class-wc-payment-gateway-wcpay.php:644
+#: includes/class-wc-payment-gateway-wcpay.php:645
 msgid "When enabled debug notes will be added to the log."
 msgstr ""
 
-#: includes/class-wc-payment-gateway-wcpay.php:650
+#: includes/class-wc-payment-gateway-wcpay.php:651
 msgid "Payment request buttons"
 msgstr ""
 
-#: includes/class-wc-payment-gateway-wcpay.php:655
+#: includes/class-wc-payment-gateway-wcpay.php:656
 msgid "Button type"
 msgstr ""
 
-#: includes/class-wc-payment-gateway-wcpay.php:657
+#: includes/class-wc-payment-gateway-wcpay.php:658
 msgid "Select the button type you would like to show."
 msgstr ""
 
-#: includes/class-wc-payment-gateway-wcpay.php:661
+#: includes/class-wc-payment-gateway-wcpay.php:662
 #: dist/settings.js:1
 #: client/settings/express-checkout-settings/general-payment-request-button-settings.js:75
 msgid "Only icon"
 msgstr ""
 
-#: includes/class-wc-payment-gateway-wcpay.php:662
+#: includes/class-wc-payment-gateway-wcpay.php:663
 msgid "Buy"
 msgstr ""
 
-#: includes/class-wc-payment-gateway-wcpay.php:663
+#: includes/class-wc-payment-gateway-wcpay.php:664
 msgid "Donate"
 msgstr ""
 
-#: includes/class-wc-payment-gateway-wcpay.php:664
+#: includes/class-wc-payment-gateway-wcpay.php:665
 msgid "Book"
 msgstr ""
 
-#: includes/class-wc-payment-gateway-wcpay.php:668
+#: includes/class-wc-payment-gateway-wcpay.php:669
 msgid "Button theme"
 msgstr ""
 
-#: includes/class-wc-payment-gateway-wcpay.php:670
+#: includes/class-wc-payment-gateway-wcpay.php:671
 msgid "Select the button theme you would like to show."
 msgstr ""
 
-#: includes/class-wc-payment-gateway-wcpay.php:674
+#: includes/class-wc-payment-gateway-wcpay.php:675
 #: dist/settings.js:1
 #: client/settings/express-checkout-settings/general-payment-request-button-settings.js:94
 msgid "Dark"
 msgstr ""
 
-#: includes/class-wc-payment-gateway-wcpay.php:675
+#: includes/class-wc-payment-gateway-wcpay.php:676
 #: dist/settings.js:1
 #: client/settings/express-checkout-settings/general-payment-request-button-settings.js:102
 msgid "Light"
 msgstr ""
 
-#: includes/class-wc-payment-gateway-wcpay.php:676
+#: includes/class-wc-payment-gateway-wcpay.php:677
 msgid "Light-Outline"
 msgstr ""
 
-#: includes/class-wc-payment-gateway-wcpay.php:680
+#: includes/class-wc-payment-gateway-wcpay.php:681
 msgid "Button height"
 msgstr ""
 
-#: includes/class-wc-payment-gateway-wcpay.php:682
+#: includes/class-wc-payment-gateway-wcpay.php:683
 msgid ""
 "Enter the height you would like the button to be in pixels. Width will "
 "always be 100%."
 msgstr ""
 
-#: includes/class-wc-payment-gateway-wcpay.php:687
+#: includes/class-wc-payment-gateway-wcpay.php:688
 msgid "Custom button label"
 msgstr ""
 
-#: includes/class-wc-payment-gateway-wcpay.php:689
+#: includes/class-wc-payment-gateway-wcpay.php:690
 msgid "Enter the custom text you would like the button to have."
 msgstr ""
 
-#: includes/class-wc-payment-gateway-wcpay.php:690
+#: includes/class-wc-payment-gateway-wcpay.php:691
 msgid "Buy now"
 msgstr ""
 
-#: includes/class-wc-payment-gateway-wcpay.php:694
+#: includes/class-wc-payment-gateway-wcpay.php:695
 msgid "Button locations"
 msgstr ""
 
-#: includes/class-wc-payment-gateway-wcpay.php:696
+#: includes/class-wc-payment-gateway-wcpay.php:697
 msgid "Select where you would like to display the button."
 msgstr ""
 
-#: includes/class-wc-payment-gateway-wcpay.php:705
+#: includes/class-wc-payment-gateway-wcpay.php:706
 msgid "Product"
 msgstr ""
 
-#: includes/class-wc-payment-gateway-wcpay.php:706
+#: includes/class-wc-payment-gateway-wcpay.php:707
 msgid "Cart"
 msgstr ""
 
-#: includes/class-wc-payment-gateway-wcpay.php:707
+#: includes/class-wc-payment-gateway-wcpay.php:708
 msgid "Checkout"
 msgstr ""
 
-#: includes/class-wc-payment-gateway-wcpay.php:710
+#: includes/class-wc-payment-gateway-wcpay.php:711
 msgid "Select pages"
 msgstr ""
 
-#: includes/class-wc-payment-gateway-wcpay.php:714
+#: includes/class-wc-payment-gateway-wcpay.php:715
 #: dist/settings.js:1
 #: client/settings/payment-methods-section/index.js:28
 msgid "Payments accepted on checkout"
 msgstr ""
 
-#: includes/class-wc-payment-gateway-wcpay.php:720
+#: includes/class-wc-payment-gateway-wcpay.php:721
 msgid "Size of the button displayed for Express Checkouts"
 msgstr ""
 
-#: includes/class-wc-payment-gateway-wcpay.php:722
+#: includes/class-wc-payment-gateway-wcpay.php:723
 msgid "Select the size of the button."
 msgstr ""
 
-#: includes/class-wc-payment-gateway-wcpay.php:726
+#: includes/class-wc-payment-gateway-wcpay.php:727
 msgid "Small"
 msgstr ""
 
-#: includes/class-wc-payment-gateway-wcpay.php:727
+#: includes/class-wc-payment-gateway-wcpay.php:728
 msgid "Medium"
 msgstr ""
 
-#: includes/class-wc-payment-gateway-wcpay.php:728
+#: includes/class-wc-payment-gateway-wcpay.php:729
 msgid "Large"
 msgstr ""
 
-#: includes/class-wc-payment-gateway-wcpay.php:731
+#: includes/class-wc-payment-gateway-wcpay.php:732
 msgid ""
 "By placing this order, you agree to our [terms] and understand our "
 "[privacy_policy]."
 msgstr ""
 
-#: includes/class-wc-payment-gateway-wcpay.php:733
+#: includes/class-wc-payment-gateway-wcpay.php:734
 msgid "Express checkout methods on product page"
 msgstr ""
 
-#: includes/class-wc-payment-gateway-wcpay.php:737
-#: includes/class-wc-payment-gateway-wcpay.php:748
-#: includes/class-wc-payment-gateway-wcpay.php:759
+#: includes/class-wc-payment-gateway-wcpay.php:738
+#: includes/class-wc-payment-gateway-wcpay.php:749
+#: includes/class-wc-payment-gateway-wcpay.php:760
 #: dist/settings.js:1
 #: client/settings/express-checkout-settings/express-checkout-settings-notices.tsx:89
 #: client/settings/express-checkout/apple-google-pay-item.tsx:41
 msgid "Apple Pay / Google Pay"
 msgstr ""
 
-#: includes/class-wc-payment-gateway-wcpay.php:738
-#: includes/class-wc-payment-gateway-wcpay.php:749
-#: includes/class-wc-payment-gateway-wcpay.php:760
+#: includes/class-wc-payment-gateway-wcpay.php:739
+#: includes/class-wc-payment-gateway-wcpay.php:750
+#: includes/class-wc-payment-gateway-wcpay.php:761
 #: includes/class-wc-payments-woopay-button-handler.php:352
-#: dist/woopay-express-button.js:1
 #: dist/settings.js:1
 #: dist/blocks-checkout.js:1
+#: dist/woopay-express-button.js:1
 #: dist/multi-currency.js:1
 #: dist/index.js:1
 #: client/checkout/woopay/express-button/woopay-express-checkout-button.js:48
@@ -1025,14 +1025,14 @@ msgstr ""
 msgid "WooPay"
 msgstr ""
 
-#: includes/class-wc-payment-gateway-wcpay.php:739
-#: includes/class-wc-payment-gateway-wcpay.php:750
-#: includes/class-wc-payment-gateway-wcpay.php:761
+#: includes/class-wc-payment-gateway-wcpay.php:740
+#: includes/class-wc-payment-gateway-wcpay.php:751
+#: includes/class-wc-payment-gateway-wcpay.php:762
 #: includes/class-wc-payment-token-wcpay-amazon-pay.php:60
 #: includes/class-wc-payments-token-service.php:545
 #: includes/payment-methods/Configs/Definitions/AmazonPayDefinition.php:65
-#: dist/checkout.js:1
 #: dist/settings.js:1
+#: dist/checkout.js:1
 #: dist/index.js:1
 #: dist/blocks-checkout.js:1
 #: client/constants/payment-method.ts:52
@@ -1041,70 +1041,70 @@ msgstr ""
 msgid "Amazon Pay"
 msgstr ""
 
-#: includes/class-wc-payment-gateway-wcpay.php:740
-#: includes/class-wc-payment-gateway-wcpay.php:751
-#: includes/class-wc-payment-gateway-wcpay.php:762
+#: includes/class-wc-payment-gateway-wcpay.php:741
+#: includes/class-wc-payment-gateway-wcpay.php:752
+#: includes/class-wc-payment-gateway-wcpay.php:763
 #: includes/payment-methods/Configs/Definitions/LinkDefinition.php:69
 msgid "Link"
 msgstr ""
 
-#: includes/class-wc-payment-gateway-wcpay.php:744
+#: includes/class-wc-payment-gateway-wcpay.php:745
 msgid "Express checkout methods on cart page"
 msgstr ""
 
-#: includes/class-wc-payment-gateway-wcpay.php:755
+#: includes/class-wc-payment-gateway-wcpay.php:756
 msgid "Express checkout methods on checkout page"
 msgstr ""
 
-#: includes/class-wc-payment-gateway-wcpay.php:912
+#: includes/class-wc-payment-gateway-wcpay.php:913
 msgid ""
 "We're not able to process this payment due to the order ID mismatch. Please "
 "try again later."
 msgstr ""
 
-#: includes/class-wc-payment-gateway-wcpay.php:949
-#: includes/class-wc-payment-gateway-wcpay.php:1474
+#: includes/class-wc-payment-gateway-wcpay.php:950
+#: includes/class-wc-payment-gateway-wcpay.php:1475
 msgid "We're not able to verify this WooPay preflight request. Please try again."
 msgstr ""
 
-#: includes/class-wc-payment-gateway-wcpay.php:1057
+#: includes/class-wc-payment-gateway-wcpay.php:1058
 msgid ""
 "Next we’ll ask you to share a few details about your business to create "
 "your account."
 msgstr ""
 
-#: includes/class-wc-payment-gateway-wcpay.php:1370
-#: includes/class-wc-payment-gateway-wcpay.php:1375
+#: includes/class-wc-payment-gateway-wcpay.php:1371
+#: includes/class-wc-payment-gateway-wcpay.php:1376
 msgid "Return to payments"
 msgstr ""
 
-#: includes/class-wc-payment-gateway-wcpay.php:1412
+#: includes/class-wc-payment-gateway-wcpay.php:1413
 msgid "Save payment information to my account for future purchases."
 msgstr ""
 
-#: includes/class-wc-payment-gateway-wcpay.php:1481
+#: includes/class-wc-payment-gateway-wcpay.php:1482
 msgid "Invalid phone number."
 msgstr ""
 
-#: includes/class-wc-payment-gateway-wcpay.php:1498
-#: includes/class-wc-payment-gateway-wcpay.php:4598
+#: includes/class-wc-payment-gateway-wcpay.php:1499
+#: includes/class-wc-payment-gateway-wcpay.php:4603
 msgid ""
 "We're not able to process this payment. Please refresh the page and try "
 "again."
 msgstr ""
 
-#: includes/class-wc-payment-gateway-wcpay.php:1506
+#: includes/class-wc-payment-gateway-wcpay.php:1507
 msgid "Your payment was not processed."
 msgstr ""
 
-#: includes/class-wc-payment-gateway-wcpay.php:1567
+#: includes/class-wc-payment-gateway-wcpay.php:1568
 #. translators: %s: error message from the downstream exception
 msgid ""
 "Payment succeeded, but a downstream error occurred during post-payment "
 "processing: %s. Order status preserved."
 msgstr ""
 
-#: includes/class-wc-payment-gateway-wcpay.php:1652
+#: includes/class-wc-payment-gateway-wcpay.php:1653
 #: includes/compat/subscriptions/trait-wc-payment-gateway-wcpay-subscriptions.php:475
 #. translators: %1: the failed payment amount, %2: error message
 msgid ""
@@ -1112,18 +1112,18 @@ msgid ""
 "message: <code>%2$s</code>."
 msgstr ""
 
-#: includes/class-wc-payment-gateway-wcpay.php:1669
+#: includes/class-wc-payment-gateway-wcpay.php:1670
 #. translators: %1: the failed payment amount, %2: error message
 msgid "A payment of %1$s <strong>failed</strong>. %2$s"
 msgstr ""
 
-#: includes/class-wc-payment-gateway-wcpay.php:1674
+#: includes/class-wc-payment-gateway-wcpay.php:1675
 msgid ""
 "We couldn’t verify the postal code in the billing address. If the issue "
 "persists, suggest the customer to reach out to the card issuing bank."
 msgstr ""
 
-#: includes/class-wc-payment-gateway-wcpay.php:1703
+#: includes/class-wc-payment-gateway-wcpay.php:1704
 #. translators: %1: the failed payment amount
 msgid ""
 "A payment of %1$s <strong>failed</strong> to complete because of too many "
@@ -1131,46 +1131,50 @@ msgid ""
 "more attempts temporarily."
 msgstr ""
 
-#: includes/class-wc-payment-gateway-wcpay.php:2026
+#: includes/class-wc-payment-gateway-wcpay.php:2027
 #. translators: %1$s: Link brand name (Link or Onelink), %2$s: redacted email
 #. address for the Link payment method
 msgid "Payment method is changed to: <strong>%1$s ending in %2$s</strong>."
 msgstr ""
 
-#: includes/class-wc-payment-gateway-wcpay.php:2038
+#: includes/class-wc-payment-gateway-wcpay.php:2039
 #. translators: %1$s: the last 4 digit of the credit card
 msgid "Payment method is changed to: <strong>Credit card ending in %1$s</strong>."
 msgstr ""
 
-#: includes/class-wc-payment-gateway-wcpay.php:2067
-#: includes/class-wc-payment-gateway-wcpay.php:2070
+#: includes/class-wc-payment-gateway-wcpay.php:2068
+#: includes/class-wc-payment-gateway-wcpay.php:2071
 #: includes/payment-methods/Configs/Definitions/CardDefinition.php:113
 msgid "Credit / Debit Cards"
 msgstr ""
 
-#: includes/class-wc-payment-gateway-wcpay.php:2109
+#: includes/class-wc-payment-gateway-wcpay.php:2093
+msgid "The order total is too large to be processed."
+msgstr ""
+
+#: includes/class-wc-payment-gateway-wcpay.php:2114
 #. translators: %s: metadata. We do not need to translate WooPayMeta
 msgid ""
 "We're not able to process this payment. Please try again later. WooPayMeta: "
 "intent_meta_order_id: %1$s, order_id: %2$s"
 msgstr ""
 
-#: includes/class-wc-payment-gateway-wcpay.php:2541
+#: includes/class-wc-payment-gateway-wcpay.php:2546
 msgid "Payment method successfully added."
 msgstr ""
 
-#: includes/class-wc-payment-gateway-wcpay.php:2766
+#: includes/class-wc-payment-gateway-wcpay.php:2771
 #. translators: localized exception message
 msgid "UPE payment failed: %s"
 msgstr ""
 
-#: includes/class-wc-payment-gateway-wcpay.php:3210
+#: includes/class-wc-payment-gateway-wcpay.php:3215
 msgid ""
 "Unable to save payment method for subscription. The order customer could "
 "not be found."
 msgstr ""
 
-#: includes/class-wc-payment-gateway-wcpay.php:3279
+#: includes/class-wc-payment-gateway-wcpay.php:3284
 #. translators: an error message which will appear if a user tries to refund an
 #. order which is has been authorized but not yet charged.
 msgid ""
@@ -1180,63 +1184,63 @@ msgid ""
 "trigger a refund via the 'Refund' button."
 msgstr ""
 
-#: includes/class-wc-payment-gateway-wcpay.php:3293
+#: includes/class-wc-payment-gateway-wcpay.php:3298
 msgid "The refund amount is not valid."
 msgstr ""
 
-#: includes/class-wc-payment-gateway-wcpay.php:3321
+#: includes/class-wc-payment-gateway-wcpay.php:3326
 msgid ""
 "You shall refund this payment in the same application where the payment was "
 "made."
 msgstr ""
 
-#: includes/class-wc-payment-gateway-wcpay.php:3346
+#: includes/class-wc-payment-gateway-wcpay.php:3351
 #. translators: %1: the successfully charged amount, %2: error message
 msgid "A refund of %1$s failed to complete: %2$s"
 msgstr ""
 
-#: includes/class-wc-payment-gateway-wcpay.php:3363
+#: includes/class-wc-payment-gateway-wcpay.php:3368
 #. translators: %1$: order id.
 msgid "A refund cannot be found for order: %1$s"
 msgstr ""
 
-#: includes/class-wc-payment-gateway-wcpay.php:4255
+#: includes/class-wc-payment-gateway-wcpay.php:4260
 msgid "Failed to update Stripe account. "
 msgstr ""
 
-#: includes/class-wc-payment-gateway-wcpay.php:4285
+#: includes/class-wc-payment-gateway-wcpay.php:4290
 msgid ""
 "Customer bank statement is invalid. Statement should be between 5 and 22 "
 "characters long, contain at least single Latin character and does not "
 "contain special characters: ' \" * &lt; &gt;"
 msgstr ""
 
-#: includes/class-wc-payment-gateway-wcpay.php:4317
+#: includes/class-wc-payment-gateway-wcpay.php:4322
 msgid "Capture charge"
 msgstr ""
 
-#: includes/class-wc-payment-gateway-wcpay.php:4318
+#: includes/class-wc-payment-gateway-wcpay.php:4323
 msgid "Cancel authorization"
 msgstr ""
 
-#: includes/class-wc-payment-gateway-wcpay.php:4373
+#: includes/class-wc-payment-gateway-wcpay.php:4378
 #. translators: %s: formatted minimum amount with currency
 msgid "The minimum amount to capture is %s."
 msgstr ""
 
-#: includes/class-wc-payment-gateway-wcpay.php:4474
+#: includes/class-wc-payment-gateway-wcpay.php:4479
 #. translators: %1: error message
 msgid ""
 "Canceling authorization <strong>failed</strong> to complete with the "
 "following message: <code>%1$s</code>."
 msgstr ""
 
-#: includes/class-wc-payment-gateway-wcpay.php:4489
+#: includes/class-wc-payment-gateway-wcpay.php:4494
 #: includes/class-wc-payments-order-service.php:2363
 msgid "Canceling authorization <strong>failed</strong> to complete."
 msgstr ""
 
-#: includes/class-wc-payment-gateway-wcpay.php:4615
+#: includes/class-wc-payment-gateway-wcpay.php:4620
 #: includes/payment-methods/Configs/Definitions/CardDefinition.php:88
 #. translators: This will be used to indicate an unknown value for an ID.
 #: dist/index.js:1
@@ -1245,20 +1249,20 @@ msgstr ""
 msgid "unknown"
 msgstr ""
 
-#: includes/class-wc-payment-gateway-wcpay.php:4697
+#: includes/class-wc-payment-gateway-wcpay.php:4702
 #. translators: %1: the successfully charged amount, %2: WooPayments, %3:
 #. transaction ID of the payment
 msgid "A payment of %1$s was successfully charged using %2$s (%3$s)."
 msgstr ""
 
-#: includes/class-wc-payment-gateway-wcpay.php:4747
+#: includes/class-wc-payment-gateway-wcpay.php:4752
 #: includes/class-wc-payments-webhook-processing-service.php:764
 msgid ""
 "Unable to save payment method for subscription. Please try again or use a "
 "different payment method."
 msgstr ""
 
-#: includes/class-wc-payment-gateway-wcpay.php:4804
+#: includes/class-wc-payment-gateway-wcpay.php:4809
 #. translators: %1: transaction ID of the payment or a translated string
 #. indicating an unknown ID.
 msgid ""
@@ -1267,39 +1271,39 @@ msgid ""
 "so it was ignored and the order was not updated."
 msgstr ""
 
-#: includes/class-wc-payment-gateway-wcpay.php:4850
+#: includes/class-wc-payment-gateway-wcpay.php:4855
 #. translators: %s: WooPayments
 msgid "A %s payment method was not provided"
 msgstr ""
 
-#: includes/class-wc-payment-gateway-wcpay.php:4864
-#: includes/class-wc-payment-gateway-wcpay.php:4883
+#: includes/class-wc-payment-gateway-wcpay.php:4869
+#: includes/class-wc-payment-gateway-wcpay.php:4888
 msgid "We're not able to add this payment method. Please try again later"
 msgstr ""
 
-#: includes/class-wc-payment-gateway-wcpay.php:4875
+#: includes/class-wc-payment-gateway-wcpay.php:4880
 msgid "Failed to add the provided payment method. Please try again later"
 msgstr ""
 
-#: includes/class-wc-payment-gateway-wcpay.php:5008
-#: includes/class-wc-payment-gateway-wcpay.php:5034
+#: includes/class-wc-payment-gateway-wcpay.php:5013
+#: includes/class-wc-payment-gateway-wcpay.php:5039
 msgid ""
 "We're not able to add this payment method. Please refresh the page and try "
 "again."
 msgstr ""
 
-#: includes/class-wc-payment-gateway-wcpay.php:5015
-#: includes/class-wc-payment-gateway-wcpay.php:5022
+#: includes/class-wc-payment-gateway-wcpay.php:5020
+#: includes/class-wc-payment-gateway-wcpay.php:5027
 msgid "We're not able to add this payment method. Please try again later."
 msgstr ""
 
-#: includes/class-wc-payment-gateway-wcpay.php:5041
+#: includes/class-wc-payment-gateway-wcpay.php:5046
 msgid ""
 "You cannot add a new payment method so soon after the previous one. Please "
 "try again later."
 msgstr ""
 
-#: includes/class-wc-payment-gateway-wcpay.php:5658
+#: includes/class-wc-payment-gateway-wcpay.php:5663
 #. translators: %1$s: WooPayments
 msgid ""
 "%1$s gives your store flexibility to accept credit cards, debit cards, and "
@@ -1307,12 +1311,12 @@ msgid ""
 "like Google Pay to give customers even more choice."
 msgstr ""
 
-#: includes/class-wc-payment-gateway-wcpay.php:5668
+#: includes/class-wc-payment-gateway-wcpay.php:5673
 #. translators: %s: WooPay,
 msgid "Payments made simple — including %s, a new express checkout feature."
 msgstr ""
 
-#: includes/class-wc-payment-gateway-wcpay.php:5800
+#: includes/class-wc-payment-gateway-wcpay.php:5805
 msgid "A valid shipping address is required for Afterpay payments."
 msgstr ""
 
@@ -1533,8 +1537,8 @@ msgstr ""
 #: includes/class-wc-payments-captured-event-note.php:835
 #: includes/express-checkout/class-wc-payments-express-checkout-button-helper.php:178
 #: includes/in-person-payments/templates/html-in-person-payment-receipt.php:166
-#: dist/express-checkout.js:1
 #: dist/blocks-checkout.js:1
+#: dist/express-checkout.js:1
 #: dist/index.js:1
 #: client/express-checkout/transformers/wc-to-stripe.js:134
 #: client/payment-details/timeline/fee-breakdown-label-map.ts:59
@@ -1858,8 +1862,8 @@ msgstr ""
 #: includes/express-checkout/class-wc-payments-express-checkout-button-helper.php:161
 #: includes/express-checkout/class-wc-payments-express-checkout-button-helper.php:976
 #: includes/in-person-payments/templates/html-in-person-payment-receipt.php:191
-#: dist/express-checkout.js:1
 #: dist/blocks-checkout.js:1
+#: dist/express-checkout.js:1
 #: dist/index.js:1
 #: client/express-checkout/transformers/wc-to-stripe.js:159
 #: client/payment-details/utils/tax-descriptions.ts:56
@@ -1886,8 +1890,8 @@ msgid "Copy to clipboard"
 msgstr ""
 
 #: includes/class-wc-payments-checkout.php:598
-#: dist/checkout.js:1
 #: dist/blocks-checkout.js:1
+#: dist/checkout.js:1
 #: client/checkout/utils/fingerprint.js:12
 msgid ""
 "An error was encountered when preparing the payment form. Please try again "
@@ -2903,167 +2907,167 @@ msgstr ""
 msgid "A plugin or custom code turned it on using the wcpay_dev_mode filter."
 msgstr ""
 
-#: includes/class-wc-payments-utils.php:313
+#: includes/class-wc-payments-utils.php:320
 msgid "United Arab Emirates"
 msgstr ""
 
-#: includes/class-wc-payments-utils.php:314
+#: includes/class-wc-payments-utils.php:321
 msgid "Austria"
 msgstr ""
 
-#: includes/class-wc-payments-utils.php:315
+#: includes/class-wc-payments-utils.php:322
 msgid "Australia"
 msgstr ""
 
-#: includes/class-wc-payments-utils.php:316
+#: includes/class-wc-payments-utils.php:323
 msgid "Belgium"
 msgstr ""
 
-#: includes/class-wc-payments-utils.php:317
+#: includes/class-wc-payments-utils.php:324
 msgid "Bulgaria"
 msgstr ""
 
-#: includes/class-wc-payments-utils.php:318
+#: includes/class-wc-payments-utils.php:325
 msgid "Canada"
 msgstr ""
 
-#: includes/class-wc-payments-utils.php:319
+#: includes/class-wc-payments-utils.php:326
 msgid "Switzerland"
 msgstr ""
 
-#: includes/class-wc-payments-utils.php:320
+#: includes/class-wc-payments-utils.php:327
 msgid "Cyprus"
 msgstr ""
 
-#: includes/class-wc-payments-utils.php:321
+#: includes/class-wc-payments-utils.php:328
 msgid "Czech Republic"
 msgstr ""
 
-#: includes/class-wc-payments-utils.php:322
+#: includes/class-wc-payments-utils.php:329
 msgid "Germany"
 msgstr ""
 
-#: includes/class-wc-payments-utils.php:323
+#: includes/class-wc-payments-utils.php:330
 msgid "Denmark"
 msgstr ""
 
-#: includes/class-wc-payments-utils.php:324
+#: includes/class-wc-payments-utils.php:331
 msgid "Estonia"
 msgstr ""
 
-#: includes/class-wc-payments-utils.php:325
+#: includes/class-wc-payments-utils.php:332
 msgid "Finland"
 msgstr ""
 
-#: includes/class-wc-payments-utils.php:326
+#: includes/class-wc-payments-utils.php:333
 msgid "Spain"
 msgstr ""
 
-#: includes/class-wc-payments-utils.php:327
+#: includes/class-wc-payments-utils.php:334
 msgid "France"
 msgstr ""
 
-#: includes/class-wc-payments-utils.php:328
+#: includes/class-wc-payments-utils.php:335
 msgid "Croatia"
 msgstr ""
 
-#: includes/class-wc-payments-utils.php:329
+#: includes/class-wc-payments-utils.php:336
 msgid "Japan"
 msgstr ""
 
-#: includes/class-wc-payments-utils.php:330
+#: includes/class-wc-payments-utils.php:337
 msgid "Luxembourg"
 msgstr ""
 
-#: includes/class-wc-payments-utils.php:331
+#: includes/class-wc-payments-utils.php:338
 msgid "United Kingdom (UK)"
 msgstr ""
 
-#: includes/class-wc-payments-utils.php:332
+#: includes/class-wc-payments-utils.php:339
 msgid "Greece"
 msgstr ""
 
-#: includes/class-wc-payments-utils.php:333
+#: includes/class-wc-payments-utils.php:340
 msgid "Hong Kong"
 msgstr ""
 
-#: includes/class-wc-payments-utils.php:334
+#: includes/class-wc-payments-utils.php:341
 msgid "Hungary"
 msgstr ""
 
-#: includes/class-wc-payments-utils.php:335
+#: includes/class-wc-payments-utils.php:342
 msgid "Ireland"
 msgstr ""
 
-#: includes/class-wc-payments-utils.php:336
+#: includes/class-wc-payments-utils.php:343
 msgid "Italy"
 msgstr ""
 
-#: includes/class-wc-payments-utils.php:337
+#: includes/class-wc-payments-utils.php:344
 msgid "Lithuania"
 msgstr ""
 
-#: includes/class-wc-payments-utils.php:338
+#: includes/class-wc-payments-utils.php:345
 msgid "Latvia"
 msgstr ""
 
-#: includes/class-wc-payments-utils.php:339
+#: includes/class-wc-payments-utils.php:346
 msgid "Malta"
 msgstr ""
 
-#: includes/class-wc-payments-utils.php:340
+#: includes/class-wc-payments-utils.php:347
 msgid "Netherlands"
 msgstr ""
 
-#: includes/class-wc-payments-utils.php:341
+#: includes/class-wc-payments-utils.php:348
 msgid "Norway"
 msgstr ""
 
-#: includes/class-wc-payments-utils.php:342
+#: includes/class-wc-payments-utils.php:349
 msgid "New Zealand"
 msgstr ""
 
-#: includes/class-wc-payments-utils.php:343
+#: includes/class-wc-payments-utils.php:350
 msgid "Poland"
 msgstr ""
 
-#: includes/class-wc-payments-utils.php:344
+#: includes/class-wc-payments-utils.php:351
 msgid "Portugal"
 msgstr ""
 
-#: includes/class-wc-payments-utils.php:345
+#: includes/class-wc-payments-utils.php:352
 msgid "Romania"
 msgstr ""
 
-#: includes/class-wc-payments-utils.php:346
+#: includes/class-wc-payments-utils.php:353
 msgid "Sweden"
 msgstr ""
 
-#: includes/class-wc-payments-utils.php:347
+#: includes/class-wc-payments-utils.php:354
 msgid "Slovenia"
 msgstr ""
 
-#: includes/class-wc-payments-utils.php:348
+#: includes/class-wc-payments-utils.php:355
 msgid "Slovakia"
 msgstr ""
 
-#: includes/class-wc-payments-utils.php:349
+#: includes/class-wc-payments-utils.php:356
 msgid "Singapore"
 msgstr ""
 
-#: includes/class-wc-payments-utils.php:350
+#: includes/class-wc-payments-utils.php:357
 msgid "United States (US)"
 msgstr ""
 
-#: includes/class-wc-payments-utils.php:351
+#: includes/class-wc-payments-utils.php:358
 msgid "Puerto Rico"
 msgstr ""
 
-#: includes/class-wc-payments-utils.php:365
-#: includes/class-wc-payments-utils.php:366
-#: dist/woopay-express-button.js:1
+#: includes/class-wc-payments-utils.php:372
+#: includes/class-wc-payments-utils.php:373
 #: dist/settings.js:1
 #: dist/blocks-checkout.js:1
+#: dist/woopay-express-button.js:1
 #: dist/checkout.js:1
 #: dist/index.js:1
 #: dist/multi-currency.js:1
@@ -3074,17 +3078,17 @@ msgstr ""
 msgid "Cartes Bancaires"
 msgstr ""
 
-#: includes/class-wc-payments-utils.php:367
-#: includes/class-wc-payments-utils.php:368
-#: dist/checkout.js:1
+#: includes/class-wc-payments-utils.php:374
+#: includes/class-wc-payments-utils.php:375
 #: dist/settings.js:1
+#: dist/checkout.js:1
 #: dist/index.js:1
 #: client/constants/payment-method.ts:59
 #: client/payment-details/payment-method/card-present/index.js:18
 msgid "eftpos"
 msgstr ""
 
-#: includes/class-wc-payments-utils.php:465
+#: includes/class-wc-payments-utils.php:472
 #: includes/wc-payment-api/class-wc-payments-api-client.php:410
 #: includes/wc-payment-api/class-wc-payments-api-client.php:622
 #: dist/index.js:1
@@ -3093,7 +3097,7 @@ msgstr ""
 msgid "Order #"
 msgstr ""
 
-#: includes/class-wc-payments-utils.php:475
+#: includes/class-wc-payments-utils.php:482
 #: includes/wc-payment-api/class-wc-payments-api-client.php:408
 #: includes/wc-payment-api/class-wc-payments-api-client.php:620
 #: dist/index.js:1
@@ -3101,162 +3105,162 @@ msgstr ""
 msgid "Subscription #"
 msgstr ""
 
-#: includes/class-wc-payments-utils.php:823
+#: includes/class-wc-payments-utils.php:830
 msgid ""
 "There was an error while processing this request. If you continue to see "
 "this notice, please contact the admin."
 msgstr ""
 
-#: includes/class-wc-payments-utils.php:835
+#: includes/class-wc-payments-utils.php:842
 #. translators: %s a formatted price.
 msgid "The selected payment method requires a total amount of at least %s."
 msgstr ""
 
-#: includes/class-wc-payments-utils.php:844
-#: includes/class-wc-payments-utils.php:846
+#: includes/class-wc-payments-utils.php:851
+#: includes/class-wc-payments-utils.php:853
 msgid ""
 "We're not able to process this request. Please refresh the page and try "
 "again."
 msgstr ""
 
-#: includes/class-wc-payments-utils.php:848
+#: includes/class-wc-payments-utils.php:855
 msgid ""
 "We couldn’t verify the postal code in your billing address. Make sure the "
 "information is current with your card issuing bank and try again."
 msgstr ""
 
-#: includes/class-wc-payments-utils.php:892
+#: includes/class-wc-payments-utils.php:899
 msgid "The card number is not a valid credit card number."
 msgstr ""
 
-#: includes/class-wc-payments-utils.php:893
+#: includes/class-wc-payments-utils.php:900
 msgid "Your card's expiration month is invalid."
 msgstr ""
 
-#: includes/class-wc-payments-utils.php:894
+#: includes/class-wc-payments-utils.php:901
 msgid "Your card's expiration year is invalid."
 msgstr ""
 
-#: includes/class-wc-payments-utils.php:895
+#: includes/class-wc-payments-utils.php:902
 msgid "Your card's security code is invalid."
 msgstr ""
 
-#: includes/class-wc-payments-utils.php:896
+#: includes/class-wc-payments-utils.php:903
 msgid "Your card number is incorrect."
 msgstr ""
 
-#: includes/class-wc-payments-utils.php:897
+#: includes/class-wc-payments-utils.php:904
 msgid "Your card number is incomplete."
 msgstr ""
 
-#: includes/class-wc-payments-utils.php:898
+#: includes/class-wc-payments-utils.php:905
 msgid "Your card's security code is incomplete."
 msgstr ""
 
-#: includes/class-wc-payments-utils.php:899
+#: includes/class-wc-payments-utils.php:906
 msgid "Your card's expiration date is incomplete."
 msgstr ""
 
-#: includes/class-wc-payments-utils.php:900
+#: includes/class-wc-payments-utils.php:907
 msgid "Your card has expired."
 msgstr ""
 
-#: includes/class-wc-payments-utils.php:901
+#: includes/class-wc-payments-utils.php:908
 msgid "Your card's security code is incorrect."
 msgstr ""
 
-#: includes/class-wc-payments-utils.php:902
+#: includes/class-wc-payments-utils.php:909
 msgid "Invalid zip code, please correct and try again."
 msgstr ""
 
-#: includes/class-wc-payments-utils.php:903
+#: includes/class-wc-payments-utils.php:910
 msgid "Your card's expiration year is in the past."
 msgstr ""
 
-#: includes/class-wc-payments-utils.php:904
+#: includes/class-wc-payments-utils.php:911
 msgid "Your card was declined."
 msgstr ""
 
-#: includes/class-wc-payments-utils.php:905
+#: includes/class-wc-payments-utils.php:912
 msgid "There is no card on a customer that is being charged."
 msgstr ""
 
-#: includes/class-wc-payments-utils.php:906
+#: includes/class-wc-payments-utils.php:913
 msgid "An error occurred while processing your card. Try again in a little bit."
 msgstr ""
 
-#: includes/class-wc-payments-utils.php:907
+#: includes/class-wc-payments-utils.php:914
 msgid "The billing country is not accepted by Sofort. Please try another country."
 msgstr ""
 
-#: includes/class-wc-payments-utils.php:908
+#: includes/class-wc-payments-utils.php:915
 msgid "Invalid email address, please correct and try again."
 msgstr ""
 
-#: includes/class-wc-payments-utils.php:909
+#: includes/class-wc-payments-utils.php:916
 msgid "Invalid country code, please try again with a valid country code."
 msgstr ""
 
-#: includes/class-wc-payments-utils.php:910
+#: includes/class-wc-payments-utils.php:917
 msgid "Invalid Tax ID, please try again with a valid tax ID."
 msgstr ""
 
-#: includes/class-wc-payments-utils.php:911
+#: includes/class-wc-payments-utils.php:918
 msgid "Invalid wallet payment type, please try again or use an alternative method."
 msgstr ""
 
-#: includes/class-wc-payments-utils.php:912
+#: includes/class-wc-payments-utils.php:919
 msgid ""
 "We are unable to authenticate your payment method. Please choose a "
 "different payment method and try again."
 msgstr ""
 
-#: includes/class-wc-payments-utils.php:913
+#: includes/class-wc-payments-utils.php:920
 msgid ""
 "Your card was declined because additional authentication is required. "
 "Please contact your card issuer or try a different payment method."
 msgstr ""
 
-#: includes/class-wc-payments-utils.php:914
+#: includes/class-wc-payments-utils.php:921
 msgid "Your card has insufficient funds."
 msgstr ""
 
-#: includes/class-wc-payments-utils.php:1330
+#: includes/class-wc-payments-utils.php:1337
 #: dist/index.js:1
 #: dist/order.js:1
 #: client/disputes/strings.ts:23
 msgid "Bank cannot process"
 msgstr ""
 
-#: includes/class-wc-payments-utils.php:1332
+#: includes/class-wc-payments-utils.php:1339
 #: dist/index.js:1
 #: dist/order.js:1
 #: client/disputes/strings.ts:26
 msgid "Check returned"
 msgstr ""
 
-#: includes/class-wc-payments-utils.php:1334
+#: includes/class-wc-payments-utils.php:1341
 #: dist/index.js:1
 #: dist/order.js:1
 #: client/disputes/strings.ts:29
 msgid "Credit not processed"
 msgstr ""
 
-#: includes/class-wc-payments-utils.php:1336
+#: includes/class-wc-payments-utils.php:1343
 #: dist/index.js:1
 #: dist/order.js:1
 #: client/disputes/strings.ts:68
 msgid "Customer initiated"
 msgstr ""
 
-#: includes/class-wc-payments-utils.php:1338
+#: includes/class-wc-payments-utils.php:1345
 #: dist/index.js:1
 #: dist/order.js:1
 #: client/disputes/strings.ts:71
 msgid "Debit not authorized"
 msgstr ""
 
-#: includes/class-wc-payments-utils.php:1340
+#: includes/class-wc-payments-utils.php:1347
 #: dist/index.js:1
 #: dist/order.js:1
 #: client/disputes/strings.ts:74
@@ -3264,63 +3268,63 @@ msgstr ""
 msgid "Duplicate"
 msgstr ""
 
-#: includes/class-wc-payments-utils.php:1342
+#: includes/class-wc-payments-utils.php:1349
 #: dist/index.js:1
 #: dist/order.js:1
 #: client/disputes/strings.ts:121
 msgid "Transaction unauthorized"
 msgstr ""
 
-#: includes/class-wc-payments-utils.php:1344
+#: includes/class-wc-payments-utils.php:1351
 #: dist/index.js:1
 #: dist/order.js:1
 #: client/disputes/strings.ts:179
 msgid "Incorrect account details"
 msgstr ""
 
-#: includes/class-wc-payments-utils.php:1346
+#: includes/class-wc-payments-utils.php:1353
 #: dist/index.js:1
 #: dist/order.js:1
 #: client/disputes/strings.ts:182
 msgid "Insufficient funds"
 msgstr ""
 
-#: includes/class-wc-payments-utils.php:1348
+#: includes/class-wc-payments-utils.php:1355
 #: dist/index.js:1
 #: dist/order.js:1
 #: client/disputes/strings.ts:185
 msgid "Product not received"
 msgstr ""
 
-#: includes/class-wc-payments-utils.php:1350
+#: includes/class-wc-payments-utils.php:1357
 #: dist/index.js:1
 #: dist/order.js:1
 #: client/disputes/strings.ts:224
 msgid "Product unacceptable"
 msgstr ""
 
-#: includes/class-wc-payments-utils.php:1352
+#: includes/class-wc-payments-utils.php:1359
 #: dist/index.js:1
 #: dist/order.js:1
 #: client/disputes/strings.ts:275
 msgid "Subscription canceled"
 msgstr ""
 
-#: includes/class-wc-payments-utils.php:1354
+#: includes/class-wc-payments-utils.php:1361
 #: dist/index.js:1
 #: dist/order.js:1
 #: client/disputes/strings.ts:318
 msgid "Unrecognized"
 msgstr ""
 
-#: includes/class-wc-payments-utils.php:1356
+#: includes/class-wc-payments-utils.php:1363
 #: dist/index.js:1
 #: dist/order.js:1
 #: client/disputes/strings.ts:353
 msgid "Non-compliant"
 msgstr ""
 
-#: includes/class-wc-payments-utils.php:1359
+#: includes/class-wc-payments-utils.php:1366
 #: dist/index.js:1
 #: dist/order.js:1
 #: dist/settings.js:1
@@ -3329,37 +3333,37 @@ msgstr ""
 msgid "General"
 msgstr ""
 
-#: includes/class-wc-payments-utils.php:1375
+#: includes/class-wc-payments-utils.php:1382
 #: dist/index.js:1
 #: client/payment-details/timeline/mappings.ts:125
 msgid "Card never received"
 msgstr ""
 
-#: includes/class-wc-payments-utils.php:1377
+#: includes/class-wc-payments-utils.php:1384
 #: dist/index.js:1
 #: client/payment-details/timeline/mappings.ts:126
 msgid "Fraudulent card application"
 msgstr ""
 
-#: includes/class-wc-payments-utils.php:1379
+#: includes/class-wc-payments-utils.php:1386
 #: dist/index.js:1
 #: client/payment-details/timeline/mappings.ts:130
 msgid "Made with counterfeit card"
 msgstr ""
 
-#: includes/class-wc-payments-utils.php:1381
+#: includes/class-wc-payments-utils.php:1388
 #: dist/index.js:1
 #: client/payment-details/timeline/mappings.ts:134
 msgid "Made with lost card"
 msgstr ""
 
-#: includes/class-wc-payments-utils.php:1383
+#: includes/class-wc-payments-utils.php:1390
 #: dist/index.js:1
 #: client/payment-details/timeline/mappings.ts:135
 msgid "Made with stolen card"
 msgstr ""
 
-#: includes/class-wc-payments-utils.php:1385
+#: includes/class-wc-payments-utils.php:1392
 #: dist/index.js:1
 #: client/disputes/new-evidence/product-details.tsx:58
 #: client/payment-details/summary/refund-modal/index.tsx:163
@@ -3367,7 +3371,7 @@ msgstr ""
 msgid "Other"
 msgstr ""
 
-#: includes/class-wc-payments-utils.php:1387
+#: includes/class-wc-payments-utils.php:1394
 #: dist/index.js:1
 #: client/payment-details/timeline/mappings.ts:140
 msgid "Unauthorized use of card"
@@ -3854,8 +3858,8 @@ msgstr ""
 
 #: includes/express-checkout/class-wc-payments-express-checkout-button-helper.php:170
 #: includes/express-checkout/class-wc-payments-express-checkout-button-helper.php:984
-#: dist/express-checkout.js:1
 #: dist/blocks-checkout.js:1
+#: dist/express-checkout.js:1
 #: dist/settings.js:1
 #: client/express-checkout/transformers/wc-to-stripe.js:114
 #: client/settings/express-checkout-settings/woopay-preview.js:685
@@ -4315,7 +4319,7 @@ msgstr ""
 msgid "Display flags in supported devices"
 msgstr ""
 
-#: includes/multi-currency/MultiCurrency.php:1639
+#: includes/multi-currency/MultiCurrency.php:1669
 #. translators: %1 User's country, %2 Selected currency name, %3 Default store
 #. currency name, %4 Link to switch currency
 msgid ""
@@ -4323,7 +4327,7 @@ msgid ""
 "your shopping convenience. <a href=\"%4$s\">Use %3$s instead.</a>"
 msgstr ""
 
-#: includes/multi-currency/MultiCurrency.php:1658
+#: includes/multi-currency/MultiCurrency.php:1688
 #: dist/index.js:1
 #: client/overview/dispute-readiness/index.tsx:179
 #: client/overview/modal/connection-success/strings.tsx:8
@@ -4949,18 +4953,18 @@ msgstr ""
 msgid "Update and retry payment"
 msgstr ""
 
-#: includes/subscriptions/class-wc-payments-subscription-service.php:382
+#: includes/subscriptions/class-wc-payments-subscription-service.php:418
 #. Translators: %s Coupon code.
 msgid "Coupon - %s"
 msgstr ""
 
-#: includes/subscriptions/class-wc-payments-subscription-service.php:432
+#: includes/subscriptions/class-wc-payments-subscription-service.php:468
 msgid ""
 "There was a problem creating your subscription. Please try again or contact "
 "us for assistance."
 msgstr ""
 
-#: includes/subscriptions/class-wc-payments-subscription-service.php:465
+#: includes/subscriptions/class-wc-payments-subscription-service.php:501
 #. Translators: The %1 placeholder is a currency formatted price string
 #. ($0.50). The %2 and %3 placeholders are opening and closing strong HTML
 #. tags.
@@ -4969,7 +4973,7 @@ msgid ""
 "%2$sminimum recurring amount%3$s this payment method can process."
 msgstr ""
 
-#: includes/subscriptions/class-wc-payments-subscription-service.php:475
+#: includes/subscriptions/class-wc-payments-subscription-service.php:511
 #. Translators: %1$s and %2$s are both currency codes, e.g. `USD` or `EUR`.
 msgid ""
 "The subscription couldn't be created because it uses a different currency "
@@ -4977,42 +4981,42 @@ msgid ""
 "subscriptions use the same currency."
 msgstr ""
 
-#: includes/subscriptions/class-wc-payments-subscription-service.php:550
+#: includes/subscriptions/class-wc-payments-subscription-service.php:586
 msgid ""
 "Suspended WooPayments Subscription because subscription status changed to "
 "on-hold."
 msgstr ""
 
-#: includes/subscriptions/class-wc-payments-subscription-service.php:698
+#: includes/subscriptions/class-wc-payments-subscription-service.php:734
 msgid ""
 "We've successfully collected payment for your subscription using your new "
 "payment method."
 msgstr ""
 
-#: includes/subscriptions/class-wc-payments-subscription-service.php:772
+#: includes/subscriptions/class-wc-payments-subscription-service.php:808
 #. translators: %s: WooPayments
 msgid "%s Subscription ID"
 msgstr ""
 
-#: includes/subscriptions/class-wc-payments-subscription-service.php:795
+#: includes/subscriptions/class-wc-payments-subscription-service.php:831
 msgid ""
 "The subscription's next payment date has been updated to match WooPayments "
 "server."
 msgstr ""
 
-#: includes/subscriptions/class-wc-payments-subscription-service.php:959
+#: includes/subscriptions/class-wc-payments-subscription-service.php:997
 msgid ""
 "Subscription was made when WooPayments was in the test mode and cannot be "
 "renewed in the live mode."
 msgstr ""
 
-#: includes/subscriptions/class-wc-payments-subscription-service.php:961
+#: includes/subscriptions/class-wc-payments-subscription-service.php:999
 msgid ""
 "Subscription was made when WooPayments was in the live mode and cannot be "
 "renewed in the test mode."
 msgstr ""
 
-#: includes/subscriptions/class-wc-payments-subscription-service.php:1080
+#: includes/subscriptions/class-wc-payments-subscription-service.php:1118
 #. Translators: %s Stripe subscription item ID.
 msgid ""
 "Unable to set subscription item ID meta for WooPayments subscription item "
@@ -6221,8 +6225,8 @@ msgctxt "Payment token with wallet"
 msgid "%1$s %2$s"
 msgstr ""
 
-#: includes/class-wc-payments-utils.php:857
-#: includes/class-wc-payments-utils.php:863
+#: includes/class-wc-payments-utils.php:864
+#: includes/class-wc-payments-utils.php:870
 #: includes/wc-payment-api/class-wc-payments-api-client.php:2917
 #. translators: This is an error API response.
 msgctxt "API error message to throw as Exception"
@@ -6406,105 +6410,105 @@ msgstr ""
 msgid "This payment method cannot be saved for future use."
 msgstr ""
 
-#: dist/checkout.js:1
 #: dist/blocks-checkout.js:1
+#: dist/checkout.js:1
 #: client/checkout/utils/copy-test-number.js:24
 msgid "Copy the test number:"
 msgstr ""
 
-#: dist/checkout.js:1
 #: dist/blocks-checkout.js:1
+#: dist/checkout.js:1
 #: client/checkout/utils/copy-test-number.js:34
 msgid "Test number copied to your clipboard!"
 msgstr ""
 
-#: dist/woopay-express-button.js:1
 #: dist/settings.js:1
-#: dist/cart.js:1
 #: dist/woopay-direct-checkout.js:1
 #: dist/blocks-checkout.js:1
+#: dist/woopay-express-button.js:1
+#: dist/cart.js:1
 #: client/checkout/woopay/connect/woopay-connect-iframe.js:98
 msgid "WooPay Connect Direct Checkout"
 msgstr ""
 
-#: dist/checkout.js:1
 #: dist/blocks-checkout.js:1
+#: dist/checkout.js:1
 #: client/checkout/woopay/email-input-iframe.js:228
 msgid ""
 "WooPay is unavailable at this time. Please complete your checkout below. "
 "Sorry for the inconvenience."
 msgstr ""
 
-#: dist/checkout.js:1
 #: dist/blocks-checkout.js:1
+#: dist/checkout.js:1
 #: client/checkout/woopay/email-input-iframe.js:363
 msgid "Request for signature failed."
 msgstr ""
 
-#: dist/checkout.js:1
 #: dist/blocks-checkout.js:1
+#: dist/checkout.js:1
 #: client/checkout/woopay/email-input-iframe.js:375
 msgid "Signature not found."
 msgstr ""
 
-#: dist/checkout.js:1
 #: dist/blocks-checkout.js:1
-#: dist/woopay-express-button.js:1
+#: dist/checkout.js:1
 #: dist/settings.js:1
+#: dist/woopay-express-button.js:1
 #: client/checkout/woopay/email-input-iframe.js:52
 #: client/checkout/woopay/express-button/express-checkout-iframe.js:48
 msgid "WooPay SMS code verification"
 msgstr ""
 
-#: dist/woopay-express-button.js:1
 #: dist/settings.js:1
 #: dist/blocks-checkout.js:1
+#: dist/woopay-express-button.js:1
 #: client/checkout/woopay/express-button/express-checkout-iframe.js:255
 msgid "WooPay is unavailable at this time. Sorry for the inconvenience."
 msgstr ""
 
-#: dist/woopay-express-button.js:1
 #: dist/settings.js:1
 #: dist/blocks-checkout.js:1
+#: dist/woopay-express-button.js:1
 #: client/checkout/woopay/express-button/use-express-checkout-product-handler.js:64
 msgid "Please fill out all required fields"
 msgstr ""
 
-#: dist/woopay-express-button.js:1
 #: dist/settings.js:1
 #: dist/blocks-checkout.js:1
+#: dist/woopay-express-button.js:1
 #: client/checkout/woopay/express-button/use-express-checkout-product-handler.js:92
 msgid "Please type only valid emails"
 msgstr ""
 
-#: dist/woopay-express-button.js:1
 #: dist/settings.js:1
 #: dist/blocks-checkout.js:1
+#: dist/woopay-express-button.js:1
 #: dist/express-checkout.js:1
 #: client/checkout/woopay/express-button/woopay-express-checkout-button.js:144
 #: client/express-checkout/shortcode-buttons-express/index.js:349
 msgid "Sorry, this product is unavailable. Please choose a different combination."
 msgstr ""
 
-#: dist/woopay-express-button.js:1
 #: dist/settings.js:1
 #: dist/blocks-checkout.js:1
+#: dist/woopay-express-button.js:1
 #: dist/express-checkout.js:1
 #: client/checkout/woopay/express-button/woopay-express-checkout-button.js:151
 #: client/express-checkout/shortcode-buttons-express/index.js:353
 msgid "Please select your product options before proceeding."
 msgstr ""
 
-#: dist/woopay-express-button.js:1
 #: dist/settings.js:1
 #: dist/blocks-checkout.js:1
+#: dist/woopay-express-button.js:1
 #: client/checkout/woopay/express-button/woopay-express-checkout-button.js:330
 msgid "Something went wrong. Please try again."
 msgstr ""
 
-#: dist/woopay-express-button.js:1
 #: dist/settings.js:1
 #: dist/blocks-checkout.js:1
+#: dist/woopay-express-button.js:1
 #: dist/checkout.js:1
 #: dist/index.js:1
 #: dist/multi-currency.js:1
@@ -6514,9 +6518,9 @@ msgstr ""
 msgid "Visa"
 msgstr ""
 
-#: dist/woopay-express-button.js:1
 #: dist/settings.js:1
 #: dist/blocks-checkout.js:1
+#: dist/woopay-express-button.js:1
 #: dist/checkout.js:1
 #: dist/index.js:1
 #: dist/multi-currency.js:1
@@ -6526,9 +6530,9 @@ msgstr ""
 msgid "Mastercard"
 msgstr ""
 
-#: dist/woopay-express-button.js:1
 #: dist/settings.js:1
 #: dist/blocks-checkout.js:1
+#: dist/woopay-express-button.js:1
 #: dist/checkout.js:1
 #: dist/index.js:1
 #: dist/multi-currency.js:1
@@ -6538,9 +6542,9 @@ msgstr ""
 msgid "American Express"
 msgstr ""
 
-#: dist/woopay-express-button.js:1
 #: dist/settings.js:1
 #: dist/blocks-checkout.js:1
+#: dist/woopay-express-button.js:1
 #: dist/checkout.js:1
 #: dist/index.js:1
 #: dist/multi-currency.js:1
@@ -6550,9 +6554,9 @@ msgstr ""
 msgid "Discover"
 msgstr ""
 
-#: dist/woopay-express-button.js:1
 #: dist/settings.js:1
 #: dist/blocks-checkout.js:1
+#: dist/woopay-express-button.js:1
 #: dist/checkout.js:1
 #: dist/index.js:1
 #: dist/multi-currency.js:1
@@ -6563,9 +6567,9 @@ msgstr ""
 msgid "JCB"
 msgstr ""
 
-#: dist/woopay-express-button.js:1
 #: dist/settings.js:1
 #: dist/blocks-checkout.js:1
+#: dist/woopay-express-button.js:1
 #: dist/multi-currency.js:1
 #: dist/index.js:1
 #: client/checkout/woopay/express-button/woopay-express-checkout-button.js:40
@@ -6573,9 +6577,9 @@ msgstr ""
 msgid "UnionPay"
 msgstr ""
 
-#: dist/woopay-express-button.js:1
 #: dist/settings.js:1
 #: dist/blocks-checkout.js:1
+#: dist/woopay-express-button.js:1
 #: dist/checkout.js:1
 #: dist/index.js:1
 #: dist/multi-currency.js:1
@@ -6585,31 +6589,31 @@ msgstr ""
 msgid "Diners Club"
 msgstr ""
 
-#: dist/woopay-express-button.js:1
 #: dist/settings.js:1
 #: dist/blocks-checkout.js:1
+#: dist/woopay-express-button.js:1
 #: client/checkout/woopay/express-button/woopay-express-checkout-button.js:439
 #. %1$s: card brand display name (e.g. "American Express"), %2$s: last 4 digits of card
 msgid "WooPay with %1$s ending in %2$s"
 msgstr ""
 
-#: dist/woopay-express-button.js:1
 #: dist/settings.js:1
 #: dist/blocks-checkout.js:1
+#: dist/woopay-express-button.js:1
 #: client/checkout/woopay/express-button/woopay-express-checkout-button.js:49
 msgid "Buy with WooPay"
 msgstr ""
 
-#: dist/woopay-express-button.js:1
 #: dist/settings.js:1
 #: dist/blocks-checkout.js:1
+#: dist/woopay-express-button.js:1
 #: client/checkout/woopay/express-button/woopay-express-checkout-button.js:50
 msgid "Donate with WooPay"
 msgstr ""
 
-#: dist/woopay-express-button.js:1
 #: dist/settings.js:1
 #: dist/blocks-checkout.js:1
+#: dist/woopay-express-button.js:1
 #: client/checkout/woopay/express-button/woopay-express-checkout-button.js:51
 msgid "Book with WooPay"
 msgstr ""
@@ -6827,8 +6831,8 @@ msgstr ""
 msgid "Repaid this period placeholder"
 msgstr ""
 
-#: dist/index.js:1
 #: dist/settings.js:1
+#: dist/index.js:1
 #: dist/wc-payments-one-and-done-notice.js:1
 #: client/components/banner-notice/index.tsx:183
 msgid "Dismiss this notice"
@@ -6959,16 +6963,16 @@ msgstr ""
 msgid "Dispatch date"
 msgstr ""
 
-#: dist/index.js:1
 #: dist/settings.js:1
+#: dist/index.js:1
 #: client/components/dev-mode-message/index.tsx:37
 msgid ""
 "Live accounts can only be set up on your live store. {{learnMoreLink}}Learn "
 "more{{/learnMoreLink}}"
 msgstr ""
 
-#: dist/index.js:1
 #: dist/settings.js:1
+#: dist/index.js:1
 #: client/components/dev-mode-message/index.tsx:41
 msgid ""
 "Real payments only work on your live store. {{learnMoreLink}}Learn "
@@ -7145,8 +7149,8 @@ msgstr ""
 msgid "Fraud warning"
 msgstr ""
 
-#: dist/index.js:1
 #: dist/settings.js:1
+#: dist/index.js:1
 #: dist/multi-currency.js:1
 #: client/components/error-boundary/index.tsx:50
 msgid ""
@@ -7301,34 +7305,34 @@ msgid ""
 "account.{{/switchToLiveLink}}{{/div}}{{learnMoreIcon/}}"
 msgstr ""
 
-#: dist/index.js:1
 #: dist/settings.js:1
+#: dist/index.js:1
 #: client/components/sandbox-mode-switch-to-live-notice/modal/index.tsx:110
 msgid "In order to receive payouts, you will need to provide your bank details."
 msgstr ""
 
-#: dist/index.js:1
 #: dist/settings.js:1
+#: dist/index.js:1
 #: client/components/sandbox-mode-switch-to-live-notice/modal/index.tsx:62
 msgid "Activate payments on your store"
 msgstr ""
 
-#: dist/index.js:1
 #: dist/settings.js:1
+#: dist/index.js:1
 #: client/components/sandbox-mode-switch-to-live-notice/modal/index.tsx:73
 msgid "Before continuing, please make sure that you're aware of the following:"
 msgstr ""
 
-#: dist/index.js:1
 #: dist/settings.js:1
+#: dist/index.js:1
 #: client/components/sandbox-mode-switch-to-live-notice/modal/index.tsx:84
 msgid ""
 "Your test account will be deactivated, but your transactions can be found "
 "in your order history."
 msgstr ""
 
-#: dist/index.js:1
 #: dist/settings.js:1
+#: dist/index.js:1
 #: client/components/sandbox-mode-switch-to-live-notice/modal/index.tsx:97
 #. %s: WooPayments
 msgid "To use %s, you will need to verify your business details."
@@ -7886,50 +7890,50 @@ msgstr ""
 msgid "Please <b>complete your %1$s setup</b> to process payments."
 msgstr ""
 
-#: dist/checkout.js:1
 #: dist/settings.js:1
+#: dist/checkout.js:1
 #: dist/index.js:1
 #: client/constants/payment-method.ts:49
 msgid "ACH Credit Transfer"
 msgstr ""
 
-#: dist/checkout.js:1
 #: dist/settings.js:1
+#: dist/checkout.js:1
 #: dist/index.js:1
 #: client/constants/payment-method.ts:50
 msgid "ACH Debit"
 msgstr ""
 
-#: dist/checkout.js:1
 #: dist/settings.js:1
+#: dist/checkout.js:1
 #: dist/index.js:1
 #: client/constants/payment-method.ts:51
 msgid "ACSS Debit"
 msgstr ""
 
-#: dist/checkout.js:1
 #: dist/settings.js:1
+#: dist/checkout.js:1
 #: dist/index.js:1
 #: client/constants/payment-method.ts:54
 msgid "Card Payment"
 msgstr ""
 
-#: dist/checkout.js:1
 #: dist/settings.js:1
+#: dist/checkout.js:1
 #: dist/index.js:1
 #: client/constants/payment-method.ts:55
 msgid "In-Person Card Payment"
 msgstr ""
 
-#: dist/checkout.js:1
 #: dist/settings.js:1
+#: dist/checkout.js:1
 #: dist/index.js:1
 #: client/constants/payment-method.ts:62
 msgid "Stripe Account"
 msgstr ""
 
-#: dist/checkout.js:1
 #: dist/settings.js:1
+#: dist/checkout.js:1
 #: dist/index.js:1
 #: client/constants/payment-method.ts:63
 msgid "Union Pay"
@@ -8167,46 +8171,46 @@ msgstr ""
 msgid "Error retrieving fees report."
 msgstr ""
 
-#: dist/plugins-page.js:1
-#: dist/multi-currency-switcher-block.js:1
 #: dist/settings.js:1
 #: dist/multi-currency.js:1
+#: dist/multi-currency-switcher-block.js:1
+#: dist/plugins-page.js:1
 #: dist/index.js:1
 #: client/data/settings/actions.js:203
 msgid "Settings saved."
 msgstr ""
 
-#: dist/plugins-page.js:1
-#: dist/multi-currency-switcher-block.js:1
 #: dist/settings.js:1
 #: dist/multi-currency.js:1
+#: dist/multi-currency-switcher-block.js:1
+#: dist/plugins-page.js:1
 #: dist/index.js:1
 #: client/data/settings/actions.js:208
 msgid "Error saving settings."
 msgstr ""
 
-#: dist/plugins-page.js:1
-#: dist/multi-currency-switcher-block.js:1
 #: dist/settings.js:1
 #: dist/multi-currency.js:1
+#: dist/multi-currency-switcher-block.js:1
+#: dist/plugins-page.js:1
 #: dist/index.js:1
 #: client/data/settings/actions.js:295
 msgid "Error starting the Stripe Billing migration."
 msgstr ""
 
-#: dist/plugins-page.js:1
-#: dist/multi-currency-switcher-block.js:1
 #: dist/settings.js:1
 #: dist/multi-currency.js:1
+#: dist/multi-currency-switcher-block.js:1
+#: dist/plugins-page.js:1
 #: dist/index.js:1
 #: client/data/settings/actions.js:314
 #: includes/multi-currency/client/data/actions.js:178
 msgid "Error saving option"
 msgstr ""
 
-#: dist/multi-currency-switcher-block.js:1
 #: dist/settings.js:1
 #: dist/multi-currency.js:1
+#: dist/multi-currency-switcher-block.js:1
 #: dist/index.js:1
 #: client/data/settings/resolvers.js:27
 msgid "Error retrieving settings."
@@ -11004,86 +11008,86 @@ msgstr ""
 msgid "An easy, secure way to pay that's accepted on millions of stores."
 msgstr ""
 
-#: dist/express-checkout.js:1
 #: dist/blocks-checkout.js:1
+#: dist/express-checkout.js:1
 #: client/express-checkout/compatibility/wc-subscriptions.js:216
 msgid "%d week"
 msgid_plural "%d weeks"
 msgstr[0] ""
 msgstr[1] ""
 
-#: dist/express-checkout.js:1
 #: dist/blocks-checkout.js:1
+#: dist/express-checkout.js:1
 #: client/express-checkout/compatibility/wc-subscriptions.js:220
 msgid "%d month"
 msgid_plural "%d months"
 msgstr[0] ""
 msgstr[1] ""
 
-#: dist/express-checkout.js:1
 #: dist/blocks-checkout.js:1
+#: dist/express-checkout.js:1
 #: client/express-checkout/compatibility/wc-subscriptions.js:224
 msgid "%d year"
 msgid_plural "%d years"
 msgstr[0] ""
 msgstr[1] ""
 
-#: dist/express-checkout.js:1
 #: dist/blocks-checkout.js:1
+#: dist/express-checkout.js:1
 #: client/express-checkout/compatibility/wc-subscriptions.js:232
 msgid "day"
 msgstr ""
 
-#: dist/express-checkout.js:1
 #: dist/blocks-checkout.js:1
+#: dist/express-checkout.js:1
 #: client/express-checkout/compatibility/wc-subscriptions.js:233
 msgid "week"
 msgstr ""
 
-#: dist/express-checkout.js:1
 #: dist/blocks-checkout.js:1
+#: dist/express-checkout.js:1
 #: client/express-checkout/compatibility/wc-subscriptions.js:234
 msgid "month"
 msgstr ""
 
-#: dist/express-checkout.js:1
 #: dist/blocks-checkout.js:1
+#: dist/express-checkout.js:1
 #: client/express-checkout/compatibility/wc-subscriptions.js:235
 msgid "year"
 msgstr ""
 
-#: dist/express-checkout.js:1
 #: dist/blocks-checkout.js:1
+#: dist/express-checkout.js:1
 #: client/express-checkout/compatibility/wc-subscriptions.js:273
 msgid "%1$s / %2$s"
 msgstr ""
 
-#: dist/express-checkout.js:1
 #: dist/blocks-checkout.js:1
+#: dist/express-checkout.js:1
 #: client/express-checkout/compatibility/wc-subscriptions.js:477
 msgid "recurring"
 msgstr ""
 
-#: dist/express-checkout.js:1
 #: dist/blocks-checkout.js:1
+#: dist/express-checkout.js:1
 #: client/express-checkout/compatibility/wc-subscriptions.js:494
 msgid "Recurring total"
 msgstr ""
 
-#: dist/express-checkout.js:1
 #: dist/blocks-checkout.js:1
+#: dist/express-checkout.js:1
 #: client/express-checkout/compatibility/wc-subscriptions.js:500
 msgid "%1$s on %2$s"
 msgstr ""
 
-#: dist/express-checkout.js:1
 #: dist/blocks-checkout.js:1
+#: dist/express-checkout.js:1
 #: client/express-checkout/event-handlers.js:266
 msgid "There was a problem processing the order."
 msgstr ""
 
-#: dist/express-checkout.js:1
 #: dist/blocks-checkout.js:1
+#: dist/express-checkout.js:1
 #: client/express-checkout/event-handlers.js:62
 #. 1: currency the express payment started in, 2: currency required by the selected address
 msgid ""
@@ -11104,8 +11108,8 @@ msgstr ""
 msgid "Updating payment details. Please try again in a moment."
 msgstr ""
 
-#: dist/express-checkout.js:1
 #: dist/blocks-checkout.js:1
+#: dist/express-checkout.js:1
 #: dist/index.js:1
 #: client/express-checkout/transformers/wc-to-stripe.js:151
 #: client/payment-details/summary/index.tsx:558
@@ -11115,8 +11119,8 @@ msgstr ""
 msgid "Fees"
 msgstr ""
 
-#: dist/express-checkout.js:1
 #: dist/blocks-checkout.js:1
+#: dist/express-checkout.js:1
 #: dist/index.js:1
 #: client/express-checkout/transformers/wc-to-stripe.js:167
 #: client/payment-details/summary/missing-order-notice/index.tsx:42
@@ -16666,11 +16670,11 @@ msgstr ""
 msgid "You are saving %s%% on processing fees."
 msgstr ""
 
-#: dist/index.js:1
-#: dist/multi-currency-switcher-block.js:1
 #: dist/settings.js:1
-#: dist/order.js:1
+#: dist/index.js:1
 #: dist/multi-currency.js:1
+#: dist/order.js:1
+#: dist/multi-currency-switcher-block.js:1
 #: client/utils/path-segment.ts:31
 msgid "Invalid identifier."
 msgstr ""
@@ -16927,71 +16931,71 @@ msgstr ""
 msgid "Border"
 msgstr ""
 
-#: dist/multi-currency-switcher-block.js:1
 #: dist/multi-currency.js:1
+#: dist/multi-currency-switcher-block.js:1
 #: dist/index.js:1
 #: includes/multi-currency/client/data/actions.js:107
 msgid "Error updating enabled currencies."
 msgstr ""
 
-#: dist/multi-currency-switcher-block.js:1
 #: dist/multi-currency.js:1
+#: dist/multi-currency-switcher-block.js:1
 #: dist/index.js:1
 #: includes/multi-currency/client/data/actions.js:123
 msgid "Currency settings updated."
 msgstr ""
 
-#: dist/multi-currency-switcher-block.js:1
 #: dist/multi-currency.js:1
+#: dist/multi-currency-switcher-block.js:1
 #: dist/index.js:1
 #: includes/multi-currency/client/data/actions.js:127
 msgid "Error updating currency settings."
 msgstr ""
 
-#: dist/multi-currency-switcher-block.js:1
 #: dist/multi-currency.js:1
+#: dist/multi-currency-switcher-block.js:1
 #: dist/index.js:1
 #: includes/multi-currency/client/data/actions.js:158
 msgid "Store settings saved."
 msgstr ""
 
-#: dist/multi-currency-switcher-block.js:1
 #: dist/multi-currency.js:1
+#: dist/multi-currency-switcher-block.js:1
 #: dist/index.js:1
 #: includes/multi-currency/client/data/actions.js:164
 msgid "Error saving store settings."
 msgstr ""
 
-#: dist/multi-currency-switcher-block.js:1
 #: dist/multi-currency.js:1
+#: dist/multi-currency-switcher-block.js:1
 #: dist/index.js:1
 #: includes/multi-currency/client/data/actions.js:98
 msgid "Enabled currencies updated."
 msgstr ""
 
-#: dist/multi-currency-switcher-block.js:1
 #: dist/multi-currency.js:1
+#: dist/multi-currency-switcher-block.js:1
 #: dist/index.js:1
 #: includes/multi-currency/client/data/paths.js:32
 msgid "Invalid currency code."
 msgstr ""
 
-#: dist/multi-currency-switcher-block.js:1
 #: dist/multi-currency.js:1
+#: dist/multi-currency-switcher-block.js:1
 #: dist/index.js:1
 #: includes/multi-currency/client/data/resolvers.js:32
 msgid "Error retrieving currencies."
 msgstr ""
 
-#: dist/multi-currency-switcher-block.js:1
 #: dist/multi-currency.js:1
+#: dist/multi-currency-switcher-block.js:1
 #: dist/index.js:1
 #: includes/multi-currency/client/data/resolvers.js:50
 msgid "Error retrieving single currency settings."
 msgstr ""
 
-#: dist/multi-currency-switcher-block.js:1
 #: dist/multi-currency.js:1
+#: dist/multi-currency-switcher-block.js:1
 #: dist/index.js:1
 #: includes/multi-currency/client/data/resolvers.js:66
 msgid "Error retrieving store settings."
@@ -17415,115 +17419,115 @@ msgstr ""
 msgid "Customers will be notified via store alert banner."
 msgstr ""
 
-#: dist/index.js:1
-#: dist/multi-currency-switcher-block.js:1
 #: dist/settings.js:1
-#: dist/order.js:1
+#: dist/index.js:1
 #: dist/multi-currency.js:1
+#: dist/order.js:1
+#: dist/multi-currency-switcher-block.js:1
 #: includes/multi-currency/client/utils/currency/index.js:10
 msgid "Canadian dollar"
 msgstr ""
 
-#: dist/index.js:1
-#: dist/multi-currency-switcher-block.js:1
 #: dist/settings.js:1
-#: dist/order.js:1
+#: dist/index.js:1
 #: dist/multi-currency.js:1
+#: dist/order.js:1
+#: dist/multi-currency-switcher-block.js:1
 #: includes/multi-currency/client/utils/currency/index.js:11
 msgid "Swiss franc"
 msgstr ""
 
-#: dist/index.js:1
-#: dist/multi-currency-switcher-block.js:1
 #: dist/settings.js:1
-#: dist/order.js:1
+#: dist/index.js:1
 #: dist/multi-currency.js:1
+#: dist/order.js:1
+#: dist/multi-currency-switcher-block.js:1
 #: includes/multi-currency/client/utils/currency/index.js:12
 msgid "Danish krone"
 msgstr ""
 
-#: dist/index.js:1
-#: dist/multi-currency-switcher-block.js:1
 #: dist/settings.js:1
-#: dist/order.js:1
+#: dist/index.js:1
 #: dist/multi-currency.js:1
+#: dist/order.js:1
+#: dist/multi-currency-switcher-block.js:1
 #: includes/multi-currency/client/utils/currency/index.js:13
 msgid "Euro"
 msgstr ""
 
-#: dist/index.js:1
-#: dist/multi-currency-switcher-block.js:1
 #: dist/settings.js:1
-#: dist/order.js:1
+#: dist/index.js:1
 #: dist/multi-currency.js:1
+#: dist/order.js:1
+#: dist/multi-currency-switcher-block.js:1
 #: includes/multi-currency/client/utils/currency/index.js:14
 msgid "Pound sterling"
 msgstr ""
 
-#: dist/index.js:1
-#: dist/multi-currency-switcher-block.js:1
 #: dist/settings.js:1
-#: dist/order.js:1
+#: dist/index.js:1
 #: dist/multi-currency.js:1
+#: dist/order.js:1
+#: dist/multi-currency-switcher-block.js:1
 #: includes/multi-currency/client/utils/currency/index.js:15
 msgid "Norwegian krone"
 msgstr ""
 
-#: dist/index.js:1
-#: dist/multi-currency-switcher-block.js:1
 #: dist/settings.js:1
-#: dist/order.js:1
+#: dist/index.js:1
 #: dist/multi-currency.js:1
+#: dist/order.js:1
+#: dist/multi-currency-switcher-block.js:1
 #: includes/multi-currency/client/utils/currency/index.js:16
 msgid "New Zealand dollar"
 msgstr ""
 
-#: dist/index.js:1
-#: dist/multi-currency-switcher-block.js:1
 #: dist/settings.js:1
-#: dist/order.js:1
+#: dist/index.js:1
 #: dist/multi-currency.js:1
+#: dist/order.js:1
+#: dist/multi-currency-switcher-block.js:1
 #: includes/multi-currency/client/utils/currency/index.js:17
 msgid "Swedish krona"
 msgstr ""
 
-#: dist/index.js:1
-#: dist/multi-currency-switcher-block.js:1
 #: dist/settings.js:1
-#: dist/order.js:1
+#: dist/index.js:1
 #: dist/multi-currency.js:1
+#: dist/order.js:1
+#: dist/multi-currency-switcher-block.js:1
 #: includes/multi-currency/client/utils/currency/index.js:18
 msgid "United States (US) dollar"
 msgstr ""
 
-#: dist/index.js:1
-#: dist/multi-currency-switcher-block.js:1
 #: dist/settings.js:1
-#: dist/order.js:1
+#: dist/index.js:1
 #: dist/multi-currency.js:1
+#: dist/order.js:1
+#: dist/multi-currency-switcher-block.js:1
 #: includes/multi-currency/client/utils/currency/index.js:9
 msgid "Australian dollar"
 msgstr ""
 
 #: dist/settings.js:1
-#: dist/order.js:1
 #: dist/multi-currency.js:1
+#: dist/order.js:1
 #: includes/multi-currency/client/utils/missing-currencies-message/index.ts:21
 #. %1$s: first item, %2$s: second item in a list of two alternatives
 msgid "%1$s or %2$s"
 msgstr ""
 
 #: dist/settings.js:1
-#: dist/order.js:1
 #: dist/multi-currency.js:1
+#: dist/order.js:1
 #: includes/multi-currency/client/utils/missing-currencies-message/index.ts:29
 #. %1$s: comma-separated list of items, %2$s: last item in a list of alternatives
 msgid "%1$s, or %2$s"
 msgstr ""
 
 #: dist/settings.js:1
-#: dist/order.js:1
 #: dist/multi-currency.js:1
+#: dist/order.js:1
 #: includes/multi-currency/client/utils/missing-currencies-message/index.ts:42
 #. %1$s: name of payment method, %2$s: name of the required currency
 msgid ""
@@ -17532,8 +17536,8 @@ msgid ""
 msgstr ""
 
 #: dist/settings.js:1
-#: dist/order.js:1
 #: dist/multi-currency.js:1
+#: dist/order.js:1
 #: includes/multi-currency/client/utils/missing-currencies-message/index.ts:53
 #. %1$s: name of payment method, %2$s: list of supported currencies joined by "or" (e.g. "EUR or PLN")
 msgid ""

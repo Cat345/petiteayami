@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-11T08:01:16+00:00\n"
+"POT-Creation-Date: 2026-12-18T07:50:38+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: woofunnels-aero-checkout\n"
@@ -70,7 +70,7 @@ msgid "Customize Form"
 msgstr ""
 
 #: admin/class-wfacp-admin.php:400
-#: admin/rest-api/class-wfacp-rest-funnels.php:500
+#: admin/rest-api/class-wfacp-rest-funnels.php:401
 #: builder/gutenberg/class-wfacp-gutenberg.php:246
 msgid "Edit"
 msgstr ""
@@ -244,83 +244,76 @@ msgstr ""
 msgid "Product name"
 msgstr ""
 
-#: admin/rest-api/class-wfacp-rest-funnels.php:231
-#: admin/rest-api/class-wfacp-rest-funnels.php:263
-#: admin/rest-api/class-wfacp-rest-funnels.php:288
-#: admin/rest-api/class-wfacp-rest-funnels.php:313
-#: admin/rest-api/class-wfacp-rest-funnels.php:338
+#: admin/rest-api/class-wfacp-rest-funnels.php:232
+#: admin/rest-api/class-wfacp-rest-funnels.php:257
+#: admin/rest-api/class-wfacp-rest-funnels.php:282
+#: admin/rest-api/class-wfacp-rest-funnels.php:307
 msgid "Current step id."
 msgstr ""
 
-#: admin/rest-api/class-wfacp-rest-funnels.php:267
+#: admin/rest-api/class-wfacp-rest-funnels.php:236
 msgid "Step state."
 msgstr ""
 
-#: admin/rest-api/class-wfacp-rest-funnels.php:377
-#: admin/rest-api/class-wfacp-rest-funnels.php:401
-#: admin/rest-api/class-wfacp-rest-funnels.php:551
-#: admin/rest-api/class-wfacp-rest-funnels.php:578
-#: admin/rest-api/class-wfacp-rest-funnels.php:602
-#: admin/rest-api/class-wfacp-rest-funnels.php:625
-#: admin/rest-api/class-wfacp-rest-funnels.php:696
-#: admin/rest-api/class-wfacp-rest-funnels.php:718
-#: admin/rest-api/class-wfacp-rest-funnels.php:743
-msgid "Failed"
-msgstr ""
-
-#: admin/rest-api/class-wfacp-rest-funnels.php:507
+#: admin/rest-api/class-wfacp-rest-funnels.php:408
 #: includes/class-wfacp-common.php:2649
 msgid "View"
 msgstr ""
 
-#: admin/rest-api/class-wfacp-rest-funnels.php:514
+#: admin/rest-api/class-wfacp-rest-funnels.php:415
 #: includes/class-wfacp-common.php:2657
 msgid "Duplicate"
 msgstr ""
 
-#: admin/rest-api/class-wfacp-rest-funnels.php:521
+#: admin/rest-api/class-wfacp-rest-funnels.php:422
 #: admin/views/admin.php:13
 #: admin/views/admin.php:35
 #: includes/class-wfacp-common.php:2664
 msgid "Export"
 msgstr ""
 
-#: admin/rest-api/class-wfacp-rest-funnels.php:528
+#: admin/rest-api/class-wfacp-rest-funnels.php:429
 #: includes/class-wfacp-common-helper.php:1189
 #: includes/class-wfacp-common-helper.php:1413
 #: includes/class-wfacp-common.php:2671
 msgid "Delete"
 msgstr ""
 
-#: admin/rest-api/class-wfacp-rest-funnels.php:568
+#: admin/rest-api/class-wfacp-rest-funnels.php:452
+#: admin/rest-api/class-wfacp-rest-funnels.php:479
+#: admin/rest-api/class-wfacp-rest-funnels.php:503
+#: admin/rest-api/class-wfacp-rest-funnels.php:526
+#: admin/rest-api/class-wfacp-rest-funnels.php:597
+#: admin/rest-api/class-wfacp-rest-funnels.php:619
+#: admin/rest-api/class-wfacp-rest-funnels.php:644
+msgid "Failed"
+msgstr ""
+
+#: admin/rest-api/class-wfacp-rest-funnels.php:469
 msgid "Funnels Loaded"
 msgstr ""
 
-#: admin/rest-api/class-wfacp-rest-funnels.php:613
+#: admin/rest-api/class-wfacp-rest-funnels.php:514
 msgid "Checkout Deleted"
 msgstr ""
 
-#: admin/rest-api/class-wfacp-rest-funnels.php:660
+#: admin/rest-api/class-wfacp-rest-funnels.php:561
 #: includes/class-wfacp-ajax-controller.php:204
 msgid "Checkout Page Successfully Update"
 msgstr ""
 
-#: admin/rest-api/class-wfacp-rest-funnels.php:678
+#: admin/rest-api/class-wfacp-rest-funnels.php:579
 #: includes/class-wfacp-ajax-controller.php:220
 msgid "Checkout Page Successfully Created"
 msgstr ""
 
-#: admin/rest-api/class-wfacp-rest-funnels.php:706
-#: admin/rest-api/class-wfacp-rest-funnels.php:731
+#: admin/rest-api/class-wfacp-rest-funnels.php:607
+#: admin/rest-api/class-wfacp-rest-funnels.php:632
 msgid "Checkout Exported"
 msgstr ""
 
-#: admin/rest-api/class-wfacp-rest-funnels.php:754
+#: admin/rest-api/class-wfacp-rest-funnels.php:655
 msgid "Checkout Duplicated"
-msgstr ""
-
-#: admin/rest-api/class-wfacp-rest-funnels.php:872
-msgid "Step type."
 msgstr ""
 
 #: admin/views/admin.php:14
@@ -1183,7 +1176,7 @@ msgstr ""
 #: builder/oxygen/modules/class-oxy-form.php:533
 #: builder/oxygen/modules/class-oxy-mini-cart.php:33
 #: builder/gutenberg/dist/wfacp-block-editor.js:1
-#: builder/gutenberg/src/blocks/checkout-form/inspector-control/general.js:198
+#: builder/gutenberg/src/blocks/checkout-form/inspector-control/general.js:199
 #: builder/gutenberg/src/blocks/mini-cart/inspector-control/general.js:41
 #: builder/gutenberg/src/blocks/mini-cart/inspector-control/style.js:114
 msgid "Heading"
@@ -1228,7 +1221,7 @@ msgstr ""
 #: builder/customizer/customizer-options/class-section-testimonial.php:464
 #: builder/customizer/customizer-options/class-section-twidget.php:276
 #: builder/customizer/templates/layout_9/template.php:1333
-#: builder/gutenberg/dist/wfacp-block-editor.js:10
+#: builder/gutenberg/dist/wfacp-block-editor.js:1
 #: builder/gutenberg/src/components/border/index.js:165
 msgid "Border Color"
 msgstr ""
@@ -1248,7 +1241,6 @@ msgstr ""
 #: builder/customizer/templates/layout_9/template.php:1358
 #: builder/oxygen/class-abstract-wfacp-fields.php:666
 #: builder/gutenberg/dist/wfacp-block-editor.js:1
-#: builder/gutenberg/dist/wfacp-block-editor.js:10
 #: builder/gutenberg/src/blocks/checkout-form/inspector-control/style.js:399
 #: builder/gutenberg/src/blocks/checkout-form/inspector-control/style.js:533
 #: builder/gutenberg/src/blocks/checkout-form/inspector-control/style.js:670
@@ -1306,7 +1298,7 @@ msgstr ""
 #: builder/customizer/customizer-options/class-section-testimonial.php:109
 #: builder/customizer/customizer-options/class-section-twidget.php:140
 #: builder/customizer/templates/layout_9/template.php:1144
-#: builder/gutenberg/dist/wfacp-block-editor.js:10
+#: builder/gutenberg/dist/wfacp-block-editor.js:1
 #: builder/gutenberg/src/components/font/index.js:136
 msgid "Font Size"
 msgstr ""
@@ -1362,7 +1354,7 @@ msgstr ""
 #: builder/oxygen/modules/class-oxy-form.php:631
 #: builder/oxygen/modules/class-oxy-mini-cart.php:42
 #: builder/gutenberg/dist/wfacp-block-editor.js:1
-#: builder/gutenberg/src/blocks/checkout-form/inspector-control/general.js:92
+#: builder/gutenberg/src/blocks/checkout-form/inspector-control/general.js:93
 #: builder/gutenberg/src/blocks/mini-cart/inspector-control/general.js:55
 msgid "Quantity Switcher"
 msgstr ""
@@ -1379,7 +1371,7 @@ msgstr ""
 #: builder/oxygen/modules/class-oxy-form.php:632
 #: builder/oxygen/modules/class-oxy-mini-cart.php:43
 #: builder/gutenberg/dist/wfacp-block-editor.js:1
-#: builder/gutenberg/src/blocks/checkout-form/inspector-control/general.js:97
+#: builder/gutenberg/src/blocks/checkout-form/inspector-control/general.js:98
 #: builder/gutenberg/src/blocks/mini-cart/inspector-control/general.js:60
 msgid "Allow Deletion"
 msgstr ""
@@ -1395,7 +1387,7 @@ msgstr ""
 #: builder/elementor/widgets/class-elementor-summary.php:59
 #: builder/oxygen/modules/class-oxy-mini-cart.php:68
 #: builder/gutenberg/dist/wfacp-block-editor.js:1
-#: builder/gutenberg/src/blocks/checkout-form/inspector-control/general.js:144
+#: builder/gutenberg/src/blocks/checkout-form/inspector-control/general.js:145
 #: builder/gutenberg/src/blocks/mini-cart/inspector-control/general.js:101
 #: builder/gutenberg/src/blocks/mini-cart/inspector-control/style.js:267
 msgid "Coupon"
@@ -1442,8 +1434,8 @@ msgstr ""
 #: builder/elementor/class-abstract-wfacp-fields.php:950
 #: builder/oxygen/class-abstract-wfacp-fields.php:988
 #: builder/gutenberg/dist/wfacp-block-editor.js:1
-#: builder/gutenberg/src/blocks/checkout-form/inspector-control/general.js:123
-#: builder/gutenberg/src/blocks/checkout-form/inspector-control/general.js:179
+#: builder/gutenberg/src/blocks/checkout-form/inspector-control/general.js:124
+#: builder/gutenberg/src/blocks/checkout-form/inspector-control/general.js:180
 msgid "Total Saving Message"
 msgstr ""
 
@@ -1462,10 +1454,10 @@ msgstr ""
 #: builder/oxygen/class-abstract-wfacp-fields.php:987
 #: builder/oxygen/class-abstract-wfacp-fields.php:989
 #: builder/gutenberg/dist/wfacp-block-editor.js:1
-#: builder/gutenberg/src/blocks/checkout-form/inspector-control/general.js:114
-#: builder/gutenberg/src/blocks/checkout-form/inspector-control/general.js:129
-#: builder/gutenberg/src/blocks/checkout-form/inspector-control/general.js:170
-#: builder/gutenberg/src/blocks/checkout-form/inspector-control/general.js:185
+#: builder/gutenberg/src/blocks/checkout-form/inspector-control/general.js:115
+#: builder/gutenberg/src/blocks/checkout-form/inspector-control/general.js:130
+#: builder/gutenberg/src/blocks/checkout-form/inspector-control/general.js:171
+#: builder/gutenberg/src/blocks/checkout-form/inspector-control/general.js:186
 #: builder/gutenberg/src/blocks/mini-cart/inspector-control/general.js:77
 #: builder/gutenberg/src/blocks/mini-cart/inspector-control/general.js:92
 msgid "Message"
@@ -1511,7 +1503,7 @@ msgstr ""
 #: builder/customizer/customizer-options/class-section-testimonial.php:437
 #: builder/customizer/customizer-options/class-section-twidget.php:249
 #: builder/customizer/templates/layout_9/template.php:1305
-#: builder/gutenberg/dist/wfacp-block-editor.js:10
+#: builder/gutenberg/dist/wfacp-block-editor.js:1
 #: builder/gutenberg/src/components/border/index.js:151
 msgid "Border Width"
 msgstr ""
@@ -1579,9 +1571,10 @@ msgid "Typography"
 msgstr ""
 
 #. translators: %s: color hex code e.g: "#f00".
+#. translators: %s: The name of the color e.g: "vivid red".
 #: builder/customizer/customizer-options/class-section-cart.php:758
 #: builder/customizer/customizer-options/class-section-styles.php:173
-#: builder/gutenberg/dist/wfacp-block-editor.js:10
+#: builder/gutenberg/dist/wfacp-block-editor.js:1
 #: builder/gutenberg/src/components/font/index.js:82
 msgid "Font Family"
 msgstr ""
@@ -1620,7 +1613,7 @@ msgstr ""
 #: builder/oxygen/modules/class-oxy-form.php:263
 #: includes/class-wfacp-common-helper.php:1267
 #: builder/gutenberg/dist/wfacp-block-editor.js:1
-#: builder/gutenberg/src/blocks/checkout-form/inspector-control/general.js:203
+#: builder/gutenberg/src/blocks/checkout-form/inspector-control/general.js:204
 msgid "Sub Heading"
 msgstr ""
 
@@ -1802,7 +1795,7 @@ msgstr ""
 #: builder/oxygen/modules/class-oxy-form.php:608
 #: builder/oxygen/modules/class-oxy-form.php:789
 #: builder/oxygen/modules/class-oxy-form.php:1180
-#: builder/gutenberg/dist/wfacp-block-editor.js:10
+#: builder/gutenberg/dist/wfacp-block-editor.js:1
 #: builder/gutenberg/src/components/typography/index.js:60
 msgid "Color"
 msgstr ""
@@ -2004,7 +1997,7 @@ msgstr ""
 #: builder/elementor/widgets/class-elementor-form.php:249
 #: builder/oxygen/modules/class-oxy-form.php:569
 #: builder/gutenberg/dist/wfacp-block-editor.js:1
-#: builder/gutenberg/src/blocks/checkout-form/inspector-control/general.js:429
+#: builder/gutenberg/src/blocks/checkout-form/inspector-control/general.js:430
 msgid "Enable Price"
 msgstr ""
 
@@ -2020,7 +2013,7 @@ msgstr ""
 #: builder/divi/class-abstract-wfacp-fields.php:643
 #: builder/divi/modules/class-divi-form.php:439
 #: builder/oxygen/class-abstract-wfacp-fields.php:655
-#: builder/gutenberg/dist/wfacp-block-editor.js:10
+#: builder/gutenberg/dist/wfacp-block-editor.js:1
 #: builder/gutenberg/src/components/border/index.js:228
 msgid "Border Radius"
 msgstr ""
@@ -2497,7 +2490,7 @@ msgstr ""
 #: builder/oxygen/modules/class-oxy-form.php:626
 #: builder/oxygen/modules/class-oxy-mini-cart.php:69
 #: builder/gutenberg/dist/wfacp-block-editor.js:1
-#: builder/gutenberg/src/blocks/checkout-form/inspector-control/general.js:82
+#: builder/gutenberg/src/blocks/checkout-form/inspector-control/general.js:83
 msgid "Enable Coupon"
 msgstr ""
 
@@ -2906,8 +2899,8 @@ msgstr ""
 #: includes/class-wfacp-common-helper.php:1505
 #: includes/class-wfacp-common-helper.php:1570
 #: builder/gutenberg/dist/wfacp-block-editor.js:1
-#: builder/gutenberg/src/blocks/checkout-form/inspector-control/general.js:37
-#: builder/gutenberg/src/blocks/checkout-form/inspector-control/general.js:228
+#: builder/gutenberg/src/blocks/checkout-form/inspector-control/general.js:38
+#: builder/gutenberg/src/blocks/checkout-form/inspector-control/general.js:229
 #: builder/gutenberg/src/blocks/mini-cart/inspector-control/general.js:103
 msgid "Enable"
 msgstr ""
@@ -2933,7 +2926,7 @@ msgstr ""
 #: builder/elementor/widgets/class-elementor-form.php:336
 #: builder/oxygen/modules/class-oxy-form.php:620
 #: builder/gutenberg/dist/wfacp-block-editor.js:1
-#: builder/gutenberg/src/blocks/checkout-form/inspector-control/general.js:66
+#: builder/gutenberg/src/blocks/checkout-form/inspector-control/general.js:67
 msgid "Expanded View Text"
 msgstr ""
 
@@ -2964,7 +2957,7 @@ msgstr ""
 #: includes/class-wfacp-common-helper.php:2845
 #: includes/class-wfacp-common.php:4488
 #: builder/gutenberg/dist/wfacp-block-editor.js:1
-#: builder/gutenberg/src/blocks/checkout-form/inspector-control/general.js:151
+#: builder/gutenberg/src/blocks/checkout-form/inspector-control/general.js:152
 msgid "Order Summary"
 msgstr ""
 
@@ -3056,31 +3049,31 @@ msgid "Quantity for %s"
 msgstr ""
 
 #: builder/divi/class-abstract-wfacp-fields.php:584
-#: builder/gutenberg/dist/wfacp-block-editor.js:10
+#: builder/gutenberg/dist/wfacp-block-editor.js:1
 #: builder/gutenberg/src/components/border/index.js:106
 msgid "None"
 msgstr ""
 
 #: builder/divi/class-abstract-wfacp-fields.php:585
-#: builder/gutenberg/dist/wfacp-block-editor.js:10
+#: builder/gutenberg/dist/wfacp-block-editor.js:1
 #: builder/gutenberg/src/components/border/index.js:110
 msgid "Solid"
 msgstr ""
 
 #: builder/divi/class-abstract-wfacp-fields.php:586
-#: builder/gutenberg/dist/wfacp-block-editor.js:10
+#: builder/gutenberg/dist/wfacp-block-editor.js:1
 #: builder/gutenberg/src/components/border/index.js:118
 msgid "Double"
 msgstr ""
 
 #: builder/divi/class-abstract-wfacp-fields.php:587
-#: builder/gutenberg/dist/wfacp-block-editor.js:10
+#: builder/gutenberg/dist/wfacp-block-editor.js:1
 #: builder/gutenberg/src/components/border/index.js:114
 msgid "Dotted"
 msgstr ""
 
 #: builder/divi/class-abstract-wfacp-fields.php:588
-#: builder/gutenberg/dist/wfacp-block-editor.js:10
+#: builder/gutenberg/dist/wfacp-block-editor.js:1
 #: builder/gutenberg/src/components/border/index.js:134
 msgid "Dashed"
 msgstr ""
@@ -3096,7 +3089,7 @@ msgstr ""
 #: builder/divi/class-abstract-wfacp-fields.php:635
 #: builder/divi/class-abstract-wfacp-fields.php:644
 #: builder/divi/class-abstract-wfacp-fields.php:689
-#: builder/gutenberg/dist/wfacp-block-editor.js:10
+#: builder/gutenberg/dist/wfacp-block-editor.js:1
 #: builder/gutenberg/src/components/border/index.js:32
 #: builder/gutenberg/src/components/dimensional-control/index.js:202
 msgid "Top"
@@ -3105,7 +3098,7 @@ msgstr ""
 #: builder/divi/class-abstract-wfacp-fields.php:636
 #: builder/divi/class-abstract-wfacp-fields.php:645
 #: builder/divi/class-abstract-wfacp-fields.php:690
-#: builder/gutenberg/dist/wfacp-block-editor.js:10
+#: builder/gutenberg/dist/wfacp-block-editor.js:1
 #: builder/gutenberg/src/components/border/index.js:38
 #: builder/gutenberg/src/components/dimensional-control/index.js:204
 msgid "Bottom"
@@ -3114,7 +3107,7 @@ msgstr ""
 #: builder/divi/class-abstract-wfacp-fields.php:637
 #: builder/divi/class-abstract-wfacp-fields.php:646
 #: builder/divi/class-abstract-wfacp-fields.php:691
-#: builder/gutenberg/dist/wfacp-block-editor.js:10
+#: builder/gutenberg/dist/wfacp-block-editor.js:1
 #: builder/gutenberg/src/components/border/index.js:44
 #: builder/gutenberg/src/components/dimensional-control/index.js:205
 msgid "Left"
@@ -3123,7 +3116,7 @@ msgstr ""
 #: builder/divi/class-abstract-wfacp-fields.php:638
 #: builder/divi/class-abstract-wfacp-fields.php:647
 #: builder/divi/class-abstract-wfacp-fields.php:692
-#: builder/gutenberg/dist/wfacp-block-editor.js:10
+#: builder/gutenberg/dist/wfacp-block-editor.js:1
 #: builder/gutenberg/src/components/border/index.js:50
 #: builder/gutenberg/src/components/dimensional-control/index.js:203
 msgid "Right"
@@ -3160,8 +3153,8 @@ msgstr ""
 #: builder/elementor/class-abstract-wfacp-fields.php:946
 #: builder/oxygen/class-abstract-wfacp-fields.php:986
 #: builder/gutenberg/dist/wfacp-block-editor.js:1
-#: builder/gutenberg/src/blocks/checkout-form/inspector-control/general.js:107
-#: builder/gutenberg/src/blocks/checkout-form/inspector-control/general.js:163
+#: builder/gutenberg/src/blocks/checkout-form/inspector-control/general.js:108
+#: builder/gutenberg/src/blocks/checkout-form/inspector-control/general.js:164
 #: builder/gutenberg/src/blocks/mini-cart/inspector-control/general.js:70
 msgid "Low Stock Trigger"
 msgstr ""
@@ -3260,13 +3253,13 @@ msgstr ""
 #: builder/elementor/widgets/class-elementor-form.php:640
 #: builder/oxygen/modules/class-oxy-form.php:153
 #: builder/gutenberg/dist/wfacp-block-editor.js:1
-#: builder/gutenberg/src/blocks/checkout-form/inspector-control/general.js:223
+#: builder/gutenberg/src/blocks/checkout-form/inspector-control/general.js:224
 msgid "Steps"
 msgstr ""
 
 #: builder/divi/modules/class-divi-form.php:147
 #: builder/gutenberg/dist/wfacp-block-editor.js:1
-#: builder/gutenberg/src/blocks/checkout-form/inspector-control/general.js:224
+#: builder/gutenberg/src/blocks/checkout-form/inspector-control/general.js:225
 msgid "Enable Steps"
 msgstr ""
 
@@ -3341,7 +3334,7 @@ msgstr ""
 #: builder/elementor/widgets/class-elementor-form.php:1732
 #: builder/oxygen/modules/class-oxy-form.php:597
 #: builder/gutenberg/dist/wfacp-block-editor.js:1
-#: builder/gutenberg/src/blocks/checkout-form/inspector-control/general.js:34
+#: builder/gutenberg/src/blocks/checkout-form/inspector-control/general.js:35
 msgid "Collapsible Order Summary"
 msgstr ""
 
@@ -3352,7 +3345,7 @@ msgstr ""
 #: builder/oxygen/class-wfacp-html-block-oxy.php:95
 #: builder/oxygen/modules/class-oxy-form.php:1178
 #: builder/gutenberg/dist/wfacp-block-editor.js:1
-#: builder/gutenberg/src/blocks/checkout-form/inspector-control/general.js:77
+#: builder/gutenberg/src/blocks/checkout-form/inspector-control/general.js:78
 msgid "Enable Image"
 msgstr ""
 
@@ -3360,7 +3353,7 @@ msgstr ""
 #: builder/elementor/widgets/class-elementor-form.php:325
 #: builder/oxygen/modules/class-oxy-form.php:602
 #: builder/gutenberg/dist/wfacp-block-editor.js:1
-#: builder/gutenberg/src/blocks/checkout-form/inspector-control/general.js:46
+#: builder/gutenberg/src/blocks/checkout-form/inspector-control/general.js:47
 msgid "Expanded Order Summary"
 msgstr ""
 
@@ -3373,7 +3366,7 @@ msgstr ""
 #: builder/elementor/widgets/class-elementor-form.php:341
 #: builder/oxygen/modules/class-oxy-form.php:627
 #: builder/gutenberg/dist/wfacp-block-editor.js:1
-#: builder/gutenberg/src/blocks/checkout-form/inspector-control/general.js:87
+#: builder/gutenberg/src/blocks/checkout-form/inspector-control/general.js:88
 msgid "Collapsible Coupon Field"
 msgstr ""
 
@@ -3386,8 +3379,8 @@ msgstr ""
 #: builder/oxygen/class-wfacp-html-block-oxy.php:517
 #: builder/oxygen/modules/class-oxy-mini-cart.php:72
 #: builder/gutenberg/dist/wfacp-block-editor.js:1
-#: builder/gutenberg/src/blocks/checkout-form/inspector-control/general.js:72
-#: builder/gutenberg/src/blocks/checkout-form/inspector-control/general.js:146
+#: builder/gutenberg/src/blocks/checkout-form/inspector-control/general.js:73
+#: builder/gutenberg/src/blocks/checkout-form/inspector-control/general.js:147
 #: builder/gutenberg/src/blocks/mini-cart/inspector-control/general.js:117
 msgid "Coupon Button Text"
 msgstr ""
@@ -3505,7 +3498,7 @@ msgstr ""
 #: builder/elementor/widgets/class-elementor-form.php:296
 #: builder/oxygen/modules/class-oxy-form.php:1317
 #: builder/gutenberg/dist/wfacp-block-editor.js:1
-#: builder/gutenberg/src/blocks/checkout-form/inspector-control/general.js:406
+#: builder/gutenberg/src/blocks/checkout-form/inspector-control/general.js:407
 msgid "Enable Icon"
 msgstr ""
 
@@ -3527,8 +3520,8 @@ msgstr ""
 
 #: builder/elementor/class-abstract-wfacp-fields.php:946
 #: builder/gutenberg/dist/wfacp-block-editor.js:1
-#: builder/gutenberg/src/blocks/checkout-form/inspector-control/general.js:110
-#: builder/gutenberg/src/blocks/checkout-form/inspector-control/general.js:166
+#: builder/gutenberg/src/blocks/checkout-form/inspector-control/general.js:111
+#: builder/gutenberg/src/blocks/checkout-form/inspector-control/general.js:167
 #: builder/gutenberg/src/blocks/mini-cart/inspector-control/general.js:73
 msgid "The message will show when stock quantity of item is less than or equal to 3"
 msgstr ""
@@ -3559,7 +3552,7 @@ msgstr ""
 
 #: builder/elementor/widgets/class-elementor-form.php:335
 #: builder/gutenberg/dist/wfacp-block-editor.js:1
-#: builder/gutenberg/src/blocks/checkout-form/inspector-control/general.js:61
+#: builder/gutenberg/src/blocks/checkout-form/inspector-control/general.js:62
 msgid "Collapsed View Text"
 msgstr ""
 
@@ -3590,7 +3583,7 @@ msgstr ""
 #: builder/elementor/widgets/class-elementor-form.php:472
 #: builder/oxygen/modules/class-oxy-form.php:161
 #: builder/gutenberg/dist/wfacp-block-editor.js:1
-#: builder/gutenberg/src/blocks/checkout-form/inspector-control/general.js:227
+#: builder/gutenberg/src/blocks/checkout-form/inspector-control/general.js:228
 msgid "Form Header"
 msgstr ""
 
@@ -3621,7 +3614,7 @@ msgstr ""
 
 #: builder/elementor/widgets/class-elementor-form.php:1032
 #: builder/gutenberg/dist/wfacp-block-editor.js:1
-#: builder/gutenberg/src/blocks/checkout-form/inspector-control/general.js:195
+#: builder/gutenberg/src/blocks/checkout-form/inspector-control/general.js:196
 msgid "Payment Gateways"
 msgstr ""
 
@@ -4631,8 +4624,8 @@ msgstr ""
 
 #: includes/class-wfacp-ajax-controller.php:538
 #: includes/class-wfacp-ajax-controller.php:591
-#: includes/class-wfacp-ajax-controller.php:1433
-#: includes/class-wfacp-ajax-controller.php:1463
+#: includes/class-wfacp-ajax-controller.php:1438
+#: includes/class-wfacp-ajax-controller.php:1468
 #: includes/class-wfacp-common-helper.php:1208
 msgid "Changes saved"
 msgstr ""
@@ -4661,39 +4654,39 @@ msgstr ""
 msgid "Design Saved Successfully"
 msgstr ""
 
-#: includes/class-wfacp-ajax-controller.php:1456
+#: includes/class-wfacp-ajax-controller.php:1461
 msgid "Permission denied"
 msgstr ""
 
-#: includes/class-wfacp-ajax-controller.php:1494
+#: includes/class-wfacp-ajax-controller.php:1499
 msgid "on Regular Price"
 msgstr ""
 
-#: includes/class-wfacp-ajax-controller.php:1495
+#: includes/class-wfacp-ajax-controller.php:1500
 msgid "on Sale Price"
 msgstr ""
 
-#: includes/class-wfacp-ajax-controller.php:1516
+#: includes/class-wfacp-ajax-controller.php:1521
 msgid "--"
 msgstr ""
 
-#: includes/class-wfacp-ajax-controller.php:1556
+#: includes/class-wfacp-ajax-controller.php:1561
 msgid "No product is associated in the checkout form"
 msgstr ""
 
-#: includes/class-wfacp-ajax-controller.php:1744
+#: includes/class-wfacp-ajax-controller.php:1749
 msgid "Copy - "
 msgstr ""
 
-#: includes/class-wfacp-ajax-controller.php:2135
+#: includes/class-wfacp-ajax-controller.php:2140
 msgid "Importing of template failed"
 msgstr ""
 
-#: includes/class-wfacp-ajax-controller.php:2152
+#: includes/class-wfacp-ajax-controller.php:2157
 msgid "Importing of template finished"
 msgstr ""
 
-#: includes/class-wfacp-ajax-controller.php:2175
+#: includes/class-wfacp-ajax-controller.php:2180
 msgid "Plugin Successfully Activated"
 msgstr ""
 
@@ -5996,7 +5989,7 @@ msgid "PLAN"
 msgstr ""
 
 #: includes/class-wfacp-post-table.php:60
-#: builder/gutenberg/dist/wfacp-block-editor.js:10
+#: builder/gutenberg/dist/wfacp-block-editor.js:1
 #: builder/gutenberg/src/components/border/index.js:194
 msgid "All"
 msgstr ""
@@ -6703,8 +6696,8 @@ msgid "Back to Login"
 msgstr ""
 
 #: builder/gutenberg/dist/wfacp-block-editor.js:1
-#: builder/gutenberg/src/blocks/checkout-form/inspector-control/general.js:102
-#: builder/gutenberg/src/blocks/checkout-form/inspector-control/general.js:158
+#: builder/gutenberg/src/blocks/checkout-form/inspector-control/general.js:103
+#: builder/gutenberg/src/blocks/checkout-form/inspector-control/general.js:159
 #: builder/gutenberg/src/blocks/mini-cart/inspector-control/general.js:65
 msgid "Regular & Discounted Prices"
 msgstr ""
@@ -6813,63 +6806,63 @@ msgstr ""
 msgid "Spacing"
 msgstr ""
 
-#: builder/gutenberg/dist/wfacp-block-editor.js:10
+#: builder/gutenberg/dist/wfacp-block-editor.js:1
 #: builder/gutenberg/src/components/font/index.js:90
 msgid "Select a font family"
 msgstr ""
 
-#: builder/gutenberg/dist/wfacp-block-editor.js:10
+#: builder/gutenberg/dist/wfacp-block-editor.js:1
 #: builder/gutenberg/src/components/font/index.js:157
 msgid "Weight"
 msgstr ""
 
-#: builder/gutenberg/dist/wfacp-block-editor.js:10
+#: builder/gutenberg/dist/wfacp-block-editor.js:1
 #: builder/gutenberg/src/components/border/index.js:97
 msgid "Border Style"
 msgstr ""
 
-#: builder/gutenberg/dist/wfacp-block-editor.js:10
+#: builder/gutenberg/dist/wfacp-block-editor.js:1
 #: builder/gutenberg/src/components/border/index.js:102
 msgid "Not Set"
 msgstr ""
 
-#: builder/gutenberg/dist/wfacp-block-editor.js:10
+#: builder/gutenberg/dist/wfacp-block-editor.js:1
 #: builder/gutenberg/src/components/border/index.js:122
 msgid "Inset"
 msgstr ""
 
-#: builder/gutenberg/dist/wfacp-block-editor.js:10
+#: builder/gutenberg/dist/wfacp-block-editor.js:1
 #: builder/gutenberg/src/components/border/index.js:126
 msgid "Outset"
 msgstr ""
 
-#: builder/gutenberg/dist/wfacp-block-editor.js:10
+#: builder/gutenberg/dist/wfacp-block-editor.js:1
 #: builder/gutenberg/src/components/border/index.js:130
 msgid "Ridge"
 msgstr ""
 
-#: builder/gutenberg/dist/wfacp-block-editor.js:10
+#: builder/gutenberg/dist/wfacp-block-editor.js:1
 #: builder/gutenberg/src/components/url-input-popover/index.js:22
 msgid "Opens in new tab"
 msgstr ""
 
-#: builder/gutenberg/dist/wfacp-block-editor.js:10
+#: builder/gutenberg/dist/wfacp-block-editor.js:1
 #: builder/gutenberg/src/components/url-input-popover/index.js:26
 msgid "Nofollow link"
 msgstr ""
 
-#: builder/gutenberg/dist/wfacp-block-editor.js:10
+#: builder/gutenberg/dist/wfacp-block-editor.js:1
 #: builder/gutenberg/src/components/url-input-popover/index.js:91
 msgid "Search or type url"
 msgstr ""
 
-#: builder/gutenberg/dist/wfacp-block-editor.js:10
+#: builder/gutenberg/dist/wfacp-block-editor.js:1
 #: builder/gutenberg/src/components/advanced-toolbar-control/index.js:32
 #: builder/gutenberg/src/components/align-buttons-control/index.js:18
 msgid "Align Left"
 msgstr ""
 
-#: builder/gutenberg/dist/wfacp-block-editor.js:10
+#: builder/gutenberg/dist/wfacp-block-editor.js:1
 #: builder/gutenberg/src/components/advanced-toolbar-control/index.js:37
 #: builder/gutenberg/src/components/advanced-toolbar-control/index.js:55
 #: builder/gutenberg/src/components/advanced-toolbar-control/index.js:78
@@ -6877,40 +6870,40 @@ msgstr ""
 msgid "Align Center"
 msgstr ""
 
-#: builder/gutenberg/dist/wfacp-block-editor.js:10
+#: builder/gutenberg/dist/wfacp-block-editor.js:1
 #: builder/gutenberg/src/components/advanced-toolbar-control/index.js:42
 #: builder/gutenberg/src/components/align-buttons-control/index.js:28
 msgid "Align Right"
 msgstr ""
 
-#: builder/gutenberg/dist/wfacp-block-editor.js:10
+#: builder/gutenberg/dist/wfacp-block-editor.js:1
 #: builder/gutenberg/src/components/advanced-toolbar-control/index.js:50
 #: builder/gutenberg/src/components/advanced-toolbar-control/index.js:73
 msgid "Align Top"
 msgstr ""
 
-#: builder/gutenberg/dist/wfacp-block-editor.js:10
+#: builder/gutenberg/dist/wfacp-block-editor.js:1
 #: builder/gutenberg/src/components/advanced-toolbar-control/index.js:60
 #: builder/gutenberg/src/components/advanced-toolbar-control/index.js:83
 msgid "Align Bottom"
 msgstr ""
 
-#: builder/gutenberg/dist/wfacp-block-editor.js:10
+#: builder/gutenberg/dist/wfacp-block-editor.js:1
 #: builder/gutenberg/src/components/advanced-toolbar-control/index.js:65
 msgid "Stretch"
 msgstr ""
 
-#: builder/gutenberg/dist/wfacp-block-editor.js:10
+#: builder/gutenberg/dist/wfacp-block-editor.js:1
 #: builder/gutenberg/src/components/align-buttons-control/index.js:33
 msgid "Justified"
 msgstr ""
 
-#: builder/gutenberg/dist/wfacp-block-editor.js:10
+#: builder/gutenberg/dist/wfacp-block-editor.js:1
 #: builder/gutenberg/src/components/align-buttons-control/index.js:54
 msgid "Align"
 msgstr ""
 
-#: builder/gutenberg/dist/wfacp-block-editor.js:10
+#: builder/gutenberg/dist/wfacp-block-editor.js:1
 #: builder/gutenberg/src/components/dimensional-control/index.js:136
 #: builder/gutenberg/src/components/dimensional-control/index.js:146
 #: builder/gutenberg/src/components/dimensional-control/index.js:156
@@ -6919,62 +6912,62 @@ msgstr ""
 msgid "%s Top"
 msgstr ""
 
-#: builder/gutenberg/dist/wfacp-block-editor.js:10
+#: builder/gutenberg/dist/wfacp-block-editor.js:1
 #: builder/gutenberg/src/components/dimensional-control/index.js:174
 msgid "Reset"
 msgstr ""
 
-#: builder/gutenberg/dist/wfacp-block-editor.js:10
+#: builder/gutenberg/dist/wfacp-block-editor.js:1
 #: builder/gutenberg/src/components/text/index.js:141
 msgid "Text Decoration Line"
 msgstr ""
 
-#: builder/gutenberg/dist/wfacp-block-editor.js:10
+#: builder/gutenberg/dist/wfacp-block-editor.js:1
 #: builder/gutenberg/src/components/text/index.js:178
 msgid "Text Decoration Style"
 msgstr ""
 
-#: builder/gutenberg/dist/wfacp-block-editor.js:10
+#: builder/gutenberg/dist/wfacp-block-editor.js:1
 #: builder/gutenberg/src/components/text/index.js:196
 msgid "Text Decoration Color"
 msgstr ""
 
-#: builder/gutenberg/dist/wfacp-block-editor.js:10
+#: builder/gutenberg/dist/wfacp-block-editor.js:1
 #: builder/gutenberg/src/components/text/index.js:226
 msgid "Text Shadow"
 msgstr ""
 
-#: builder/gutenberg/dist/wfacp-block-editor.js:10
+#: builder/gutenberg/dist/wfacp-block-editor.js:1
 #: builder/gutenberg/src/components/typography/index.js:40
 msgid "H Offset : "
 msgstr ""
 
-#: builder/gutenberg/dist/wfacp-block-editor.js:10
+#: builder/gutenberg/dist/wfacp-block-editor.js:1
 #: builder/gutenberg/src/components/typography/index.js:45
 msgid "V Offest"
 msgstr ""
 
-#: builder/gutenberg/dist/wfacp-block-editor.js:10
+#: builder/gutenberg/dist/wfacp-block-editor.js:1
 #: builder/gutenberg/src/components/typography/index.js:50
 msgid "Blur"
 msgstr ""
 
-#: builder/gutenberg/dist/wfacp-block-editor.js:10
+#: builder/gutenberg/dist/wfacp-block-editor.js:1
 #: builder/gutenberg/src/components/typography/index.js:55
 msgid "Spread"
 msgstr ""
 
-#: builder/gutenberg/dist/wfacp-block-editor.js:10
+#: builder/gutenberg/dist/wfacp-block-editor.js:1
 #: builder/gutenberg/src/components/typography/index.js:66
 msgid "Enable Box Shadow Inset"
 msgstr ""
 
-#: builder/gutenberg/dist/wfacp-block-editor.js:10
+#: builder/gutenberg/dist/wfacp-block-editor.js:1
 #: builder/gutenberg/src/components/typography/index.js:277
 msgid "Letter Spacing"
 msgstr ""
 
-#: builder/gutenberg/dist/wfacp-block-editor.js:10
+#: builder/gutenberg/dist/wfacp-block-editor.js:1
 #: builder/gutenberg/src/components/typography/index.js:345
 msgid "Line Height"
 msgstr ""

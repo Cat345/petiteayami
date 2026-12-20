@@ -50,6 +50,8 @@ class ImportSettings
         $this->getExport();
         $this->createBackup();
         $this->insertImportData();
+        // The imported prefix list may hold prefixes of filters that are not imported
+        \FilterEverything\Filter\PermalinksTab::syncWithFilters();
         $this->deleteTempBackupData();
         $flrt_plugin->resetTransitions();
 

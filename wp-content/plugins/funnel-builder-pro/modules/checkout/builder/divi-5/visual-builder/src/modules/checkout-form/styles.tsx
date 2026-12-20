@@ -10,6 +10,7 @@ import { useModule } from '@divi/module';
 
 // Local dependencies.
 import { CheckoutFormAttrs } from './types';
+import { sanitizeCSS } from '../../utils/sanitize';
 
 /**
  * Checkout Form Module's style components.
@@ -123,7 +124,7 @@ export const ModuleStyles = ({
           return (
             <style
               dangerouslySetInnerHTML={{
-                __html: `${selector} { color: ${colorValue} !important; }`,
+                __html: sanitizeCSS(`${selector} { color: ${colorValue} !important; }`),
               }}
             />
           );
@@ -165,7 +166,7 @@ export const ModuleStyles = ({
           return (
             <style
               dangerouslySetInnerHTML={{
-                __html: `${selector} { border-color: ${colorValue} !important; }`,
+                __html: sanitizeCSS(`${selector} { border-color: ${colorValue} !important; }`),
               }}
             />
           );
@@ -208,7 +209,7 @@ export const ModuleStyles = ({
           return (
             <style
               dangerouslySetInnerHTML={{
-                __html: `${selector} { border-color: ${colorValue} !important; }`,
+                __html: sanitizeCSS(`${selector} { border-color: ${colorValue} !important; }`),
               }}
             />
           );
@@ -233,7 +234,7 @@ export const ModuleStyles = ({
           return (
             <style
               dangerouslySetInnerHTML={{
-                __html: `${selector} { border-bottom-color: ${colorValue} !important; }`,
+                __html: sanitizeCSS(`${selector} { border-bottom-color: ${colorValue} !important; }`),
               }}
             />
           );
@@ -258,7 +259,7 @@ export const ModuleStyles = ({
           return (
             <style
               dangerouslySetInnerHTML={{
-                __html: `${selector} { border-bottom-color: ${colorValue} !important; }`,
+                __html: sanitizeCSS(`${selector} { border-bottom-color: ${colorValue} !important; }`),
               }}
             />
           );
@@ -417,7 +418,7 @@ export const ModuleStyles = ({
               {styleResult}
               <style
                 dangerouslySetInnerHTML={{
-                  __html: `${selector} { border-color: ${colorValue} !important; }`,
+                  __html: sanitizeCSS(`${selector} { border-color: ${colorValue} !important; }`),
                 }}
               />
             </>
@@ -441,7 +442,7 @@ export const ModuleStyles = ({
           const selector = `${moduleOrderClass} #wfacp-e-form .wfacp_main_form.woocommerce .wfacp_payment #payment .payment_methods li .payment_box p, ${moduleOrderClass} #wfacp-e-form .wfacp_main_form.woocommerce .wfacp_payment #payment .payment_methods li .payment_box p span, ${moduleOrderClass} #wfacp-e-form .wfacp_main_form.woocommerce .wfacp_payment #payment .payment_methods li .payment_box p strong`;
           return (
             <style dangerouslySetInnerHTML={{
-              __html: `${selector} { color: ${colorValue} !important; }`,
+              __html: sanitizeCSS(`${selector} { color: ${colorValue} !important; }`),
             }} />
           );
         }
@@ -493,7 +494,7 @@ export const ModuleStyles = ({
           // Repeat class selectors to beat general form focus specificity (0,2,8,1) → ours becomes (0,2,10,1)
           const selector = `${oc} #wfacp-e-form .wfacp-coupon-section.wfacp-coupon-section .wfacp-coupon-page p.wfacp-form-control-wrapper .wfacp-form-control.wfacp-form-control:focus`;
           const css = `${selector} { border-color: ${colorValue} !important; box-shadow: 0 0 0 1px ${colorValue} !important; }`;
-          return <style dangerouslySetInnerHTML={{ __html: css }} />;
+          return <style dangerouslySetInnerHTML={{ __html: sanitizeCSS(css) }} />;
         }
         return null;
       })()}
@@ -638,7 +639,7 @@ export const ModuleStyles = ({
           return (
             <style
               dangerouslySetInnerHTML={{
-                __html: `${selectors} { border-color: ${colorValue} !important; box-shadow: 0 0 0 1px ${colorValue} !important; }`,
+                __html: sanitizeCSS(`${selectors} { border-color: ${colorValue} !important; box-shadow: 0 0 0 1px ${colorValue} !important; }`),
               }}
             />
           );
@@ -666,7 +667,7 @@ export const ModuleStyles = ({
           return (
             <style
               dangerouslySetInnerHTML={{
-                __html: `${selectors} { border-color: ${colorValue} !important; box-shadow: 0 0 0 1px ${colorValue} !important; }`,
+                __html: sanitizeCSS(`${selectors} { border-color: ${colorValue} !important; box-shadow: 0 0 0 1px ${colorValue} !important; }`),
               }}
             />
           );
@@ -929,7 +930,7 @@ export const ModuleStyles = ({
           `;
 
           return (
-            <style dangerouslySetInnerHTML={{ __html: css }} />
+            <style dangerouslySetInnerHTML={{ __html: sanitizeCSS(css) }} />
           );
         }
 
@@ -1097,7 +1098,7 @@ export const ModuleStyles = ({
           return (
             <style
               dangerouslySetInnerHTML={{
-                __html: `${selectors} { border-color: ${colorValue} !important; box-shadow: 0 0 0 1px ${colorValue} !important; }`,
+                __html: sanitizeCSS(`${selectors} { border-color: ${colorValue} !important; box-shadow: 0 0 0 1px ${colorValue} !important; }`),
               }}
             />
           );
@@ -1125,7 +1126,7 @@ export const ModuleStyles = ({
           return (
             <style
               dangerouslySetInnerHTML={{
-                __html: `${selectors} { border-color: ${colorValue} !important; box-shadow: 0 0 0 1px ${colorValue} !important; }`,
+                __html: sanitizeCSS(`${selectors} { border-color: ${colorValue} !important; box-shadow: 0 0 0 1px ${colorValue} !important; }`),
               }}
             />
           );

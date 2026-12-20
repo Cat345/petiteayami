@@ -360,7 +360,7 @@ class Sepa extends Abstract_Payment_Gateway {
 
 			$this->save_payment_method_to_order( $order, $prepared_payment_method );
 			$return_url = $this->get_return_url( $order );
-			Helper::log( "Return URL1: $return_url" );
+			Helper::log( 'Return URL1: ' . remove_query_arg( array( 'key', 'order_key' ), $return_url ) );
 
 			/* translators: %1$1s order id, %2$2s order total amount  */
 			Helper::log( sprintf( 'Begin processing payment with saved payment method for order %1$1s for the amount of %2$2s', $order_id, $order->get_total() ) );
@@ -477,7 +477,7 @@ class Sepa extends Abstract_Payment_Gateway {
 			exit;
 
 		} elseif ( 'succeeded' === $intent->status || 'requires_capture' === $intent->status ) {
-			$redirect_to = $this->process_final_order( end( $intent->charges->data[0] ), $order_id );
+			$redirect_to = $this->process_final_order( end( $intent->charges->data ), $order_id );
 			wp_safe_redirect( $redirect_to );
 			exit;
 		} elseif ( 'processing' === $intent->status ) {
@@ -526,7 +526,7 @@ class Sepa extends Abstract_Payment_Gateway {
 			do_action( 'fkwcs_' . $this->id . '_before_redirect', $order_id );
 
 			$redirect_to = $this->get_return_url( $order );
-			Helper::log( 'Redirecting to :' . $redirect_to );
+			Helper::log( 'Redirecting to :' . remove_query_arg( array( 'key', 'order_key' ), $redirect_to ) );
 
 			wp_safe_redirect( $redirect_to );
 			exit;
@@ -556,7 +556,7 @@ class Sepa extends Abstract_Payment_Gateway {
 			/* translators: order id */
 			Helper::log( sprintf( 'Payment successful Order id - %1s', $order->get_id() ) );
 
-			$order->add_order_note( __( 'Payment Status: ', 'funnelkit-stripe-woo-payment-gateway' ) . ucfirst( $response->status ) . ', ' . __( 'Source: Payment is Completed via ', 'funnelkit-stripe-woo-payment-gateway' ) . $response->payment_method_details->card->brand );
+			$order->add_order_note( __( 'Payment Status: ', 'funnelkit-stripe-woo-payment-gateway' ) . ucfirst( $response->status ) . ', ' . __( 'Source: Payment is Completed via ', 'funnelkit-stripe-woo-payment-gateway' ) . $order->get_payment_method_title() );
 			/* translators: %s: Charge ID */
 			$order->add_order_note( sprintf( __( 'Charge ID %s', 'funnelkit-stripe-woo-payment-gateway' ), $response->id ) );
 		} else {
@@ -570,7 +570,7 @@ class Sepa extends Abstract_Payment_Gateway {
 		}
 		do_action( 'fkwcs_' . $this->id . '_before_redirect', $order_id );
 		$return_url = $this->get_return_url( $order );
-		Helper::log( "Return URL3: $return_url" );
+		Helper::log( 'Return URL3: ' . remove_query_arg( array( 'key', 'order_key' ), $return_url ) );
 
 		return $return_url;
 	}

@@ -589,7 +589,7 @@ class PluginPro
              * and targeted query is not filtered
              */
             &&
-            ( $wp_query->get('wc_query') === 'product_query' || $wp_query->get('post_type') === 'product' )
+            flrt_is_product_query( $wp_query )
             &&
             ! $wp_query->get('flrt_query_clone')
         ){
@@ -694,11 +694,7 @@ class PluginPro
 
                                 // It is unnecessary to detect filter logic and it is enough
                                 // Always to use compare IN for variations.
-                                $flrt_meta_query[] = array(
-                                    'key' => 'attribute_' . $queried_filter['e_name'],
-                                    'value' => $queried_filter['values'],
-                                    'compare' => 'IN'
-                                );
+                                $flrt_meta_query[] = flrt_variation_attribute_meta_clause( $queried_filter['e_name'], $queried_filter['values'] );
                             }
                         }
                     }
@@ -776,7 +772,7 @@ class PluginPro
                  * and targeted query is not filtered
                  */
                 &&
-                ( $context->get('wc_query') === 'product_query' || $context->get('post_type') === 'product' )
+                flrt_is_product_query( $context )
                 &&
                 $context->get('meta_query')
             ){
@@ -807,11 +803,7 @@ class PluginPro
                             if ( strpos($queried_filter['e_name'], 'pa_') === 0 ) {
                                 // It is unnecessary to detect filter logic and it is enough
                                 // Always to use compare IN for variations.
-                                $separated_queries['for_variations'][] = array(
-                                    'key' => 'attribute_' . $queried_filter['e_name'],
-                                    'value' => $queried_filter['values'],
-                                    'compare' => 'IN'
-                                );
+                                $separated_queries['for_variations'][] = flrt_variation_attribute_meta_clause( $queried_filter['e_name'], $queried_filter['values'] );
 
                                 $separated_queries['for_variations']['relation'] = 'AND';
                             }

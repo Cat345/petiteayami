@@ -33,6 +33,36 @@ function flrt_plugin_user_caps()
  * @param mixed $data
  * @return mixed
  */
+/**
+ * Is this a WooCommerce product listing query?
+ *
+ * WooCommerce marks its own catalogue queries with wc_query = product_query.
+ * Builder widgets such as the Elementor Products widget run their own WP_Query
+ * without that mark and pass the post type as a list, e.g. array( 'product' ),
+ * so a plain === 'product' check missed them.
+ *
+ * @param \WP_Query $query
+ * @return bool
+ */
+function flrt_is_product_query($query)
+{
+    if (! is_object($query) || ! method_exists($query, 'get')) {
+        return false;
+    }
+
+    if ($query->get('wc_query') === 'product_query') {
+        return true;
+    }
+
+    $post_type = $query->get('post_type');
+
+    if (is_array($post_type)) {
+        return array_values(array_unique(array_filter($post_type))) === array('product');
+    }
+
+    return $post_type === 'product';
+}
+
 function flrt_safe_unserialize($data)
 {
     if (is_string($data) && is_serialized($data)) {

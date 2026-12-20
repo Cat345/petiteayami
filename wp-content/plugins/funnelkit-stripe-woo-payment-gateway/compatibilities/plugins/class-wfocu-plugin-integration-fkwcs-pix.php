@@ -124,6 +124,7 @@ if ( ! class_exists( 'WFOCU_Plugin_Integration_Fkwcs_Pix' ) && class_exists( 'WF
 				$upsell_charge_data['redirect_url'] = $verification_url;
 				$order->update_meta_data( '_fkwcs_localgateway_upsell_payment_intent', $intent_data['id'] );
 				$order->save();
+				$this->remember_offer_intent( $intent_data['id'] );
 
 				$response = array(
 					'result'        => 'success',
@@ -143,7 +144,7 @@ if ( ! class_exists( 'WFOCU_Plugin_Integration_Fkwcs_Pix' ) && class_exists( 'WF
 								'tax_id' => $saved_pix_tax_id,
 							),
 						);
-						Helper::log( 'Using saved PIX tax ID for upsell: ' . $saved_pix_tax_id . ' for order ' . $order->get_id() );
+						Helper::log( 'Using saved PIX tax ID for upsell for order ' . $order->get_id() );
 					} else {
 						// This shouldn't happen for upsells, but fallback to error
 						Helper::log( 'ERROR: No saved PIX tax ID found for upsell on order ' . $order->get_id() );

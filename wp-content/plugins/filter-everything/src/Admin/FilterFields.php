@@ -901,14 +901,37 @@ class FilterFields
             $existingSlugs = get_option('wpc_filter_permalinks', []);
             $prefix = $filter['slug'];
 
-            // Check this only for new filters
             if( $filter['ID'] === self::FLRT_NEW_FILTER_ID && $validEntity ) {
-                $fs = Container::instance()->getFilterService();
-                $newEntityKey = $fs->getEntityKey($filter['entity'], $filter['e_name']);
+                $newEntityKey = PermalinksTab::entityKeyOfFilter( $filter );
                 // Prohibit using the same slug for another entity
                 if (!$validator->validateExistingPrefix($prefix, $existingSlugs, $newEntityKey)) {
                     $this->pushError( 36, $filterID, 'slug' ); // Prefix is already used
                     $valid = false;
+                }
+            } elseif( $validEntity && is_array( $existingSlugs ) ) {
+                // An existing filter whose entity or prefix changed may not take the prefix of
+                // another entity either, unless no other filter uses that entity any more. A filter
+                // that keeps its own registered prefix always passes, so an old duplicate does not
+                // block saving the Filter Set (the URL Prefixes tab reports it).
+                $entityKey = PermalinksTab::entityKeyOfFilter( $filter );
+                $ownPrefix = isset( $existingSlugs[ $entityKey ] ) && $existingSlugs[ $entityKey ] === $prefix;
+
+                if ( ! $ownPrefix ) {
+                    $live = null;
+                    foreach ( array_keys( $existingSlugs, $prefix, true ) as $owner ) {
+                        if ( $owner === $entityKey ) {
+                            continue;
+                        }
+                        if ( $live === null ) {
+                            $live = PermalinksTab::liveFilterEntities();
+                        }
+                        $others = isset( $live[ $owner ] ) ? array_diff( $live[ $owner ]['ids'], [ (int) $filter['ID'] ] ) : [];
+                        if ( ! empty( $others ) ) {
+                            $this->pushError( 36, $filterID, 'slug' ); // Prefix is already used
+                            $valid = false;
+                            break;
+                        }
+                    }
                 }
             }
 

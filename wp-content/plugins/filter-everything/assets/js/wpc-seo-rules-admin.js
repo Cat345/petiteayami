@@ -1,5 +1,5 @@
 /*!
- * Filter Everything seo rules admin 1.9.8
+ * Filter Everything seo rules admin 1.9.9
  */
 (function($) {
     "use strict";
@@ -24,7 +24,7 @@
             })
             .done( function( response ) {
                 seoRulesFormValid = true;
-                $el.submit();
+                $el.trigger('submit');
             })
             .fail( function( response ) {
 
@@ -117,7 +117,7 @@
         return true;
     }
 
-    $(document).mouseup(function(e)
+    $(document).on('mouseup', function(e)
     {
         let $wpcContainer = $('.wpc-vars-container');
         if( $wpcContainer.length > 0 ){
@@ -154,7 +154,7 @@
             let link = $(this);
             let fieldId = link.data('field');
             let wpcContainer = $('#wpc-vars-container-'+fieldId );
-            $('#wpc_seo_rules-'+fieldId).focus();
+            $('#wpc_seo_rules-'+fieldId).trigger('focus');
             wpcContainer.toggle();
         });
 

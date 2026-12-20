@@ -101,6 +101,9 @@ class Plugin
 
         add_action( 'save_post', [$this, 'resetTransitions'] );
         add_action( 'delete_post', [$this, 'resetTransitions'] );
+        // Not admin-only: WordPress also deletes Filter Sets from WP-Cron (emptying the trash
+        // after EMPTY_TRASH_DAYS, removing old auto-drafts)
+        add_action( 'after_delete_post', [$this, 'afterFilterSetDeleted'], 20, 2 );
         add_action( 'woocommerce_ajax_save_product_variations', [$this, 'resetTransitions'] );
         // Term changes bypass save_post but alter the filter data (term names,
         // slugs, product assignments via wp-cli/imports) — same invalidation
@@ -163,6 +166,50 @@ class Plugin
         foreach ( $woo_shortcodes as $woo_shortcode ){
             add_filter( "shortcode_atts_{$woo_shortcode}", [$this, 'disableCacheProductsShortcode'] );
         }
+    }
+
+    /**
+     * A deleted Filter Set takes its filters with it, and the URL prefixes follow. The admin
+     * screens did this only in wp-admin, so Filter Sets that WordPress deleted from WP-Cron
+     * left their filters behind as orphans, and their prefixes stayed for good.
+     *
+     * @param int     $post_id
+     * @param WP_Post $post
+     */
+    public function afterFilterSetDeleted( $post_id, $post )
+    {
+        static $deletingChildren = false;
+
+        if ( ! isset( $post->post_type ) ) {
+            return;
+        }
+
+        if ( $post->post_type === FLRT_FILTERS_POST_TYPE ) {
+            if ( ! $deletingChildren ) {
+                PermalinksTab::syncWithFilters();
+            }
+            return;
+        }
+
+        if ( $post->post_type !== FLRT_FILTERS_SET_POST_TYPE ) {
+            return;
+        }
+
+        $children = get_posts( [
+            'post_type'      => FLRT_FILTERS_POST_TYPE,
+            'post_parent'    => $post_id,
+            'post_status'    => array_keys( get_post_stati() ),
+            'posts_per_page' => -1,
+            'fields'         => 'ids',
+        ] );
+
+        $deletingChildren = true;
+        foreach ( $children as $childId ) {
+            wp_delete_post( $childId, true );
+        }
+        $deletingChildren = false;
+
+        PermalinksTab::syncWithFilters();
     }
 
     public function resetTransitions()
@@ -897,7 +944,7 @@ class Plugin
         $queryOnThePageSets = [];
         $filterSetService   = Container::instance()->getFilterSetService();
 
-        if ( flrt_get_option('mobile_filter_settings') === 'show_bottom_widget' ) {
+        if ( flrt_is_mobile_popup_mode() ) {
             $showBottomWidget = 'yes';
         }
 
@@ -1142,13 +1189,32 @@ class Plugin
             $bootstrap .= ' if ( wpcFilterJsonDataEl ) { var wpcFilterPagePart = JSON.parse( wpcFilterJsonDataEl.textContent );';
             $bootstrap .= ' wpcFilterJsonDataEl.parentNode.removeChild( wpcFilterJsonDataEl );';
             $bootstrap .= ' if ( wpcFilterPagePart.blobUrl ) {';
+            $bootstrap .= ' var wpcFilterFetchBlob = function (part) {';
+            $bootstrap .= ' return fetch( part.blobUrl, { credentials: "same-origin" } )';
+            $bootstrap .= '.then( function (r) { if ( ! r.ok || r.redirected ) { throw new Error( "HTTP " + r.status + ( r.redirected ? " (redirected)" : "" ) ); } return r.json(); } )';
+            $bootstrap .= '.then( function (blob) { for ( var k in part ) { if ( k === "blobUrl" ) { continue; }';
+            $bootstrap .= ' if ( blob[k] && typeof blob[k] === "object" && ! Array.isArray( blob[k] ) && part[k] && typeof part[k] === "object" && ! Array.isArray( part[k] ) ) {';
+            $bootstrap .= ' for ( var kk in part[k] ) { blob[k][kk] = part[k][kk]; } } else { blob[k] = part[k]; } }';
+            $bootstrap .= ' window.wpcFilterJsonBlobUrl = part.blobUrl; window.wpcFilterJsonData = blob; return blob; } ); };';
             $bootstrap .= ' window.wpcFilterJsonBlobUrl = wpcFilterPagePart.blobUrl;';
-            $bootstrap .= ' window.wpcFilterJsonDataPromise = fetch( wpcFilterPagePart.blobUrl, { credentials: "same-origin" } )';
-            $bootstrap .= '.then( function (r) { if ( ! r.ok ) { throw new Error( "HTTP " + r.status ); } return r.json(); } )';
-            $bootstrap .= '.then( function (blob) { for ( var k in wpcFilterPagePart ) { if ( k === "blobUrl" ) { continue; }';
-            $bootstrap .= ' if ( blob[k] && typeof blob[k] === "object" && ! Array.isArray( blob[k] ) && wpcFilterPagePart[k] && typeof wpcFilterPagePart[k] === "object" && ! Array.isArray( wpcFilterPagePart[k] ) ) {';
-            $bootstrap .= ' for ( var kk in wpcFilterPagePart[k] ) { blob[k][kk] = wpcFilterPagePart[k][kk]; } } else { blob[k] = wpcFilterPagePart[k]; } }';
-            $bootstrap .= ' window.wpcFilterJsonData = blob; return blob; } )';
+            /*
+             * A page cache (WP Rocket, Cloudflare, ...) can serve this page after its data
+             * file was replaced: every product or filter change mints a new file name and
+             * removes the old files. The recount then had no data at all. If the file cannot
+             * be loaded (404, or a redirect to an HTML page on hosts that pass missing files to
+             * WordPress), load the page once more past the cache and take the file it names now.
+             * One attempt: the fresh page naming the same file ends it.
+             */
+            $bootstrap .= ' window.wpcFilterJsonDataPromise = wpcFilterFetchBlob( wpcFilterPagePart )';
+            $bootstrap .= '.catch( function (e) {';
+            $bootstrap .= ' var freshUrl = new URL( window.location.href ); freshUrl.searchParams.set( "wpc_fresh_data", Date.now() );';
+            $bootstrap .= ' return fetch( freshUrl.toString(), { credentials: "same-origin", cache: "no-store" } )';
+            $bootstrap .= '.then( function (r) { if ( ! r.ok ) { throw e; } return r.text(); } )';
+            $bootstrap .= '.then( function (html) { var el = new DOMParser().parseFromString( html, "text/html" ).getElementById( "wpc-filter-json-data" );';
+            $bootstrap .= ' if ( ! el ) { throw e; } var freshPart = JSON.parse( el.textContent );';
+            $bootstrap .= ' if ( ! freshPart.blobUrl ) { window.wpcFilterJsonData = freshPart; return freshPart; }';
+            $bootstrap .= ' if ( freshPart.blobUrl === wpcFilterPagePart.blobUrl ) { throw e; }';
+            $bootstrap .= ' return wpcFilterFetchBlob( freshPart ); } ); } )';
             $bootstrap .= '.catch( function (e) { if ( window.console ) { console.error( "Filter Everything: filter data fetch failed", e ); } } );';
             $bootstrap .= ' } else { window.wpcFilterJsonData = wpcFilterPagePart; } }';
             $bootstrap .= ' } catch (e) { if ( window.console ) { console.error( "Filter Everything: filter data JSON parse failed", e ); } }';
@@ -1472,7 +1538,7 @@ class Plugin
     {
         if( $wp_query->get('flrt_query_hash') || $wp_query->get('flrt_query_clone') ){
 
-            if ( $wp_query->get('wc_query') === 'product_query' || $wp_query->get('post_type') === 'product' /* || $wp_query->get('post_type') === 'product_variation' */ ) {
+            if ( flrt_is_product_query( $wp_query ) ) {
                 global $wpdb;
 
                 $product_id = wc_get_product_id_by_sku( $wp_query->get('s') );

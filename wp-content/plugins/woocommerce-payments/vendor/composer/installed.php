@@ -3,7 +3,7 @@
         'name' => 'woocommerce/payments',
         'pretty_version' => 'dev-trunk',
         'version' => 'dev-trunk',
-        'reference' => '525294ef462189206116b262a18727b1e407b59b',
+        'reference' => '4a83933dd2333e9eebea52db87ef1de77d3f9433',
         'type' => 'wordpress-plugin',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -151,7 +151,7 @@
         'woocommerce/payments' => array(
             'pretty_version' => 'dev-trunk',
             'version' => 'dev-trunk',
-            'reference' => '525294ef462189206116b262a18727b1e407b59b',
+            'reference' => '4a83933dd2333e9eebea52db87ef1de77d3f9433',
             'type' => 'wordpress-plugin',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),

@@ -353,16 +353,17 @@ class WC_Facebookcommerce_Pixel {
 
 		?>
 			<script <?php echo self::get_script_attributes(); ?>>
-				window.__wc_fb_page_generated = <?php echo (int) time(); ?>;
 				!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
 					n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
 					n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
 					t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
 					document,'script','https://connect.facebook.net/en_US/fbevents.js');
+				document.dispatchEvent(new Event('wc-facebook-pixel-ready'));
 			</script>
 			<!-- WooCommerce Facebook Integration Begin -->
 			<script <?php echo self::get_script_attributes(); ?>>
 
+				window.__wc_fb_page_generated = <?php echo (int) time(); ?>;
 				<?php echo self::get_facebook_signals_js(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 
 				FacebookSignals.init({
@@ -468,28 +469,28 @@ window.FacebookSignals = window.FacebookSignals || {
 		this._fbclid = this._fbclid || null;
 
 		if (typeof fbq === 'function') {
-			fbq('consent', this._held ? 'revoke' : 'grant');
+			this._syncPixelState();
+		} else {
+			// Another script can run the base snippet after the rest of the page.
+			document.addEventListener('wc-facebook-pixel-ready', this._syncPixelState.bind(this), { once: true });
 		}
+	},
 
-		try {
-			var raw = window.sessionStorage.getItem('wc_facebook_signals_seen_event_ids');
-			this._seenEventIds = raw ? JSON.parse(raw) : {};
-		} catch (e) {
-			this._seenEventIds = this._seenEventIds || {};
-		}
+	_syncPixelState: function() {
+		if (typeof fbq !== 'function') return;
+		fbq('consent', this._held ? 'revoke' : 'grant');
+		this._runPixelInit();
 	},
 
 	initPixel: function(pixelId, userInfo, options) {
 		this._pixelId = pixelId;
 		this._pixelUserInfo = userInfo && typeof userInfo === 'object' && !Array.isArray(userInfo) ? userInfo : {};
 		this._pixelOptions = options || {};
-		if (!this._held) {
-			this._runPixelInit();
-		}
+		this._runPixelInit();
 	},
 
 	_runPixelInit: function() {
-		if (this._pixelInitialized || !this._pixelId || typeof fbq !== 'function') return;
+		if (this._held || this._pixelInitialized || !this._pixelId || typeof fbq !== 'function') return;
 		fbq('init', this._pixelId, this._pixelUserInfo, this._pixelOptions);
 		this._pixelInitialized = true;
 		this._flushPendingPixelEvents();
@@ -529,26 +530,39 @@ window.FacebookSignals = window.FacebookSignals || {
 		var originalId = eventData.event_id || null;
 		if (originalId && this._seenEventIds[originalId]) return;
 
-		if (!this._held) {
-			this._fireOrQueuePixelEvent(eventData.event_name, eventData.custom_data || {}, eventData.method || 'track', originalId);
-			return;
+		// Cached page visits need a new id even when consent is already active.
+		// Active action events (e.g. Purchase) must retain their server id: their
+		// CAPI event may already have been sent before this held script executes.
+		var isPageVisit = ['PageView', 'ViewContent', 'ViewCategory', 'Search'].indexOf(eventData.event_name) !== -1;
+		eventData = this._cloneEventData(eventData);
+		// An action is the same event across consent changes and page loads.
+		eventData.event_id = isPageVisit || !originalId ? this._generateEventId() : originalId;
+		if (isPageVisit) {
+			eventData.event_time = Math.floor(Date.now() / 1000);
+			eventData._visitQueuedAt = this._timerNow();
+		} else {
+			eventData.event_time = eventData.event_time || Math.floor(Date.now() / 1000);
 		}
 
-		eventData = this._cloneEventData(eventData);
-		eventData.event_id = this._generateEventId();
-		eventData.event_time = eventData.event_time || Math.floor(Date.now() / 1000);
-		this._queue.push(eventData);
-
+		// Remember the id for this page load only, so an inline script that runs twice
+		// does not queue its event twice. The ids are not kept across page loads: a page
+		// served from a full-page cache carries the same event_id on every view, and each
+		// of those views has to queue its own event.
 		var idToMark = originalId || eventData.event_id;
 		if (idToMark) {
 			this._seenEventIds[idToMark] = 1;
-			try {
-				window.sessionStorage.setItem(
-					'wc_facebook_signals_seen_event_ids',
-					JSON.stringify(this._seenEventIds)
-				);
-			} catch (e) {}
 		}
+
+		if (!this._held) {
+			this._fireOrQueuePixelEvent(eventData.event_name, eventData.custom_data || {}, eventData.method || 'track', eventData.event_id);
+			return;
+		}
+
+		this._queue.push(eventData);
+	},
+
+	_timerNow: function() {
+		return window.performance && typeof window.performance.now === 'function' ? window.performance.now() : Date.now();
 	},
 
 	trackEvent: function(name, params, userData, method, eventId) {
@@ -575,9 +589,7 @@ window.FacebookSignals = window.FacebookSignals || {
 		this._holdGeneration++;
 		this._requestedState = 'held';
 		this._setStateCookie('held');
-		if (typeof fbq === 'function') {
-			fbq('consent', 'revoke');
-		}
+		this._syncPixelState();
 	},
 
 	_setStateCookie: function(state) {
@@ -622,7 +634,14 @@ window.FacebookSignals = window.FacebookSignals || {
 		var attribution = self._collectAttribution();
 
 		var payload = JSON.stringify({
-			events: postedEvents,
+			events: postedEvents.map(function(event) {
+				var posted = self._cloneEventData(event);
+				if (typeof event._visitQueuedAt === 'number') {
+					posted.visit_age_seconds = Math.max(0, Math.floor((self._timerNow() - event._visitQueuedAt) / 1000));
+				}
+				delete posted._visitQueuedAt;
+				return posted;
+			}),
 			attribution: {
 				fbp: attribution.fbp || null,
 				fbc: attribution.fbc || null
@@ -699,8 +718,7 @@ window.FacebookSignals = window.FacebookSignals || {
 		this._held = false;
 		this._releasing = false;
 
-		fbq('consent', 'grant');
-		this._runPixelInit();
+		this._syncPixelState();
 
 		var queue = this._queue;
 		for (var i = 0; i < queue.length; i++) {
@@ -1194,10 +1212,10 @@ JS;
 	 * synchronous, so there is no window for a double fire. Without an event ID, or when
 	 * sessionStorage is unavailable, the code runs as it did before.
 	 *
-	 * This store is separate from the wc_facebook_signals_seen_event_ids store that
-	 * FacebookSignals keeps for queued events: that one is consulted only while signals
-	 * are held, and FacebookSignals may not be loaded at all. This guard has to work in
-	 * both states and without it, so the two are not meant to be unified.
+	 * This store is separate from the ids FacebookSignals.queueEvent() remembers: those
+	 * last for one page load only, and FacebookSignals may not be loaded at all. This
+	 * guard has to work across page loads and without it, so the two are not meant to be
+	 * unified.
 	 *
 	 * @since 3.7.9
 	 *
@@ -1263,10 +1281,9 @@ JS;
 			$encoded_event_id = wp_json_encode( $event_id );
 			$event            = sprintf(
 				"/* %s Facebook Integration Event Tracking */\n" .
-				"fbq('set', 'agent', %s, '%s');\n" .
+				"if (typeof fbq === 'function') { fbq('set', 'agent', %s, '%s'); }\n" .
 				"window.wcFacebookPixelFiredEvents = window.wcFacebookPixelFiredEvents || {};\n" .
 				"if (!window.wcFacebookPixelFiredEvents[%s]) {\n" .
-				"window.wcFacebookPixelFiredEvents[%s] = true;\n" .
 				"var isStale = window.__wc_fb_page_generated && (Math.floor(Date.now()/1000) - window.__wc_fb_page_generated) > %d;\n" .
 				"if (window.FacebookSignals && typeof window.FacebookSignals.trackEvent === 'function') {\n" .
 				"\twindow.FacebookSignals.trackEvent('%s', %s, null, '%s', isStale ? null : %s);\n" .
@@ -1275,11 +1292,11 @@ JS;
 				"} else {\n" .
 				"\tfbq('%s', '%s', %s, %s);\n" .
 				"}\n" .
+				"window.wcFacebookPixelFiredEvents[%s] = true;\n" .
 				'}',
 				WC_Facebookcommerce_Utils::get_integration_name(),
 				$agent_js,
 				esc_js( $pixel_id ),
-				$encoded_event_id,
 				$encoded_event_id,
 				$cache_threshold,
 				esc_js( $event_name ),
@@ -1292,7 +1309,8 @@ JS;
 				esc_js( $method ),
 				esc_js( $event_name ),
 				$encoded_params,
-				wp_json_encode( array( 'eventID' => $event_id ), JSON_PRETTY_PRINT | JSON_FORCE_OBJECT )
+				wp_json_encode( array( 'eventID' => $event_id ), JSON_PRETTY_PRINT | JSON_FORCE_OBJECT ),
+				$encoded_event_id
 			);
 		} else {
 			// No event_id to deduplicate on; route through the Signals Gateway when
@@ -1300,7 +1318,7 @@ JS;
 			// still flags the fire as cache-sourced when the page is served stale.
 			$event = sprintf(
 				"/* %s Facebook Integration Event Tracking */\n" .
-				"fbq('set', 'agent', %s, '%s');\n" .
+				"if (typeof fbq === 'function') { fbq('set', 'agent', %s, '%s'); }\n" .
 				"if (window.FacebookSignals && typeof window.FacebookSignals.trackEvent === 'function') {\n" .
 				"\twindow.FacebookSignals.trackEvent('%s', %s, null, '%s', null);\n" .
 				"} else {\n" .

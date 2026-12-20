@@ -143,11 +143,6 @@ class Webhook {
 	 */
 	public function webhook_listener() {
 
-		/**
-		 * Sleep for 2 seconds to avoid rate limiting
-		 */
-		sleep( 2 );
-
 		if ( class_exists( 'WFOCU_Core' ) ) {
 			remove_action( 'woocommerce_pre_payment_complete', array( WFOCU_Core()->public, 'maybe_setup_upsell' ), 99 );
 		}
@@ -168,17 +163,16 @@ class Webhook {
 			exit();
 		}
 
-		$began = constant( 'self::FKWCS_' . strtoupper( $this->mode ) . '_BEGAN_AT' );
-
-		if ( ! get_option( $began ) ) {
-			update_option( $began, time(), 'no' );
-		}
-
 		$sig_header = isset( $_SERVER['HTTP_STRIPE_SIGNATURE'] ) ? wc_clean( wp_unslash( $_SERVER['HTTP_STRIPE_SIGNATURE'] ) ) : '';
 
 		try {
 			$event = \Stripe\Webhook::constructEvent( $payload, $sig_header, $endpoint_secret );
 			Helper::log( 'Webhook data: ' . wp_json_encode( Helper::redact_for_log( $event ) ) );
+
+			$began = constant( 'self::FKWCS_' . strtoupper( $this->mode ) . '_BEGAN_AT' );
+			if ( ! get_option( $began ) ) {
+				update_option( $began, time(), 'no' );
+			}
 		} catch ( UnexpectedException | SignatureException $e ) {
 			// Log only the error message — the raw payload is intentionally omitted to avoid dumping
 			// PII that may be embedded in webhook event data into the log file.
@@ -192,6 +186,9 @@ class Webhook {
 			exit();
 
 		}
+
+		// Give the shopper's return request a head start so an order is not completed twice; only signed events wait.
+		sleep( 2 );
 
 		Helper::log( 'intent type: ' . $event->type );
 		$object = isset( $event->data->object ) ? $event->data->object : null;
@@ -858,7 +855,7 @@ class Webhook {
 		}
 		Helper::clear_order_cache( $order_id );
 		$order = wc_get_order( $order_id );
-		if ( ! $order instanceof \WC_Order || ! $order->has_status( 'pending' ) || ! in_array( $order->get_payment_method(), array( 'fkwcs_stripe', 'fkwcs_stripe_apple_pay', 'fkwcs_stripe_google_pay' ), true ) ) {
+		if ( ! $order instanceof \WC_Order || ! $order->has_status( array( 'pending', 'wfocu-pri-order' ) ) || ! in_array( $order->get_payment_method(), array( 'fkwcs_stripe', 'fkwcs_stripe_apple_pay', 'fkwcs_stripe_google_pay', 'fkwcs_stripe_twint' ), true ) ) {
 			return;
 		}
 		if ( $order->is_paid() || ( function_exists( 'wcs_order_contains_renewal' ) && wcs_order_contains_renewal( $order ) ) ) {
@@ -903,7 +900,24 @@ class Webhook {
 		$gateway = $order->get_payment_method();
 
 		if ( function_exists( 'wcs_order_contains_renewal' ) && wcs_order_contains_renewal( $order ) ) {
-			return;
+			// Only SEPA renewals are failed here: they wait on-hold for the bank, so this webhook is the only failure signal.
+			if ( 'fkwcs_stripe_sepa' !== $gateway ) {
+				return;
+			}
+
+			// Re-read the order so a failure already recorded by another request is seen before the status check.
+			Helper::clear_order_cache( $order_id );
+			$order = wc_get_order( $order_id );
+			if ( ! $order instanceof \WC_Order ) {
+				return;
+			}
+
+			// Renewals are retried on the same order: only fail an unpaid one, and only for its current intent.
+			$stored_intent = Helper::get_meta( $order, '_fkwcs_intent_id' );
+			$stored_intent = is_array( $stored_intent ) ? ( isset( $stored_intent['id'] ) ? $stored_intent['id'] : '' ) : (string) $stored_intent;
+			if ( ! $order->has_status( array( 'pending', 'on-hold' ) ) || '' === $stored_intent || $stored_intent !== $charge->payment_intent ) {
+				return;
+			}
 		}
 		/**
 		 * return if order is already paid
@@ -1037,6 +1051,33 @@ class Webhook {
 
 		} else {
 			$order_id = $wpdb->get_var( $wpdb->prepare( "SELECT ID FROM $wpdb->posts AS posts LEFT JOIN $wpdb->postmeta AS postmeta ON posts.ID = postmeta.post_id WHERE posts.post_type = %s AND postmeta.meta_key = %s AND postmeta.meta_value LIKE %s LIMIT 1", 'shop_order', $meta_key, $like ) );
+		}
+
+		return $this->order_id_for_event_mode( $order_id );
+	}
+
+	/**
+	 * Drop an order whose Stripe payment mode differs from the mode of the event being handled.
+	 * The signing secret is chosen by the event's own livemode flag, so an event signed with the
+	 * test secret must never act on a live order, and the reverse.
+	 *
+	 * @param int|string|null $order_id Order ID resolved from the event.
+	 *
+	 * @return int|string|null The order ID, or null when the order was paid in the other mode.
+	 */
+	private function order_id_for_event_mode( $order_id ) {
+		if ( empty( $order_id ) ) {
+			return $order_id;
+		}
+		$order = wc_get_order( $order_id );
+		if ( ! $order instanceof \WC_Order ) {
+			return $order_id;
+		}
+		$order_mode = Helper::get_meta( $order, '_fkwcs_payment_mode' );
+		if ( ! empty( $order_mode ) && $order_mode !== $this->mode ) {
+			Helper::log( sprintf( 'Webhook: %1$s-mode event ignored for order %2$s paid in %3$s mode', $this->mode, $order_id, $order_mode ) );
+
+			return null;
 		}
 
 		return $order_id;
@@ -1187,7 +1228,7 @@ class Webhook {
 		if ( isset( $charge->metadata->order_id ) && ! isset( $charge->metadata->fk_upsell ) ) {
 			$order = wc_get_order( $charge->metadata->order_id );
 			if ( $order instanceof \WC_Order ) {
-				return $charge->metadata->order_id;
+				return $this->order_id_for_event_mode( $charge->metadata->order_id );
 			}
 		}
 
@@ -1256,7 +1297,7 @@ class Webhook {
 		if ( isset( $intent->metadata->order_id ) && ! isset( $intent->metadata->fk_upsell ) ) {
 			$order = wc_get_order( $intent->metadata->order_id );
 			if ( $order instanceof \WC_Order ) {
-				return $intent->metadata->order_id;
+				return $this->order_id_for_event_mode( $intent->metadata->order_id );
 			}
 		}
 

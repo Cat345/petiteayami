@@ -2,7 +2,7 @@
 # This file is distributed under the same license as the Plugins - Rank Math SEO – Advanced Schema &amp; AI SEO Tools to Dominate SEO Rankings - Stable (latest release) package.
 msgid ""
 msgstr ""
-"PO-Revision-Date: 2026-11-26 00:25:24+0000\n"
+"PO-Revision-Date: 2026-12-15 09:29:17+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -10,6 +10,58 @@ msgstr ""
 "X-Generator: GlotPress/4.1.0\n"
 "Language: en_GB\n"
 "Project-Id-Version: Plugins - Rank Math SEO – Advanced Schema &amp; AI SEO Tools to Dominate SEO Rankings - Stable (latest release)\n"
+
+#: includes/modules/ai-visibility/Api/class-account-controller.php:101
+msgid "Unknown notice."
+msgstr "Unknown notice."
+
+#: includes/modules/ai-visibility/Api/class-account-controller.php:56
+msgid "Notice to mark as closed."
+msgstr "Notice to mark as closed."
+
+#: includes/admin/class-registration.php:240
+msgid "Manage connected websites"
+msgstr "Manage connected websites"
+
+#: includes/admin/class-registration.php:236
+msgid "Still want to connect this website?"
+msgstr "Still want to connect this website?"
+
+#: includes/admin/class-registration.php:233
+msgid "This website isn't connected to your free plan"
+msgstr "This website isn't connected to your free plan"
+
+#. translators: 1: "1 website" or "N websites", 2: number of connected
+#. websites.
+#: includes/admin/class-registration.php:225
+msgid "Your free plan can connect %1$s, and your %2$d websites are already connected."
+msgstr "Your free plan can connect %1$s, and your %2$d websites are already connected."
+
+#: includes/admin/class-registration.php:235
+msgid "Analytics, Content AI, and keyword suggestions won't work on this website. Everything else in Rank Math SEO keeps working."
+msgstr "Analytics, Content AI, and keyword suggestions won't work on this website. Everything else in Rank Math SEO keeps working."
+
+#. translators: %s: "1 website" or "N websites".
+#: includes/admin/class-registration.php:228
+msgid "Your free plan can connect %s, and your existing websites are already connected."
+msgstr "Your free plan can connect %s, and your existing websites are already connected."
+
+#. translators: 1: "1 website" or "N websites", 2: domain of the connected
+#. website.
+#: includes/admin/class-registration.php:222
+msgid "Your free plan can connect %1$s, and %2$s is already connected."
+msgstr "Your free plan can connect %1$s, and %2$s is already connected."
+
+#. translators: %d: number of websites a free plan can connect.
+#: includes/admin/class-registration.php:218
+msgid "%d website"
+msgid_plural "%d websites"
+msgstr[0] "%d website"
+msgstr[1] "%d websites"
+
+#: includes/rest/class-rest-helper.php:96
+msgid "Sorry, you are not allowed to edit SEO meta."
+msgstr "Sorry, you are not allowed to edit SEO meta."
 
 #: includes/modules/agent/Traits/class-connect-cta.php:86
 msgid "Rank Math Assistant Unavailable"
@@ -910,7 +962,7 @@ msgstr "Account Connection Required"
 msgid "Takes less than 30 seconds to get started"
 msgstr "Takes less than 30 seconds to get started"
 
-#: includes/modules/ai-visibility/Api/class-base-controller.php:171
+#: includes/modules/ai-visibility/Api/class-base-controller.php:178
 msgid "AI Visibility API returned an invalid response."
 msgstr "AI Visibility API returned an invalid response."
 
@@ -986,7 +1038,7 @@ msgstr "AI Visibility %s"
 #: includes/modules/ai-visibility/Admin/class-admin.php:63
 #: includes/modules/ai-visibility/Admin/class-admin.php:186
 #: includes/modules/ai-visibility/assets/js/ai-visibility.js:1
-#: includes/modules/ai-visibility/assets/src/App.js:88
+#: includes/modules/ai-visibility/assets/src/App.js:151
 msgid "AI Visibility"
 msgstr "AI Visibility"
 
@@ -1136,7 +1188,7 @@ msgstr "Upgrade to Rank Math PRO to unlock broken link detection, redirect chain
 msgid "Get link report"
 msgstr "Get link report"
 
-#: includes/rest/class-rest-helper.php:108
+#: includes/rest/class-rest-helper.php:158
 msgid "Sorry, you are not allowed to edit homepage SEO settings."
 msgstr "Sorry, you are not allowed to edit homepage SEO settings."
 
@@ -1286,11 +1338,11 @@ msgstr "Per-tool usage data returned by the API."
 msgid "SEO meta successfully updated in %d posts. The process was stopped as you have reached the monthly limit for this feature."
 msgstr "SEO meta successfully updated in %d posts. The process was stopped as you have reached the monthly limit for this feature."
 
-#: includes/helpers/class-content-ai.php:635
+#: includes/helpers/class-content-ai.php:657
 msgid "You've reached the monthly usage limit for this feature on your domain."
 msgstr "You've reached the monthly usage limit for this feature on your domain."
 
-#: includes/helpers/class-content-ai.php:636
+#: includes/helpers/class-content-ai.php:658
 msgid "You've reached the monthly usage limit for this feature."
 msgstr "You've reached the monthly usage limit for this feature."
 
@@ -1420,7 +1472,7 @@ msgstr "Invalid type."
 msgid "Media"
 msgstr "Media"
 
-#: includes/modules/analytics/class-analytics.php:562
+#: includes/modules/analytics/class-analytics.php:569
 msgid "Next update on %s (in %s)"
 msgstr "Next update on %s (in %s)"
 
@@ -1523,32 +1575,32 @@ msgid "Current Step Data"
 msgstr "Current Step Data"
 
 #. translators: constant value
-#: includes/modules/analytics/class-analytics.php:246
+#: includes/modules/analytics/class-analytics.php:253
 msgid "Loopback requests to %s are blocked. This may prevent scheduled tasks from running. Please check your server configuration."
 msgstr "Loopback requests to %s are blocked. This may prevent scheduled tasks from running. Please check your server configuration."
 
 #. translators: constant value
-#: includes/modules/analytics/class-analytics.php:252
+#: includes/modules/analytics/class-analytics.php:259
 msgid "WordPress's internal cron system is disabled via %s. Please ensure a real cron job is set up, otherwise scheduled features like Analytics may not work correctly."
 msgstr "WordPress's internal cron system is disabled via %s. Please ensure a real cron job is set up, otherwise scheduled features like Analytics may not work correctly."
 
-#: includes/helpers/class-content-ai.php:645
+#: includes/helpers/class-content-ai.php:667
 msgid "Insufficient results to complete the request. Please refine your query or reduce the requirements."
 msgstr "Insufficient results to complete the request. Please refine your query or reduce the requirements."
 
-#: includes/helpers/class-content-ai.php:644
+#: includes/helpers/class-content-ai.php:666
 msgid "No results found for the given query. Please modify your request and try again"
 msgstr "No results found for the given query. Please modify your request and try again"
 
-#: includes/helpers/class-content-ai.php:641
+#: includes/helpers/class-content-ai.php:663
 msgid "The input provided is invalid. Please check the format and try again."
 msgstr "The input provided is invalid. Please check the format and try again."
 
-#: includes/helpers/class-content-ai.php:642
+#: includes/helpers/class-content-ai.php:664
 msgid "The service is temporarily unavailable. Please try again later."
 msgstr "The service is temporarily unavailable. Please try again later."
 
-#: includes/helpers/class-content-ai.php:643
+#: includes/helpers/class-content-ai.php:665
 msgid "Unauthorized request. The client credentials are invalid."
 msgstr "Unauthorised request. The client credentials are invalid."
 
@@ -1659,11 +1711,11 @@ msgstr "Post scores"
 msgid "Post Type."
 msgstr "Post Type."
 
-#: includes/rest/class-shared.php:280
+#: includes/rest/class-shared.php:284
 msgid "Redirection ID"
 msgstr "Redirection ID"
 
-#: includes/rest/class-shared.php:285
+#: includes/rest/class-shared.php:289
 msgid "Redirection URL"
 msgstr "Redirection URL"
 
@@ -1682,7 +1734,7 @@ msgstr "Search."
 msgid "Selected posts to update the data for."
 msgstr "Selected posts to update the data for."
 
-#: includes/rest/class-rest-helper.php:354
+#: includes/rest/class-rest-helper.php:404
 msgid "Sorry, the field contains invalid characters."
 msgstr "Sorry, the field contains invalid characters."
 
@@ -1738,7 +1790,7 @@ msgstr "Toggle bar."
 msgid "User preferences."
 msgstr "User preferences."
 
-#: includes/rest/class-shared.php:275
+#: includes/rest/class-shared.php:279
 msgid "Whether the object has a redirect or not"
 msgstr "Whether the object has a redirect or not"
 
@@ -1780,7 +1832,7 @@ msgstr "Include Authors Without Posts"
 msgid "Test and edit your live robots.txt file with our <a href=\"%1$s\" target=\"_blank\">Robots.txt Tester</a>."
 msgstr "Test and edit your live robots.txt file with our <a href=\"%1$s\" target=\"_blank\">Robots.txt Tester</a>."
 
-#: includes/rest/class-rest-helper.php:68
+#: includes/rest/class-rest-helper.php:69
 msgid "Sorry, you are not allowed to create/update schema."
 msgstr "Sorry, you are not allowed to create/update schema."
 
@@ -2056,7 +2108,7 @@ msgstr "Christmas Sale"
 msgid "Cyber Monday Sale"
 msgstr "Cyber Monday Sale"
 
-#: includes/helpers/class-content-ai.php:640
+#: includes/helpers/class-content-ai.php:662
 msgid "Invalid API key. Please check your API key or reconnect the site and try again."
 msgstr "Invalid API key. Please check your API key or reconnect the site and try again."
 
@@ -2098,7 +2150,7 @@ msgstr "Set to nofollow"
 msgid "Set to noindex"
 msgstr "Set to noindex"
 
-#: includes/helpers/class-content-ai.php:646
+#: includes/helpers/class-content-ai.php:668
 msgid "User wallet not found."
 msgstr "User wallet not found."
 
@@ -2209,7 +2261,7 @@ msgstr "Buy Now"
 msgid "Chat"
 msgstr "Chat"
 
-#: includes/helpers/class-content-ai.php:634
+#: includes/helpers/class-content-ai.php:656
 msgid "Oops! Too many requests in a short time. Please try again after some time."
 msgstr "Oops! Too many requests in a short time. Please try again after some time."
 
@@ -2332,7 +2384,7 @@ msgstr "Conversational"
 msgid "Cooks"
 msgstr "Cooks"
 
-#: includes/helpers/class-content-ai.php:639
+#: includes/helpers/class-content-ai.php:661
 msgid "Could not generate. Please try again later."
 msgstr "Could not generate. Please try again later."
 
@@ -2636,15 +2688,15 @@ msgstr "Pet Owners"
 msgid "Photographers"
 msgstr "Photographers"
 
-#: includes/helpers/class-content-ai.php:631
+#: includes/helpers/class-content-ai.php:653
 msgid "Please connect your account to use the Content AI."
 msgstr "Please connect your account to use the Content AI."
 
-#: includes/helpers/class-content-ai.php:637
+#: includes/helpers/class-content-ai.php:659
 msgid "Please revise the entered values in the fields as they are not secure. Make the required adjustments and try again."
 msgstr "Please revise the entered values in the fields as they are not secure. Make the required adjustments and try again."
 
-#: includes/helpers/class-content-ai.php:632
+#: includes/helpers/class-content-ai.php:654
 msgid "Please update the Rank Math SEO plugin to the latest version to use this feature."
 msgstr "Please update the Rank Math SEO plugin to the latest version to use this feature."
 
@@ -2755,7 +2807,7 @@ msgstr "Tech Enthusiasts"
 msgid "Technical"
 msgstr "Technical"
 
-#: includes/helpers/class-content-ai.php:638
+#: includes/helpers/class-content-ai.php:660
 msgid "The output was stopped as it was identified as potentially unsafe by the content filter."
 msgstr "The output was stopped as it was identified as potentially unsafe by the content filter."
 
@@ -2806,7 +2858,7 @@ msgstr "Writers"
 msgid "Travelers"
 msgstr "Travellers"
 
-#: includes/helpers/class-content-ai.php:633
+#: includes/helpers/class-content-ai.php:655
 msgid "This feature is only available for Rank Math AI subscribers."
 msgstr "This feature is only available for Rank Math AI subscribers."
 
@@ -3462,7 +3514,7 @@ msgstr "Database Table: Inspections"
 msgid "Enable the Index Status tab"
 msgstr "Enable the Index Status tab"
 
-#: includes/modules/analytics/google/class-request.php:352
+#: includes/modules/analytics/google/class-request.php:298
 msgid "Unknown error, call get_response() to find out what happened."
 msgstr "Unknown error, call get_response() to find out what happened."
 
@@ -4141,11 +4193,11 @@ msgstr "Import all the redirections you have already set up in AIO SEO Premium."
 msgid "Add SEO Controls"
 msgstr "Add SEO Controls"
 
-#: includes/rest/class-rest-helper.php:266
+#: includes/rest/class-rest-helper.php:316
 msgid "Invalid term ID."
 msgstr "Invalid term ID."
 
-#: includes/rest/class-rest-helper.php:251
+#: includes/rest/class-rest-helper.php:301
 msgid "Sorry, you are not allowed to edit this term."
 msgstr "Sorry, you are not allowed to edit this term."
 
@@ -4302,16 +4354,16 @@ msgstr "Rank Math has detected new post types: %1$s. You may want to check the s
 msgid "Since you are using an NGINX server, you may need to add the following code to your %s <strong>if your Sitemap pages are not loading</strong>. If you are unsure how to do it, please contact your hosting provider."
 msgstr "Since you are using an NGINX server, you may need to add the following code to your %s <strong>if your Sitemap pages are not loading</strong>. If you are unsure how to do it, please contact your hosting provider."
 
-#: includes/modules/analytics/class-analytics.php:359
+#: includes/modules/analytics/class-analytics.php:366
 #: assets/admin/js/generalSettings.js:1 assets/admin/js/wizard.js:1
 msgid "Are you sure you want to disconnect Google services from your site?"
 msgstr "Are you sure you want to disconnect Google services from your site?"
 
-#: includes/modules/analytics/class-analytics.php:356
+#: includes/modules/analytics/class-analytics.php:363
 msgid "Are you sure you want to do this?"
 msgstr "Are you sure you want to do this?"
 
-#: includes/modules/analytics/class-analytics.php:360
+#: includes/modules/analytics/class-analytics.php:367
 msgid "Cache deleted."
 msgstr "Cache deleted."
 
@@ -4340,11 +4392,11 @@ msgstr "No Rank Math transients found."
 msgid "No Redirections found."
 msgstr "No Redirections found."
 
-#: includes/modules/analytics/class-analytics.php:357
+#: includes/modules/analytics/class-analytics.php:364
 msgid "You are about to delete all the previously imported data."
 msgstr "You are about to delete all the previously imported data."
 
-#: includes/modules/analytics/class-analytics.php:358
+#: includes/modules/analytics/class-analytics.php:365
 msgid "You are about to delete your 90 days cache."
 msgstr "You are about to delete your 90 days cache."
 
@@ -4456,7 +4508,7 @@ msgstr "Hey, we noticed you've been using %s for more than a week now – that's
 msgid "NEW"
 msgstr "NEW"
 
-#: includes/modules/analytics/class-analytics.php:205
+#: includes/modules/analytics/class-analytics.php:212
 #: assets/admin/js/generalSettings.js:1 assets/admin/js/wizard.js:1
 msgid "Cancel Fetch"
 msgstr "Cancel Fetch"
@@ -4526,7 +4578,7 @@ msgid "Check if required tables exist and create them if not."
 msgstr "Check if required tables exist and create them if not."
 
 #. translators: Auth URL
-#: includes/modules/analytics/class-analytics.php:143
+#: includes/modules/analytics/class-analytics.php:149
 msgid "It seems like the connection with your Google account & Rank Math needs to be made again. <a href=\"%s\" class=\"rank-math-reconnect-google\">Please click here.</a>"
 msgstr "It seems like the connection with your Google account & Rank Math needs to be made again. <a href=\"%s\" class=\"rank-math-reconnect-google\">Please click here.</a>"
 
@@ -4539,7 +4591,7 @@ msgid "Import meta information of your terms like the titles, descriptions, robo
 msgstr "Import meta information of your terms like the titles, descriptions, robots meta, OpenGraph info, etc."
 
 #. translators: reconnect link
-#: includes/modules/analytics/google/class-request.php:184
+#: includes/modules/analytics/google/class-request.php:183
 msgid "There is a problem with the Google auth token. Please <a href=\"%1$s\" class=\"button button-link rank-math-reconnect-google\">reconnect your app</a>"
 msgstr "There is a problem with the Google auth token. Please <a href=\"%1$s\" class=\"button button-link rank-math-reconnect-google\">reconnect your app</a>"
 
@@ -4745,7 +4797,8 @@ msgstr "Top 3 Positions"
 msgid "11-50 Positions"
 msgstr "11-50 Positions"
 
-#: includes/admin/metabox/class-screen.php:172
+#: includes/admin/class-registration.php:238
+#: includes/admin/metabox/class-screen.php:173
 #: includes/modules/analytics/assets/js/admin-bar.js:1
 #: includes/modules/analytics/assets/js/stats.js:1
 #: includes/modules/content-ai/assets/js/content-ai.js:1
@@ -4803,7 +4856,7 @@ msgstr "Connect Google Services"
 
 #: includes/modules/redirections/class-table.php:277
 #: includes/modules/ai-visibility/assets/js/ai-visibility.js:1
-#: includes/modules/ai-visibility/assets/src/BrandDetail/QueriesTable.js:145
+#: includes/modules/ai-visibility/assets/src/BrandDetail/QueriesTable.js:165
 msgid "Created"
 msgstr "Created"
 
@@ -4887,49 +4940,49 @@ msgid "Rebuild Index for Analytics"
 msgstr "Rebuild Index for Analytics"
 
 #. translators: %s: amount of time
-#: includes/modules/analytics/class-analytics.php:301
+#: includes/modules/analytics/class-analytics.php:308
 msgid "%s day"
 msgid_plural "%s days"
 msgstr[0] "%s day"
 msgstr[1] "%s days"
 
 #. translators: %s: amount of time
-#: includes/modules/analytics/class-analytics.php:306
+#: includes/modules/analytics/class-analytics.php:313
 msgid "%s hour"
 msgid_plural "%s hours"
 msgstr[0] "%s hour"
 msgstr[1] "%s hours"
 
 #. translators: %s: amount of time
-#: includes/modules/analytics/class-analytics.php:311
+#: includes/modules/analytics/class-analytics.php:318
 msgid "%s minute"
 msgid_plural "%s minutes"
 msgstr[0] "%s minute"
 msgstr[1] "%s minutes"
 
 #. translators: %s: amount of time
-#: includes/modules/analytics/class-analytics.php:291
+#: includes/modules/analytics/class-analytics.php:298
 msgid "%s month"
 msgid_plural "%s months"
 msgstr[0] "%s month"
 msgstr[1] "%s months"
 
 #. translators: %s: amount of time
-#: includes/modules/analytics/class-analytics.php:316
+#: includes/modules/analytics/class-analytics.php:323
 msgid "%s second"
 msgid_plural "%s seconds"
 msgstr[0] "%s second"
 msgstr[1] "%s seconds"
 
 #. translators: %s: amount of time
-#: includes/modules/analytics/class-analytics.php:296
+#: includes/modules/analytics/class-analytics.php:303
 msgid "%s week"
 msgid_plural "%s weeks"
 msgstr[0] "%s week"
 msgstr[1] "%s weeks"
 
 #. translators: %s: amount of time
-#: includes/modules/analytics/class-analytics.php:286
+#: includes/modules/analytics/class-analytics.php:293
 msgid "%s year"
 msgid_plural "%s years"
 msgstr[0] "%s year"
@@ -5022,7 +5075,7 @@ msgstr "Egypt"
 
 #. Translators: placeholder is a link to rankmath.com, with "free version" as
 #. the anchor text.
-#: includes/modules/analytics/class-analytics.php:624
+#: includes/modules/analytics/class-analytics.php:631
 #: includes/modules/analytics/views/options.php:86
 msgid "Enter the number of days to keep Analytics data in your database. The maximum allowed days are 90 in the %s. Though, 2x data will be stored in the DB for calculating the difference properly."
 msgstr "Enter the number of days to keep Analytics data in your database. The maximum allowed days are 90 in the %s. Though, 2x data will be stored in the DB for calculating the difference properly."
@@ -5042,7 +5095,7 @@ msgstr "Free keyword suggestions when entering a focus keyword"
 
 #. Translators: placeholder is a link to rankmath.com, with "free version" as
 #. the anchor text.
-#: includes/modules/analytics/class-analytics.php:624
+#: includes/modules/analytics/class-analytics.php:631
 #: includes/modules/analytics/views/options.php:86
 msgid "free version"
 msgstr "free version"
@@ -5125,7 +5178,7 @@ msgstr "Nigeria"
 msgid "Norway"
 msgstr "Norway"
 
-#: includes/modules/analytics/class-analytics.php:321
+#: includes/modules/analytics/class-analytics.php:328
 msgid "Now!"
 msgstr "Now!"
 
@@ -5149,7 +5202,7 @@ msgstr "Post re-index in progress."
 msgid "Purge Analytics Cache"
 msgstr "Purge Analytics Cache"
 
-#: includes/modules/analytics/class-analytics.php:204
+#: includes/modules/analytics/class-analytics.php:211
 msgid "Rank Math is importing latest data from connected Google Services, %1$s remaining."
 msgstr "Rank Math is importing latest data from connected Google Services, %1$s remaining."
 
@@ -5162,7 +5215,7 @@ msgid "Saudi Arabia"
 msgstr "Saudi Arabia"
 
 #. translators: Link to kb article
-#: includes/modules/analytics/class-analytics.php:576
+#: includes/modules/analytics/class-analytics.php:583
 msgid "See your Google Search Console, Analytics and AdSense data without leaving your WP dashboard. %s."
 msgstr "See your Google Search Console, Analytics and AdSense data without leaving your WP dashboard. %s."
 
@@ -5332,7 +5385,7 @@ msgstr "Post URL"
 msgid "Published Date"
 msgstr "Published Date"
 
-#: includes/rest/class-shared.php:421
+#: includes/rest/class-shared.php:425
 msgid "schemas to add or update data."
 msgstr "schemas to add or update data."
 
@@ -5683,7 +5736,7 @@ msgstr "Enable Auto Updates"
 msgid "Click here to see the code."
 msgstr "Click here to see the code."
 
-#: includes/rest/class-rest-helper.php:49
+#: includes/rest/class-rest-helper.php:50
 msgid "Sorry, you are not allowed to create/update redirection."
 msgstr "Sorry, you are not allowed to create/update the redirection."
 
@@ -5691,13 +5744,13 @@ msgstr "Sorry, you are not allowed to create/update the redirection."
 #: includes/abilities/link-genius/class-get-post-links.php:128
 #: includes/abilities/post-seo/class-get-post-seo-meta.php:114
 #: includes/abilities/schema/class-get-post-schema.php:124
-#: includes/rest/class-rest-helper.php:126
+#: includes/rest/class-rest-helper.php:176
 msgid "Sorry, you are not allowed to edit this post."
 msgstr "Sorry, you are not allowed to edit this post."
 
 #: includes/abilities/link-genius/class-get-post-links.php:124
 #: includes/abilities/schema/class-get-post-schema.php:120
-#: includes/rest/class-rest-helper.php:200
+#: includes/rest/class-rest-helper.php:250
 msgid "Invalid post ID."
 msgstr "Invalid post ID."
 
@@ -5922,21 +5975,21 @@ msgstr "%1$s A filter to remove the Rank Math data from the database is present.
 msgid "Enable the BuddyPress module for Rank Math SEO to make your BuddyPress forum SEO friendly by adding proper meta tags to all forum pages."
 msgstr "Enable the BuddyPress module for Rank Math SEO to make your BuddyPress forum SEO friendly by adding proper meta tags to all forum pages."
 
-#: includes/admin/metabox/class-screen.php:311
+#: includes/admin/metabox/class-screen.php:315
 msgid "username"
 msgstr "username"
 
-#: includes/rest/class-shared.php:268 includes/rest/class-shared.php:318
-#: includes/rest/class-shared.php:410
+#: includes/rest/class-shared.php:272 includes/rest/class-shared.php:322
+#: includes/rest/class-shared.php:414
 msgid "Object Type i.e. post, term, user"
 msgstr "Object Type, i.e. post, term, user"
 
-#: includes/rest/class-shared.php:261 includes/rest/class-shared.php:324
-#: includes/rest/class-shared.php:416
+#: includes/rest/class-shared.php:265 includes/rest/class-shared.php:328
+#: includes/rest/class-shared.php:420
 msgid "Object unique id"
 msgstr "Object unique ID"
 
-#: includes/rest/class-shared.php:338
+#: includes/rest/class-shared.php:342
 msgid "Meta to add or update data."
 msgstr "Meta to add or update data."
 
@@ -5964,11 +6017,11 @@ msgstr "Remove Schema Markup on Shop Archives"
 msgid "Remove Schema Markup Data from WooCommerce Shop archive pages."
 msgstr "Remove Schema Markup Data from WooCommerce Shop archive pages."
 
-#: includes/admin/class-registration.php:122
+#: includes/admin/class-registration.php:123
 msgid "Rank Math plugin could not be connected."
 msgstr "The Rank Math plugin could not be connected."
 
-#: includes/admin/class-registration.php:128
+#: includes/admin/class-registration.php:129
 msgid "Unable to connect Rank Math."
 msgstr "Unable to connect Rank Math."
 
@@ -6282,7 +6335,7 @@ msgstr "Robots Txt"
 #: includes/admin/class-cmb2-options.php:311 assets/admin/js/common.js:1
 #: assets/admin/js/modules.js:1 assets/admin/js/settings.js:1
 #: includes/modules/ai-visibility/assets/js/ai-visibility.js:1
-#: includes/modules/ai-visibility/assets/src/shared/Modals/AddBrandModal.js:491
+#: includes/modules/ai-visibility/assets/src/shared/Modals/AddBrandModal.js:495
 #: includes/modules/status/assets/js/status.js:1
 #: includes/modules/status/assets/js/versionControl.js:1
 msgid "Save Changes"
@@ -6292,19 +6345,19 @@ msgstr "Save Changes"
 msgid "Reset Options"
 msgstr "Reset Options"
 
-#: includes/admin/class-admin-bar-menu.php:396
+#: includes/admin/class-admin-bar-menu.php:400
 msgid "Google Rich Results (Mobile)"
 msgstr "Google Rich Results (Mobile)"
 
-#: includes/admin/class-admin-bar-menu.php:398
+#: includes/admin/class-admin-bar-menu.php:402
 msgid "Google Rich Results Test - Googlebot Smartphone"
 msgstr "Google Rich Results Test - Googlebot Smartphone"
 
-#: includes/admin/class-admin-bar-menu.php:402
+#: includes/admin/class-admin-bar-menu.php:406
 msgid "Google Rich Results (Desktop)"
 msgstr "Google Rich Results (Desktop)"
 
-#: includes/admin/class-admin-bar-menu.php:404
+#: includes/admin/class-admin-bar-menu.php:408
 msgid "Google Rich Results Test - Googlebot Desktop"
 msgstr "Google Rich Results Test - Googlebot Desktop"
 
@@ -6370,7 +6423,7 @@ msgstr "Longitude"
 #: includes/modules/woocommerce/views/options-general.php:79
 #: includes/modules/ai-visibility/assets/js/ai-visibility.js:1
 #: includes/modules/ai-visibility/assets/src/Analyses/AnalysesTable.js:48
-#: includes/modules/ai-visibility/assets/src/Dashboard/BrandsTable.js:62
+#: includes/modules/ai-visibility/assets/src/Dashboard/BrandsTable.js:64
 msgid "Brand"
 msgstr "Brand"
 
@@ -6666,8 +6719,8 @@ msgstr "Module slug"
 msgid "Module state either on or off"
 msgstr "Module state either on or off"
 
-#: includes/rest/class-rest-helper.php:306
-#: includes/rest/class-rest-helper.php:336 includes/rest/class-shared.php:329
+#: includes/rest/class-rest-helper.php:356
+#: includes/rest/class-rest-helper.php:386 includes/rest/class-shared.php:333
 msgid "Sorry, field is empty which is not allowed."
 msgstr "Sorry, the field is empty, which is not allowed."
 
@@ -7356,7 +7409,7 @@ msgstr "Learn More"
 #: includes/admin/class-option-center.php:320
 #: includes/modules/404-monitor/class-admin.php:199
 #: includes/modules/agent/Traits/class-connect-cta.php:98
-#: includes/modules/analytics/class-analytics.php:576
+#: includes/modules/analytics/class-analytics.php:583
 #: includes/modules/content-ai/class-admin.php:89
 #: includes/modules/image-seo/class-admin.php:47
 #: includes/modules/instant-indexing/class-instant-indexing.php:216
@@ -7372,7 +7425,7 @@ msgstr "Learn More"
 #: assets/admin/js/settings.js:1 assets/admin/js/titleSettings.js:1
 #: assets/admin/js/wizard.js:1
 #: includes/modules/ai-visibility/assets/js/ai-visibility.js:1
-#: includes/modules/ai-visibility/assets/src/shared/Modals/AddBrandModal.js:306
+#: includes/modules/ai-visibility/assets/src/shared/Modals/AddBrandModal.js:308
 #: includes/modules/redirections/assets/js/redirections.js:1
 #: includes/modules/role-manager/assets/js/role-manager.js:1
 msgid "Learn more"
@@ -7390,40 +7443,40 @@ msgstr "Learn more"
 msgid "Learn more."
 msgstr "Learn more."
 
-#: includes/admin/class-admin-bar-menu.php:280
-#: includes/admin/class-admin-bar-menu.php:295
+#: includes/admin/class-admin-bar-menu.php:284
+#: includes/admin/class-admin-bar-menu.php:299
 msgid "Edit SEO settings for this archive page"
 msgstr "Edit SEO settings for this archive page"
 
-#: includes/admin/class-admin-bar-menu.php:293
+#: includes/admin/class-admin-bar-menu.php:297
 msgid "SEO Settings for Date Archives"
 msgstr "SEO Settings for Date Archives"
 
-#: includes/admin/class-admin-bar-menu.php:308
+#: includes/admin/class-admin-bar-menu.php:312
 msgid "SEO Settings for Search Page"
 msgstr "SEO Settings for Search Page"
 
-#: includes/admin/class-admin-bar-menu.php:310
+#: includes/admin/class-admin-bar-menu.php:314
 msgid "Edit SEO settings for the search results page"
 msgstr "Edit SEO settings for the search results page"
 
-#: includes/admin/class-admin-bar-menu.php:323
+#: includes/admin/class-admin-bar-menu.php:327
 msgid "Mark this page"
 msgstr "Mark this page"
 
-#: includes/admin/class-admin-bar-menu.php:340
+#: includes/admin/class-admin-bar-menu.php:344
 msgid "As Pillar Content"
 msgstr "As Pillar Content"
 
-#: includes/admin/class-admin-bar-menu.php:354
+#: includes/admin/class-admin-bar-menu.php:358
 msgid "As NoIndex"
 msgstr "As NoIndex"
 
-#: includes/admin/class-admin-bar-menu.php:365
+#: includes/admin/class-admin-bar-menu.php:369
 msgid "As NoFollow"
 msgstr "As NoFollow"
 
-#: includes/admin/class-admin-bar-menu.php:381
+#: includes/admin/class-admin-bar-menu.php:385
 msgid "External Tools"
 msgstr "External Tools"
 
@@ -7483,13 +7536,13 @@ msgstr "Settings"
 
 #: includes/modules/redirections/class-table.php:338
 #: includes/modules/ai-visibility/assets/js/ai-visibility.js:1
-#: includes/modules/ai-visibility/assets/src/BrandDetail/BrandHeader.js:93
+#: includes/modules/ai-visibility/assets/src/BrandDetail/BrandHeader.js:50
 msgid "Active"
 msgstr "Active"
 
 #: includes/modules/redirections/class-table.php:339
 #: includes/modules/ai-visibility/assets/js/ai-visibility.js:1
-#: includes/modules/ai-visibility/assets/src/BrandDetail/BrandHeader.js:93
+#: includes/modules/ai-visibility/assets/src/BrandDetail/BrandHeader.js:50
 msgid "Inactive"
 msgstr "Inactive"
 
@@ -7679,19 +7732,19 @@ msgstr "Rank Math Knowledge Base"
 msgid "Sitemap"
 msgstr "Sitemap"
 
-#: includes/admin/class-admin-bar-menu.php:390
+#: includes/admin/class-admin-bar-menu.php:394
 msgid "Google PageSpeed"
 msgstr "Google PageSpeed"
 
-#: includes/admin/class-admin-bar-menu.php:392
+#: includes/admin/class-admin-bar-menu.php:396
 msgid "Google PageSpeed Insights"
 msgstr "Google PageSpeed Insights"
 
-#: includes/admin/class-admin-bar-menu.php:408
+#: includes/admin/class-admin-bar-menu.php:412
 msgid "Facebook Debugger"
 msgstr "Facebook Debugger"
 
-#: includes/admin/class-admin-bar-menu.php:410
+#: includes/admin/class-admin-bar-menu.php:414
 msgid "Facebook Sharing Debugger"
 msgstr "Facebook Sharing Debugger"
 
@@ -8020,26 +8073,26 @@ msgstr "Search"
 msgid "Products tagged &ldquo;%s&rdquo;"
 msgstr "Products tagged &ldquo;%s&rdquo;"
 
-#: includes/admin/class-admin-bar-menu.php:182
+#: includes/admin/class-admin-bar-menu.php:186
 msgid "Rank Math Dashboard"
 msgstr "Rank Math Dashboard"
 
-#: includes/admin/class-admin-bar-menu.php:227
+#: includes/admin/class-admin-bar-menu.php:231
 msgid "Homepage SEO"
 msgstr "Homepage SEO"
 
-#: includes/admin/class-admin-bar-menu.php:229
+#: includes/admin/class-admin-bar-menu.php:233
 msgid "Edit Homepage SEO Settings"
 msgstr "Edit Homepage SEO Settings"
 
 #. translators: Post Type Singular Name
 #. translators: Taxonomy Singular Name
-#: includes/admin/class-admin-bar-menu.php:255
-#: includes/admin/class-admin-bar-menu.php:278
+#: includes/admin/class-admin-bar-menu.php:259
+#: includes/admin/class-admin-bar-menu.php:282
 msgid "SEO Settings for %s"
 msgstr "SEO Settings for %s"
 
-#: includes/admin/class-admin-bar-menu.php:257
+#: includes/admin/class-admin-bar-menu.php:261
 msgid "Edit default SEO settings for this post type"
 msgstr "Edit default SEO settings for this post type"
 
@@ -8576,7 +8629,7 @@ msgstr "%d redirection(s) was/were successfully deleted."
 #: includes/modules/local-seo/views/titles-options.php:252
 #: assets/admin/js/titleSettings.js:1
 #: includes/modules/ai-visibility/assets/js/ai-visibility.js:1
-#: includes/modules/ai-visibility/assets/src/shared/Modals/AddBrandModal.js:492
+#: includes/modules/ai-visibility/assets/src/shared/Modals/AddBrandModal.js:496
 msgid "Add"
 msgstr "Add"
 
@@ -8702,7 +8755,7 @@ msgstr "Log cleared - %d items deleted."
 #: includes/modules/404-monitor/class-admin.php:151
 #: includes/modules/redirections/class-admin.php:163
 #: includes/modules/ai-visibility/assets/js/ai-visibility.js:1
-#: includes/modules/ai-visibility/assets/src/BrandDetail/index.js:47
+#: includes/modules/ai-visibility/assets/src/BrandDetail/index.js:48
 msgid "Overview"
 msgstr "Overview"
 
@@ -8823,7 +8876,7 @@ msgid "Baggage Tracking"
 msgstr "Baggage Tracking"
 
 #: includes/modules/redirections/views/options.php:51
-#: includes/rest/class-shared.php:300 assets/admin/js/generalSettings.js:1
+#: includes/rest/class-shared.php:304 assets/admin/js/generalSettings.js:1
 #: assets/admin/js/rank-math-app.js:1
 #: includes/modules/redirections/assets/js/redirections.js:1
 msgid "Redirection Type"
@@ -8831,7 +8884,7 @@ msgstr "Redirection Type"
 
 #: includes/module/class-manager.php:341 assets/admin/js/components.js:1
 #: includes/modules/ai-visibility/assets/js/ai-visibility.js:1
-#: includes/modules/ai-visibility/assets/src/BrandDetail/QueriesTable.js:155
+#: includes/modules/ai-visibility/assets/src/BrandDetail/QueriesTable.js:175
 #: includes/modules/analytics/assets/js/stats.js:1
 #: includes/modules/redirections/assets/js/redirections.js:1
 msgid "Status"
@@ -8840,7 +8893,7 @@ msgstr "Status"
 #: includes/modules/redirections/class-table.php:251
 #: includes/modules/redirections/class-table.php:312
 #: includes/modules/ai-visibility/assets/js/ai-visibility.js:1
-#: includes/modules/ai-visibility/assets/src/Dashboard/index.js:365
+#: includes/modules/ai-visibility/assets/src/Dashboard/index.js:465
 #: includes/modules/ai-visibility/assets/src/shared/components/ActionButtons.js:65
 #: includes/modules/ai-visibility/assets/src/shared/components/ActionButtons.js:71
 #: includes/modules/redirections/assets/js/redirections.js:1
@@ -8850,7 +8903,7 @@ msgstr "Activate"
 #: includes/modules/redirections/class-table.php:250
 #: includes/modules/redirections/class-table.php:313
 #: includes/modules/ai-visibility/assets/js/ai-visibility.js:1
-#: includes/modules/ai-visibility/assets/src/Dashboard/index.js:366
+#: includes/modules/ai-visibility/assets/src/Dashboard/index.js:466
 #: includes/modules/ai-visibility/assets/src/shared/components/ActionButtons.js:65
 #: includes/modules/ai-visibility/assets/src/shared/components/ActionButtons.js:76
 #: includes/modules/redirections/assets/js/redirections.js:1
@@ -10029,12 +10082,11 @@ msgstr "Yandex.Webmaster Page"
 msgid "Course Provider"
 msgstr "Course Provider"
 
-#: includes/admin/class-admin-bar-menu.php:248
+#: includes/admin/class-admin-bar-menu.php:252
 msgid "Pages"
 msgstr "Pages"
 
-#: includes/modules/analytics/google/class-request.php:290
-#: includes/modules/analytics/google/class-request.php:348
+#: includes/modules/analytics/google/class-request.php:294
 msgid "Bad request. Please check the code."
 msgstr "Bad request. Please check the code."
 
@@ -10487,8 +10539,8 @@ msgstr "<strong>SEO Notice:</strong> A previously published %1$s has been moved 
 #: includes/modules/analytics/class-analytics-common.php:75
 #: includes/modules/analytics/class-analytics-common.php:146
 #: includes/modules/analytics/class-analytics.php:76
-#: includes/modules/analytics/class-analytics.php:519
-#: includes/modules/analytics/class-analytics.php:574
+#: includes/modules/analytics/class-analytics.php:526
+#: includes/modules/analytics/class-analytics.php:581
 #: includes/modules/role-manager/class-capability-manager.php:63
 #: assets/admin/js/components.js:1 assets/admin/js/generalSettings.js:1
 #: assets/admin/js/wizard.js:1 includes/modules/analytics/assets/js/stats.js:1
@@ -10593,7 +10645,7 @@ msgstr "Update data manually"
 #: assets/admin/js/generalSettings.js:1 assets/admin/js/rank-math-app.js:1
 #: assets/admin/js/titleSettings.js:1
 #: includes/modules/ai-visibility/assets/js/ai-visibility.js:1
-#: includes/modules/ai-visibility/assets/src/BrandDetail/BrandHeader.js:110
+#: includes/modules/ai-visibility/assets/src/BrandDetail/BrandHeader.js:119
 #: includes/modules/schema/assets/js/schema-gutenberg.js:1
 #: includes/modules/schema/assets/js/schema-template.js:1
 msgid "Description"
@@ -10671,7 +10723,7 @@ msgstr "Link Title"
 
 #: includes/admin/class-admin-menu.php:74
 #: includes/admin/class-post-filters.php:169
-#: includes/admin/class-registration.php:211 includes/class-cmb2.php:177
+#: includes/admin/class-registration.php:306 includes/class-cmb2.php:177
 #: includes/modules/analytics/views/email-reports/header.php:38
 #: includes/modules/role-manager/class-members.php:48
 #: includes/modules/role-manager/class-user-role-editor.php:58
@@ -10716,9 +10768,9 @@ msgstr "The featured image should be at least 200 by 200 pixels to be picked up 
 
 #. Plugin Name of the plugin
 #. Author of the plugin
-#: rank-math.php includes/admin/class-admin-bar-menu.php:180
+#: rank-math.php includes/admin/class-admin-bar-menu.php:184
 #: includes/admin/class-admin-menu.php:122
-#: includes/admin/class-registration.php:212
+#: includes/admin/class-registration.php:307
 #: includes/admin/metabox/class-metabox.php:163
 #: includes/admin/metabox/class-metabox.php:203
 #: includes/admin/metabox/class-metabox.php:383
@@ -10750,7 +10802,7 @@ msgstr "Advanced"
 #: includes/admin/class-post-columns.php:331
 #: includes/admin/class-post-columns.php:344 assets/admin/js/post-list.js:1
 #: includes/modules/ai-visibility/assets/js/ai-visibility.js:1
-#: includes/modules/ai-visibility/assets/src/shared/Modals/AddBrandModal.js:476
+#: includes/modules/ai-visibility/assets/src/shared/Modals/AddBrandModal.js:480
 #: includes/modules/ai-visibility/assets/src/shared/Modals/ConfirmModal.js:39
 #: includes/modules/redirections/assets/js/redirections.js:1
 msgid "Cancel"
@@ -10789,13 +10841,13 @@ msgstr "SEO Title"
 msgid "This field is required."
 msgstr "This field is required."
 
-#: includes/admin/class-admin-bar-menu.php:190
-#: includes/admin/class-admin-bar-menu.php:192
+#: includes/admin/class-admin-bar-menu.php:194
+#: includes/admin/class-admin-bar-menu.php:196
 #: includes/admin/class-admin-breadcrumbs.php:33
 #: includes/admin/class-admin-menu.php:138 assets/admin/js/components.js:1
 #: assets/admin/js/modules.js:1
 #: includes/modules/ai-visibility/assets/js/ai-visibility.js:1
-#: includes/modules/ai-visibility/assets/src/App.js:39
+#: includes/modules/ai-visibility/assets/src/App.js:38
 #: includes/modules/analytics/assets/js/stats.js:1
 msgid "Dashboard"
 msgstr "Dashboard"

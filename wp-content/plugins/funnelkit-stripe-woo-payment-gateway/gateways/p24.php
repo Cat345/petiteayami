@@ -113,7 +113,7 @@ class P24 extends LocalGateway {
 			// Handle requires_action status specifically for P24
 			if ( 'requires_action' === $intent->status ) {
 				$redirect_url = $this->handle_requires_action_status( $intent, $order_id );
-				Helper::log( 'P24 requires_action - Redirecting to: ' . $redirect_url );
+				Helper::log( 'P24 requires_action - Redirecting to: ' . remove_query_arg( array( 'key', 'order_key' ), $redirect_url ) );
 				remove_all_actions( 'wp_redirect' );
 				wp_safe_redirect( $redirect_url );
 				exit;
@@ -154,7 +154,7 @@ class P24 extends LocalGateway {
 				$status_message = isset( $intent->last_payment_error ) /* translators: 1) The error message that was received from Stripe. */ ? sprintf( __( 'Stripe SCA authentication failed. Reason: %s', 'funnelkit-stripe-woo-payment-gateway' ), $intent->last_payment_error->message ) : __( 'Stripe SCA authentication failed.', 'funnelkit-stripe-woo-payment-gateway' );
 				$this->mark_order_failed( $order, $status_message );
 			}
-			Helper::log( 'Redirecting to :' . $redirect_url );
+			Helper::log( 'Redirecting to :' . remove_query_arg( array( 'key', 'order_key' ), $redirect_url ) );
 		} catch ( \Exception $e ) {
 			$redirect_url = $woocommerce->cart->is_empty() ? get_permalink( wc_get_page_id( 'shop' ) ) : wc_get_checkout_url();
 			wc_add_notice( esc_html( $e->getMessage() ), 'error' );

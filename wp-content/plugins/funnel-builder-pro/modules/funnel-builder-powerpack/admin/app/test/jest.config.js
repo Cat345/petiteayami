@@ -7,6 +7,11 @@ module.exports = {
 	rootDir: '../../..',
 	roots: [ '<rootDir>/admin/app/test' ],
 	testEnvironment: 'node',
+	// Jest 25 resolves no package `exports`, which React Router 7 uses for its subpaths.
+	moduleNameMapper: {
+		'^react-router/dom$':
+			'<rootDir>/node_modules/react-router/dist/development/dom-export.js',
+	},
 	transform: {
 		'\\.js$': [
 			'babel-jest',

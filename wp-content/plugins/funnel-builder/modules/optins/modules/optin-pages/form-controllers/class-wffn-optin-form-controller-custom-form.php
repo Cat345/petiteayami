@@ -364,6 +364,16 @@ if ( ! class_exists( 'WFFN_Optin_Form_Controller_Custom_Form' ) ) {
 			$optin_page_id = filter_input( INPUT_POST, 'optin_page_id', FILTER_SANITIZE_NUMBER_INT ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- nonce not applicable on cacheable pages
 
 			/**
+			 * Only a published opt-in step takes visitor submissions; anyone who can edit the step
+			 * keeps submitting from its preview while it is a draft.
+			 */
+			$optin_page = absint( $optin_page_id ) > 0 ? get_post( absint( $optin_page_id ) ) : null;
+			if ( ! $optin_page instanceof WP_Post || WFOPP_Core()->optin_pages->get_post_type_slug() !== $optin_page->post_type || ( 'publish' !== $optin_page->post_status && ! current_user_can( 'edit_post', $optin_page->ID ) ) ) {
+				WFFN_Core()->logger->log( 'Custom form submission rejected: ' . absint( $optin_page_id ) . ' is not a published opt-in page' );
+				wp_send_json( array( 'message' => __( 'Something went wrong. Please try again.', 'funnel-builder' ) ) );
+			}
+
+			/**
 			 * Defense-in-depth: when reCAPTCHA is enabled and configured, reject token-less requests early.
 			 * Operates on the raw $_POST because get_posted_data() strips empty tokens before they reach the validator.
 			 */

@@ -344,13 +344,15 @@ if ( ! class_exists( 'BWFAN_Model_Templates' ) && BWFAN_Common::is_pro_3_0() ) {
 		/**
 		 * Update Template data by id
 		 *
+		 * An id with no row also returns true, so a caller that needs the row must check it exists.
+		 *
 		 * @param $id
 		 * @param $data
 		 *
-		 * @return bool
+		 * @return bool False for an empty id, invalid data or a database error.
 		 */
 		public static function bwfan_update_template( $id, $data ) {
-			if ( ! is_array( $data ) ) {
+			if ( empty( absint( $id ) ) || ! is_array( $data ) ) {
 				return false;
 			}
 
@@ -360,7 +362,7 @@ if ( ! class_exists( 'BWFAN_Model_Templates' ) && BWFAN_Common::is_pro_3_0() ) {
 				$data['template_hash'] = sha1( $data['template'] );
 			}
 
-			return ! ! self::update( $data, array(
+			return false !== self::update( $data, array(
 				'id' => absint( $id ),
 			) );
 		}

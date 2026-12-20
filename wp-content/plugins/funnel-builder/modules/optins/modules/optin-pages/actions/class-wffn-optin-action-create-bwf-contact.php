@@ -63,18 +63,25 @@ if ( ! class_exists( 'WFFN_Optin_Action_Create_BWF_Contact' ) ) {
 				}
 			}
 
+			/** Anonymous visitor matched an existing contact by email: never overwrite stored data */
+			$fill_only_empty = ( 0 === $user_id && $bwf_contact instanceof WooFunnels_Contact && $bwf_contact->get_id() > 0 );
+
 			if ( class_exists( 'WFFN_Optin_Form_Field_Phone' ) ) {
 				$phone_no = $this->get_optin_data( WFFN_Optin_Pages::WFOP_PHONE_FIELD_SLUG );
-				if ( ! empty( $phone_no ) ) {
+				if ( ! empty( $phone_no ) && ( ! $fill_only_empty || empty( $bwf_contact->get_contact_no() ) ) ) {
 					$bwf_contact->set_contact_no( $phone_no );
-					if ( isset( $posted_data['wfop_optin_country'] ) && ! empty( $posted_data['wfop_optin_country'] ) ) {
-						$bwf_contact->set_country( strtoupper( $posted_data['wfop_optin_country'] ) );
-					}
+				}
+				if ( ! empty( $phone_no ) && isset( $posted_data['wfop_optin_country'] ) && ! empty( $posted_data['wfop_optin_country'] ) && ( ! $fill_only_empty || empty( $bwf_contact->get_country() ) ) ) {
+					$bwf_contact->set_country( strtoupper( $posted_data['wfop_optin_country'] ) );
 				}
 			}
 
-			$bwf_contact->set_f_name( $first_name );
-			$bwf_contact->set_l_name( $last_name );
+			if ( ! $fill_only_empty || empty( $bwf_contact->get_f_name() ) ) {
+				$bwf_contact->set_f_name( $first_name );
+			}
+			if ( ! $fill_only_empty || empty( $bwf_contact->get_l_name() ) ) {
+				$bwf_contact->set_l_name( $last_name );
+			}
 			$bwf_contact->save( true );
 
 			$form_data            = [];

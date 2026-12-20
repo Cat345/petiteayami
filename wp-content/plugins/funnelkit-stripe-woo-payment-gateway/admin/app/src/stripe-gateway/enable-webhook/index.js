@@ -3,17 +3,13 @@ import './style.scss';
 import ManualModal from './manual-modal';
 import apiFetch from '@wordpress/api-fetch';
 import StripeDispatchers from '../../store/dispatchers/stripe';
-import {updateQueryString} from '../../utils/navigation';
-import {parse} from 'qs';
+import {getQuery, updateQueryString} from '../../utils/navigation';
 import SVGIcon from '../../components/svg-icon';
 import {__} from "@wordpress/i18n";
 import Button from '../../components/bwf-button'
 
 const EnableWebHook = () => {
-    const query =
-        location && location.search
-            ? parse(location.search.substring(1))
-            : {};
+    const query = getQuery();
     const [isManual, setIsManual] = useState(false);
     const [isConnect, setIsConnect] = useState(false);
     const [isSaved, setIsSaved] = useState(false);

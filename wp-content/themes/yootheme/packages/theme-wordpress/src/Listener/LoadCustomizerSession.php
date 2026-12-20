@@ -31,7 +31,10 @@ class LoadCustomizerSession
     public function handle($config)
     {
         // If not customizer route
-        if ($this->request->getQueryParam(Router::ROUTE_NAME) !== 'customizer') {
+        if (
+            !wp_doing_ajax() ||
+            $this->request->getQueryParam(Router::ROUTE_NAME) !== 'customizer'
+        ) {
             if (is_admin()) {
                 return $config;
             }

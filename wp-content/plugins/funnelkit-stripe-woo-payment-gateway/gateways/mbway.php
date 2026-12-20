@@ -180,7 +180,7 @@ class MBWay extends LocalGateway {
 				$order->update_meta_data( '_fkwcs_mbway_phone', $charge_response->billing_details->phone );
 				$order->save();
 
-				Helper::log( 'Saved MB WAY phone number for future upsells: for order ' . $order->get_id() . ' - ' . $charge_response->billing_details->phone );
+				Helper::log( 'Saved MB WAY phone number for future upsells for order ' . $order->get_id() );
 			} else {
 				Helper::log( 'No phone number found in charge response billing details for order ' . $order->get_id() );
 			}

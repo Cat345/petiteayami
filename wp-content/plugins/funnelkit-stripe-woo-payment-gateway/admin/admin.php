@@ -258,7 +258,6 @@ class Admin {
 	 * @return void
 	 */
 	private function admin_page_settings() {
-		add_action( 'woocommerce_update_options_checkout', array( $this, 'express_checkout_option_updates' ) );
 		add_action( 'woocommerce_settings_tabs_fkwcs_api_settings', array( $this, 'api_settings_tab' ) );
 		add_action( 'woocommerce_update_options_fkwcs_api_settings', array( $this, 'update_api_settings' ) );
 		add_action( 'woocommerce_admin_field_fkwcs_stripe_connect', array( $this, 'stripe_connect' ) );
@@ -322,6 +321,7 @@ class Admin {
 				'fkwcs_stripe_afterpay'   => __( 'Afterpay', 'funnelkit-stripe-woo-payment-gateway' ),
 				'fkwcs_stripe_mobilepay'  => __( 'Mobilepay', 'funnelkit-stripe-woo-payment-gateway' ),
 				'fkwcs_stripe_mbway'      => __( 'MB WAY', 'funnelkit-stripe-woo-payment-gateway' ),
+				'fkwcs_stripe_bizum'      => __( 'Bizum', 'funnelkit-stripe-woo-payment-gateway' ),
 				'fkwcs_stripe_klarna'     => __( 'Klarna', 'funnelkit-stripe-woo-payment-gateway' ),
 				'fkwcs_stripe_ideal'      => __( 'iDeal', 'funnelkit-stripe-woo-payment-gateway' ),
 				'fkwcs_stripe_bancontact' => __( 'Bancontact', 'funnelkit-stripe-woo-payment-gateway' ),
@@ -759,49 +759,6 @@ class Admin {
 		);
 
 		return $settings;
-	}
-
-	/**
-	 * Save express checkout settings
-	 *
-	 * @return void
-	 */
-	public function express_checkout_option_updates() {
-		$current_section = empty( $_REQUEST['section'] ) ? '' : sanitize_title( wp_unslash( $_REQUEST['section'] ) ); //phpcs:ignore WordPress.Security.NonceVerification.Recommended
-
-		if ( ! isset( $_POST['save'] ) || 'fkwcs_express_checkout' !== $current_section ) { //phpcs:ignore WordPress.Security.NonceVerification.Missing
-			return;
-		}
-
-		$express_checkout = array();
-		$radio_checkbox   = array(
-			'express_checkout_enabled'             => 'no',
-			'express_checkout_link_button_enabled' => 'no',
-		);
-		foreach ( $_POST as $key => $value ) { //phpcs:ignore WordPress.Security.NonceVerification.Missing
-			if ( 0 === strpos( $key, 'fkwcs_express_checkout' ) ) {
-				$k = sanitize_text_field( str_replace( 'fkwcs_', '', $key ) );
-				if ( ! empty( $radio_checkbox ) && in_array( $k, array_keys( $radio_checkbox ), true ) ) {
-					$express_checkout[ $k ] = 'yes';
-					unset( $radio_checkbox[ $k ] );
-				} elseif ( is_array( $value ) ) {
-						$express_checkout[ $k ] = array_map( 'sanitize_text_field', $value );
-				} else {
-					$express_checkout[ $k ] = sanitize_text_field( $value );
-				}
-				unset( $_POST[ $key ] ); //phpcs:ignore WordPress.Security.NonceVerification.Missing
-			}
-		}
-
-		if ( empty( $express_checkout ) ) {
-			return;
-		}
-
-		$settings_data                              = get_option( 'woocommerce_fkwcs_stripe_settings' );
-		$settings_data['express_checkout_location'] = array();
-		$settings_data                              = array_merge( $settings_data, $radio_checkbox, $express_checkout );
-
-		update_option( 'woocommerce_fkwcs_stripe_settings', $settings_data );
 	}
 
 	/**
@@ -3263,10 +3220,7 @@ class Admin {
 
 			$result = $client->payment_intents( 'capture', array( $intent_id ) );
 			if ( false === $result['success'] ) {
-				wp_send_json_error( array( 'message' => 'Unable to capture charge.' ) );
-
-				return new \WP_Error( 'stripe_error', __( 'No Payment Intent found.', 'funnelkit-stripe-woo-payment-gateway' ) );
-
+				return new \WP_Error( 'stripe_error', __( 'Unable to capture charge.', 'funnelkit-stripe-woo-payment-gateway' ), array( 'status' => 502 ) );
 			}
 
 			// Check for failure to capture payment.

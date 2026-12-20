@@ -9,6 +9,7 @@ import {
 
 // Local dependencies.
 import { MiniCartAttrs } from './types';
+import { sanitizeCSS } from '../../utils/sanitize';
 
 /**
  * Mini Cart Module's style components.
@@ -134,7 +135,7 @@ export const ModuleStyles = ({
         if (colorValue && oc) {
           const selector = `${oc} .wfacp_mini_cart_start_h form.checkout_coupon.woocommerce-form-coupon .wfacp-form-control:focus`;
           const css = `${selector} { border-color: ${colorValue} !important; box-shadow: 0 0 0 1px ${colorValue} !important; }`;
-          return <style dangerouslySetInnerHTML={{ __html: css }} />;
+          return <style dangerouslySetInnerHTML={{ __html: sanitizeCSS(css) }} />;
         }
         return null;
       })()}
@@ -243,7 +244,7 @@ export const ModuleStyles = ({
             `${oc} .wfacp_mini_cart_start_h .wfacp-coupon-section .wfacp-coupon-page`,
           ].join(', ');
           const css = `${selectors} { border-color: ${colorValue} !important; }`;
-          return <style dangerouslySetInnerHTML={{ __html: css }} />;
+          return <style dangerouslySetInnerHTML={{ __html: sanitizeCSS(css) }} />;
         }
         return null;
       })()}

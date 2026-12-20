@@ -43,6 +43,22 @@ jQuery(function ($) {
     const available_gateways = {};
     let _current_upe_gateway = 'card';
     let wcCheckoutForm = $('form.woocommerce-checkout');
+
+    /**
+     * The form a gateway adds its source to. Page builders can render the order-pay or
+     * add-payment-method form after init, leaving wcCheckoutForm on a form that is not in the
+     * page, so look it up again whenever that is the case.
+     */
+    function fkwcsCheckoutForm() {
+        if (wcCheckoutForm.length > 0 && $.contains(document.documentElement, wcCheckoutForm[0])) {
+            return wcCheckoutForm;
+        }
+        const form = [$('form#order_review'), $('form#add_payment_method'), $('form.woocommerce-checkout')].find((candidate) => candidate.length > 0);
+        if (form) {
+            wcCheckoutForm = form;
+        }
+        return wcCheckoutForm;
+    }
     const homeURL = fkwcs_data.get_home_url;
     const stripeLocalized = fkwcs_data.stripe_localized;
 
@@ -268,7 +284,7 @@ jQuery(function ($) {
     }
 
     function getStripeLocalizedMessage(type, message) {
-        return (null !== stripeLocalized[type] && undefined !== stripeLocalized[type]) ? stripeLocalized[type] : message;
+        return (null !== stripeLocalized[type] && undefined !== stripeLocalized[type]) ? stripeLocalized[type] : fkwcsEscapeHtml(message);
     }
 
     /**
@@ -376,13 +392,60 @@ jQuery(function ($) {
          * once the page has user activation - e.g. after a manual 3DS challenge
          * click - which is why frictionless flows never show it.
          *
+         * Only a web page is followed: a javascript:, data: or other scheme would run in this page rather than load
+         * one. Off-site https stays allowed, as Stripe sends bank and wallet approvals to their own pages.
+         *
          * @param {string} url Destination URL (order received / confirmation page).
          * @return {void}
          */
         safeRedirect(url) {
+            if (!this.isWebPageUrl(url)) {
+                return;
+            }
             $(window).off('beforeunload');
             window.onbeforeunload = null;
             window.location = url;
+        }
+
+        /**
+         * The redirect in a #fkwcs-confirm- hash comes from the address bar, so it is followed only when the
+         * browser would resolve it to this site. URL parsing drops tabs and newlines and reads a backslash as a
+         * slash, so those are refused before the origin is compared. A relative value must also be a plain site
+         * path, because some gateways prefix it with the home URL; the server always puts a site path there.
+         *
+         * @param {string} url Decoded redirect from the URL hash.
+         * @return {boolean}
+         */
+        isSafeHashRedirect(url) {
+            if ('string' !== typeof url || '' === url || /[\u0000-\u001F\u007F\\]/.test(url)) {
+                return false;
+            }
+            let target;
+            try {
+                target = new URL(url, window.location.href);
+            } catch (e) {
+                return false;
+            }
+            if (('https:' !== target.protocol && 'http:' !== target.protocol) || target.origin !== window.location.origin) {
+                return false;
+            }
+            return /^\/(?!\/)/.test(url) || /^https?:\/\//i.test(url);
+        }
+
+        /**
+         * Whether the browser would resolve a redirect to an http(s) page, read with the same URL parser it navigates
+         * with, so a scheme split by tabs or newlines is seen for what it is.
+         *
+         * @param {string} url Redirect from the server, the hash or Stripe.
+         * @return {boolean}
+         */
+        isWebPageUrl(url) {
+            try {
+                const protocol = new URL(String(url), window.location.href).protocol;
+                return 'https:' === protocol || 'http:' === protocol;
+            } catch (e) {
+                return false;
+            }
         }
 
         wc_events() {
@@ -392,12 +455,23 @@ jQuery(function ($) {
             let add_payment_method = $('form#add_payment_method');
             $('form.checkout').on('checkout_place_order_' + this.gateway_id, this.processingSubmit.bind(this));
 
+            /**
+             * Page builders can render these forms after gateway init, so their submits are
+             * delegated and wcCheckoutForm, which init left pointing at no form, is re-read at
+             * submit time before a gateway adds its source to it and resubmits it.
+             */
+            $(document).on('submit', 'form#order_review', (e) => {
+                wcCheckoutForm = $('form#order_review');
+                return this.processOrderReview(e);
+            });
+            $(document).on('submit', 'form#add_payment_method', (e) => {
+                wcCheckoutForm = $('form#add_payment_method');
+                return this.add_payment_method(e);
+            });
             if ($('form#order_review').length > 0) {
-                $('form#order_review').on('submit', this.processOrderReview.bind(this));
                 wcCheckoutForm = $('form#order_review');
             }
             if (add_payment_method.length > 0) {
-                add_payment_method.on('submit', this.add_payment_method.bind(this));
                 wcCheckoutForm = add_payment_method;
             }
 
@@ -510,7 +584,8 @@ jQuery(function ($) {
 
                     const payment_method = decodeURIComponent(partials[5]);
                     // Cleanup the URL
-                    if (this.gateway_id === payment_method) {
+                    if (this.gateway_id === payment_method && this.isSafeHashRedirect(redirectURL)) {
+                        fkwcsClearConfirmHash();
                         $('input[name="payment_method"][value="' + payment_method + '"]').prop('checked', true).trigger('click');
                         this.confirmStripePayment(intentClientSecret, redirectURL, type, order_id);
                     }
@@ -693,7 +768,7 @@ jQuery(function ($) {
             if (source_el.length > 0) {
                 source_el.remove();
             }
-            wcCheckoutForm.append(`<input type='hidden' name='fkwcs_source' class='fkwcs_source' value='${payment_method}'>`);
+            fkwcsCheckoutForm().append(fkwcsHiddenInput('fkwcs_source', payment_method));
         }
 
         getMethodId() {
@@ -839,7 +914,7 @@ jQuery(function ($) {
             const is_save_payment_source_used = decodeURIComponent(partials[6]);
 
             // Cleanup the URL
-            if (this.gateway_id === payment_method) {
+            if (this.gateway_id === payment_method && this.isSafeHashRedirect(redirectURL)) {
                 this.confirmStripePayment(intentClientSecret, redirectURL, type, order_id, is_save_payment_source_used);
             }
         }
@@ -854,14 +929,24 @@ jQuery(function ($) {
                  * Callers pass either a Stripe error object or a plain message string - the SEPA
                  * submit guards pass `emptySepaIBANMessage`, which is a string. Reading `.message`
                  * off a string gives undefined, and `.html(undefined)` is jQuery's getter, so those
-                 * messages were silently never rendered. Accept both shapes.
+                 * messages were silently never rendered. Accept both shapes. Both are plain text.
                  */
-                $(this.error_container).html('string' === typeof error ? error : (error.message || ''));
+                $(this.error_container).text('string' === typeof error ? error : (error.message || ''));
             } else {
                 $(this.error_container).html('');
             }
         }
 
+        /**
+         * Shows a checkout error notice.
+         *
+         * An object is a Stripe error, and its message is plain text, so it is escaped here. A string goes into the
+         * notice as markup: pass only the plugin's own localized strings, and escape anything from Stripe or the
+         * request with fkwcsEscapeHtml() first.
+         *
+         * @param {Object|string} message Stripe error object, or a trusted HTML string.
+         * @return {void}
+         */
         showNotice(message) {
             if (typeof message === 'object') {
                 if (message.type === "validation_error") {
@@ -870,7 +955,7 @@ jQuery(function ($) {
                     this.unblockElement();
                     return;
                 }
-                message = message.message;
+                message = fkwcsEscapeHtml(message.message);
             }
             wcCheckoutForm.removeClass('processing');
 
@@ -892,7 +977,7 @@ jQuery(function ($) {
             let order_key = this.getOrderKeyFromUrl();
             $.ajax({
                 type: 'POST', url: fkwcs_data.admin_ajax, data: {
-                    "action": 'fkwcs_js_errors', "_security": fkwcs_data.js_nonce, "order_id": order_id, "order_key": order_key, "error": error
+                    "action": 'fkwcs_js_errors', "_security": fkwcs_data.js_nonce, "order_id": order_id, "order_key": order_key, "error": fkwcsLoggableError(error)
                 }, beforeSend: () => {
                     body.css('cursor', 'progress');
                 }, success(response) {
@@ -1161,9 +1246,9 @@ jQuery(function ($) {
                     let payment_id = response.data.payment_id;
                     let clientSecret = response.data.client_secret;
                     let redirectURL = response.data.redirect_url;
-                    wcCheckoutForm.append(`<input type='hidden' name='payment_intent' class='payment_intent' value='${payment_id}'>`);
-                    wcCheckoutForm.append(`<input type='hidden' name='payment_intent_client_secret' class='payment_intent_client_secret' value='${clientSecret}'>`);
-                    wcCheckoutForm.append(`<input type='hidden' name='fkwcs_source' class='fkwcs_source' value='${payment_id}'>`);
+                    wcCheckoutForm.append(fkwcsHiddenInput('payment_intent', payment_id));
+                    wcCheckoutForm.append(fkwcsHiddenInput('payment_intent_client_secret', clientSecret));
+                    wcCheckoutForm.append(fkwcsHiddenInput('fkwcs_source', payment_id));
                     self.elements.submit().then(() => {
                         self.stripe.confirmPayment({
                             elements: self.elements,
@@ -1178,7 +1263,7 @@ jQuery(function ($) {
                             // Check if there is an error in the result
                             if (result.error) {
                                 self.showError(result.error);
-                                self.showNotice(result.error.message);
+                                self.showNotice(fkwcsEscapeHtml(result.error.message));
                                 self.logError(result.error, order_id);
                                 wcCheckoutForm.unblock();
                             } else {
@@ -1333,14 +1418,14 @@ jQuery(function ($) {
 
                 if (error) {
                     $('.fkwcs-credit-expiry').addClass('haserror');
-                    $('.fkwcs-credit-expiry-error').html(error.message);
+                    $('.fkwcs-credit-expiry-error').text(error.message);
                 } else {
                     $('.fkwcs-credit-expiry-error').html('').removeClass('haserror');
                 }
             });
             this.cardCvc.on('change', ({error}) => {
                 if (error) {
-                    $('.fkwcs-credit-cvc-error').html(error.message);
+                    $('.fkwcs-credit-cvc-error').text(error.message);
                     $('.fkwcs-credit-cvc').addClass('haserror');
                 } else {
                     $('.fkwcs-credit-cvc-error').html('').removeClass('haserror');
@@ -2159,7 +2244,7 @@ jQuery(function ($) {
                  * and the blocking overlay put up by whatever submitted the form stays up forever.
                  */
                 this.logError(error);
-                this.showNotice(error && error.message ? error.message : this.emptySepaIBANMessage);
+                this.showNotice(error && error.message ? fkwcsEscapeHtml(error.message) : this.emptySepaIBANMessage);
             });
 
         }
@@ -2807,7 +2892,7 @@ jQuery(function ($) {
             }).then((result) => {
                 if (result.error) {
                     this.logError(result.error, order_id);
-                    this.showNotice(result.error.message);
+                    this.showNotice(fkwcsEscapeHtml(result.error.message));
                     return;
                 }
                 if (result.paymentIntent && (result.paymentIntent.status === 'succeeded' || result.paymentIntent.status === 'processing')) {
@@ -2926,6 +3011,202 @@ jQuery(function ($) {
         }
 
     }
+    class FKWCS_BIZUM extends LocalGateway {
+        constructor(stripe, gateway_id) {
+            super(stripe, gateway_id);
+            this.error_container = '.fkwcs_stripe_bizum_error';
+            /** LocalGateway's constructor resets these after setupGateway() has already run */
+            if (this.bizum) {
+                this.element = this.bizum;
+                this.current_amount = this.getAmountCurrency().amount;
+            }
+        }
+
+        setupGateway() {
+            let amount_data = this.getAmountCurrency();
+            if (amount_data.amount <= 0) {
+                return;
+            }
+            this.elements = this.stripe.elements({
+                mode: 'payment',
+                currency: amount_data.currency.toLowerCase(),
+                amount: amount_data.amount,
+                payment_method_types: ['bizum']
+            });
+
+            this.bizum = this.elements.create('payment', {
+                fields: {
+                    billingDetails: {
+                        phone: this.hasBillingPhone() ? 'never' : 'auto'
+                    }
+                }
+            });
+            this.element = this.bizum;
+            this.current_amount = amount_data.amount;
+
+            this.bizum.on('change', (event) => {
+                this.empty = event.empty;
+                this.showError();
+            });
+        }
+
+        /**
+         * The Payment Element takes its amount from the Elements group, so the shared
+         * element.update() call does not reprice it.
+         */
+        updateElements(fragments) {
+            try {
+                if (!fragments || !fragments.fkwcs_paylater_data) {
+                    return;
+                }
+                let amount = parseFloat(fragments.fkwcs_paylater_data.amount);
+                if (amount <= 0) {
+                    return;
+                }
+                if (null === this.element) {
+                    this.setupGateway();
+                    return;
+                }
+                if (amount !== this.current_amount) {
+                    this.elements.update({amount: amount, currency: String(fragments.fkwcs_paylater_data.currency).toLowerCase()});
+                    this.current_amount = amount;
+                }
+            } catch (e) {
+                console.log(e);
+            }
+        }
+
+        hasBillingPhone() {
+            if ($('form#order_review').length > 0) {
+                return !!(fkwcs_data.current_user_billing_for_order && fkwcs_data.current_user_billing_for_order.phone);
+            }
+            return $('#billing_phone').length > 0;
+        }
+
+        /**
+         * Stripe accepts Bizum numbers in E.164 only, Spanish buyers usually type them without +34.
+         * Keep in step with Bizum::format_phone() in gateways/bizum.php.
+         */
+        formatPhone(phone) {
+            if ('string' !== typeof phone) {
+                return '';
+            }
+            phone = phone.replace(/[\s.\-()]/g, '');
+            if (0 === phone.indexOf('00')) {
+                phone = '+' + phone.substring(2);
+            }
+            if (/^[6-9]\d{8}$/.test(phone)) {
+                phone = '+34' + phone;
+            }
+            return phone;
+        }
+
+        /**
+         * An empty phone would overwrite the one the Payment Element collected
+         */
+        getBillingAddress(type) {
+            let details = Object.assign({}, super.getBillingAddress(type));
+            let phone = this.formatPhone(details.phone);
+            if (phone) {
+                details.phone = phone;
+            } else {
+                delete details.phone;
+            }
+            return details;
+        }
+
+        setGateway() {
+            this.mountGateway();
+        }
+
+        mountGateway() {
+            if (null === this.element) {
+                return;
+            }
+            let form = $(`.${this.gateway_id}_form`);
+            if (0 === form.length) {
+                return;
+            }
+            form.show();
+            let selector = `.${this.gateway_id}_form .${this.gateway_id}_select`;
+            if (0 === $(selector).children().length) {
+                try {
+                    this.element.unmount();
+                } catch (_e) { // not mounted yet
+                }
+                this.element.mount(selector);
+            }
+            $(selector).css({backgroundColor: '#fff'});
+        }
+
+        processingSubmit(_e) {
+            this.showError('');
+            return true;
+        }
+
+        hasSource() {
+            return '';
+        }
+
+        processOrderReview(e) {
+            if (this.gateway_id === this.selectedGateway()) {
+                let source = this.hasSource();
+                if ('' === source) {
+                    this.createIntent('order_review');
+                    e.preventDefault();
+                    return false;
+                }
+            }
+        }
+
+        showApprovalMessage() {
+            if (!fkwcs_data.bizum_approval_message) {
+                return;
+            }
+            $('.woocommerce-error').remove();
+            $('.woocommerce-notices-wrapper').eq(0).empty().append($('<div class="woocommerce-info fkwcs-bizum-approval"></div>').text(fkwcs_data.bizum_approval_message)).show();
+            scrollToDiv('.woocommerce-notices-wrapper');
+        }
+
+        confirmStripePayment(clientSecret, redirectURL, intent_type, order_id = false) {
+            if (this.gateway_id !== this.selectedGateway()) {
+                return;
+            }
+            this.elements.submit().then((submitResult) => {
+                if (submitResult && submitResult.error) {
+                    this.showError(submitResult.error);
+                    this.showNotice(submitResult.error);
+                    return;
+                }
+                this.showApprovalMessage();
+                return this.stripe.confirmPayment({
+                    elements: this.elements,
+                    clientSecret: clientSecret,
+                    confirmParams: {
+                        return_url: `${homeURL}${redirectURL}`,
+                        payment_method_data: {
+                            billing_details: this.getBillingAddress()
+                        }
+                    }
+                }).then((result) => {
+                    if (result.error) {
+                        this.logError(result.error, order_id);
+                        this.showError(result.error);
+                        this.showNotice(result.error);
+                    }
+                });
+            }).catch((error) => {
+                this.logError(error, order_id);
+                this.showError(error);
+                this.showNotice(error);
+            });
+        }
+
+        paymentMethodTypes() {
+            return ['bizum'];
+        }
+
+    }
     class FKWCS_ApplePay extends Gateway {
         constructor(stripe, gateway_id) {
 
@@ -2977,6 +3258,10 @@ jQuery(function ($) {
                         ct.mountExpress();
                     } else {
                         addDisplayNoneClass();
+                        // Mount the row's own element so its 'ready' (expressButtonReady) can
+                        // confirm Apple Pay. Without this the row waits on the express-button
+                        // list, which is empty whenever those buttons are not rendered.
+                        ct.mountExpress();
                     }
                 }
             });
@@ -3000,6 +3285,11 @@ jQuery(function ($) {
                     $applePayElement.removeClass('fkwcs_display_none');
                     ct.mountGateway();
                 } else {
+                    // The row's own element already confirmed Apple Pay; an express-button list
+                    // without it (e.g. no express buttons rendered) must not hide the row again.
+                    if (ct.apple_pay_ready) {
+                        return;
+                    }
                     $applePayElement.hide();
                     $applePayElement.addClass('fkwcs_display_none');
                     if ($applePayElement.find('input[type="radio"]').is(':checked')) {
@@ -3278,7 +3568,7 @@ jQuery(function ($) {
                     this.logError(result.error);
                     $('.woocommerce-error').remove();
                     FormEl.unblock();
-                    $('.woocommerce-notices-wrapper:first-child').html('<div class="woocommerce-error fkwcs-errors">' + result.error.message + '</div>').show();
+                    $('.woocommerce-notices-wrapper:first-child').html('<div class="woocommerce-error fkwcs-errors">' + fkwcsEscapeHtml(result.error.message) + '</div>').show();
                     this.logError(result.error, order_id);
                 } else {
 
@@ -3433,7 +3723,14 @@ jQuery(function ($) {
             };
 
             $(document.body).on('updated_checkout', function() {
-                addDisplayNoneClass();
+                if (true === ct.amazon_pay_ready) {
+                    // Already confirmed: restore the re-rendered row instead of waiting on the
+                    // express-button list, which is empty whenever those buttons are not rendered.
+                    $('li.payment_method_fkwcs_stripe_amazon_pay').removeClass('fkwcs_display_none');
+                    ct.showRegularGateway();
+                } else {
+                    addDisplayNoneClass();
+                }
             });
 
             // Watchdog: FunnelKit Aero re-renders the place-order area unpredictably (and in multiple
@@ -3465,6 +3762,11 @@ jQuery(function ($) {
                     $amazonPayElement.removeClass('fkwcs_display_none');
                     ct.mountGateway();
                 } else {
+                    // The row's own element already confirmed Amazon Pay; an express-button list
+                    // without it (e.g. no express buttons rendered) must not hide the row again.
+                    if (ct.amazon_pay_ready) {
+                        return;
+                    }
                     $amazonPayElement.hide();
                     $amazonPayElement.addClass('fkwcs_display_none');
                     if ($amazonPayElement.find('input[type="radio"]').is(':checked')) {
@@ -3741,7 +4043,7 @@ jQuery(function ($) {
             if (token_el.length > 0) {
                 token_el.remove();
             }
-            wcCheckoutForm.append(`<input type='hidden' name='fkwcs_confirmation_token' class='fkwcs_confirmation_token' value='${confirmation_token}'>`);
+            fkwcsCheckoutForm().append(fkwcsHiddenInput('fkwcs_confirmation_token', confirmation_token));
             if (this.express_btn_click) {
                 const termsCheckbox = $('#terms');
                 if (termsCheckbox.length) {
@@ -3779,7 +4081,7 @@ jQuery(function ($) {
                     this.logError(result.error);
                     $('.woocommerce-error').remove();
                     FormEl.unblock();
-                    $('.woocommerce-notices-wrapper:first-child').html('<div class="woocommerce-error fkwcs-errors">' + result.error.message + '</div>').show();
+                    $('.woocommerce-notices-wrapper:first-child').html('<div class="woocommerce-error fkwcs-errors">' + fkwcsEscapeHtml(result.error.message) + '</div>').show();
                     this.logError(result.error, order_id);
                 } else {
 
@@ -4698,8 +5000,7 @@ jQuery(function ($) {
                     form.find('input[name="fkwcs_source"]').remove();
 
                     // Add the new payment method
-                    const hiddenInput = `<input type="hidden" name="fkwcs_source" value="${this.payment_method}">`;
-                    form.append(hiddenInput);
+                    form.append(fkwcsHiddenInput('fkwcs_source', this.payment_method));
 
                     // Ensure payment method is selected
                     const paymentMethodRadio = form.find('input[name="payment_method"][value="' + this.gateway_id + '"]');
@@ -5532,9 +5833,9 @@ jQuery(function ($) {
                     let payment_id = response.data.payment_id;
                     let clientSecret = response.data.client_secret;
                     let redirectURL = response.data.redirect_url;
-                    wcCheckoutForm.append(`<input type='hidden' name='payment_intent' class='payment_intent' value='${payment_id}'>`);
-                    wcCheckoutForm.append(`<input type='hidden' name='payment_intent_client_secret' class='payment_intent_client_secret' value='${clientSecret}'>`);
-                    wcCheckoutForm.append(`<input type='hidden' name='fkwcs_source' class='fkwcs_source' value='${payment_id}'>`);
+                    wcCheckoutForm.append(fkwcsHiddenInput('payment_intent', payment_id));
+                    wcCheckoutForm.append(fkwcsHiddenInput('payment_intent_client_secret', clientSecret));
+                    wcCheckoutForm.append(fkwcsHiddenInput('fkwcs_source', payment_id));
 
                     self.elements.submit().then(() => {
                         self.stripe.confirmPayment({
@@ -5885,7 +6186,8 @@ jQuery(function ($) {
                 return;
             }
 
-            history.pushState({}, '', window.location.pathname);
+            // Replace rather than push, so the entry holding the client secret leaves history and Back cannot re-confirm.
+            fkwcsClearConfirmHash();
             $(window).trigger('fkwcs_on_hash_change', [partials]);
         });
     }
@@ -5946,6 +6248,9 @@ jQuery(function ($) {
             if (fkwcs_data.enable_gateways?.fkwcs_stripe_mbway === 'yes') {
                 available_gateways.mbway = new FKWCS_MBWAY(stripe, 'fkwcs_stripe_mbway');
             }
+            if (fkwcs_data.enable_gateways?.fkwcs_stripe_bizum === 'yes') {
+                available_gateways.bizum = new FKWCS_BIZUM(stripe, 'fkwcs_stripe_bizum');
+            }
             if (fkwcs_data.enable_gateways && fkwcs_data.enable_gateways.fkwcs_stripe_cashapp === 'yes') {
                 available_gateways.cashapp = new FKWCS_CASHAPP(stripe, 'fkwcs_stripe_cashapp');
             }
@@ -5983,6 +6288,7 @@ jQuery(function ($) {
                 "FKWCS_AFTERPAY": FKWCS_AFTERPAY,
                 "FKWCS_MOBILEPAY": FKWCS_MOBILEPAY,
                 "FKWCS_MBWAY": FKWCS_MBWAY,
+                "FKWCS_BIZUM": FKWCS_BIZUM,
                 "FKWCS_PIX": FKWCS_PIX,
                 "FKWCS_CASHAPP": FKWCS_CASHAPP,
                 "FKWCS_TWINT": FKWCS_TWINT,
@@ -6041,5 +6347,58 @@ jQuery(function ($) {
                 console.log(err);
             }
         });
+    }
+
+    /**
+     * Stripe error messages are plain text. Escape them before they are put into markup.
+     *
+     * @param {*} text
+     * @return {string}
+     */
+    function fkwcsEscapeHtml(text) {
+        return $('<div/>').text(null === text || undefined === text ? '' : String(text)).html();
+    }
+
+
+    /**
+     * Drops the fkwcs-confirm hash, which carries the intent's client secret, from the address bar and the history entry.
+     */
+    function fkwcsClearConfirmHash() {
+        history.replaceState(history.state, '', window.location.pathname + window.location.search);
+    }
+
+    /**
+     * Only the fields log_frontend_error() reads. A Stripe.js error also carries the PaymentIntent with its client
+     * secret, the payment method with card and billing details, none of which the log needs.
+     *
+     * @param {*} error
+     * @return {Object}
+     */
+    function fkwcsLoggableError(error) {
+        const fields = {};
+        if ('string' === typeof error) {
+            fields.message = error;
+            return fields;
+        }
+        if (!error || 'object' !== typeof error) {
+            return fields;
+        }
+        ['type', 'code', 'decline_code', 'message'].forEach((key) => {
+            if ('string' === typeof error[key] && '' !== error[key]) {
+                fields[key] = error[key];
+            }
+        });
+        return fields;
+    }
+
+    /**
+     * A hidden checkout input whose value is set as a value, never parsed as markup.
+     *
+     * @param {string} name Used as the class as well, as the checkout reads these by class.
+     * @param {string} value
+     * @return {jQuery}
+     */
+    function fkwcsHiddenInput(name, value) {
+        return $('<input>', {type: 'hidden', name: name, 'class': name}).val(value);
     }
 });

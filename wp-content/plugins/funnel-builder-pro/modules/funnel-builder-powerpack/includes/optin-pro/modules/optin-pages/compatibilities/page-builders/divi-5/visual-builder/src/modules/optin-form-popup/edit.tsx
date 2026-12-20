@@ -8,6 +8,7 @@ import { ModuleContainer } from '@divi/module';
 // Local Dependencies.
 import { OptinFormPopupEditProps } from './types';
 import { ModuleStyles } from './styles';
+import { sanitizeHTML } from '../../utils/sanitize';
 import { moduleClassnames } from './module-classnames';
 import { ModuleScriptData } from './module-script-data';
 import defaultRenderAttributes from './module-default-render-attributes.json';
@@ -99,14 +100,14 @@ export const OptinFormPopupEdit = (props: OptinFormPopupEditProps): ReactElement
                 {iconAlign === 'left' && iconCode && (
                   <span
                     className={`wfocu-button-icon et-pb-icon ${iconAlign}`}
-                    dangerouslySetInnerHTML={{ __html: iconCode }}
+                    dangerouslySetInnerHTML={{ __html: sanitizeHTML(iconCode) }}
                   />
                 )}
                 {btnText && <span className="bwf_heading">{btnText}</span>}
                 {iconAlign === 'right' && iconCode && (
                   <span
                     className={`wfocu-button-icon et-pb-icon ${iconAlign}`}
-                    dangerouslySetInnerHTML={{ __html: iconCode }}
+                    dangerouslySetInnerHTML={{ __html: sanitizeHTML(iconCode) }}
                   />
                 )}
               </span>

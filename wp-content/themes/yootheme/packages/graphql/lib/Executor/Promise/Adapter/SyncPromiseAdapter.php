@@ -9,8 +9,7 @@ use YOOtheme\GraphQL\Executor\Promise\PromiseAdapter;
 use YOOtheme\GraphQL\Utils\Utils;
 
 /**
- * Allows changing order of field resolution even in sync environments
- * (by leveraging queue of deferreds and promises).
+ * Allows changing order of field resolution even in sync environments (by leveraging queue of deferreds and promises).
  *
  * @implements PromiseAdapter<SyncPromise>
  */

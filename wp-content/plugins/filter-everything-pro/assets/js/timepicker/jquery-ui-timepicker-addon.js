@@ -9,6 +9,14 @@
 	}
 } )( function ( $ ) {
 	/*
+	 * Filter Everything: jQuery 4 compatibility. The deprecated tpTrim(), $.isFunction(),
+	 * .bind() and the event shorthands (.focus(fn), .click(fn), .change(fn)) were replaced.
+	 */
+	var tpTrim = function ( value ) {
+		return value == null ? '' : String( value ).trim();
+	};
+
+	/*
 	 * Lets not redefine timepicker, Prevent "Uncaught RangeError: Maximum call stack size exceeded"
 	 */
 	$.ui.timepicker = $.ui.timepicker || {};
@@ -189,7 +197,7 @@
 
 			overrides = {
 				beforeShow: function ( input, dp_inst ) {
-					if ( $.isFunction( tp_inst._defaults.evnts.beforeShow ) ) {
+					if ( ( typeof tp_inst._defaults.evnts.beforeShow === 'function' ) ) {
 						return tp_inst._defaults.evnts.beforeShow.call(
 							$input[ 0 ],
 							input,
@@ -202,9 +210,7 @@
 					// Update the time as well : this prevents the time from disappearing from the $input field.
 					// tp_inst._updateDateTime(dp_inst);
 					if (
-						$.isFunction(
-							tp_inst._defaults.evnts.onChangeMonthYear
-						)
+						( typeof tp_inst._defaults.evnts.onChangeMonthYear === 'function' )
 					) {
 						tp_inst._defaults.evnts.onChangeMonthYear.call(
 							$input[ 0 ],
@@ -219,7 +225,7 @@
 					if ( tp_inst.timeDefined === true && $input.val() !== '' ) {
 						tp_inst._updateDateTime( dp_inst );
 					}
-					if ( $.isFunction( tp_inst._defaults.evnts.onClose ) ) {
+					if ( ( typeof tp_inst._defaults.evnts.onClose === 'function' ) ) {
 						tp_inst._defaults.evnts.onClose.call(
 							$input[ 0 ],
 							dateText,
@@ -396,7 +402,7 @@
 						.css( {
 							cursor: 'pointer',
 						} )
-						.focus( function () {
+						.on( 'focus', function () {
 							$input.trigger( 'focus' );
 						} );
 				}
@@ -448,7 +454,7 @@
 					tp_inst._defaults.maxDateTime.getTime()
 				);
 			}
-			tp_inst.$input.bind( 'focus', function () {
+			tp_inst.$input.on( 'focus', function () {
 				tp_inst._onFocus();
 			} );
 
@@ -459,7 +465,7 @@
 		 * add our sliders to the calendar
 		 */
 		_addTimePicker: function ( dp_inst ) {
-			var currDT = $.trim(
+			var currDT = tpTrim(
 				this.$altInput && this._defaults.altFieldTimeOnly
 					? this.$input.val() + ' ' + this.$altInput.val()
 					: this.$input.val()
@@ -529,7 +535,7 @@
 		 */
 		_afterInject: function () {
 			var o = this.inst.settings;
-			if ( $.isFunction( o.afterInject ) ) {
+			if ( ( typeof o.afterInject === 'function' ) ) {
 				o.afterInject.call( this );
 			}
 		},
@@ -729,7 +735,7 @@
 								borderCollapse: 'collapse',
 							} )
 							.find( 'td' )
-							.click( function ( e ) {
+							.on( 'click', function ( e ) {
 								var $t = $( this ),
 									h = $t.html(),
 									n = parseInt( h.replace( /[^0-9]/g ), 10 ),
@@ -809,7 +815,7 @@
 						selectLocalTimezone( tp_inst );
 					}
 				}
-				this.timezone_select.change( function () {
+				this.timezone_select.on( 'change', function () {
 					tp_inst._onTimeChange();
 					tp_inst._onSelectHandler();
 					tp_inst._afterInject();
@@ -825,7 +831,7 @@
 				}
 
 				this.$timeObj = $tp.find( '.ui_tpicker_time_input' );
-				this.$timeObj.change( function () {
+				this.$timeObj.on( 'change', function () {
 					var timeFormat = tp_inst.inst.settings.timeFormat;
 					var parsedTime = $.datepicker.parseTime(
 						timeFormat,
@@ -1663,7 +1669,7 @@
 							'>';
 						if ( unit === 'hour' ) {
 							sel += $.datepicker.formatTime(
-								$.trim( format.replace( /[^ht ]/gi, '' ) ),
+								tpTrim( format.replace( /[^ht ]/gi, '' ) ),
 								{ hour: i },
 								tp_inst._defaults
 							);
@@ -1684,7 +1690,7 @@
 
 					$( sel )
 						.appendTo( obj )
-						.change( function ( e ) {
+						.on( 'change', function ( e ) {
 							tp_inst._onTimeChange();
 							tp_inst._onSelectHandler();
 							tp_inst._afterInject();

@@ -175,6 +175,14 @@ class Twint extends LocalGateway {
 				}
 			} elseif ( 'succeeded' === $intent->status || 'requires_capture' === $intent->status ) {
 				$redirect_url = $this->process_final_order( end( $intent->charges->data ), $order_id );
+			} elseif ( 'requires_action' === $intent->status && empty( $intent->last_payment_error ) ) {
+				/**
+				 * TWINT can send the buyer back before Stripe confirms the payment.
+				 * The intent is still waiting, not failed: the payment_intent webhook completes or fails the order.
+				 */
+				Helper::log( sprintf( 'TWINT payment awaiting confirmation for order %d', $order->get_id() ) );
+				do_action( 'fkwcs_twint_requires_action', $intent, $order_id, $order );
+				$redirect_url = $this->get_return_url( $order );
 			} elseif ( 'requires_payment_method' === $intent->status || 'requires_action' === $intent->status ) {
 
 				$redirect_url = wc_get_checkout_url();
@@ -191,7 +199,7 @@ class Twint extends LocalGateway {
 				$status_message = isset( $intent->last_payment_error ) /* translators: 1) The error message that was received from Stripe. */ ? sprintf( __( 'Stripe SCA authentication failed. Reason: %s', 'funnelkit-stripe-woo-payment-gateway' ), $intent->last_payment_error->message ) : __( 'Stripe SCA authentication failed.', 'funnelkit-stripe-woo-payment-gateway' );
 				$this->mark_order_failed( $order, $status_message );
 			}
-			Helper::log( 'Redirecting to :' . $redirect_url );
+			Helper::log( 'Redirecting to :' . remove_query_arg( array( 'key', 'order_key' ), $redirect_url ) );
 		} catch ( \Exception $e ) {
 			$redirect_url = $woocommerce->cart->is_empty() ? get_permalink( wc_get_page_id( 'shop' ) ) : wc_get_checkout_url();
 			wc_add_notice( esc_html( $e->getMessage() ), 'error' );

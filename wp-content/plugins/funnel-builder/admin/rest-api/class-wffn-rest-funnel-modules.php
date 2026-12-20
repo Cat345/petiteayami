@@ -1450,6 +1450,12 @@ if ( ! class_exists( 'WFFN_REST_Funnel_Modules' ) ) {
 			if ( isset( $step_id ) && absint( $step_id ) > 0 && $this->is_valid_page_type( $type ) ) {
 				$step_id = absint( $step_id );
 
+				$step_post_types = $this->get_step_post_types();
+
+				if ( ! isset( $step_post_types[ $type ] ) || get_post_type( $step_id ) !== $step_post_types[ $type ] ) {
+					return rest_ensure_response( $resp );
+				}
+
 				if ( 'wc_checkout' === $type ) {
 					return $this->remove_wc_template( $step_id );
 				}
@@ -1459,6 +1465,7 @@ if ( ! class_exists( 'WFFN_REST_Funnel_Modules' ) ) {
 
 					return $this->remove_upsell_template( $upsell_id, $step_id );
 				}
+
 
 				$template                    = $this->default_design_data();
 				$template['template_active'] = 'no';
@@ -1503,6 +1510,11 @@ if ( ! class_exists( 'WFFN_REST_Funnel_Modules' ) ) {
 			}
 
 			if ( absint( $step_id ) > 0 && ! empty( $type ) ) {
+
+				$step_post_types = $this->get_step_post_types();
+				if ( ! isset( $step_post_types[ $type ] ) || get_post_type( $step_id ) !== $step_post_types[ $type ] ) {
+					return rest_ensure_response( $resp );
+				}
 
 				$template = $this->sanitize_custom( $design );
 				if ( ! is_array( $template ) || count( $template ) === 0 ) {
@@ -1564,6 +1576,25 @@ if ( ! class_exists( 'WFFN_REST_Funnel_Modules' ) ) {
 			return rest_ensure_response( $resp );
 		}
 
+		/**
+		 * One list of the step types that design and state writes may touch, keyed by the step type slug used by the
+		 * REST routes. Every route that writes to a step post checks the post type against this single list.
+		 *
+		 * @return array
+		 */
+		public function get_step_post_types() {
+			return array(
+				'landing'     => 'wffn_landing',
+				'optin'       => 'wffn_optin',
+				'optin_ty'    => 'wffn_oty',
+				'wc_thankyou' => 'wffn_ty',
+				'wc_checkout' => 'wfacp_checkout',
+				'wfob'        => 'wfob_bump',
+				'wc_upsells'  => 'wfocu_funnel',
+				'offer'       => 'wfocu_offer',
+			);
+		}
+
 		// Save form state.
 		public function save_state( WP_REST_Request $request ) {
 			$resp = array(
@@ -1574,7 +1605,7 @@ if ( ! class_exists( 'WFFN_REST_Funnel_Modules' ) ) {
 			$step_id = $request->get_param( 'step_id' );
 			$options = $request->get_body();
 
-			if ( absint( $step_id ) && ! empty( $options ) ) {
+			if ( absint( $step_id ) && in_array( get_post_type( absint( $step_id ) ), $this->get_step_post_types(), true ) && ! empty( $options ) ) {
 
 				$posted_data = $this->sanitize_custom( $options );
 				$step_id     = isset( $step_id ) ? absint( $step_id ) : '';

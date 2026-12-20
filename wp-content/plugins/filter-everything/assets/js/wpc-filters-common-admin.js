@@ -1,5 +1,5 @@
 /*!
- * Filter Everything common admin 1.9.8
+ * Filter Everything common admin 1.9.9
  */
 (function($) {
     "use strict";
@@ -175,7 +175,7 @@
                 console.log(tab);
 
                 if (tab.length) {
-                    tab.click();
+                    tab.trigger('click');
                 } else {
                     console.warn('Tab not found', hash);
                 }

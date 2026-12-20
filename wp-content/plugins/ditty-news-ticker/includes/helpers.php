@@ -328,6 +328,15 @@ function ditty_extensions() {
 			'url' 		=> 'https://www.metaphorcreations.com/downloads/ditty-rss-ticker/',
 		),
 	);
+	// Tag the store links so metaphorcreations.com can credit the sales they lead to.
+	foreach ( $extensions as $slug => $extension ) {
+		$extensions[$slug]['url'] = add_query_arg( array(
+			'utm_source'   => 'ditty',
+			'utm_medium'   => 'plugin',
+			'utm_campaign' => 'extensions_page',
+			'utm_content'  => $slug,
+		), $extension['url'] );
+	}
 	$extensions = apply_filters( 'ditty_extensions', $extensions );
 	$extensions = ditty_legacy_extensions( $extensions );
 	ksort( $extensions );
@@ -991,6 +1000,12 @@ function ditty_is_public( $ditty_id ) {
 
 function ditty_render( $atts ) {
 	global $ditty_singles;
+
+	// Lets Ditty One render a Ditty that has been switched over to it.
+	$pre = apply_filters( 'ditty_pre_render', null, $atts );
+	if ( null !== $pre ) {
+		return $pre;
+	}
 	if ( empty( $ditty_singles ) ) {
 		$ditty_singles = array();
 	}
@@ -1229,7 +1244,7 @@ function ditty_get_globals() {
 			$prepared_ditty[] = $ditty;
 		}
 	}
-	return $prepared_ditty;
+	return apply_filters( 'ditty_globals', $prepared_ditty );
 }
 
 /**
@@ -1930,4 +1945,15 @@ function ditty_kses_post( $content ) {
 
   // Use wp_kses() with the extended allowed tags to filter the content
   return wp_kses( $content, $allowed_tags );
+}
+
+if ( ! function_exists( 'ditty_register_display_type' ) ) {
+	/**
+	 * Ditty Pro 1.0.2 calls this, but it was only ever on an unreleased
+	 * branch. Defined here so those sites don't stop with a fatal error; the
+	 * Ditty Pro grid isn't registered.
+	 *
+	 * @since 3.1.75
+	 */
+	function ditty_register_display_type() {}
 }

@@ -1,5 +1,5 @@
 /*!
- * Filter Everything set admin 1.9.8
+ * Filter Everything set admin 1.9.9
  */
 (function($) {
     "use strict";
@@ -60,7 +60,7 @@
                     $(this).attr('data-name', $(this).attr('name')).removeAttr('name');
                 });
 
-                $el.submit();
+                $el.trigger('submit');
 
                 // Restore name after submit
                 $toDisable.each(function() {
@@ -285,7 +285,7 @@
             if( exclude.includes( currentVal ) || forbiddenTaxes.includes( currentVal ) ){
                 $(this).attr( 'disabled', 'disabled' );
             }else{
-                $(this).removeAttr( 'disabled' );
+                $(this).prop('disabled', false);
             }
         } );
 
@@ -597,7 +597,7 @@
                 if( entity === 'post_meta_num' || entity === 'tax_numeric' || entity === 'taxonomy_product_visibility' ){
                     $(this).attr('disabled', 'disabled');
                 }else{
-                    $(this).removeAttr('disabled');
+                    $(this).prop('disabled', false);
                 }
             });
         });
@@ -763,7 +763,7 @@
 
         });
 
-        $('.wpc-filter-set-wrapper .wpc-filters-list').keydown(function(e){
+        $('.wpc-filter-set-wrapper .wpc-filters-list').on('keydown', function(e){
             if (e.keyCode == 65 && (e.ctrlKey || e.metaKey) ) {
                 e.target.select()
             }
@@ -896,7 +896,7 @@
             let otherFieldName = $(this).attr('name');
             let $customField = $( '.wpc-date-custom-format[name="'+otherFieldName+'"]' );
             if ( $(this).attr('value') === 'other' ) {
-                $customField.removeAttr('disabled');
+                $customField.prop('disabled', false);
             } else {
                 $customField.val( $(this).val() );
                 $customField.attr('disabled', 'disabled');
@@ -1198,7 +1198,7 @@
         e.preventDefault();
         $(this).parents('.range-list-value').remove();
         if($('.range-list-value').length < wpcSetVars.limitForRangeList && $('.wpc-field-show-range-list-input').is(':disabled')){
-            $('.wpc-field-show-range-list-input').removeAttr('disabled');
+            $('.wpc-field-show-range-list-input').prop('disabled', false);
         }
         if($('.wpc-range-list-value-error-button').length > 0){
             $('.wpc-range-list-value-error-button').remove();
@@ -1532,7 +1532,7 @@
                 .trigger('input');
         } else {
             $('#wpc_filter_fields-'+fid+'-slug').val('')
-                .removeAttr('readonly')
+                .prop('readonly', false)
                 .trigger('input');
         }
 
@@ -1546,8 +1546,8 @@
             $('#wpc_filter_fields-'+fid+'-orderby option[value="menuasc"]').attr('disabled', 'disabled');
             $('#wpc_filter_fields-'+fid+'-orderby option[value="menudesc"]').attr('disabled', 'disabled');
         }else{
-            $('#wpc_filter_fields-'+fid+'-orderby option[value="menuasc"]').removeAttr('disabled');
-            $('#wpc_filter_fields-'+fid+'-orderby option[value="menudesc"]').removeAttr('disabled');
+            $('#wpc_filter_fields-'+fid+'-orderby option[value="menuasc"]').prop('disabled', false);
+            $('#wpc_filter_fields-'+fid+'-orderby option[value="menudesc"]').prop('disabled', false);
         }
     }
 
@@ -1556,20 +1556,20 @@
         let fid = entitySelect.parents('.wpc-filter-item').data('fid');
         if( val === 'post_meta_num' || val === 'tax_numeric' ) {
             $('#wpc_filter_fields-' + fid + '-view option:not([value="range"])').attr('disabled', 'disabled');
-            $('#wpc_filter_fields-' + fid + '-view option[value="range"]').removeAttr('disabled').prop('selected', true);
+            $('#wpc_filter_fields-' + fid + '-view option[value="range"]').prop('disabled', false).prop('selected', true);
             $('#wpc_filter_fields-' + fid + '-view').trigger('change');
         } else if ( val === 'taxonomy_product_visibility' ) {
-            $('#wpc_filter_fields-' + fid + '-view option[value="rating"]').removeAttr('disabled')
+            $('#wpc_filter_fields-' + fid + '-view option[value="rating"]').prop('disabled', false)
                 .prop('selected', true);
             $('.wpc-form-fields-table').addClass('wpc-view-rating');
         }
         else if ( val === 'post_date' || val === 'post_meta_date' ) {
             $('#wpc_filter_fields-' + fid + '-view option:not([value="date"])').attr('disabled', 'disabled');
-            $('#wpc_filter_fields-' + fid + '-view option[value="date"]').removeAttr('disabled')
+            $('#wpc_filter_fields-' + fid + '-view option[value="date"]').prop('disabled', false)
                 .prop('selected', true);
             $('#wpc_filter_fields-' + fid + '-view').trigger('change');
         }else{
-            $('#wpc_filter_fields-'+fid+'-view option').removeAttr('disabled')
+            $('#wpc_filter_fields-'+fid+'-view option').prop('disabled', false)
             $('#wpc_filter_fields-'+fid+'-view option:not([disabled]):first').prop('selected', true);
             $('#wpc_filter_fields-'+fid+'-view option[value="range"]').attr('disabled', 'disabled');
             $('#wpc_filter_fields-'+fid+'-view option[value="rating"]').attr('disabled', 'disabled');
@@ -1586,16 +1586,16 @@
 
         if ( val === 'author_author' || val === 'post_meta_exists' || val === 'taxonomy_product_visibility' ) {
             $( '#wpc_filter_fields-' + fid + '-logic option[value="and"]' ).attr( 'disabled', 'disabled' );
-            $( '#wpc_filter_fields-'+fid+'-logic option[value="or"]' ).removeAttr( 'disabled' );
+            $( '#wpc_filter_fields-'+fid+'-logic option[value="or"]' ).prop('disabled', false);
             $( '#wpc_filter_fields-' + fid + '-logic option[value="or"]' ).prop( 'selected', true );
         } else if ( val === 'post_meta_num' || val === 'tax_numeric' || val === 'post_date' || val === 'post_meta_date' ) {
             // If filter is numeric logic can be AND only
             $( '#wpc_filter_fields-' + fid + '-logic option[value="or"]' ).attr( 'disabled', 'disabled' );
-            $( '#wpc_filter_fields-' + fid + '-logic option[value="and"]' ).removeAttr( 'disabled');
+            $( '#wpc_filter_fields-' + fid + '-logic option[value="and"]' ).prop('disabled', false);
             $( '#wpc_filter_fields-' + fid + '-logic option[value="and"]' ).prop( 'selected', true );
         } else {
-            $( '#wpc_filter_fields-'+fid+'-logic option[value="and"]' ).removeAttr( 'disabled' );
-            $( '#wpc_filter_fields-'+fid+'-logic option[value="or"]' ).removeAttr( 'disabled' );
+            $( '#wpc_filter_fields-'+fid+'-logic option[value="and"]' ).prop('disabled', false);
+            $( '#wpc_filter_fields-'+fid+'-logic option[value="or"]' ).prop('disabled', false);
         }
 
         return true;
@@ -1640,7 +1640,7 @@
                     .attr( 'id', eNameTag.attr('id') );
 
                 eNameTag.val('');
-                eNameTag.removeAttr('readonly');
+                eNameTag.prop('readonly', false);
                 eNameTag.replaceWith(eNameInput);
 
                 eNameInput.parents('.wpc-field-ename-tr').show();
@@ -1821,7 +1821,7 @@
                     .attr( 'name', eNameTag.attr('name') )
                     .attr( 'id', eNameTag.attr('id') );
 
-                eNameTag.removeAttr( 'readonly' );
+                eNameTag.prop('readonly', false);
                 eNameTag.replaceWith( eNameSelect );
                 //@todo - if already existing tax_numeric slug presents, it should be inserted as usual
                 //@todo - if filter by this tax numeric entity exists, it should be deactivated in the Tax num dropdown

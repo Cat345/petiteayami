@@ -63,35 +63,35 @@
 				var timeout = false;
 
 				if(opts.activation == "hover"){
-					org_elem.hover(function(){
+					org_elem.on('mouseenter', function(){
 						active_tiptip();
-					}, function(){
+					}).on('mouseleave', function(){
 						if(!opts.keepAlive || !tiptip_holder.is(':hover')){
 							deactive_tiptip();
 						}
 					});
 					if(opts.keepAlive){
-						tiptip_holder.hover(function(){}, function(){
+						tiptip_holder.on('mouseleave', function(){
 							deactive_tiptip();
 						});
 					}
 				} else if(opts.activation == "focus"){
-					org_elem.focus(function(){
+					org_elem.on('focus', function(){
 						active_tiptip();
-					}).blur(function(){
+					}).on('blur', function(){
 						deactive_tiptip();
 					});
 				} else if(opts.activation == "click"){
-					org_elem.click(function(){
+					org_elem.on('click', function(){
 						active_tiptip();
 						return false;
-					}).hover(function(){},function(){
+					}).on('mouseleave', function(){
 						if(!opts.keepAlive){
 							deactive_tiptip();
 						}
 					});
 					if(opts.keepAlive){
-						tiptip_holder.hover(function(){}, function(){
+						tiptip_holder.on('mouseleave', function(){
 							deactive_tiptip();
 						});
 					}

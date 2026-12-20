@@ -124,6 +124,23 @@ class WPML extends Abstract_Localization_Integration {
 	}
 
 	/**
+	 * Get the WPML language code of the default language
+	 *
+	 * @since 3.7.9
+	 *
+	 * @return string|null WPML language code (e.g., 'en', 'pt-br') or null if not set
+	 */
+	public function get_default_language_identifier(): ?string {
+		if ( ! $this->is_plugin_active() ) {
+			return null;
+		}
+
+		$default_code = apply_filters( 'wpml_default_language', null );
+
+		return is_string( $default_code ) && '' !== $default_code ? $default_code : null;
+	}
+
+	/**
 	 * Get the language code for a specific product
 	 *
 	 * @param int $product_id Product ID
@@ -202,13 +219,20 @@ class WPML extends Abstract_Localization_Integration {
 	/**
 	 * Runs a callback with WPML switched to a language, then switches back.
 	 *
-	 * WPML narrows term and post queries to its current language in every context: the
-	 * admin's language switcher selection on admin and admin-ajax requests, the default
-	 * language in WP-Cron. Pass a language code to pin a query to it, or 'all' to query
-	 * every language. Nothing is switched when WPML is not active, when no language is
-	 * given, or when WPML is already on that language, so the common case has no side
-	 * effects. The previous language is restored even if the callback throws. Polylang is
-	 * unaffected: it reads the query's own 'lang' argument instead.
+	 * WPML narrows term and post queries to its current language in every context, and
+	 * swaps terms and permalinks for their current-language translations. On wp-admin
+	 * pages that is the admin's language switcher selection. On admin-ajax requests it is
+	 * the request's 'lang' argument, else the admin switcher's cookie when the Referer is
+	 * a wp-admin page, else the storefront language cookie, else the default language:
+	 * a loopback request sends no Referer, so one that forwards a visitor's cookies runs
+	 * in the language that visitor last browsed the storefront in. In WP-Cron it is the
+	 * default language. Pass a language code to pin a query to it, or 'all' to query
+	 * every language. Nothing is switched when no multilingual plugin answers the WPML
+	 * API, when no language is given, or when it is already on that language, so the
+	 * common case has no side effects. The previous language is restored even if the
+	 * callback throws. Polylang's WPML compatibility layer answers the same API, so this
+	 * switches Polylang's current language too; Polylang also honors a query's own 'lang'
+	 * argument, which takes precedence.
 	 *
 	 * @since 3.7.9
 	 *

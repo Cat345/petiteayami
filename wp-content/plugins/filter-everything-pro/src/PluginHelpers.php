@@ -95,8 +95,11 @@ trait PluginHelpers
         $isMainListing    = $query_to_check->is_main_query() || $isArchiveListing;
         $mainQueryHash    = '';
 
-        if( $isArchiveListing && isset( $GLOBALS['wp_the_query'] ) && $GLOBALS['wp_the_query'] instanceof \WP_Query ){
-            $mainQueryHash = $GLOBALS['wp_the_query']->get('flrt_query_hash');
+        if( $isArchiveListing ){
+            $mainQuery = WP_Query_Source_Detector::page_main_query( $query_to_check );
+            if( $mainQuery instanceof \WP_Query && $mainQuery !== $query_to_check ){
+                $mainQueryHash = $mainQuery->get('flrt_query_hash');
+            }
         }
 
         foreach ( $sets as $set ){

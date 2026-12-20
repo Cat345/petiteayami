@@ -43,6 +43,9 @@ if ( ! class_exists( 'WFACP_Optimizations' ) ) {
 
 			$top_countries = [];
 			foreach ( self::$preferred_countries as $val ) {
+				if ( ! is_array( $val ) || ! isset( $val['id'] ) || ! is_string( $val['id'] ) ) {
+					continue;
+				}
 				$code = trim( $val['id'] );
 				if ( isset( $countries[ $code ] ) ) {
 					$top_countries[ $code ] = $countries[ $code ];

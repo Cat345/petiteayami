@@ -1294,12 +1294,17 @@
                     payment_data['woocommerce-process-checkout-nonce'] = checkout_nonce;
                 }
 
-                return $.when($.ajax({
-                    type: 'POST',
-                    data: payment_data,
-                    dataType: 'text', // Set to 'text' to handle any extra text around JSON
-                    url: this.ajaxEndpoint('wc_stripe_create_order')
-                }));
+                // A native Promise, not $.when(): jQuery 3 runs .then() handlers through setTimeout,
+                // so the redirect never started when the page's timers did not run (for example a
+                // hidden in-app browser behind the wallet sheet) and the paid customer stayed on checkout.
+                return new Promise((resolve, reject) => {
+                    $.ajax({
+                        type: 'POST',
+                        data: payment_data,
+                        dataType: 'text', // Set to 'text' to handle any extra text around JSON
+                        url: this.ajaxEndpoint('wc_stripe_create_order')
+                    }).done(resolve).fail(() => resolve('')); // A failed request takes the same path as an unusable answer below: the form is unblocked and the wallet sheet is closed.
+                });
             });
 
             order_created.then((responseText) => {
@@ -1528,7 +1533,21 @@
             return this._selectedProductXHR;
         }
 
+        /**
+         * Sends only the fields log_frontend_error() reads. A Stripe.js error also carries the PaymentIntent with its
+         * client secret and the payment method with card and billing details, none of which the log needs.
+         */
         logError(error, failed = false) {
+            const fields = {};
+            if ('string' === typeof error) {
+                fields.message = error;
+            } else if (error && 'object' === typeof error) {
+                ['type', 'code', 'decline_code', 'message'].forEach((key) => {
+                    if ('string' === typeof error[key] && '' !== error[key]) {
+                        fields[key] = error[key];
+                    }
+                });
+            }
             $.ajax({
                 type: 'POST',
                 url: fkwcs_data.admin_ajax,
@@ -1536,7 +1555,7 @@
                     action: 'fkwcs_js_errors',
                     _security: fkwcs_data.js_nonce,
                     failed: failed,
-                    error: error,
+                    error: fields,
                 },
             });
         }
@@ -1824,6 +1843,16 @@
                 address_data.shipping_address_2 = shipping_data.address.line2;
                 address_data.shipping_city = shipping_data.address.city;
                 address_data.shipping_state = shipping_data.address.state;
+                /**
+                 * The correction made in walletStateFromPostcode() for this same address: same country,
+                 * same wallet state, and a postcode that starts with the one looked up (some wallets
+                 * shorten the postcode until the payment is authorised).
+                 */
+                const stateFix = this.walletStateFix;
+                const tidy = (value) => String(value || '').replace(/\s+/g, '').toUpperCase();
+                if (stateFix && stateFix.country === shipping_data.address.country && tidy(stateFix.from) === tidy(shipping_data.address.state) && 0 === tidy(shipping_data.address.postal_code).indexOf(tidy(stateFix.postcode))) {
+                    address_data.shipping_state = stateFix.state;
+                }
                 address_data.shipping_postcode = shipping_data.address.postal_code;
                 address_data.ship_to_different_address = 1;
                 /**
@@ -1915,7 +1944,7 @@
                     this.logError(result.error);
                     $('.woocommerce-error').remove();
                     FormEl.unblock();
-                    $('.woocommerce-notices-wrapper:first-child').html('<div class="woocommerce-error fkwcs-errors">' + result.error.message + '</div>').show();
+                    $('.woocommerce-notices-wrapper:first-child').html($('<div class="woocommerce-error fkwcs-errors"></div>').text(result.error.message)).show();
 
                 } else {
 
@@ -2004,6 +2033,56 @@
         }
 
         /**
+         * A wallet address can carry a state that does not belong to its postcode. FunnelKit Checkout answers
+         * its filter `wfacp_state_from_postcode` with a postcode lookup while its "Auto fill State from Zip
+         * Code and Country" setting is on, so apply that filter before the address is used and shipping and
+         * tax are worked out for the right state. The wallet is never held up: no FunnelKit Checkout on the
+         * page, nobody answering the filter, no answer within 2 s, or an error all leave its state as it is.
+         *
+         * @param {Object} data Address about to be sent to fkwcs_update_shipping_address; `state` is corrected in place.
+         * @returns {jQuery.Deferred} Always resolves.
+         */
+        walletStateFromPostcode(data) {
+            const done = $.Deferred();
+            this.walletStateFix = null;
+            // Only the newest address may leave a correction behind: the buyer can pick another one before this answer arrives.
+            const run = this.walletStateRun = (this.walletStateRun || 0) + 1;
+            const hooks = window.wfacp_frontend && window.wfacp_frontend.hooks;
+            let lookup = null;
+            try {
+                // The answer is a promise of the state to use, or of '' to keep the wallet's.
+                lookup = hooks && data.country && data.postcode ? hooks.applyFilters('wfacp_state_from_postcode', null, data.country, data.postcode, data.state || '') : null;
+            } catch (e) {
+                lookup = null;
+            }
+            if (!lookup || 'function' !== typeof lookup.then) {
+                return done.resolve();
+            }
+            let settled = false;
+            const finish = () => {
+                settled = true;
+                done.resolve();
+            };
+            const timer = setTimeout(finish, 2000);
+            lookup.then((state) => {
+                if (settled) {
+                    return;
+                }
+                clearTimeout(timer);
+                if (state && state !== data.state && run === this.walletStateRun) {
+                    // Kept for prepareShippingAddress(): the wallet repeats its own state when the order is placed.
+                    this.walletStateFix = {country: data.country, postcode: data.postcode, from: data.state, state: state};
+                    data.state = state;
+                }
+                finish();
+            }, () => {
+                clearTimeout(timer);
+                finish();
+            });
+            return done;
+        }
+
+        /**
          * Shipping address selection change, responsible for new shipping methods
          * @param event
          * @returns {*}
@@ -2041,7 +2120,9 @@
 
             // The wallet sends the address as soon as its sheet opens, which can be before the product-page
             // add-to-cart finishes; shipping on an empty cart has no rates and the wallet rejects the address.
-            $.when(this.pendingAddToCart).always(() => $.ajax({
+            // The state check is waited for as well, whether the add-to-cart succeeded or failed.
+            const stateChecked = this.walletStateFromPostcode(data);
+            $.when(this.pendingAddToCart).always(() => stateChecked.always(() => $.ajax({
                 type: 'POST',
                 data: data,
                 url: this.ajaxEndpoint('fkwcs_update_shipping_address'),
@@ -2070,7 +2151,7 @@
                     // Transport failure: reject so the wallet sheet closes instead of hanging.
                     event.reject({status: 'fail'});
                 }
-            }));
+            })));
         }
 
         shippingOptionChange(event, cb = '') {
@@ -2326,6 +2407,33 @@
 
                 if ('yes' === fkwcs_data.is_product && !fkcartSliderModal.hasClass('fkcart-show')) {
                     return;
+                }
+                // A shopper who lands on a product page with a filled cart has no cart details yet: the fragment
+                // refresh at load read FK Cart's fragments before FK Cart stored them, which it does when the
+                // drawer opens. Read them again now and build the drawer buttons from them. setRequestData() would
+                // also re-price the product page wallet with the cart total, so set the request data directly.
+                if ('yes' === fkwcs_data.is_product && Object.keys(this.cart_request_data).length === 0 && typeof fkcart_app_data !== 'undefined' && typeof Storage !== 'undefined') {
+                    let fkcartFragments = null;
+                    try {
+                        fkcartFragments = JSON.parse(sessionStorage.getItem(fkcart_app_data.fragment_name));
+                    } catch (e) {
+                        fkcartFragments = null;
+                    }
+                    const details = (fkcartFragments !== null && 'object' === typeof fkcartFragments) ? fkcartFragments.fkwcs_cart_details : null;
+                    if (details && 'object' === typeof details && details.order_data) {
+                        this.cart_request_data = details;
+                        this.request_data = Object.assign({}, this.dataCommon, {
+                            total: details.order_data.total,
+                            currency: details.order_data.currency,
+                            country: details.order_data.country_code,
+                            requestShipping: ('yes' === details.shipping_required),
+                            displayItems: details.order_data.displayItems || [],
+                            is_fkwcs_need_payment: details.is_fkwcs_need_payment === true,
+                        });
+                        this.refreshCheckoutNonceFromFragments(fkcartFragments);
+                        this.generateExpressButton('fkcart');
+                        return;
+                    }
                 }
                 // Only build the slide-cart express buttons once the cart amount/data is available.
                 // Generating with empty cart data makes the Express Checkout Element (Apple/Link/Amazon)

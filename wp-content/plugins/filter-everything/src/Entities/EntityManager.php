@@ -846,7 +846,29 @@ class EntityManager
 
                 do_action( 'wpc_all_set_wp_queried_posts' , $set_filter_query, $setId );
 
+                // The clone must return every post of the set. A theme or plugin that pages all
+                // product queries (nopaging switched back to false in pre_get_posts, or its own
+                // LIMIT in post_limits) made WP_Query build «LIMIT 0, -1», a SQL syntax error that
+                // left the filters without counters, or cut the counters down to one page.
+                $keepUnpaged = static function ( $query ) use ( $set_filter_query ) {
+                    if ( $query === $set_filter_query ) {
+                        $query->set( 'posts_per_page', -1 );
+                        $query->set( 'nopaging', true );
+                    }
+                };
+                $dropLimits = static function ( $clauses, $query ) use ( $set_filter_query ) {
+                    if ( $query === $set_filter_query ) {
+                        $clauses['limits'] = '';
+                    }
+                    return $clauses;
+                };
+                add_action( 'pre_get_posts', $keepUnpaged, PHP_INT_MAX );
+                add_filter( 'posts_clauses_request', $dropLimits, PHP_INT_MAX, 2 );
+
                 $ids = $set_filter_query->get_posts();
+
+                remove_action( 'pre_get_posts', $keepUnpaged, PHP_INT_MAX );
+                remove_filter( 'posts_clauses_request', $dropLimits, PHP_INT_MAX );
 
             }
 

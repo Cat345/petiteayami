@@ -20,6 +20,9 @@ class PermalinksTab extends BaseSettings
 
     public $optionName  = 'wpc_filter_permalinks';
 
+    /** @var bool true while syncWithFilters() writes the option, so the form validation stays out */
+    private static $syncing = false;
+
     public function init()
     {
         add_action( 'admin_init', array( $this, 'initSettings') );
@@ -124,7 +127,7 @@ class PermalinksTab extends BaseSettings
         return array_merge( $other_saved_options, $num_saved_options );
     }
 
-    private function updatePostsPrefixes( $prefixChangeFrom, $prefixChangeTo )
+    private function updatePostsPrefixes( $prefixChangeFrom, $prefixChangeTo, $entityKey = '' )
     {
         $result = true;
 
@@ -148,6 +151,15 @@ class PermalinksTab extends BaseSettings
 
         if( ! empty( $postsToChange ) ){
             foreach ( $postsToChange as $postId ){
+                // Only the filters of the entity whose prefix changed: another entity may
+                // share the old prefix by mistake, and its filters must not follow along.
+                if ( $entityKey !== '' ) {
+                    $content = flrt_safe_unserialize( get_post_field( 'post_content', $postId ) );
+                    if ( ! is_array( $content ) || empty( $content['entity'] )
+                        || $this->fs->getEntityKey( $content['entity'], isset( $content['e_name'] ) ? $content['e_name'] : '' ) !== $entityKey ) {
+                        continue;
+                    }
+                }
 
                 $toSave = array(
                     'ID' => $postId,
@@ -165,9 +177,104 @@ class PermalinksTab extends BaseSettings
         return $result;
     }
 
+    /**
+     * Entity key of a filter as the Filter Set form posts it or as it is stored: a taxonomy
+     * comes as «taxonomy_pa_size», and a stray e_name posted with it must not end up in the
+     * key (that produced keys like «taxonomy_pa_x#attribute_…» that matched nothing).
+     *
+     * @param array $filter
+     * @return string e.g. taxonomy#pa_size, post_meta#_price
+     */
+    public static function entityKeyOfFilter( $filter )
+    {
+        $entity = isset( $filter['entity'] ) ? (string) $filter['entity'] : '';
+        $e_name = isset( $filter['e_name'] ) ? (string) $filter['e_name'] : '';
+
+        // Full taxonomy name from the form: the taxonomy is in the name, e_name is not used
+        if ( strpos( $entity, 'taxonomy_' ) === 0 ) {
+            return 'taxonomy#' . substr( $entity, strlen( 'taxonomy_' ) );
+        }
+
+        return Container::instance()->getFilterService()->getEntityKey( $entity, $e_name );
+    }
+
+    /**
+     * Entity keys used by filters that still exist: the filter and its Filter Set are not
+     * in the trash, and the Filter Set has not been deleted. Filters left behind by a deleted
+     * Filter Set (orphans) do not count.
+     *
+     * @return array entity key => [ 'prefix' => post_name of its first filter, 'ids' => filter IDs ]
+     */
+    public static function liveFilterEntities()
+    {
+        global $wpdb;
+
+        $rows = $wpdb->get_results( $wpdb->prepare(
+            "SELECT f.ID, f.post_name, f.post_content
+               FROM {$wpdb->posts} f
+              INNER JOIN {$wpdb->posts} s ON s.ID = f.post_parent AND s.post_type = %s AND s.post_status NOT IN ( 'trash', 'auto-draft' )
+              WHERE f.post_type = %s AND f.post_status NOT IN ( 'trash', 'auto-draft' )
+              ORDER BY f.ID",
+            FLRT_FILTERS_SET_POST_TYPE,
+            FLRT_FILTERS_POST_TYPE
+        ) );
+
+        $fs       = Container::instance()->getFilterService();
+        $entities = [];
+
+        foreach ( (array) $rows as $row ) {
+            $content = flrt_safe_unserialize( $row->post_content );
+            if ( ! is_array( $content ) || empty( $content['entity'] ) ) {
+                continue;
+            }
+            $entityKey = $fs->getEntityKey( $content['entity'], isset( $content['e_name'] ) ? $content['e_name'] : '' );
+            if ( ! isset( $entities[ $entityKey ] ) ) {
+                $entities[ $entityKey ] = [ 'prefix' => $row->post_name, 'ids' => [] ];
+            }
+            $entities[ $entityKey ]['ids'][] = (int) $row->ID;
+        }
+
+        return $entities;
+    }
+
+    /**
+     * Brings the URL prefixes (option wpc_filter_permalinks, 'entity#e_name' => prefix) in line
+     * with the filters that exist. Prefixes of entities no filter uses any more are removed, and
+     * an entity a filter uses but the list lacks gets that filter's prefix unless another entity
+     * already has it. Prefixes that stay are never changed, so URLs and SEO Rules keep working.
+     *
+     * Runs after a Filter Set is saved, trashed, restored or deleted (also by WP-Cron) and after
+     * an import, which used to leave prefixes of deleted filters behind for good.
+     *
+     * @return array the prefixes after the sync
+     */
+    public static function syncWithFilters()
+    {
+        $optionName = 'wpc_filter_permalinks';
+        $prefixes   = get_option( $optionName, [] );
+        $prefixes   = is_array( $prefixes ) ? $prefixes : [];
+        $entities   = self::liveFilterEntities();
+
+        $synced = array_intersect_key( $prefixes, $entities );
+
+        foreach ( $entities as $entityKey => $entity ) {
+            if ( ! isset( $synced[ $entityKey ] ) && $entity['prefix'] !== '' && ! in_array( $entity['prefix'], $synced, true ) ) {
+                $synced[ $entityKey ] = $entity['prefix'];
+            }
+        }
+
+        if ( $synced !== $prefixes ) {
+            self::$syncing = true;
+            update_option( $optionName, $synced );
+            self::$syncing = false;
+        }
+
+        return $synced;
+    }
+
     public function preUpdatePermalinks( $prefixesList, $option, $oldPrefixesList )
     {
-        if( $option === $this->optionName ){
+        if( $option === $this->optionName && ! self::$syncing ){
             if( is_array( $prefixesList ) && ! empty( $prefixesList ) ){
                 $validator = new Validator();
                 $sanitizedPrefixesList = [];
@@ -200,7 +307,8 @@ class PermalinksTab extends BaseSettings
                 }
 
                 if( ! $validator->validateDuplicates( $sanitizedPrefixesList ) ){
-                    add_settings_error( 'general', 'settings_updated', esc_html__( 'Duplicate prefixes. Prefixes should be unique.', 'filter-everything' ), 'error' );
+                    $duplicates = array_keys( array_filter( array_count_values( $sanitizedPrefixesList ), function ( $count ) { return $count > 1; } ) );
+                    add_settings_error( 'general', 'settings_updated', esc_html__( 'Duplicate prefixes. Prefixes should be unique.', 'filter-everything' ) . ' «' . esc_html( implode( '», «', $duplicates ) ) . '»', 'error' );
                     return $oldPrefixesList;
                 }
 
@@ -215,7 +323,7 @@ class PermalinksTab extends BaseSettings
                     if( isset( $oldPrefixesList[$entityKey] ) ){
                         $prefixChangeFrom = $oldPrefixesList[$entityKey];
                         $prefixChangeTo   = $sanitizedPrefixesList[$entityKey];
-                        $this->updatePostsPrefixes( $prefixChangeFrom, $prefixChangeTo );
+                        $this->updatePostsPrefixes( $prefixChangeFrom, $prefixChangeTo, $entityKey );
                         $this->updatePostsSeoRulesPrefixes( $oldPrefixesList[$entityKey], $prefixChangeTo, $entityKey);
                     }
                 }
@@ -304,7 +412,7 @@ class PermalinksTab extends BaseSettings
     public function prependGlobalPrefix( $filter )
     {
         $savedPrefixes = get_option( $this->optionName, [] );
-        $entityKey     = $this->fs->getEntityKey( $filter['entity'], $filter['e_name'] );
+        $entityKey     = self::entityKeyOfFilter( $filter );
 
         if( isset( $savedPrefixes[$entityKey] ) && $savedPrefixes[ $entityKey ] ){
             $filter['slug'] = $savedPrefixes[$entityKey];
@@ -350,7 +458,7 @@ class PermalinksTab extends BaseSettings
         // But these entities shouldn't be available to change segments order.
 
         $savedPrefixes = get_option( $this->optionName, [] );
-        $entityKey     = $this->fs->getEntityKey( $filter['entity'], $filter['e_name'] );
+        $entityKey     = self::entityKeyOfFilter( $filter );
 
         // First Global prefix;
         if ( ! $savedPrefixes || empty( $savedPrefixes ) ) {

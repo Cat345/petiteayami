@@ -83,7 +83,7 @@ if ( ! class_exists( 'WFOCU_Plugin_Integration_Fkwcs_Mbway' ) && class_exists( '
 							// Save it for future use
 							$order->update_meta_data( '_fkwcs_mbway_phone', $saved_phone_number );
 							$order->save();
-							Helper::log( 'Retrieved and saved MB WAY phone number from payment intent for order ' . $order->get_id() . ' - ' . $saved_phone_number );
+							Helper::log( 'Retrieved and saved MB WAY phone number from payment intent for order ' . $order->get_id() );
 						}
 					} catch ( \Exception $e ) {
 						Helper::log( 'Error retrieving phone number from payment intent: ' . $e->getMessage() );
@@ -150,6 +150,7 @@ if ( ! class_exists( 'WFOCU_Plugin_Integration_Fkwcs_Mbway' ) && class_exists( '
 				$upsell_charge_data['redirect_url'] = $verification_url;
 				$order->update_meta_data( '_fkwcs_localgateway_upsell_payment_intent', $intent_data['id'] );
 				$order->save();
+				$this->remember_offer_intent( $intent_data['id'] );
 
 				$response = array(
 					'result'        => 'success',
@@ -176,7 +177,7 @@ if ( ! class_exists( 'WFOCU_Plugin_Integration_Fkwcs_Mbway' ) && class_exists( '
 								),
 							),
 						);
-						Helper::log( 'Using saved phone number for MB WAY upsell: ' . $saved_phone_number . ' for order ' . $order->get_id() );
+						Helper::log( 'Using saved phone number for MB WAY upsell for order ' . $order->get_id() );
 					} else {
 						// This shouldn't happen, but fallback to error
 						Helper::log( 'ERROR: No saved phone number found for MB WAY upsell on order ' . $order->get_id() );

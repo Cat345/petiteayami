@@ -132,9 +132,13 @@ class WP_Query_Source_Detector
      */
     public static function is_archive_listing_query($query)
     {
-        global $wp_the_query;
+        if (!$query instanceof \WP_Query) {
+            return false;
+        }
 
-        if (!$query instanceof \WP_Query || !$wp_the_query instanceof \WP_Query || $query->is_main_query()) {
+        $main_query = self::page_main_query($query);
+
+        if (!$main_query instanceof \WP_Query || $main_query === $query) {
             return false;
         }
 
@@ -144,7 +148,7 @@ class WP_Query_Source_Detector
 
         // Only archive pages have a listing of their own. Queries that already carry
         // the filter (e.g. built from the main query vars) and FE's own queries are left alone.
-        if (!$wp_the_query->is_archive()
+        if (!$main_query->is_archive()
             || $query->get('flrt_filtered_query')
             || $query->get('flrt_query_clone')
             || $query->get('flrt_set_query')
@@ -152,13 +156,39 @@ class WP_Query_Source_Detector
             return false;
         }
 
-        if (!apply_filters('wpc_is_archive_listing_query', false, $query, $wp_the_query)) {
+        if (!apply_filters('wpc_is_archive_listing_query', false, $query, $main_query)) {
             return false;
         }
 
         $query->set('flrt_archive_listing', true);
 
         return true;
+    }
+
+    /**
+     * The page's own main query.
+     *
+     * Divi's Shop module (Divi 4 and Divi 5) makes its products query the main query
+     * while it runs, by assigning it to $wp_the_query, so that WooCommerce's layered
+     * navigation filters it. During that time is_main_query() is true for the module's
+     * query and $wp_query still holds the page's real main query.
+     *
+     * @param WP_Query|null $query the query being checked
+     * @return WP_Query|null
+     */
+    public static function page_main_query($query = null)
+    {
+        global $wp_the_query, $wp_query;
+
+        if ($query instanceof \WP_Query
+            && $query === $wp_the_query
+            && $wp_query instanceof \WP_Query
+            && $wp_query !== $query
+        ) {
+            return $wp_query;
+        }
+
+        return $wp_the_query instanceof \WP_Query ? $wp_the_query : null;
     }
 
     /**

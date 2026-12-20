@@ -324,7 +324,7 @@
 				(isImage ? '<img src="" alt="" class="wfacp-upload-thumbnail">' : fileIcon) +
 				'</div>' +
 				'<div class="wfacp-upload-file-info">' +
-				'<span class="wfacp-upload-file-name">' + this.truncateFilename(file.name, 30) + ' <span class="wfacp-upload-file-size">(' + fileSize + ')</span></span>' +
+				'<span class="wfacp-upload-file-name">' + $('<div>').text(this.truncateFilename(file.name, 30)).html() + ' <span class="wfacp-upload-file-size">(' + fileSize + ')</span></span>' +
 				'<div class="wfacp-upload-progress-bar"><div class="wfacp-upload-progress-fill"></div></div>' +
 				'</div>' +
 				'<div class="wfacp-upload-file-status">' +

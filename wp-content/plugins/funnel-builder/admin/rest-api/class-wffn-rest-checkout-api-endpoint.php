@@ -2361,7 +2361,7 @@ if ( ! class_exists( 'WFFN_REST_CHECKOUT_API_EndPoint' ) ) {
 
 				$posted_data = $this->sanitize_custom( $options );
 
-				if ( isset( $posted_data['products'] ) && count( $posted_data['products'] ) > 0 ) {
+				if ( isset( $posted_data['products'] ) && is_array( $posted_data['products'] ) && count( $posted_data['products'] ) > 0 ) {
 					$step_id            = absint( $step_id );
 					$products           = wffn_clean( $posted_data['products'] );
 					$products_meta_data = isset( $posted_data['products_meta_data'] ) ? $posted_data['products_meta_data'] : array();
@@ -2463,8 +2463,8 @@ if ( ! class_exists( 'WFFN_REST_CHECKOUT_API_EndPoint' ) ) {
 				$posted_data = $this->sanitize_custom( $fields );
 				if ( is_array( $posted_data ) && ! empty( $posted_data ) ) {
 					$wfacp_id     = absint( $step_id );
-					$section_type = $posted_data['section'];
-					$index        = $posted_data['index'];
+					$section_type = isset( $posted_data['section'] ) ? $posted_data['section'] : '';
+					$index        = isset( $posted_data['index'] ) ? $posted_data['index'] : '';
 					if ( '' === $index ) {
 						wp_send_json( $resp );
 					}
@@ -2528,7 +2528,7 @@ if ( ! class_exists( 'WFFN_REST_CHECKOUT_API_EndPoint' ) ) {
 					$posted_data['product_key'] = (array) $posted_data['product_key'];
 				}
 
-				if ( count( $posted_data['product_key'] ) > 0 ) {
+				if ( ! empty( $posted_data['product_key'] ) ) {
 					$product_key = $posted_data['product_key'];
 
 					foreach ( $product_key as $p_key ) {

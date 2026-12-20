@@ -1,5 +1,9 @@
 *** FunnelKit Funnel Builder Pro ***
 
+= 3.20.0.1 =
+* Improved: Checkout: Improved compatibility with Mollie. (#10169)
+* Improved: Admin app reach router dependency updated to version 7.18.7 (#10165)
+
 = 3.20.0 (Dec 11, 2026) =
 * Added: Upsells: Added a shortcode to display the free shipping message on Dynamic Shipping offers. (#9959)
 * Improved: Order Bumps: Improved compatibility with WPML. (#10148)

@@ -1,5 +1,25 @@
 # Changelog
 
+## 5.0.59 (December 17, 2026)
+
+### Security
+
+- CVE-2026-149343: Fix unauthenticated users being able to render article views as another user (Joomla)
+
+### Fixed
+
+- Fix regression with Custom Article source prefilling the article picker and disabling the filter options (Joomla)
+- Fix Map element markers using a generic image alternative text instead of the marker title
+
+## 5.0.58 (December 10, 2026)
+
+### Fixed
+
+- Fix regression with ACF clone fields not showing content (WordPress)
+- Fix slow Custom Articles and Custom Contacts queries when child categories are included (Joomla)
+- Fix customizer preview reloads increasing the hit counter of articles and other content (Joomla)
+- Fix undefined variable warning in Smart Search results when the result description is hidden (Joomla)
+
 ## 5.0.57 (December 7, 2026)
 
 ### Fixed

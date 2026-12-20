@@ -12,6 +12,7 @@ import { ModuleStyles } from './styles';
 import { moduleClassnames } from './module-classnames';
 import { ModuleScriptData } from './module-script-data';
 import defaultRenderAttributes from './module-default-render-attributes.json';
+import { sanitizeHTML } from '../../utils/sanitize';
 
 /**
  * Component to update heading inside rendered HTML to match frontend structure
@@ -764,7 +765,7 @@ export const MiniCartEdit = (props: MiniCartEditProps): ReactElement => {
       if (cartContentRef.current && latestHtmlRef.current) {
         // Parse the new HTML
         const tempDiv = document.createElement('div');
-        tempDiv.innerHTML = latestHtmlRef.current.trim();
+        tempDiv.innerHTML = sanitizeHTML(latestHtmlRef.current.trim());
 
         // 1. Replace mini cart items table (contains product images, quantity boxes, delete buttons)
         const newMiniCartItemsTable = tempDiv.querySelector('.wfacp_mini_cart_items');
@@ -849,7 +850,7 @@ export const MiniCartEdit = (props: MiniCartEditProps): ReactElement => {
         <div
           key={`cart-${renderedHtml.length}`}
           ref={cartContentRef}
-          dangerouslySetInnerHTML={{ __html: renderedHtml }}
+          dangerouslySetInnerHTML={{ __html: sanitizeHTML(renderedHtml) }}
           className="wfacp-mini-cart-content"
         />
       ) : (

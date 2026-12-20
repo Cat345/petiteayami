@@ -145,8 +145,7 @@ class FilterSet
             add_action('admin_notices', array($this, 'adminErrorNotice'));
 
             add_action('trashed_post', array($this, 'removePermalinksFromSettings'));
-
-            add_action('before_delete_post', array($this, 'removePermalinksFromSettings'));
+            add_action('untrashed_post', array($this, 'removePermalinksFromSettings'));
             add_action('transition_post_status', array($this, 'changeTrashSlug'), 10, 3);
 
             $this->hooksRegistered = true;
@@ -785,6 +784,9 @@ class FilterSet
             $this->saveSetFields( $setFields );
         }
 
+        // A filter whose entity changed leaves the old entity's prefix behind
+        PermalinksTab::syncWithFilters();
+
         if( ! $saveFiltersTrigger || ! $allFiltersValid ){
             flrt_redirect_to_error( $post_id, $filterFields->getErrorCodes() );
         }
@@ -1257,39 +1259,16 @@ class FilterSet
         }
     }
 
+    /**
+     * Keeps the URL prefixes in line with the filters after a Filter Set is trashed or
+     * restored. Deletion is handled in Plugin::afterFilterSetDeleted(), which also runs in WP-Cron.
+     */
     public function removePermalinksFromSettings($post_id){
-        $post = get_post($post_id);
-        if ( ! $post || $post->post_type !== FLRT_FILTERS_SET_POST_TYPE ) {
+        if ( get_post_type( $post_id ) !== FLRT_FILTERS_SET_POST_TYPE ) {
             return;
         }
 
-        $existingSlugs = get_option('wpc_filter_permalinks', []);
-        if ( ! is_array($existingSlugs) ) {
-            $existingSlugs = [];
-        }
-
-        $child_posts = $this->getAllFilterSetPosts($post_id);
-
-        if(!empty($child_posts)){
-            foreach ($child_posts as $child_post_obj) {
-                $entityKey = $this->buildEntityKeyFromPostContent($child_post_obj->post_content);
-                if ($entityKey !== null && isset($existingSlugs[$entityKey])) {
-                    unset($existingSlugs[$entityKey]);
-                }
-            }
-        }
-
-        $other_filter_posts = $this->getAllFilterPosts($post_id);
-        if (!empty($other_filter_posts)){
-            foreach ($other_filter_posts as $filter_post_obj) {
-                $entityKey = $this->buildEntityKeyFromPostContent($filter_post_obj->post_content);
-                if ($entityKey !== null) {
-                    $existingSlugs[$entityKey] = $filter_post_obj->post_name;
-                }
-            }
-        }
-
-        update_option('wpc_filter_permalinks', $existingSlugs, true);
+        PermalinksTab::syncWithFilters();
     }
 
     private function getAllFilterSetPosts($post_id)
@@ -1302,26 +1281,6 @@ class FilterSet
         ]);
     }
 
-    private function getAllFilterPosts($post_id)
-    {
-        $posts = get_posts([
-            'post_type'      => FLRT_FILTERS_POST_TYPE,
-            'posts_per_page' => -1,
-            'post_status'    => 'publish',
-            'post_parent__not_in' => [ $post_id ]
-        ]);
-
-        $published_posts = [];
-
-        foreach ($posts as $post){
-            $parent_post = get_post($post->post_parent);
-            if($parent_post->post_status === 'publish'){
-                $published_posts[] = $post;
-            }
-        }
-
-        return $published_posts;
-    }
 
     public function changeTrashSlug($new_status, $old_status, $post){
         if ( $post->post_type !== FLRT_FILTERS_SET_POST_TYPE ) {

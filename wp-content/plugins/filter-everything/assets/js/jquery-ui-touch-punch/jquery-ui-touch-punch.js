@@ -149,11 +149,14 @@
     var self = this;
 
     // Delegate the touch handlers to the widget's element
-    self.element.bind({
-      touchstart: $.proxy(self, '_touchStart'),
-      touchmove: $.proxy(self, '_touchMove'),
-      touchend: $.proxy(self, '_touchEnd')
-    });
+    // (Filter Everything: .on()/.off() with stored handlers instead of the
+    // deprecated .bind()/.unbind() and $.proxy(), for jQuery 4)
+    self._touchHandlers = {
+      touchstart: function (event) { return self._touchStart(event); },
+      touchmove: function (event) { return self._touchMove(event); },
+      touchend: function (event) { return self._touchEnd(event); }
+    };
+    self.element.on(self._touchHandlers);
 
     // Call the original $.ui.mouse init method
     _mouseInit.call(self);
@@ -167,11 +170,10 @@
     var self = this;
 
     // Delegate the touch handlers to the widget's element
-    self.element.unbind({
-      touchstart: $.proxy(self, '_touchStart'),
-      touchmove: $.proxy(self, '_touchMove'),
-      touchend: $.proxy(self, '_touchEnd')
-    });
+    if (self._touchHandlers) {
+      self.element.off(self._touchHandlers);
+      self._touchHandlers = null;
+    }
 
     // Call the original $.ui.mouse destroy method
     _mouseDestroy.call(self);

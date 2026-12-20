@@ -43,7 +43,14 @@ class FieldsType
                     'extensions' => [
                         'call' => [
                             'func' => __CLASS__ . '::resolve',
-                            'args' => ['field' => $field['key']],
+                            // seamless clone fields have a generated key and may have a prefixed name
+                            'args' => isset($field['__key'])
+                                ? [
+                                    'field' => $field['__key'],
+                                    'key' => $field['key'],
+                                    'name' => $field['name'],
+                                ]
+                                : ['field' => $field['key']],
                         ],
                     ],
                 ],
@@ -396,6 +403,15 @@ class FieldsType
     public static function resolve($post, $args, $context, ResolveInfo $info)
     {
         if ($field = acf_get_field($args['field'])) {
+            // restore seamless clone field, like ACF does
+            if (isset($args['key'])) {
+                $field = array_replace($field, [
+                    '__key' => $field['key'],
+                    'key' => $args['key'],
+                    'name' => $args['name'],
+                ]);
+            }
+
             if ($info->parentType->name === 'SiteFields') {
                 $post = 'options';
             }

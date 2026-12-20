@@ -255,6 +255,12 @@ class WpManager
             //Clone and store this object to use it in the future
             $to_save = clone $wp_query;
             foreach ( $setIds as $setId ){
+                // A builder module that shows the archive listing matches the same Filter Set
+                // as the main query, which runs first. Keep the main query's copy: the term
+                // counters are computed from it.
+                if ( $wp_query->get( 'flrt_archive_listing' ) && $this->getQueryVar( 'wpc_set_filter_query_' . $setId ) ) {
+                    continue;
+                }
                 // If there are two or more sets related with the same $wp_query
                 // It should be stored in object two or more times with different setId
                 $this->setQueryVar('wpc_set_filter_query_' . $setId, $to_save);
@@ -528,6 +534,11 @@ class WpManager
                     unset( $ptype_obj );
                 } elseif( $page_id = $wp_query->get('page_id') ){
                     $wp_queried_object['post_id'] = $page_id;
+                } elseif ( $post_id = $wp_query->get('p') ) {
+                    // ?post_type=product&p=123 (preview links, plain permalinks). Without the ID the
+                    // single post looked like the post type archive and got its Filter Set: with
+                    // «Hide out of stock» the preview of an out-of-stock product returned 404
+                    $wp_queried_object['post_id'] = (int) $post_id;
                 }
 
             } elseif( $page_id = $wp_query->get('page_id') ){

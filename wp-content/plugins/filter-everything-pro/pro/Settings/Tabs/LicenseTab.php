@@ -79,7 +79,32 @@ class LicenseTab extends BaseSettings
                 return;
             }
             echo '<p>'.$message.'</p>'."\r\n";
+            $this->codecanyonSupportNote();
         }
+    }
+
+    /**
+     * For a key generated from a CodeCanyon purchase: where support can be
+     * extended once the Envato support period is over. The tab is the one
+     * place that stays — the notification about it is dismissed once.
+     */
+    public function codecanyonSupportNote()
+    {
+        $key = function_exists( 'flrt_get_license_key' ) ? flrt_get_license_key() : '';
+        if ( ! $key || 'codecanyon' !== self::classifyKey( $key )['kind'] ) {
+            return;
+        }
+
+        $url = FLRT_PLUGIN_URL . '/support-plans/?utm_source=pro_plugin&utm_medium=internal&utm_campaign=cc_support&utm_content=license_tab';
+
+        echo '<p class="wpc-license-support-note">' . wp_kses(
+            sprintf(
+                /* translators: %s: URL of the support plans page */
+                __( 'Your license comes from CodeCanyon. When its support period ends, you can extend support on filtereverything.pro. The license and its lifetime updates stay as they are. <a href="%s" target="_blank">See support plans</a>.', 'filter-everything' ),
+                esc_url( $url )
+            ),
+            array( 'a' => array( 'href' => true, 'target' => true ) )
+        ) . '</p>' . "\r\n";
     }
 
     /**

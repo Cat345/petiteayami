@@ -1,15 +1,15 @@
 {
   "admin/app/src/main.tsx": {
-    "file": "assets/main-ac0feb8f.js",
+    "file": "assets/main-b4d75aa0.js",
     "name": "main",
     "src": "admin/app/src/main.tsx",
     "isEntry": true,
     "css": [
-      "assets/main-b626a433.css"
+      "assets/main-8ba0e6be.css"
     ]
   },
   "admin/app/src/embed/fb-extensions.tsx": {
-    "file": "assets/fb-extensions-c3ec7c34.js",
+    "file": "assets/fb-extensions-72ff03ff.js",
     "name": "fb-extensions",
     "src": "admin/app/src/embed/fb-extensions.tsx",
     "isEntry": true,
@@ -21,14 +21,14 @@
   "_bundles-5d6e70b4.js": {
     "file": "assets/bundles-5d6e70b4.js"
   },
-  "_shared-9487b6e3.js": {
-    "file": "assets/shared-9487b6e3.js"
+  "_shared-f86cee33.js": {
+    "file": "assets/shared-f86cee33.js"
   },
-  "_shared-6bd6f740.js": {
-    "file": "assets/shared-6bd6f740.js"
+  "_shared-cf9ecf6e.js": {
+    "file": "assets/shared-cf9ecf6e.js"
   },
-  "_shared-d581c549.js": {
-    "file": "assets/shared-d581c549.js"
+  "_shared-2bee07f4.js": {
+    "file": "assets/shared-2bee07f4.js"
   },
   "_shared-b919cb04.js": {
     "file": "assets/shared-b919cb04.js"
@@ -36,34 +36,37 @@
   "_analytics-eed8afd8.js": {
     "file": "assets/analytics-eed8afd8.js"
   },
-  "_analytics-3390d89c.js": {
-    "file": "assets/analytics-3390d89c.js"
+  "_analytics-3c9bbb25.js": {
+    "file": "assets/analytics-3c9bbb25.js"
   },
-  "_shared-dd54b35a.js": {
-    "file": "assets/shared-dd54b35a.js"
+  "_shared-9487b6e3.js": {
+    "file": "assets/shared-9487b6e3.js"
   },
-  "_shared-b09f5801.js": {
-    "file": "assets/shared-b09f5801.js"
+  "_shared-f39444c0.js": {
+    "file": "assets/shared-f39444c0.js"
   },
-  "_bundles-69022e5d.js": {
-    "file": "assets/bundles-69022e5d.js"
+  "_shared-96a07b83.js": {
+    "file": "assets/shared-96a07b83.js"
   },
-  "_shared-0f73eb6c.js": {
-    "file": "assets/shared-0f73eb6c.js"
+  "_shared-c7c742f0.js": {
+    "file": "assets/shared-c7c742f0.js"
   },
-  "_bundles-aaaafa31.js": {
-    "file": "assets/bundles-aaaafa31.js"
+  "_bundles-89817935.js": {
+    "file": "assets/bundles-89817935.js"
   },
-  "_shared-4f6bd7b8.js": {
-    "file": "assets/shared-4f6bd7b8.js"
+  "_bundles-6b84f023.js": {
+    "file": "assets/bundles-6b84f023.js"
   },
-  "_settings-d1593482.js": {
-    "file": "assets/settings-d1593482.js"
+  "_settings-e65ae8c6.js": {
+    "file": "assets/settings-e65ae8c6.js"
   },
-  "_shared-2bee07f4.js": {
-    "file": "assets/shared-2bee07f4.js"
+  "_shared-521ae9d4.js": {
+    "file": "assets/shared-521ae9d4.js"
   },
-  "_shared-33db9485.js": {
-    "file": "assets/shared-33db9485.js"
+  "_shared-b53f3789.js": {
+    "file": "assets/shared-b53f3789.js"
+  },
+  "_bundles-5409497a.js": {
+    "file": "assets/bundles-5409497a.js"
   }
 }

@@ -5,6 +5,7 @@ namespace WPDesk\FS\TableRate\ShippingMethodsIntegration;
 use FSVendor\WPDesk\PluginBuilder\Plugin\Hookable;
 use WPDesk\FS\TableRate\DefaultRulesSettings;
 use WPDesk\FS\TableRate\RulesSettingsField;
+use WPDesk\FS\TableRate\ShippingMethod\PostedRules;
 
 /**
  * Class SettingsFields
@@ -146,15 +147,11 @@ class SettingsFields implements Hookable {
 	}
 
 	/**
-	 * @param array $value
+	 * @param mixed $value Posted rules table.
 	 *
 	 * @return string
 	 */
 	public static function sanitize_shipping_rules( $value ) {
-		if ( is_array( $value ) ) {
-			return json_encode( $value );
-		} else {
-			return $value;
-		}
+		return json_encode( PostedRules::decode( $value ) );
 	}
 }

@@ -64,6 +64,9 @@ if ( ! class_exists( 'WFFN_Importer' ) ) {
 
 					if ( $funnel['steps'] && $funnel_id > 0 ) {
 						foreach ( $funnel['steps'] as $step ) {
+							if ( isset( $step['title'] ) ) {
+								$step['title'] = sanitize_text_field( $step['title'] );
+							}
 							$get_type_object = WFFN_Core()->steps->get_integration_object( $step['type'] );
 							if ( $get_type_object instanceof WFFN_Step ) {
 								$get_type_object->_process_import( $funnel_id, $step );
@@ -102,6 +105,9 @@ if ( ! class_exists( 'WFFN_Importer' ) ) {
 
 					if ( $funnel['steps'] && $funnel_id > 0 ) {
 						foreach ( $funnel['steps'] as $step ) {
+							if ( isset( $step['title'] ) ) {
+								$step['title'] = sanitize_text_field( $step['title'] );
+							}
 							if ( in_array( $step['type'], array( 'landing', 'optin', 'optin_ty' ), true ) ) {
 								continue;
 							}

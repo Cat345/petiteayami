@@ -45,6 +45,15 @@ if (!class_exists('XmlPrepare')):
 
         private $globalSlugs = [];
 
+        /**
+         * Custom field filters by post type: [ post_type => [ meta_key => true ] ].
+         * Their values are not terms, so links and the empty-page check need them apart.
+         */
+        private $postMetaKeys = [];
+
+        /** @var array [ post_type => [ meta_key => [ slug => [ post_id => true ] ] ] ] */
+        private $postMetaSlugs = [];
+
         public function __construct()
         {
             $this->wpManager = Container::instance()->getWpManager();
@@ -376,7 +385,7 @@ if (!class_exists('XmlPrepare')):
                 CREATE TEMPORARY TABLE wpc_tmp_terms (
                     ID BIGINT(20) UNSIGNED NOT NULL,
                     user_nicename VARCHAR(60) NOT NULL,
-                    taxonomy VARCHAR(32) NOT NULL,
+                    taxonomy VARCHAR(191) NOT NULL,
                     slug VARCHAR(200) NOT NULL,
                     PRIMARY KEY (ID, user_nicename, taxonomy, slug),
                     KEY idx_id (ID),
@@ -442,6 +451,8 @@ if (!class_exists('XmlPrepare')):
             }
 
             $this->addDeeperAncestorsToTempTable($visibilityWhere);
+
+            $this->addPostMetaToTempTable($visibilityWhere);
         }
 
         /**
@@ -528,6 +539,10 @@ if (!class_exists('XmlPrepare')):
                         foreach ($filter_fields as $field) {
                             $field['post_content'] = flrt_safe_unserialize($field['post_content']);
                             $this->filter_sets[$set['ID']]['filter_fields'][$field['ID']] = $field;
+                            if (isset($field['post_content']['entity'], $field['post_content']['e_name'])
+                                && $field['post_content']['entity'] === 'post_meta') {
+                                $this->postMetaKeys[$set['post_excerpt']][$field['post_content']['e_name']] = true;
+                            }
                         }
                     }
                 }
@@ -623,6 +638,13 @@ if (!class_exists('XmlPrepare')):
                 }
                 foreach ($seo_rules as $rule) {
                     $seoRulePostId = $rule['ID'];
+                    // A condition without slugs (custom field value, deleted term, filter without a
+                    // URL prefix) used to be dropped silently, and the rule produced the bare page
+                    // URL — a page without the rule's filters — instead of its own.
+                    $rule_parts = $this->getRuleSlugParts($rule);
+                    if ($rule_parts === false) {
+                        continue;
+                    }
                     foreach ($this->filter_sets as $filter_set) {
                         $parts = [];
                         if ($rule['post_excerpt']['rule_post_type'] === $filter_set['post_excerpt']) {
@@ -692,8 +714,8 @@ if (!class_exists('XmlPrepare')):
                                         unset($temp_parts);
                                         unset($temp_filter_set);
 
-                                        foreach ($rule['post_excerpt_temp'] as $taxonomy_name => $taxonomy_id){
-                                            $parts[] = $this->getSlugParts($taxonomy_name, $taxonomy_id);
+                                        foreach ($rule_parts as $rule_part){
+                                            $parts[] = $rule_part;
                                         }
                                         $this->createLinksFromArray($parts, $seoRulePostId);
                                         $parts = [];
@@ -716,8 +738,8 @@ if (!class_exists('XmlPrepare')):
                                 if(empty($temp_parts)) continue;
                                 $parts[] = $temp_parts;
                                 unset($temp_parts);
-                                foreach ($rule['post_excerpt_temp'] as $taxonomy_name => $taxonomy_id){
-                                    $parts[] = $this->getSlugParts($taxonomy_name, $taxonomy_id);
+                                foreach ($rule_parts as $rule_part){
+                                    $parts[] = $rule_part;
                                 }
                                 $this->createLinksFromArray($parts, $seoRulePostId);
                                 $parts = [];
@@ -732,8 +754,8 @@ if (!class_exists('XmlPrepare')):
                                     if(empty($temp_parts)) continue;
                                     $parts[] = $temp_parts;
                                     unset($temp_parts);
-                                    foreach ($rule['post_excerpt_temp'] as $taxonomy_name => $taxonomy_id){
-                                        $parts[] = $this->getSlugParts($taxonomy_name, $taxonomy_id);
+                                    foreach ($rule_parts as $rule_part){
+                                        $parts[] = $rule_part;
                                     }
 
                                     $this->createLinksFromArray($parts, $seoRulePostId);
@@ -756,9 +778,29 @@ if (!class_exists('XmlPrepare')):
             return false;
         }
 
-        private function getSlugParts($taxonomy_name, $taxonomy_id)
+        /**
+         * Slug parts of every condition of a SEO Rule, or false when one of them has none.
+         */
+        private function getRuleSlugParts($rule)
+        {
+            $rule_parts = [];
+            foreach ($rule['post_excerpt_temp'] as $e_name => $value) {
+                $slug_parts = $this->getSlugParts($e_name, $value, $rule['rule_post_type']);
+                if (empty($slug_parts)) {
+                    return false;
+                }
+                $rule_parts[] = $slug_parts;
+            }
+            return $rule_parts;
+        }
+
+        private function getSlugParts($taxonomy_name, $taxonomy_id, $post_type = '')
         {
             $slug_parts = [];
+
+            if ($post_type !== '' && isset($this->postMetaKeys[$post_type][$taxonomy_name])) {
+                return $this->getPostMetaParts($taxonomy_name, $taxonomy_id, $post_type);
+            }
 
             if ($this->isAuthorSlug($taxonomy_name)) {
                 $slug_parts = $this->getAuthorSlugs($taxonomy_name, $taxonomy_id);
@@ -797,6 +839,131 @@ if (!class_exists('XmlPrepare')):
             }
 
             return $slug_parts;
+        }
+
+        /**
+         * URL parts of a custom field filter value. A SEO Rule keeps the value's slug, or '-1'
+         * for «Any …» — then every value the field has on published posts of the post type.
+         */
+        private function getPostMetaParts($meta_key, $value, $post_type)
+        {
+            if (empty($this->permalinksReversedSettings[$meta_key])) {
+                return [];
+            }
+
+            $value = (string) $value;
+            $slugs = ($value === '-1')
+                ? array_keys($this->getPostMetaSlugs($meta_key, $post_type))
+                : [$value];
+
+            $slug_parts = [];
+            foreach ($slugs as $slug) {
+                if ($slug === '') {
+                    continue;
+                }
+                $slug_part = $this->permalinksReversedSettings[$meta_key] . $this->partSep . $slug;
+                $slug_parts[] = $slug_part;
+                $this->globalSlugs[$slug_part] = '';
+            }
+
+            return $slug_parts;
+        }
+
+        /**
+         * Slugs of a custom field's values on published posts of a post type, with their post IDs,
+         * made the way the filter makes them (PostMetaEntity: sanitize_title() of each value,
+         * serialized arrays split into their values, values with markup or «#» left out).
+         *
+         * @return array [ slug => [ post_id => true ] ]
+         */
+        private function getPostMetaSlugs($meta_key, $post_type, $visibilityWhere = '')
+        {
+            if (isset($this->postMetaSlugs[$post_type][$meta_key])) {
+                return $this->postMetaSlugs[$post_type][$meta_key];
+            }
+
+            global $wpdb;
+            $rows = $wpdb->get_results($wpdb->prepare(
+                "SELECT p.ID, pm.meta_value
+                FROM {$wpdb->posts} p
+                JOIN {$wpdb->postmeta} pm ON pm.post_id = p.ID AND pm.meta_key = %s
+                WHERE p.post_status = 'publish'
+                AND p.post_type = %s
+                {$visibilityWhere}",
+                $meta_key,
+                $post_type
+            ), ARRAY_A);
+
+            $slugs = [];
+            foreach ((array) $rows as $row) {
+                $values = is_serialized($row['meta_value']) ? flrt_safe_unserialize($row['meta_value']) : $row['meta_value'];
+                foreach ((array) $values as $meta_value) {
+                    if (is_array($meta_value) || is_object($meta_value)) {
+                        continue;
+                    }
+                    $slug = sanitize_title((string) $meta_value);
+                    if ($slug === '' || $slug !== esc_attr($slug) || strpos($slug, '#') !== false) {
+                        continue;
+                    }
+                    $slugs[$slug][(int) $row['ID']] = true;
+                }
+            }
+
+            $this->postMetaSlugs[$post_type][$meta_key] = $slugs;
+            return $slugs;
+        }
+
+        /**
+         * The empty-page check (checkLinkTerms) looks the filter values up in wpc_tmp_terms,
+         * which held taxonomy terms only: every custom field link was dropped as empty.
+         * Rows here use the meta key in place of the taxonomy.
+         */
+        private function addPostMetaToTempTable($visibilityWhere)
+        {
+            global $wpdb;
+
+            foreach ($this->postMetaKeys as $post_type => $meta_keys) {
+                foreach (array_keys($meta_keys) as $meta_key) {
+                    // Rebuild with the visibility rule of the temp table
+                    unset($this->postMetaSlugs[$post_type][$meta_key]);
+                    $slugs = $this->getPostMetaSlugs($meta_key, $post_type, $visibilityWhere);
+
+                    $nicenames = [];
+                    $ids = [];
+                    foreach ($slugs as $post_ids) {
+                        $ids += $post_ids;
+                    }
+                    if (!empty($ids)) {
+                        foreach (array_chunk(array_keys($ids), 1000) as $chunk) {
+                            $rows = $wpdb->get_results(
+                                "SELECT p.ID, COALESCE(u.user_nicename, '') AS user_nicename
+                                FROM {$wpdb->posts} p
+                                LEFT JOIN {$wpdb->users} u ON p.post_author = u.ID
+                                WHERE p.ID IN (" . implode(',', array_map('intval', $chunk)) . ")",
+                                ARRAY_A
+                            );
+                            foreach ((array) $rows as $row) {
+                                $nicenames[(int) $row['ID']] = $row['user_nicename'];
+                            }
+                        }
+                    }
+
+                    $values = [];
+                    foreach ($slugs as $slug => $post_ids) {
+                        foreach (array_keys($post_ids) as $post_id) {
+                            $values[] = $wpdb->prepare('(%d, %s, %s, %s)', $post_id, isset($nicenames[$post_id]) ? $nicenames[$post_id] : '', $meta_key, $slug);
+                        }
+                    }
+
+                    foreach (array_chunk($values, 500) as $chunk) {
+                        $wpdb->query('INSERT IGNORE INTO wpc_tmp_terms (ID, user_nicename, taxonomy, slug) VALUES ' . implode(',', $chunk));
+                        if ($wpdb->last_error) {
+                            $this->error->add('tmp_terms_create_failed', $this->errorNoticeTemplate(esc_html__('Failed to generate the XML sitemap. Please try again or contact support if the issue persists.', 'filter-everything') . ' ' . $wpdb->last_error));
+                            return;
+                        }
+                    }
+                }
+            }
         }
 
         private function getAllParts($taxonomy_name, $taxonomy_id)

@@ -55,6 +55,6 @@ $desc = __( 'Description', 'woocommerce' );
 	<?php
 	if ( $short_description != '' ) {
 		echo "<label class='description_label_head'>" . esc_html( $desc ) . '</label>';}
-	echo $short_description; // WPCS: XSS ok.
+	echo wp_kses_post( $short_description );
 	?>
 </div>

@@ -688,6 +688,7 @@ class ComposerStaticInit2dde00f4d2f07c77b63199db3b20a865
         'WPDesk\\FS\\TableRate\\ShippingMethod\\MethodLogoSettingsField' => __DIR__ . '/../..' . '/src/WPDesk/FS/TableRate/ShippingMethod/MethodLogoSettingsField.php',
         'WPDesk\\FS\\TableRate\\ShippingMethod\\MethodSettings' => __DIR__ . '/../..' . '/src/WPDesk/FS/TableRate/ShippingMethod/MethodSettings.php',
         'WPDesk\\FS\\TableRate\\ShippingMethod\\MethodTitle' => __DIR__ . '/../..' . '/src/WPDesk/FS/TableRate/ShippingMethod/MethodTitle.php',
+        'WPDesk\\FS\\TableRate\\ShippingMethod\\PostedRules' => __DIR__ . '/../..' . '/src/WPDesk/FS/TableRate/ShippingMethod/PostedRules.php',
         'WPDesk\\FS\\TableRate\\ShippingMethod\\RateCalculator' => __DIR__ . '/../..' . '/src/WPDesk/FS/TableRate/ShippingMethod/RateCalculator.php',
         'WPDesk\\FS\\TableRate\\ShippingMethod\\RateCalculatorFactory' => __DIR__ . '/../..' . '/src/WPDesk/FS/TableRate/ShippingMethod/RateCalculatorFactory.php',
         'WPDesk\\FS\\TableRate\\ShippingMethod\\SettingsDisplayPreparer' => __DIR__ . '/../..' . '/src/WPDesk/FS/TableRate/ShippingMethod/SettingsDisplayPreparer.php',

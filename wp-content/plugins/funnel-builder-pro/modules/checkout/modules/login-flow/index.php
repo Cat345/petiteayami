@@ -357,8 +357,6 @@ if ( ! class_exists( '\FunnelKit\Checkout\Modules\Login_Flow\Main' ) ) {
 				$session_key = '';
 				if ( ! is_null( WC()->session ) && WC()->session->get_customer_id() ) {
 					$session_key = WC()->session->get_customer_id();
-					update_user_meta( $user->ID, '_woocommerce_load_saved_cart_after_login', true );
-					update_user_meta( $user->ID, '_woocommerce_persistent_cart_' . get_current_blog_id(), array( 'cart' => WC()->cart->get_cart_for_session() ) );
 				}
 
 				// Default redirect URL

@@ -1,19 +1,21 @@
 === Filter Everything&nbsp;— WordPress & WooCommerce Filters ===
 Contributors: stepasyuk
 Tags: woocommerce product filter, woocommerce filter, product filter, post filter, faceted search
-Stable tag: 1.9.8
+Stable tag: 1.9.9
 Requires at least: 6.0
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-The most flexible filters for WooCommerce products & WordPress content. Includes everything needed, supports Elementor & builders, AJAX, quick setup.
+Instant filters that do it all for WooCommerce products & any content: quick setup, AJAX, Elementor & builders, mobile-ready, support. Real reviews.
 
 == Description ==
-Filter Everything is a versatile filtering plugin that works with any content, from WooCommerce products and blog posts to large catalogs. It handles virtually any filtering scenario and filters by any criterion, with 8 filter views and 25+ settings for each filter. It supports AJAX, sorting, search, and pagination, and it is compatible with page builders, themes, and other plugins. Actively developed for over 5 years, it comes with support from real people.
+Filter Everything is a filter plugin that does it all. It works with any content, from WooCommerce products and blog posts to large catalogs, and filters by any criterion. With 8 filter views and 25+ settings for each filter, it covers virtually every filtering scenario you can think of.
 
-_**Improve your site's navigation and drive more conversions with Filter Everything.**_
+It supports AJAX, sorting, search, and pagination, and it is compatible with page builders, themes, and other plugins. Actively developed for over 5 years, it comes with support from real people.
+
+_**Help visitors find exactly what they need and get more conversions with Filter Everything.**_
 
 Watch a video walkthrough by [WPTuts](https://www.youtube.com/watch?v=g1_qlJvNdsg):
 
@@ -133,6 +135,19 @@ The file lists our current notifications: security alerts, update warnings, usag
 The service is provided by Filter Everything (Andrii Stepasiuk): [Terms](https://filtereverything.pro/terms-and-conditions/), [Privacy Policy](https://filtereverything.pro/privacy-policy/).
 
 == Changelog ==
+
+= 1.9.9 =
+*Release Date - 15 December 2026*
+* Tweak - Faster pages with hierarchical taxonomy filters (OR logic) on stores with large category trees: the counters of parent terms are now combined in one pass (2 000 categories: 0.6 s → 2 ms per page)
+* Tweak - The plugin's scripts and the libraries bundled with it (tooltips, slider touch support, time picker) no longer use the calls deprecated in jQuery: event shorthands such as `.resize()`, `.click()` and `.submit()`, `.bind()`, `$.proxy()`, `$.trim()`, `$.isFunction()` and `.removeAttr()` for disabled/readonly. With SCRIPT_DEBUG on, the browser console no longer shows «JQMIGRATE: … is deprecated» warnings coming from the plugin
+* Fix   - Fixed the error log filling up with thousands of «Undefined array key» PHP warnings from the checkbox filters on sites that override the checkboxes template in their theme with a copy made before version 1.9.3
+* Fix   - Fixed search by SKU finding nothing in product lists built by the Elementor Products widget and similar builder widgets
+* Fix   - Fixed filtering on product category, tag and attribute archives and on the Shop page built with the Divi Theme Builder (Divi 4 and Divi 5), where the Shop module shows the current page: when «What to filter» pointed to the page's main query, the filter widget and counters reacted but the Shop module kept listing all products
+* Fix   - Fixed URL prefixes on the SEO tab that could not be changed: when two filters had the same prefix, every save was rejected while the page still said «SEO settings saved successfully». The error now names the duplicated prefix, renaming a prefix no longer renames the filters of other attributes that share it, and a filter can no longer be saved with a prefix already used by another filter
+* Fix   - Fixed URL prefixes of deleted filters staying in Filters → Settings → SEO → URL Prefixes and blocking these prefixes for new filters. This happened when WordPress deleted the Filter Sets itself (e.g. emptied the trash automatically after 30 days) and when a Filter Set was a draft
+* Fix   - Fixed the «You have an error in your SQL syntax … near '-1'» database error and the filters showing without counters on sites where the theme or another plugin turns on paging for every product query: the query that collects all products of a Filter Set for the counters ended with «LIMIT 0, -1»
+* Fix   - Fixed «Load more» and infinite scroll of the Porto theme's product grids after AJAX filtering: the button kept adding products from the unfiltered list, because the theme still used the page counters and the next-page link of the unfiltered page
+* Fix   - Fixed the Apply button doing nothing on phones on sites that switched from the PRO version back to the free one with the «Appear as a Pop-up» mobile mode still selected: this mode exists in PRO only, and in the free version the filters now behave as with «The same as on a desktop» until another mode is chosen
 
 = 1.9.8 =
 *Release Date - 2 November 2026*
@@ -305,20 +320,19 @@ The service is provided by Filter Everything (Andrii Stepasiuk): [Terms](https:/
 * Tweak - Added hook 'wpc_plugin_user_caps' to allow to modify user roles that can use the plugin
 * Tweak - Made AJAX loading circle thinner
 
-= 1.8.2 =
-*Release Date - 10 January 2024*
-* Fix   - Fixed issue with GET-style parameters in filter URLs after 1.8.0 update
-
 [See changelog for all versions](https://demo.filtereverything.pro/changelog.txt).
 
 == Upgrade Notice ==
 
-= 1.9.8 =
-*Release Date - 2 November 2026*
-* Security - A security fix related to how Filter Set and Filter data is stored and read, and to who is allowed to create or edit these items
-* Dev   - NEW: «Woo Discount Rules» option on the Settings tab, shown when that plugin is active — choose whether the Price filter should use the discounted prices (on by default, as before)
-* Fix   - Fixed very slow pages, including search results, on sites with Woo Discount Rules: a page with a Price filter made the plugin evaluate the discount rules for every product on every view (5–50 seconds on large catalogs); the discounted prices are now cached and recalculated only for the products or rules that changed
-* Fix   - Fixed filtered category pages in a non-default Polylang language (e.g. /uk/product-category/…/) being 301-redirected to the default language as soon as a filter was applied — the plugin copied Polylang's internal language condition into its own tax query, so Polylang resolved the queried category in the wrong language
-* Fix   - Fixed filters on sites where Polylang uses a separate domain or sub-domain for each language: filter links, chips and the Reset link pointed to the default language's domain, and AJAX filtering returned «page not found» on the other languages' domains
-* Fix   - Fixed the «What to filter» field of a Filter Set staying empty when the selected page is on another domain than the admin — for example a Filter Set of a language that Polylang serves from its own domain or sub-domain
-* Fix   - Fixed filtering on Divi Theme Builder category archive templates whose Blog module shows the «Current Category» (Divi 4 and Divi 5): the filter widget and its counters reacted, but the Blog module kept listing all posts of the category
+= 1.9.9 =
+*Release Date - 15 December 2026*
+* Tweak - Faster pages with hierarchical taxonomy filters (OR logic) on stores with large category trees: the counters of parent terms are now combined in one pass (2 000 categories: 0.6 s → 2 ms per page)
+* Tweak - The plugin's scripts and the libraries bundled with it (tooltips, slider touch support, time picker) no longer use the calls deprecated in jQuery: event shorthands such as `.resize()`, `.click()` and `.submit()`, `.bind()`, `$.proxy()`, `$.trim()`, `$.isFunction()` and `.removeAttr()` for disabled/readonly. With SCRIPT_DEBUG on, the browser console no longer shows «JQMIGRATE: … is deprecated» warnings coming from the plugin
+* Fix   - Fixed the error log filling up with thousands of «Undefined array key» PHP warnings from the checkbox filters on sites that override the checkboxes template in their theme with a copy made before version 1.9.3
+* Fix   - Fixed search by SKU finding nothing in product lists built by the Elementor Products widget and similar builder widgets
+* Fix   - Fixed filtering on product category, tag and attribute archives and on the Shop page built with the Divi Theme Builder (Divi 4 and Divi 5), where the Shop module shows the current page: when «What to filter» pointed to the page's main query, the filter widget and counters reacted but the Shop module kept listing all products
+* Fix   - Fixed URL prefixes on the SEO tab that could not be changed: when two filters had the same prefix, every save was rejected while the page still said «SEO settings saved successfully». The error now names the duplicated prefix, renaming a prefix no longer renames the filters of other attributes that share it, and a filter can no longer be saved with a prefix already used by another filter
+* Fix   - Fixed URL prefixes of deleted filters staying in Filters → Settings → SEO → URL Prefixes and blocking these prefixes for new filters. This happened when WordPress deleted the Filter Sets itself (e.g. emptied the trash automatically after 30 days) and when a Filter Set was a draft
+* Fix   - Fixed the «You have an error in your SQL syntax … near '-1'» database error and the filters showing without counters on sites where the theme or another plugin turns on paging for every product query: the query that collects all products of a Filter Set for the counters ended with «LIMIT 0, -1»
+* Fix   - Fixed «Load more» and infinite scroll of the Porto theme's product grids after AJAX filtering: the button kept adding products from the unfiltered list, because the theme still used the page counters and the next-page link of the unfiltered page
+* Fix   - Fixed the Apply button doing nothing on phones on sites that switched from the PRO version back to the free one with the «Appear as a Pop-up» mobile mode still selected: this mode exists in PRO only, and in the free version the filters now behave as with «The same as on a desktop» until another mode is chosen

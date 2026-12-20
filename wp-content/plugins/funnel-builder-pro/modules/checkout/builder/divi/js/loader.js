@@ -1,3 +1,17 @@
+/**
+ * The form and summary previews are server output, so they go through DOMPurify before they are injected.
+ * `npm run build:divi-loader` inlines DOMPurify in front of loader.min.js as window.WFACPDOMPurify; without
+ * it (this source file run on its own) the markup is shown as text, never injected.
+ */
+const wfacpSanitizeHTML = (html) => {
+    const input = html == null ? '' : String(html);
+    const purify = window.WFACPDOMPurify || window.DOMPurify;
+    if (!purify) {
+        return jQuery('<div>').text(input).html();
+    }
+    return purify.sanitize(input, {ADD_ATTR: ['target', 'cart_key', 'attr-expend', 'attr-collaps', 'form'], FORCE_BODY: true});
+};
+
 class CheckoutForm extends React.Component {
     static slug = 'wfacp_checkout_form';
 
@@ -59,7 +73,7 @@ class CheckoutForm extends React.Component {
             className: "wfacp_divi_forms",
             id: "wfacp-e-form",
             dangerouslySetInnerHTML: {
-                __html: this.state.formData
+                __html: wfacpSanitizeHTML(this.state.formData)
             }
         }));
     }
@@ -130,7 +144,7 @@ class CheckoutForm_Summary extends React.Component {
             className: "wfacp_divi_forms",
             id: "wfacp-mini-cart",
             dangerouslySetInnerHTML: {
-                __html: this.state.formData
+                __html: wfacpSanitizeHTML(this.state.formData)
             }
         }));
     }
@@ -301,7 +315,7 @@ class CheckoutForm_Summary extends React.Component {
                     heading.remove();
                     let text = $(this).find('.et-fb-form__label-text');
                     if (text.length > 0) {
-                        $(this).closest('.et-fb-form__label').replaceWith("<h3 class='wfacp_c_heading'>" + text.text() + "</h3>");
+                        $(this).closest('.et-fb-form__label').replaceWith($('<h3 class="wfacp_c_heading"></h3>').text(text.text()));
                     }
                 }
             });

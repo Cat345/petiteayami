@@ -51,6 +51,7 @@ if ( ! class_exists( 'FKWCS_Germanized_Compatibility' ) ) {
 			'fkwcs_stripe_multibanco',
 			'fkwcs_stripe_eps',
 			'fkwcs_stripe_mbway',
+			'fkwcs_stripe_bizum',
 			'fkwcs_stripe_cashapp',
 			'fkwcs_stripe_twint',
 			'fkwcs_stripe_blik',

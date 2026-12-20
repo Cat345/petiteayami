@@ -3941,3 +3941,8 @@ msgstr "Stosuj rabaty Woo Discount Rules w filtrze «Cena»"
 #: src/Settings/Tabs/SettingsTab.php
 msgid "Products fall into the price ranges by their discounted price. The discounted prices are calculated once and cached, so only the first page view after a change of the rules or of the product prices takes longer. Turn the option off if regular prices are fine for your filters."
 msgstr "Produkty trafiają do przedziałów cenowych według ceny po rabacie. Ceny po rabacie są obliczane raz i zapisywane w pamięci podręcznej, więc dłużej trwa tylko pierwsze wyświetlenie strony po zmianie reguł lub cen produktów. Wyłącz tę opcję, jeśli Twoim filtrom wystarczą zwykłe ceny."
+
+#. translators: %s: URL of the support plans page
+#: pro/Settings/Tabs/LicenseTab.php
+msgid "Your license comes from CodeCanyon. When its support period ends, you can extend support on filtereverything.pro. The license and its lifetime updates stay as they are. <a href=\"%s\" target=\"_blank\">See support plans</a>."
+msgstr "Twoja licencja pochodzi z CodeCanyon. Gdy skończy się okres wsparcia, możesz przedłużyć wsparcie na filtereverything.pro. Licencja i jej dożywotnie aktualizacje pozostają bez zmian. <a href=\"%s\" target=\"_blank\">Zobacz plany wsparcia</a>."

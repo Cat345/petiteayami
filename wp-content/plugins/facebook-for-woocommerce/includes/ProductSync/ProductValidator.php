@@ -122,6 +122,7 @@ class ProductValidator {
 		$this->validate_product_status();
 		$this->validate_product_visibility();
 		$this->validate_product_language();
+		$this->validate_product_price();
 	}
 
 	/**
@@ -262,6 +263,30 @@ class ProductValidator {
 	}
 
 	/**
+	 * Check whether the product has a price to send to Facebook.
+	 *
+	 * Products::get_product_price() turns a missing price into 0, so a product or variation with no
+	 * price would show up in the catalog as free.
+	 *
+	 * A variable product is left alone: the catalog items are its variations, each validated on its
+	 * own, and failing the parent here would also stop its priced variations from syncing.
+	 *
+	 * @since 3.7.10
+	 *
+	 * @throws ProductExcludedException If the product has no price.
+	 */
+	protected function validate_product_price() {
+		// WC_Product_Variable also covers types built on it, such as variable subscriptions.
+		if ( $this->product instanceof \WC_Product_Variable ) {
+			return;
+		}
+
+		if ( ! Products::product_has_price( $this->product ) ) {
+			throw new ProductExcludedException( esc_html__( 'This product cannot be synced to Facebook because it does not have a price.', 'facebook-for-woocommerce' ) );
+		}
+	}
+
+	/**
 	 * Validate if the product is excluded from at the "product level" (product meta value).
 	 *
 	 * @throws ProductExcludedException If product should not be synced.
@@ -284,7 +309,8 @@ class ProductValidator {
 		 * Either from Product details page or bulk editor
 		 */
 		if ( $this->product->is_type( 'variable' ) ) {
-			foreach ( $this->product->get_children() as $child_id ) {
+			// Read in every language: a narrowed children query would make the product look like it has no variations.
+			foreach ( \WC_Facebookcommerce_Utils::get_children_in_every_language( $this->product ) as $child_id ) {
 				$child_product = wc_get_product( $child_id );
 				if ( $child_product && 'no' !== $child_product->get_meta( Products::get_product_sync_meta_key() ) ) {
 					// At least one product is "sync-enabled" so bail before exception.
@@ -311,8 +337,14 @@ class ProductValidator {
 			} elseif ( 'no' === $parent_sync ) {
 				throw $invalid_exception;
 			} else {
+				/*
+				 * Read the parent's variations in every language. With WooCommerce's own children
+				 * query, Polylang hid the variations outside the request's language, this variation
+				 * included, so the parent was saved as 'no' and its variations were left out of the
+				 * sync from then on.
+				 */
 				$variation_sync = false;
-				foreach ( $this->product_parent->get_children() as $child_id ) {
+				foreach ( \WC_Facebookcommerce_Utils::get_children_in_every_language( $this->product_parent ) as $child_id ) {
 					$child_product = wc_get_product( $child_id );
 					if ( $child_product && 'no' !== $child_product->get_meta( Products::get_product_sync_meta_key() ) ) {
 						// At least one product is "sync-enabled" so bail before exception.
@@ -390,7 +422,14 @@ class ProductValidator {
 			return;
 		}
 
-		$default_language = $integration->get_default_language();
+		/*
+		 * The default language as the localization plugin identifies it, which is what a
+		 * product's language is expressed in. Deriving it from the default locale does not
+		 * work: WPML's code for pt_BR is 'pt-br' and for nb_NO it is 'no', so every product
+		 * of a store with such a default language was excluded, and cutting both values down
+		 * to their first two letters would let a pt-pt translation pass for a pt-br original.
+		 */
+		$default_language = $integration->get_default_language_identifier();
 
 		// If we can't determine the default language, skip validation to avoid blocking sync
 		if ( ! $default_language ) {
@@ -405,36 +444,19 @@ class ProductValidator {
 			return;
 		}
 
-		// Compare product language with default language
-		// Use Locale utility to extract language code for consistent comparison
-		$default_lang_code = $this->extract_language_code( $default_language );
-		$product_lang_code = $this->extract_language_code( $product_language );
+		if ( strtolower( $product_language ) !== strtolower( $default_language ) ) {
+			$default_language_locale = $integration->get_default_language();
 
-		if ( $product_lang_code !== $default_lang_code ) {
 			throw new ProductExcludedException(
 				esc_html(
 					sprintf(
 						/* translators: 1: product language, 2: default language */
 						__( 'Product is in language "%1$s" but only default language "%2$s" products are synced to the main catalog.', 'facebook-for-woocommerce' ),
 						$product_language,
-						$default_language
+						$default_language_locale ? $default_language_locale : $default_language
 					)
 				)
 			);
 		}
-	}
-
-	/**
-	 * Extract language code from locale string.
-	 *
-	 * Converts locale format (en_US) to language code (en) for consistent comparison.
-	 * This uses the same logic as Locale::convert_to_facebook_language_code().
-	 *
-	 * @param string $locale_or_language Locale string or language code.
-	 * @return string Language code (lowercase).
-	 */
-	private function extract_language_code( string $locale_or_language ): string {
-		$parts = explode( '_', $locale_or_language );
-		return strtolower( $parts[0] );
 	}
 }

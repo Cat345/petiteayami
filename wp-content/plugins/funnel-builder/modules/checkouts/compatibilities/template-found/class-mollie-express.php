@@ -102,7 +102,7 @@ if ( ! class_exists( 'WFACP_Compatibility_With_Mollie_Express' ) ) {
 				if ( ! in_array( $status, array( 'available', 'blocked' ), true ) ) {
 					return null;
 				}
-				$data = $container->get( 'Mollie\WooCommerce\ExpressComponent\Entry\ExpressBlocksData' )->build( $settings, $shop );
+				$data = $container->get( 'Mollie\WooCommerce\ExpressComponent\Entry\ExpressBlocksData' )->build( $settings, $shop, 'checkout' );
 
 				return is_array( $data ) && ! empty( $data['restUrl'] ) && ! empty( $data['nonce'] ) ? $data : null;
 			} catch ( Exception | Error $e ) {

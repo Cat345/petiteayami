@@ -155,6 +155,12 @@ if ( ! class_exists( 'FKWCS_Compat_FK_Checkout' ) ) {
 				remove_action( 'woocommerce_checkout_before_customer_details', array( $smart_instance, 'payment_request_button' ), 5 );
 				// Render the express buttons on the shared checkout hook (mirrors SmartButtons).
 				$checkout_hook = $smart_instance->get_resolved_checkout_hook();
+				if ( 'woocommerce_checkout_billing' === $checkout_hook ) {
+					// FunnelKit checkout forms never fire woocommerce_checkout_billing ("Above Billing
+					// Details"), so the buttons would never print. Render them above the form instead.
+					remove_action( $checkout_hook, array( $smart_instance, 'payment_request_button' ), 5 );
+					$checkout_hook = 'woocommerce_checkout_before_customer_details';
+				}
 				add_action( $checkout_hook, array( $this, 'render_native_express_buttons' ), 5 );
 			}
 		}

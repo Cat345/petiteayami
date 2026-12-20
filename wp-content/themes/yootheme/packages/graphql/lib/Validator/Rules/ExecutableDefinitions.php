@@ -3,6 +3,7 @@
 namespace YOOtheme\GraphQL\Validator\Rules;
 
 use YOOtheme\GraphQL\Error\Error;
+use YOOtheme\GraphQL\Language\AST\DirectiveDefinitionNode;
 use YOOtheme\GraphQL\Language\AST\DocumentNode;
 use YOOtheme\GraphQL\Language\AST\ExecutableDefinitionNode;
 use YOOtheme\GraphQL\Language\AST\NodeKind;
@@ -17,8 +18,7 @@ use YOOtheme\GraphQL\Validator\QueryValidationContext;
 /**
  * Executable definitions.
  *
- * A GraphQL document is only valid for execution if all definitions are either
- * operation or fragment definitions.
+ * A GraphQL document is only valid for execution if all definitions are either operation or fragment definitions.
  */
 class ExecutableDefinitions extends ValidationRule
 {
@@ -30,6 +30,8 @@ class ExecutableDefinitions extends ValidationRule
                     if (! $definition instanceof ExecutableDefinitionNode) {
                         if ($definition instanceof SchemaDefinitionNode || $definition instanceof SchemaExtensionNode) {
                             $defName = 'schema';
+                        } elseif ($definition instanceof DirectiveDefinitionNode) {
+                            $defName = "\"{$definition->name->value}\"";
                         } else {
                             assert(
                                 $definition instanceof TypeDefinitionNode || $definition instanceof TypeExtensionNode,

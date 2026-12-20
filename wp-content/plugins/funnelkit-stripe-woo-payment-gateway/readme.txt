@@ -4,7 +4,7 @@ Tags: stripe, apple pay, google pay, WooCommerce Stripe
 Requires at least: 5.4.0
 Tested up to: 7.2
 Requires PHP: 7.0
-Stable tag: 1.17.0.1
+Stable tag: 1.18.0
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -19,7 +19,7 @@ With this Stripe Payment Gateway for WooCommerce plugin, you can accept **credit
 
 Plus, it integrates with **one-click express payments**, such as Apple Pay, Google Pay, Link, and Amazon Pay, each with its own dedicated settings for placement and style.
 
-It also supports **local payment or bank redirect-gateway** options such as SEPA, P24, iDEAL, BanContact, ACH Direct Debit, EPS, Pix, Multibanco, MobilePay, MB WAY, TWINT, BLIK, and more.
+It also supports **local payment or bank redirect-gateway** options such as SEPA, P24, iDEAL, BanContact, ACH Direct Debit, EPS, Pix, Multibanco, MobilePay, MB WAY, Bizum, TWINT, BLIK, and more.
 
 In addition, this plugin extends its support to **Buy Now Pay Later** payment gateways such as Affirm, Klarna, and Afterpay, as well as **digital wallet** options like CashApp Pay and Alipay.
 
@@ -174,40 +174,44 @@ It provides a convenient and trusted payment option for Austrian customers, ensu
 
 MB WAY is a mobile payment method widely used in Portugal, letting customers pay directly through their banking app.
 
-=== 16. TWINT
+=== 16. Bizum
+
+Bizum is a mobile payment service of Spanish banks. Customers in Spain enter the phone number registered with Bizum and approve the payment in their banking app. It accepts EUR from 0.50 to 5,000.00 per order, and Stripe must approve your account for Bizum before you take live payments.
+
+=== 17. TWINT
 
 TWINT is a mobile payment method used in Switzerland, letting customers confirm payment through the TWINT app or a QR code, in Swiss francs.
 
-=== 17. BLIK
+=== 18. BLIK
 
 BLIK is a mobile payment method used in Poland, letting customers confirm payments with a one-time code generated in their banking app.
 
 
-=== 18. Pix
+=== 19. Pix
 
 Pix is Brazil's instant payment system that allows customers to make instant payments 24/7 using their mobile phones, internet banking, or ATMs.
 
 This payment method provides Brazilian customers with a fast, secure, and convenient way to pay for online purchases without the need for credit cards.
 
-=== 19. Multibanco
+=== 20. Multibanco
 
 Multibanco is a popular payment method in Portugal that allows customers to pay for online purchases using their bank accounts through ATMs, internet banking, or mobile banking.
 
 It provides Portuguese customers with a familiar and secure payment option that integrates seamlessly with their existing banking infrastructure.
 
-=== 20. CashApp Pay
+=== 21. CashApp Pay
 
 CashApp Pay is a digital payment method that allows customers to make payments using their Cash App account, providing a quick and convenient checkout experience.
 
 This payment option is particularly popular among younger demographics and offers a seamless mobile-first payment experience.
 
-=== 21. MobilePay
+=== 22. MobilePay
 
 MobilePay is a popular mobile payment solution in Denmark, Finland, and Norway that allows customers to make payments using their smartphones.
 
 It provides Nordic customers with a fast, secure, and convenient way to pay for online purchases using their mobile devices.
 
-=== 22. Alipay
+=== 23. Alipay
 
 Alipay is one of China's leading digital payment platforms that allows customers to make secure payments using their Alipay accounts.
 
@@ -270,7 +274,10 @@ If the express payment buttons are not showing up on your checkout page, please 
 Follow this [Troubleshooting document ](https://funnelkit.com/docs/stripe-gateway-for-woocommerce/troubleshooting/express-payment-buttons-not-showing/) to set up your payment providers.
 
 = What payment methods are supported by this WooCommerce Stripe gateway plugin? =
-Stripe Payment Gateway for WooCommerce is continuously evolving to add new features and new gateways to its system. Currently, it supports credit and debit cards, including Visa, MasterCard, American Express, Discover, etc., express payments (Apple Pay, Google Pay, Link, and Amazon Pay), local payments such as SEPA, P24, iDEAL, Bancontact, ACH Direct Debit, EPS, MB WAY, TWINT, BLIK, Pix, Multibanco, and MobilePay. Furthermore, it's compatible with Buy Now Pay Later methods like Affirm, Klarna and Afterpay, as well as digital wallets like CashApp Pay and Alipay.
+Stripe Payment Gateway for WooCommerce is continuously evolving to add new features and new gateways to its system. Currently, it supports credit and debit cards, including Visa, MasterCard, American Express, Discover, etc., express payments (Apple Pay, Google Pay, Link, and Amazon Pay), local payments such as SEPA, P24, iDEAL, Bancontact, ACH Direct Debit, EPS, MB WAY, Bizum, TWINT, BLIK, Pix, Multibanco, and MobilePay. Furthermore, it's compatible with Buy Now Pay Later methods like Affirm, Klarna and Afterpay, as well as digital wallets like CashApp Pay and Alipay.
+
+= Why does Bizum not show at my checkout? =
+Bizum shows only when the store currency is EUR, the billing country is Spain and the order total is at most 5,000.00 EUR. It does not show for subscription products, because Stripe does not allow Bizum for recurring payments. In live mode Stripe must also approve your account for Bizum: request it in your Stripe Dashboard.
 
 = Is there any documentation to help me get started? =
 Yes, visit our complete documentation on [Stripe Payment Gateway for WooCommerce](https://funnelkit.com/docs/stripe-gateway-for-woocommerce/) here.
@@ -285,23 +292,40 @@ Yes, visit our complete documentation on [Stripe Payment Gateway for WooCommerce
 
 == Change log ==
 
+= 1.18.0 =
+* Added: Bizum a new Payment method, the mobile payment method of Spanish banks, is now available as a payment gateway for EUR stores selling to Spain, on the checkout, FunnelKit Checkout, the order pay page and one click upsells. (#1562)
+* Improved: Save source filter `fkwcs_should_save_card` now works for Amazon Pay transactions as well. (#1580)
+* Improved: Compatibility with WooCommerce pre-order improved. (#1571)
+* Improved: Compatibility: Webhooks handling improved with other stripe plugins. (#1571)
+* Fixed:  Webhook event for p24 payments are handled to avoid conflict with CC processing. (#1552)
+* Fixed: TWINT payment methodPayment success handling to avoid race condition when requires_action webhook arrives late. (#1569)
+* Fixed: Handled edge case of return url hitting twice causing upsells to skip in some cases with 3DS payments . (#1573)
+* Fixed: Express Checkout: Express buttons and the Apple Pay and Amazon Pay payment rows now show reliably on FunnelKit Checkout pages. (#1582)
+* Fixed: Express Checkout: Thank you page redirection handles more reliably with for Express buttons to avoid an edge case with timeout. (#1585)
+* Fixed: Order Pay: Stripe payment on order-pay pages built with page builders, where the order review renders late, now completes smoothly. (#1592)
+* Fixed: Payment Methods: Saved methods from other gateways, such as PayPal or Square, are now left alone when a default is set or a method is removed. (#1597)
+* Fixed: Order Notes: The Intent ID is now shown consistently in failed-payment order notes. (#1601)
+* Fixed: Express Checkout: Wallet shipping addresses on FunnelKit Checkout pages now use the state matching the postcode, so shipping and tax are calculated for the right state. (#1605)
+* Fixed: Subscriptions: Renewal orders, including SEPA, are now marked as failed with a note when Stripe reports a failed payment. (#1618)
+* Fixed: An unintended edge-case conflict with WooCommerce Subscriptions, reintroduced by an internal testing regression: renewals did not process when a site admin activated the plugin and kept it active without completing the connection. Renewals were unaffected if the plugin was either deactivated or the connection was completed. (#1621)
+
 = 1.17.0.1 =
 * Improved: Credit Card: Improved handling of Webhook processing for successful 3DS payments for a few cases. (#1552)
 
 = 1.17.0 =
-* Added: Express Checkout: New style settings for buttons shape and height to make it look similar to other 3rd party buttons. (#1533)
-* Improved: Wallets: Added helper message while selecting the wallets as gateway to pay using their respective button. (#1515)
-* Improved: Hardened: Order notes update on payment failures. (#1557)
+* Added: Express Checkout: New style settings for button shape and height to make it look similar to other 3rd-party buttons. (#1533)
+* Improved: Wallets: Added a helper message while selecting the wallets as a gateway to pay using their respective button. (#1515)
+* Improved: Hardened code on how order notes are updated and displayed. (#1557)
 * Fixed: Express Checkout: The wallet's billing email is now kept on cart and side cart orders even when a checkout field editor has turned off the Billing Email field. (#1554)
-* Fixed: Payment Methods: A card already saved on the account is now recognized automatically at checkout, so it stays listed once and keeps its latest expiry. (#1522)
-* Fixed: Express Checkout: Wallet requests from cached pages and long-open tabs now handled for expired nonce. (#1539)
+* Fixed: Payment Methods: A card already saved on the account is now recognised automatically at checkout, so it stays listed once and keeps its latest expiry. (#1522)
+* Fixed: Express Checkout: Wallet requests from cached pages and long-open tabs are now handled for expired nonce. (#1539)
 
 
 = 1.16.0.1 =
 * Improved: Klarna: WooCommerce Subscriptions support, covering trials, renewals and upsells. (#1505)
 * Improved: Klarna: Puerto Rico now offered on US-based Stripe accounts. (#1505)
 * Improved: Express Checkout: Compatibility with WooCommerce Fraud Protection. (#1518)
-* Improved: Checkout: Card auto retry logic improved to handle idempotency_key errors. (#1487)
+* Improved: Checkout: Card auto-retry logic improved to handle idempotency_key errors. (#1487)
 * Improved: SEPA: Compatibility with WooCommerce subscription change payment method updated. (#1513)
 * Improved: Checkout: Better handling for delay webhook process in case of 3ds cards. (#1528)
 * Fixed: Refunds: Refunds over-reported when several partial refunds exist. (#1509)

@@ -162,11 +162,11 @@ class Pix extends LocalGateway {
 				$order->update_meta_data( '_fkwcs_pix_tax_id', $charge_response->billing_details->tax_id );
 				$order->save();
 
-				Helper::log( 'Saved Pix tax ID for future upsells: for order ' . $order->get_id() . ' - ' . $charge_response->billing_details->tax_id );
+				Helper::log( 'Saved Pix tax ID for future upsells for order ' . $order->get_id() );
 			} else {
 				Helper::log( 'No tax ID found in charge response billing details' );
 			}
-		} catch ( Exception | Error $e ) {
+		} catch ( \Throwable $e ) {
 			Helper::log( 'Error saving Pix payment method details: ' . $e->getMessage() );
 		}
 	}

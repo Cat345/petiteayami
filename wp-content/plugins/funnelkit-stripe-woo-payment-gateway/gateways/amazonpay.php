@@ -227,7 +227,7 @@ class AmazonPay extends CreditCard {
 		// Shape mirrors SmartButtons::merge_cart_details() / Apple Pay's order-pay data.
 		global $wp;
 		if ( ! empty( $wp->query_vars['order-pay'] ) ) {
-			$order = wc_get_order( absint( $wp->query_vars['order-pay'] ) );
+			$order = $this->get_verified_order_pay_order();
 			if ( $order instanceof \WC_Order ) {
 				$localize_data['fkwcs_amazon_pay_order_pay_data'] = array(
 					'order_data' => array(
@@ -348,6 +348,9 @@ class AmazonPay extends CreditCard {
 		try {
 			$client = $this->get_client();
 
+			// Same switch as cards: returning false makes this a one-time payment with no saved mandate.
+			$save_payment_method = (bool) apply_filters( 'fkwcs_should_save_card', true, $order );
+
 			$data = array(
 				'amount'                    => Helper::get_formatted_amount( $order->get_total() ),
 				'currency'                  => $this->get_currency(),
@@ -380,6 +383,13 @@ class AmazonPay extends CreditCard {
 				$data['payment_method_options']['amazon_pay']['capture_method'] = 'manual';
 			}
 
+			if ( ! $save_payment_method ) {
+				unset( $data['payment_method_options']['amazon_pay']['setup_future_usage'] );
+				if ( empty( $data['payment_method_options']['amazon_pay'] ) ) {
+					unset( $data['payment_method_options'] );
+				}
+			}
+
 			$response = $client->payment_intents( 'create', array( array( $data ), array( 'idempotency_key' => $order->get_order_key() . time() ) ) );
 			$intent   = $response['success'] ? $response['data'] : false;
 
@@ -396,7 +406,7 @@ class AmazonPay extends CreditCard {
 			// subscription renewal charges. save_payment_method_to_order() writes _fkwcs_source_id +
 			// _fkwcs_customer_id to the order AND propagates them onto any subscriptions in it (via
 			// maybe_update_source_on_subscription_order), which renewals read to charge off-session.
-			if ( ! empty( $intent->payment_method ) ) {
+			if ( $save_payment_method && ! empty( $intent->payment_method ) ) {
 				$source_id   = is_object( $intent->payment_method ) ? $intent->payment_method->id : $intent->payment_method;
 				$customer_id = ! empty( $intent->customer ) ? ( is_object( $intent->customer ) ? $intent->customer->id : $intent->customer ) : '';
 

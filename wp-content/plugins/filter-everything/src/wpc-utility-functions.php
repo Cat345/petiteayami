@@ -190,7 +190,11 @@ function flrt_get_common_location_terms( $postType = 'post' )
         }
     }
 
-    $s = isset( $_GET['s'] ) ? filter_input( INPUT_GET, 's', FILTER_SANITIZE_SPECIAL_CHARS ) : 'a';
+    // An empty ?s= opens the search results page with all posts of the type. The former
+    // placeholder 'a' searched for the letter «a» and hid every result without it (e.g. on
+    // stores whose product names are not in Latin script)
+    $s = isset( $_GET['s'] ) ? filter_input( INPUT_GET, 's', FILTER_SANITIZE_SPECIAL_CHARS ) : '';
+    $s = is_string( $s ) ? $s : '';
     $fields['common___search_results'] = array(
         'label' => esc_html__('Search results page for selected Post Type', 'filter-everything'),
         'data-link' => add_query_arg( array('s' => $s, 'post_type' => $postType ), $home_url )

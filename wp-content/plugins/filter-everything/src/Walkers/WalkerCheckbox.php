@@ -87,6 +87,7 @@ class WalkerCheckbox extends \Walker
      * @param int     $id       Optional. ID of the current category. Default 0.
      */
     public function start_el( &$output, $term, $depth = 0, $args = array(), $id = 0 ) {
+        $args = $this->withDefaults( $args );
         $term_name      = esc_attr( $term->name );
         $url_manager    = $args['url_manager'];
         $filter         = $args['filter'];
@@ -249,8 +250,34 @@ class WalkerCheckbox extends \Walker
         $output .= "</li>\n";
     }
 
+    /**
+     * Fills the keys that views/frontend/checkboxes.php passes since 1.9.3.
+     * Theme overrides copied from older versions call the walker without them,
+     * which flooded error logs with "Undefined array key" warnings.
+     */
+    private function withDefaults( $args ) {
+        if ( ! is_array( $args ) ) {
+            return $args;
+        }
+
+        $filter = isset( $args['filter'] ) ? $args['filter'] : [];
+        $set    = isset( $args['set'] ) ? $args['set'] : [];
+
+        return $args + [
+            'use_apply_button'     => false,
+            'ask_to_select_parent' => false,
+            'is_hide_empty_terms'  => isset( $set['hide_empty']['value'] ) && $set['hide_empty']['value'] === 'yes',
+            'isMoreLess'           => flrtIsMoreLess( $filter ),
+            'isParentFilter'       => flrtParentFilter( $filter ),
+        ];
+    }
+
     public function walk( $elements, $max_depth, ...$args ) {
         $output = '';
+
+        if ( isset( $args[0] ) ) {
+            $args[0] = $this->withDefaults( $args[0] );
+        }
 
         $this->max_depth = $max_depth;
 

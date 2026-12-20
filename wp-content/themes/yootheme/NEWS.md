@@ -63,7 +63,7 @@
         <a class="uk-position-relative" href="https://www.youtube-nocookie.com/watch?v=ig_oIRP0nxM">
             <img class="uk-border-rounded" src="https://yootheme.com/site/images/whats-new/theme-fc-greenfield-video-poster.jpg" width="100" alt>
             <div class="uk-position-center">
-                <img src="https://yootheme.com/site/images/play.svg" alt="Play Video Icon">
+                <img src="https://yootheme.com/media/play.svg" alt="Play Video Icon">
             </div>
         </a>
     </div>

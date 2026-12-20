@@ -154,7 +154,7 @@ if ( ! class_exists( 'WFFN_REST_Steps' ) ) {
 			$funnel_id    = $request['funnel_id'];
 			$funnel_id    = ! empty( $funnel_id ) ? $funnel_id : 0;
 			$type         = isset( $request['type'] ) ? $request['type'] : '';
-			$title        = isset( $request['title'] ) ? $request['title'] : __( 'New Step', 'funnel-builder' );
+			$title        = isset( $request['title'] ) && is_scalar( $request['title'] ) ? sanitize_text_field( $request['title'] ) : __( 'New Step', 'funnel-builder' );
 			$design       = isset( $request['design'] ) ? $request['design'] : '';
 			$duplicate_id = isset( $request['duplicate_id'] ) ? $request['duplicate_id'] : 0;
 			$inherit_id   = isset( $request['inherit_from'] ) ? $request['inherit_from'] : 0;
@@ -707,6 +707,21 @@ if ( ! class_exists( 'WFFN_REST_Steps' ) ) {
 		}
 
 
+		/**
+		 * A step id from the URL must belong to the funnel in the URL, so the routes cannot act on an arbitrary post.
+		 *
+		 * @param int $funnel_id
+		 * @param int $step_id
+		 *
+		 * @return bool
+		 */
+		protected static function funnel_has_step( $funnel_id, $step_id ) {
+			$funnel = new WFFN_Funnel( $funnel_id );
+			$steps  = $funnel->get_steps();
+
+			return is_array( $steps ) && in_array( absint( $step_id ), array_map( 'absint', wp_list_pluck( $steps, 'id' ) ), true );
+		}
+
 		public function update_step( $request ) {
 
 			$resp = array(
@@ -726,7 +741,7 @@ if ( ! class_exists( 'WFFN_REST_Steps' ) ) {
 				return $resp;
 			}
 
-			if ( $funnel_id > 0 && ! empty( $type ) ) {
+			if ( $funnel_id > 0 && ! empty( $type ) && self::funnel_has_step( $funnel_id, $step_id ) ) {
 				$get_step = WFFN_Core()->steps->get_integration_object( $type );
 				if ( $get_step instanceof WFFN_Step ) {
 					$switched         = $get_step->switch_status( $step_id, $new_status );
@@ -776,7 +791,7 @@ if ( ! class_exists( 'WFFN_REST_Steps' ) ) {
 				return $resp;
 			}
 
-			if ( $funnel_id > 0 && ! empty( $type ) ) {
+			if ( $funnel_id > 0 && ! empty( $type ) && self::funnel_has_step( $funnel_id, $step_id ) ) {
 				$get_step = WFFN_Core()->steps->get_integration_object( $type );
 				if ( $get_step instanceof WFFN_Step ) {
 					$deleted        = $get_step->delete_step( $funnel_id, $step_id );

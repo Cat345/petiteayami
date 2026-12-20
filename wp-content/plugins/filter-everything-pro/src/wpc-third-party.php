@@ -33,7 +33,7 @@ if( ! function_exists('flrt_wp') ){
     function flrt_wp(){
         $theme_dependencies = flrt_get_theme_dependencies();
 
-        if( flrt_get_option('mobile_filter_settings') === 'show_bottom_widget' ){
+        if( flrt_is_mobile_popup_mode() ){
 
             if( flrt_get_experimental_option('disable_buttons') !== 'on' ) {
 
@@ -983,7 +983,7 @@ if ( flrt_is_elementor_active() ) {
         if ( ! defined( 'ELEMENTOR_VERSION' ) ) {
             return;
         }
-        if( flrt_get_option('mobile_filter_settings') === 'show_bottom_widget' ){
+        if( flrt_is_mobile_popup_mode() ){
             if( flrt_get_experimental_option('disable_buttons') !== 'on' ) {
 
         ?>
@@ -1137,15 +1137,18 @@ if ( flrt_is_divi_theme() ) {
         return $classes;
     }, 10 );
 
-    if( flrt_get_option('mobile_filter_settings') === 'show_bottom_widget' ) {
-        if (flrt_get_experimental_option('disable_buttons') !== 'on') {
-            add_action('et_before_main_content', 'flrt_divi_filter_button');
-        }
+    // The mobile mode is checked inside the callback: this file is included before PRO is announced
+    if (flrt_get_experimental_option('disable_buttons') !== 'on') {
+        add_action('et_before_main_content', 'flrt_divi_filter_button');
     }
 }
 
 function flrt_divi_filter_button()
 {
+    if ( ! flrt_is_mobile_popup_mode() ) {
+        return;
+    }
+
     // et_before_main_content fires more than once per page when a Divi Theme
     // Builder header layout is present (both header.php and
     // theme-after-header.php do_action it), so nothing here may declare a
@@ -1174,7 +1177,16 @@ function flrt_divi_modify_specific_module($output, $render_slug, $module)
 add_filter( 'wpc_is_archive_listing_query', 'flrt_divi_is_archive_listing_query', 10, 3 );
 function flrt_divi_is_archive_listing_query( $is_listing, $query, $main_query )
 {
-    if ( $is_listing || ! $main_query->is_category() ) {
+    if ( $is_listing ) {
+        return $is_listing;
+    }
+
+    // Shop module with «Use Current Page», see flrt_divi_shop_shows_archive()
+    if ( ! empty( $query->et_pb_shop_query ) ) {
+        return flrt_divi_shop_shows_archive( $query, $main_query );
+    }
+
+    if ( ! $main_query->is_category() ) {
         return $is_listing;
     }
 
@@ -1500,3 +1512,108 @@ add_filter( 'posts_clauses', 'flrt_xstore_detached_variations_where', 30, 2 );
 //    }
 //    return $post_types;
 //}
+
+/**
+ * Divi 4 and Divi 5 Shop module with «Use Current Page» on a WooCommerce archive (the Shop
+ * page or a product category, tag or attribute archive). It lists the archive's own products
+ * through the [products] shortcode and makes that query the main query while it runs, so the
+ * Filter Set of the archive has to filter it. It counts as the archive listing only when it
+ * narrows the products to exactly the archive: the archive's own term, or every product
+ * category on the Shop page. Chosen categories, tags, IDs or a search are left alone.
+ *
+ * @param WP_Query $query      the Shop module query
+ * @param WP_Query $main_query the page's own main query
+ * @return bool
+ */
+function flrt_divi_shop_shows_archive( $query, $main_query )
+{
+    $product_taxonomies = get_object_taxonomies( 'product' );
+    $is_shop            = $main_query->is_post_type_archive( 'product' );
+    $term               = null;
+
+    if ( ! $is_shop ) {
+        if ( ! $main_query->is_tax( $product_taxonomies ) ) {
+            return false;
+        }
+        $term = $main_query->get_queried_object();
+        if ( ! isset( $term->term_id, $term->taxonomy ) ) {
+            return false;
+        }
+    }
+
+    if ( $query->get( 'post__in' ) || $query->get( 's' ) ) {
+        return false;
+    }
+
+    // Every taxonomy condition of the query as term IDs, product_visibility aside
+    $clauses = [];
+    $add     = function ( $taxonomy, $field, $terms, $operator ) use ( &$clauses ) {
+        if ( $taxonomy === 'product_visibility' ) {
+            return;
+        }
+        $ids = [];
+        foreach ( (array) $terms as $value ) {
+            if ( in_array( $field, [ 'term_id', 'id' ], true ) ) {
+                $ids[] = (int) $value;
+                continue;
+            }
+            $found = get_term_by( $field === 'name' ? 'name' : 'slug', $value, $taxonomy );
+            $ids[] = $found ? (int) $found->term_id : 0;
+        }
+        sort( $ids );
+        $clauses[ $taxonomy ][] = [ 'operator' => strtoupper( (string) $operator ), 'ids' => array_values( array_unique( $ids ) ) ];
+    };
+    $collect = function ( $tax_query ) use ( &$collect, $add ) {
+        foreach ( (array) $tax_query as $clause ) {
+            if ( ! is_array( $clause ) ) {
+                continue;
+            }
+            if ( isset( $clause['taxonomy'] ) ) {
+                $add( $clause['taxonomy'], isset( $clause['field'] ) ? $clause['field'] : 'term_id', isset( $clause['terms'] ) ? $clause['terms'] : [], isset( $clause['operator'] ) ? $clause['operator'] : 'IN' );
+            } else {
+                $collect( $clause );
+            }
+        }
+    };
+    $collect( $query->get( 'tax_query' ) );
+
+    foreach ( $product_taxonomies as $taxonomy ) {
+        $taxonomy_object = get_taxonomy( $taxonomy );
+        $query_var       = $taxonomy_object && $taxonomy_object->query_var ? $taxonomy_object->query_var : '';
+        if ( $query_var && $query->get( $query_var ) ) {
+            $add( $taxonomy, 'slug', explode( ',', (string) $query->get( $query_var ) ), 'IN' );
+        }
+    }
+
+    if ( $is_shop ) {
+        $all_categories = array_map( 'intval', (array) get_terms( [ 'taxonomy' => 'product_cat', 'hide_empty' => false, 'fields' => 'ids' ] ) );
+        foreach ( $clauses as $taxonomy => $list ) {
+            if ( $taxonomy !== 'product_cat' ) {
+                return false;
+            }
+            foreach ( $list as $clause ) {
+                if ( $clause['operator'] !== 'IN' || array_diff( $all_categories, $clause['ids'] ) ) {
+                    return false;
+                }
+            }
+        }
+        return true;
+    }
+
+    if ( ! isset( $clauses[ $term->taxonomy ] ) ) {
+        return false;
+    }
+
+    foreach ( $clauses as $taxonomy => $list ) {
+        if ( $taxonomy !== $term->taxonomy ) {
+            return false;
+        }
+        foreach ( $list as $clause ) {
+            if ( ! in_array( $clause['operator'], [ 'IN', 'AND' ], true ) || $clause['ids'] !== [ (int) $term->term_id ] ) {
+                return false;
+            }
+        }
+    }
+
+    return true;
+}

@@ -145,6 +145,7 @@ if ( ! class_exists( 'WFOCU_Plugin_Integration_Fkwcs_Blik' ) && class_exists( 'W
 				$upsell_charge_data['redirect_url'] = $verification_url;
 				$order->update_meta_data( '_fkwcs_localgateway_upsell_payment_intent', $intent_data->id );
 				$order->save();
+				$this->remember_offer_intent( $intent_data->id );
 
 				$response = array(
 					'result'        => 'success',

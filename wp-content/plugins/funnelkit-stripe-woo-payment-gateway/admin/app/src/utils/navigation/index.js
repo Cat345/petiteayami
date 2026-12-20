@@ -8,6 +8,7 @@ import {parse} from 'qs';
  * Internal dependencies
  */
 import {getHistory} from './history';
+import {getSafeRoutePath} from './route-path';
 
 // Expose history so all uses get the same history object.
 export {getHistory};
@@ -50,10 +51,14 @@ export function getNewPath(
  */
 export function getQuery() {
 	const search = getHistory().location.search;
-	if (search.length) {
-		return parse( search.substring( 1 ) ) || {};
+	const query = search.length ? parse( search.substring( 1 ) ) || {} : {};
+	// `?path[]=x` parses to an array; every caller treats `path` as a string.
+	if ( typeof query.path !== 'string' ) {
+		delete query.path;
+	} else {
+		query.path = getSafeRoutePath( query.path );
 	}
-	return {};
+	return query;
 }
 
 
@@ -69,6 +74,7 @@ export function updateQueryString(
 	path = getPath(),
 	currentQuery = getQuery()
 ) {
-	const newPath = getNewPath( query, path, currentQuery );
-	getHistory().push( decodeURIComponent( newPath ) );
+	const newPath = getNewPath( query, getSafeRoutePath( path ), currentQuery );
+	// Only the slashes of `path` are made readable; any other encoded character stays encoded.
+	getHistory().push( newPath.replace( /%2F/gi, '/' ) );
 }

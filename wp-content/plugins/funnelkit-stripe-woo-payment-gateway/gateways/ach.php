@@ -241,7 +241,7 @@ class ACH extends LocalGateway {
 
 			$this->save_payment_method_to_order( $order, $prepared_payment_method );
 			$return_url = $this->get_return_url( $order );
-			Helper::log( "Return URL1: $return_url" );
+			Helper::log( 'Return URL1: ' . remove_query_arg( array( 'key', 'order_key' ), $return_url ) );
 
 			/* translators: %1$1s order id, %2$2s order total amount  */
 			Helper::log( sprintf( 'Begin processing payment with saved payment method for order %1$1s for the amount of %2$2s', $order_id, $order->get_total() ) );
@@ -467,12 +467,12 @@ class ACH extends LocalGateway {
 				$order->update_status( 'on-hold', sprintf( __( 'Stripe charge awaiting payment: %1$s. %2$s', 'funnelkit-stripe-woo-payment-gateway' ), $intent->id, $others_info ) );
 
 				$redirect_to = $this->get_return_url( $order );
-				Helper::log( 'Redirecting to :' . $redirect_to );
+				Helper::log( 'Redirecting to :' . remove_query_arg( array( 'key', 'order_key' ), $redirect_to ) );
 
 				wp_safe_redirect( $redirect_to );
 				exit;
 			}
-			Helper::log( 'Redirecting to :' . $redirect_url );
+			Helper::log( 'Redirecting to :' . remove_query_arg( array( 'key', 'order_key' ), $redirect_url ) );
 		} catch ( \Exception $e ) {
 			$redirect_url = $woocommerce->cart->is_empty() ? get_permalink( wc_get_page_id( 'shop' ) ) : wc_get_checkout_url();
 			wc_add_notice( esc_html( $e->getMessage() ), 'error' );
@@ -617,9 +617,10 @@ class ACH extends LocalGateway {
 		if ( ! empty( $token_exists ) ) {
 
 			$token_obj = \WC_Payment_Tokens::get( $token_exists[0]['token_id'] );
-			$token_obj->set_gateway_id( $this->id );
-			$token_obj->save();
 			if ( ! is_null( $token_obj ) ) {
+				$token_obj->set_gateway_id( $this->id );
+				$token_obj->save();
+
 				return $token_obj;
 			}
 		}

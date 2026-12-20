@@ -32,7 +32,7 @@ class AddAdminMenuButton
             'edit_theme_options',
             $menu_slug,
             '', // @phpstan-ignore argument.type
-            '',
+            'none',
             59,
         );
 
@@ -54,6 +54,7 @@ class AddAdminMenuButton
 
             #{$id} div.wp-menu-image:before {
                 font-family: YOOtheme;
+                content: "\\f111";
             }
         CSS;
     }

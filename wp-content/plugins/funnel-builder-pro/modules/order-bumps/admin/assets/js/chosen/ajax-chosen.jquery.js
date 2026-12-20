@@ -1,4 +1,8 @@
 (function ($) {
+    /* Option labels come from the search response. Entities are decoded and tags dropped by parsing in an inert document, then set with .text() so nothing is ever treated as markup. */
+    var xlPlainText = function (text) {
+        return new DOMParser().parseFromString('<!doctype html><body>' + String(text), 'text/html').body.textContent;
+    };
     return $.fn.xlAjaxChosen = function (settings, callback, chosenOptions) {
         var chosenXhr, defaultOptions, options, select;
         if (settings == null) {
@@ -54,7 +58,7 @@
                         }
                         if ($.inArray(value + "-" + text, selected_values_pre) === -1) {
 
-                            return  $("<option />").attr('value', value).html(text).appendTo(select);
+                            return  $("<option />").attr('value', value).text(xlPlainText(text)).appendTo(select);
                         }
                     });
 
@@ -122,7 +126,7 @@
                                     text = element.text;
                                 }
                                 if ($.inArray(value + "-" + text, selected_values) === -1) {
-                                    return $("<option />").attr('value', value).html(text).appendTo(group);
+                                    return $("<option />").attr('value', value).text(xlPlainText(text)).appendTo(group);
                                 }
                             });
                         } else {
@@ -134,7 +138,7 @@
                                 text = element.text;
                             }
                             if ($.inArray(value + "-" + text, selected_values) === -1) {
-                                return $("<option />").attr('value', value).html(text).appendTo(select);
+                                return $("<option />").attr('value', value).text(xlPlainText(text)).appendTo(select);
                             }
                         }
                     });

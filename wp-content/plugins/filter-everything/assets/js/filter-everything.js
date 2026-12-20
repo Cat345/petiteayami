@@ -1,5 +1,5 @@
 /*!
- * Filter Everything 1.9.8
+ * Filter Everything 1.9.9
  */
 (function ($) {
     "use strict";
@@ -297,7 +297,7 @@
         }else{
             wpcSortingForm.attr('action', wpcLink);
             // window.location.href = wpcLink;
-            wpcSortingForm.submit();
+            wpcSortingForm.trigger('submit');
         }
     });
 
@@ -349,7 +349,7 @@
         }else if( applyButtonMode ){
             if($(this).hasClass('wpc-apply-button-chips-reset')){
                 e.preventDefault();
-                $(`a.wpc-filters-reset-button.wpc-filters-reset-button-${setId}`).first().click();
+                $(`a.wpc-filters-reset-button.wpc-filters-reset-button-${setId}`).first().trigger('click');
             }
 
             if($(this).closest('li').hasClass('wpc-chip-search')){
@@ -368,7 +368,7 @@
                 const $resetButton = $(`a.wpc-filters-reset-button.wpc-filters-reset-button-${setId}`).first();
 
                 if( $otherChips.length === 0 && $resetButton.length > 0 ){
-                    $resetButton.click();
+                    $resetButton.trigger('click');
                 }else{
                     wpcApplyEngine.unsetChip($(this));
                 }
@@ -448,7 +448,7 @@
             wpcSendFilterRequest( wpcLink, $el, applyButtonMode );
             return false;
         } else {
-            form.submit();
+            form.trigger('submit');
         }
     });
 
@@ -767,7 +767,7 @@
         }
     });
 
-    $( window ).resize(function() {
+    $( window ).on('resize', function() {
         if( window.innerWidth <= wpcMobileWidth ){
             wpcIsMobile = true;
             if( wpcFilterFront.showBottomWidget === 'yes' ) {
@@ -1517,7 +1517,7 @@
             }
         });
 
-        form.submit(function (e) {
+        form.on('submit', function (e) {
             //Remove ? sign if form is empty
             if (($(this).serialize().length === 0)) {
                 e.preventDefault();
@@ -1536,14 +1536,14 @@
         let rangeInput = $(this).parent().find('input');
         let minVal = rangeInput.data('min');
         $(this).hide();
-        rangeInput.val(minVal).change();
+        rangeInput.val(minVal).trigger('change');
     });
 
     $(document).on('click', '.wpc-filters-range-max-column .wpc-range-clear', function(event) {
         let rangeInput = $(this).parent().find('input');
         let maxVal = rangeInput.data('max');
         $(this).hide();
-        rangeInput.val(maxVal).change();
+        rangeInput.val(maxVal).trigger('change');
     });
 
     function processRangeForm( event, form ){
@@ -1587,11 +1587,11 @@
 
         if(!applyButtonMode || !wpcInstantRecount){
             if (curMinVal === initialMin) {
-                $min.attr('disabled', true);
+                $min.prop('disabled', true);
             }
 
             if (curMaxVal === initialMax) {
-                $max.attr('disabled', true);
+                $max.prop('disabled', true);
             }
         }
 
@@ -1609,12 +1609,62 @@
 
             wpcSendFilterRequest(wpcLink, $el, applyButtonMode);
 
-            $min.attr('disabled', true);
-            $max.attr('disabled', true);
+            $min.prop('disabled', true);
+            $max.prop('disabled', true);
 
         } else {
             form.trigger('submit');
         }
+    }
+
+    /**
+     * Porto posts grid with «Load more» or infinite scroll: the theme reads the next page
+     * from the pagination NEXT TO the results container and the page counters from the
+     * container's own data-cur_page / data-max_page, and keeps both from the first load.
+     * Only the container's content is replaced, so after filtering «Load more» kept
+     * appending pages of the unfiltered list. Bring the filtered pagination and counters
+     * over and let Porto set its loader up again.
+     */
+    function wpcRefreshPortoLoadMore( $responsePostsContainer, targetPostsContainer, link ){
+        if( typeof $.fn.portoInfiniteScroll !== 'function' || typeof window.theme === 'undefined' || ! window.theme.ajax_url ){
+            return;
+        }
+        const $container = $(targetPostsContainer).first();
+        const $loader    = $container.closest('.porto-ajax-load.load-infinite, .porto-ajax-load.load-more');
+        const $fresh     = $responsePostsContainer.first();
+        if( ! $loader.length || ! $fresh.length ){
+            return;
+        }
+
+        ['cur_page', 'max_page'].forEach( function ( key ){
+            const value = $fresh.attr('data-' + key);
+            $container.removeData( key );
+            if( typeof value === 'undefined' ){
+                $container.removeAttr('data-' + key);
+            } else {
+                $container.attr('data-' + key, value);
+            }
+        });
+        $container.removeData('page_path');
+
+        const $oldPagination = $container.siblings('.pagination-wrap');
+        const $newPagination = $fresh.siblings('.pagination-wrap');
+        if( $newPagination.length ){
+            if( $oldPagination.length ){
+                $oldPagination.first().replaceWith( $newPagination.first().clone() );
+            } else {
+                $container.after( $newPagination.first().clone() );
+            }
+        } else {
+            // The filtered list fits on one page
+            $oldPagination.remove();
+        }
+
+        // Same arguments as Porto's own initialization on window load
+        const ajaxUrl     = window.theme.ajax_url;
+        const nonce       = ( window.js_porto_vars && window.js_porto_vars.porto_nonce ) ? window.js_porto_vars.porto_nonce : '';
+        const currentLink = String( link || window.location.href ).split('#')[0];
+        $loader.portoInfiniteScroll( ajaxUrl + ( ajaxUrl.indexOf('?') === -1 ? '?' : '&' ) + 'action=porto_ajax_posts&nonce=' + nonce + '&current_link=' + currentLink + '&page=%cur_page%&category=' );
     }
 
     function wpcSendFilterRequest( link, widget, applyButtonMode, onComplete ){
@@ -1790,6 +1840,8 @@
                         if( isDiviTheme && typeof window.et_pb_init_modules === 'function' ){
                             window.et_pb_init_modules();
                         }
+
+                        wpcRefreshPortoLoadMore( $responsePostsContainer, targetPostsContainer, link );
                         // wpcPostsWereLoaded = true;
 
                         // Mark the "Show" button to not reload content
@@ -1798,7 +1850,12 @@
                         //@todo update selected terms if them outside of posts container
 
                         if ( toReplaceSEO ) {
-                            let responseTitle     = $response.find('title').text();
+                            // The document title only: inline SVG icons carry <title> elements too
+                            // (e.g. a WhatsApp chat button), and .text() of all of them appended
+                            // their text to the page title («Anelli | oro rosaWhatsApp»)
+                            let responseTitle     = $response.find('title').filter( function () {
+                                return $(this).closest('svg').length === 0;
+                            } ).first().text();
                             let responseCanonical = $response.find('link[rel="canonical"]').attr('href');
 
                             // If h1 outside of posts container
@@ -1862,7 +1919,9 @@
 
                         prevState = currentState;
                     } else {
-                        if ( $(targetPostsContainer).length === 0 && wpcFilterFront.wpcAjaxEnabled ) {
+                        // A Filter Set placed on another page (Alternative Location) has no
+                        // results on this page: there is no container to update, nothing to warn about
+                        if ( $(targetPostsContainer).length === 0 && wpcFilterFront.wpcAjaxEnabled && wpcQueryOnThePageSets.includes( setId ) ) {
                             alert( noPostsContainerMsg );
                         }
                     }
@@ -1954,7 +2013,7 @@
 
     function wpcFixWoocommerceOrder() {
         $('.woocommerce-ordering').on('change', 'select.orderby', function () {
-            $(this).closest('form').submit();
+            $(this).closest('form').trigger('submit');
         });
     }
 
@@ -2505,35 +2564,35 @@
                 var timeout = false;
 
                 if(opts.activation == "hover"){
-                    org_elem.hover(function(){
+                    org_elem.on('mouseenter', function(){
                         active_tiptip();
-                    }, function(){
+                    }).on('mouseleave', function(){
                         if(!opts.keepAlive || !tiptip_holder.is(':hover')){
                             deactive_tiptip();
                         }
                     });
                     if(opts.keepAlive){
-                        tiptip_holder.hover(function(){}, function(){
+                        tiptip_holder.on('mouseleave', function(){
                             deactive_tiptip();
                         });
                     }
                 } else if(opts.activation == "focus"){
-                    org_elem.focus(function(){
+                    org_elem.on('focus', function(){
                         active_tiptip();
-                    }).blur(function(){
+                    }).on('blur', function(){
                         deactive_tiptip();
                     });
                 } else if(opts.activation == "click"){
-                    org_elem.click(function(){
+                    org_elem.on('click', function(){
                         active_tiptip();
                         return false;
-                    }).hover(function(){},function(){
+                    }).on('mouseleave', function(){
                         if(!opts.keepAlive){
                             deactive_tiptip();
                         }
                     });
                     if(opts.keepAlive){
-                        tiptip_holder.hover(function(){}, function(){
+                        tiptip_holder.on('mouseleave', function(){
                             deactive_tiptip();
                         });
                     }
@@ -4130,6 +4189,28 @@
         }
     }
 
+    // Query arguments that address the results page itself rather than a filter: the
+    // search query of a search results page (?s=…&post_type=…). Resolving the filter path
+    // against the base URL drops its query string, so the Apply link led to /color-red/
+    // instead of /color-red/?s=&post_type=product. Alternative Location: every argument of
+    // the location permalink; otherwise the WordPress search arguments of the current page.
+    const wpcCarryPageArgs = (url, applyBase, applyButtonPage) => {
+        let source;
+        let keys = null;
+        if (applyBase !== undefined && applyBase !== '' && applyButtonPage) {
+            source = new URL(applyBase, window.location.href).searchParams;
+        } else {
+            source = new URL(window.location.href).searchParams;
+            keys = ['s', 'post_type'];
+        }
+        source.forEach((value, key) => {
+            if ((keys === null || keys.includes(key)) && !url.searchParams.has(key)) {
+                url.searchParams.set(key, value);
+            }
+        });
+        return url;
+    };
+
     function buildUrlForApplyButton($el, setId) {
         const $inputs = $('input:checked', '.wpc-filters-main-wrap').not('.wpc-range-list-item');
         const $options = $('option:selected', '.wpc-filters-main-wrap').not('.wpc-range-list-item');
@@ -4360,6 +4441,7 @@
                     });
                 });
             }
+            wpcCarryPageArgs(url, applyBase, applyButtonPage);
             if(url.pathname === '/' && url.search === '' && applyButtonPage) {
                 return baseUrl;
             }
@@ -4400,6 +4482,7 @@
                     });
                 });
             }
+            wpcCarryPageArgs(url, applyBase, applyButtonPage);
             if(url.pathname === '/' && url.search === '' && applyButtonPage) {
                 return baseUrl;
             }
@@ -4869,9 +4952,9 @@
         const { absMin, absMax, wpcAbsFromRaw, wpcAbsToRaw, wpcAbsFrom, wpcAbsTo } = inputData;
 
         if (absMin !== undefined) {
-            $inputElement.val(absMin).data('min', absMin).change();
+            $inputElement.val(absMin).data('min', absMin).trigger('change');
         } else if (absMax !== undefined) {
-            $inputElement.val(absMax).data('max', absMax).change();
+            $inputElement.val(absMax).data('max', absMax).trigger('change');
         } else if (wpcAbsFromRaw !== undefined) {
             $inputElement.val(wpcAbsFrom)[wpcPickerFn()]('setDate', new Date(wpcAbsFromRaw));
         } else if (wpcAbsToRaw !== undefined) {

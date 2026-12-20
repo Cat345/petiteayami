@@ -383,7 +383,7 @@ abstract class BaseSettings implements TabInterface{
             $class = '';
 
             if( $field['id'] === 'bottom_widget_compatibility' ){
-                if( flrt_get_option('mobile_filter_settings') === 'show_bottom_widget' ){
+                if( flrt_is_mobile_popup_mode() ){
                     $field['args']['class'] .= ' wpc-opened';
                 }
             }

@@ -364,7 +364,7 @@ class Bancontact extends Abstract_Payment_Gateway {
 				do_action( 'fkwcs_' . $this->id . '_before_redirect', $order_id );
 
 				$redirect_to = $this->get_return_url( $order );
-				Helper::log( 'Redirecting to :' . $redirect_to );
+				Helper::log( 'Redirecting to :' . remove_query_arg( array( 'key', 'order_key' ), $redirect_to ) );
 
 				wp_safe_redirect( $redirect_to );
 				exit;
@@ -415,7 +415,7 @@ class Bancontact extends Abstract_Payment_Gateway {
 			WC()->cart->empty_cart();
 		}
 		$return_url = $this->get_return_url( $order );
-		Helper::log( "Return URL: $return_url" );
+		Helper::log( 'Return URL: ' . remove_query_arg( array( 'key', 'order_key' ), $return_url ) );
 
 		return $return_url;
 	}

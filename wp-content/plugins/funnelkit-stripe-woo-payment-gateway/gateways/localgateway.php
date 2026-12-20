@@ -227,7 +227,7 @@ abstract class LocalGateway extends Abstract_Payment_Gateway {
 			WC()->cart->empty_cart();
 		}
 		$return_url = $this->get_return_url( $order );
-		Helper::log( "Return URL: $return_url" );
+		Helper::log( 'Return URL: ' . remove_query_arg( array( 'key', 'order_key' ), $return_url ) );
 
 		return $return_url;
 	}
@@ -268,7 +268,7 @@ abstract class LocalGateway extends Abstract_Payment_Gateway {
 			'gateway'           => $this->id,
 		);
 		if ( isset( $_GET['wfacp_id'] ) && isset( $_GET['wfacp_is_checkout_override'] ) && 'no' === $_GET['wfacp_is_checkout_override'] ) { //phpcs:ignore WordPress.Security.NonceVerification.Recommended
-			$output['wfacp_id']                   = wc_clean( wp_unslash( $_GET['wfacp_id'] ) ); //phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			$output['wfacp_id']                   = rawurlencode( wc_clean( wp_unslash( $_GET['wfacp_id'] ) ) ); //phpcs:ignore WordPress.Security.NonceVerification.Recommended
 			$output['wfacp_is_checkout_override'] = wc_clean( wp_unslash( $_GET['wfacp_is_checkout_override'] ) ); //phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		}
 		$is_token_used = isset( $result['token_used'] ) ? 'yes' : 'no';
@@ -357,7 +357,7 @@ abstract class LocalGateway extends Abstract_Payment_Gateway {
 				$status_message = isset( $intent->last_payment_error ) /* translators: 1) The error message that was received from Stripe. */ ? sprintf( __( 'Stripe SCA authentication failed. Reason: %s', 'funnelkit-stripe-woo-payment-gateway' ), $intent->last_payment_error->message ) : __( 'Stripe SCA authentication failed.', 'funnelkit-stripe-woo-payment-gateway' );
 				$this->mark_order_failed( $order, $status_message );
 			}
-			Helper::log( 'Redirecting to :' . $redirect_url );
+			Helper::log( 'Redirecting to :' . remove_query_arg( array( 'key', 'order_key' ), $redirect_url ) );
 		} catch ( \Exception $e ) {
 			$redirect_url = $woocommerce->cart->is_empty() ? get_permalink( wc_get_page_id( 'shop' ) ) : wc_get_checkout_url();
 			wc_add_notice( esc_html( $e->getMessage() ), 'error' );
@@ -438,8 +438,7 @@ abstract class LocalGateway extends Abstract_Payment_Gateway {
 		}
 
 		if ( is_wc_endpoint_url( 'order-pay' ) ) {
-			$order_id = isset( $_GET['key'] ) ? wc_get_order_id_by_order_key( sanitize_text_field( $_GET['key'] ) ) : 0; // @codingStandardsIgnoreLine
-			$order    = wc_get_order( $order_id );
+			$order = $this->get_verified_order_pay_order();
 
 			// Return early if order is not valid
 			if ( ! $order || ! is_a( $order, '\WC_Order' ) ) {

@@ -6,7 +6,7 @@ return [
     'theme' => fn() => [
         'name' => 'YOOtheme',
 
-        'version' => '5.0.57',
+        'version' => '5.0.59',
 
         'rootDir' => __DIR__,
 

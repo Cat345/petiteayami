@@ -16,7 +16,6 @@ class AJAX {
 
 		add_action( 'wc_ajax_fkwcs_stripe_verify_payment_intent', array( $this, 'verify_intent_gateway' ) );
 		add_action( 'wc_ajax_wc_stripe_verify_intent_checkout', array( $this, 'verify_intent_card' ), - 1 );
-		add_action( 'wc_ajax_fkwcs_stripe_bancontact_verify_payment_intent', array( $this, 'verify_intent_bancontact' ) );
 		add_action( 'wc_ajax_wfocu_front_handle_fkwcs_stripe_payments', array( $this, 'ajax_for_upsells' ) );
 		add_action( 'wc_ajax_wfocu_front_handle_fkwcs_sepa_payments', array( $this, 'ajax_for_upsells_sepa' ) );
 		add_action( 'wc_ajax_wfocu_front_handle_fkwcs_multibanco_payments', array( $this, 'ajax_for_upsells_mulibanco' ) );
@@ -30,6 +29,7 @@ class AJAX {
 		add_action( 'wc_ajax_wfocu_front_handle_fkwcs_stripe_multibanco_localgateway_payment', array( $this, 'ajax_for_upsells_multibanco' ) );
 		add_action( 'wc_ajax_wfocu_front_handle_fkwcs_stripe_pix_localgateway_payment', array( $this, 'ajax_for_upsells_pix' ) );
 		add_action( 'wc_ajax_wfocu_front_handle_fkwcs_stripe_mbway_localgateway_payment', array( $this, 'ajax_for_upsells_mbway' ) );
+		add_action( 'wc_ajax_wfocu_front_handle_fkwcs_stripe_bizum_localgateway_payment', array( $this, 'ajax_for_upsells_bizum' ) );
 		add_action( 'wc_ajax_wfocu_front_handle_fkwcs_stripe_twint_localgateway_payment', array( $this, 'ajax_for_upsells_twint' ) );
 		add_action( 'wc_ajax_wfocu_front_handle_fkwcs_stripe_blik_localgateway_payment', array( $this, 'ajax_for_upsells_blik' ) );
 		add_action( 'wc_ajax_wfocu_front_handle_fkwcs_stripe_eps_localgateway_payment', array( $this, 'ajax_for_upsells_eps' ) );
@@ -194,6 +194,15 @@ class AJAX {
 		WFOCU_Core()->gateways->get_integration( 'fkwcs_stripe_mbway' )->process_client_payment();
 	}
 
+	public function ajax_for_upsells_bizum() {
+		$integration = WFOCU_Core()->gateways->get_integration( 'fkwcs_stripe_bizum' );
+		if ( ! is_object( $integration ) ) {
+			// Bizum is not enabled in the upsell gateway settings
+			wp_send_json( array( 'result' => 'error' ) );
+		}
+		$integration->process_client_payment();
+	}
+
 	public function ajax_for_upsells_blik() {
 		WFOCU_Core()->gateways->get_integration( 'fkwcs_stripe_blik' )->process_client_payment();
 	}
@@ -274,7 +283,13 @@ class AJAX {
 					// rendered as HTML in wp-admin. Only allowlisted scalar fields are used, and each one is reduced
 					// to plain text, so no client-supplied markup can reach the note.
 					$error_message = '';
-					$intent_id     = isset( $error['payment_intent']['id'] ) && is_string( $error['payment_intent']['id'] ) ? $error['payment_intent']['id'] : '';
+					// The browser no longer sends the PaymentIntent, so the ID comes from the order itself. The order has
+					// passed the ownership check above, and the meta is an array with an `id` or a plain ID string.
+					$stored_intent = Helper::get_meta( $order, '_fkwcs_intent_id' );
+					if ( is_array( $stored_intent ) ) {
+						$stored_intent = isset( $stored_intent['id'] ) ? $stored_intent['id'] : '';
+					}
+					$intent_id = is_string( $stored_intent ) ? $stored_intent : '';
 					if ( '' !== $intent_id && preg_match( '/^pi_[A-Za-z0-9_]+$/', $intent_id ) ) {
 						$error_message .= __( 'Intent ID', 'funnelkit-stripe-woo-payment-gateway' ) . ':' . $intent_id;
 					}
@@ -339,12 +354,19 @@ class AJAX {
 			}
 
 			$gateway            = $payment_gateways[ $gateway_id ];
-			$order_pay_gateways = array( 'fkwcs_stripe_ideal', 'fkwcs_stripe_multibanco', 'fkwcs_stripe_pix', 'fkwcs_stripe_multibanco', 'fkwcs_stripe_eps', 'fkwcs_stripe_cashapp', 'fkwcs_stripe_blik' );
+			$currency           = $gateway->get_currency();
+			$order_pay_gateways = array( 'fkwcs_stripe_ideal', 'fkwcs_stripe_multibanco', 'fkwcs_stripe_pix', 'fkwcs_stripe_multibanco', 'fkwcs_stripe_eps', 'fkwcs_stripe_cashapp', 'fkwcs_stripe_blik', 'fkwcs_stripe_bizum' );
 			if ( in_array( $gateway_id, $order_pay_gateways ) && $type === 'order_review' ) {
 				$wp->set_query_var( 'order-pay', $order_id );
 				$order->set_payment_method( $gateway );
 				$order->update_meta_data( '_is_order_pay_request', 'yes' );
 				$order->save();
+
+				/**
+				 * This AJAX request carries no ?key=, so get_currency() cannot verify the order-pay order
+				 * and would fall back to the store currency. Ownership was verified above; charge in the order's currency.
+				 */
+				$currency = $order->get_currency();
 			}
 
 			$gateway->validate_minimum_order_amount( $order );
@@ -353,7 +375,7 @@ class AJAX {
 
 			$data = array(
 				'amount'               => Helper::get_formatted_amount( $order->get_total() ),
-				'currency'             => $gateway->get_currency(),
+				'currency'             => $currency,
 				'description'          => $gateway->get_order_description( $order ),
 				'metadata'             => $gateway->get_metadata( $order_id ),
 				'payment_method_types' => array( $gateway->payment_method_types ),
@@ -389,7 +411,7 @@ class AJAX {
 			);
 
 			if ( isset( $_GET['wfacp_id'] ) && isset( $_GET['wfacp_is_checkout_override'] ) && 'no' === wc_clean( wp_unslash( $_GET['wfacp_is_checkout_override'] ) ) ) {
-				$output['wfacp_id']                   = wc_clean( wp_unslash( $_GET['wfacp_id'] ) );
+				$output['wfacp_id']                   = rawurlencode( wc_clean( wp_unslash( $_GET['wfacp_id'] ) ) );
 				$output['wfacp_is_checkout_override'] = wc_clean( wp_unslash( $_GET['wfacp_is_checkout_override'] ) );
 			}
 

@@ -2,14 +2,14 @@
 # This file is distributed under the same license as the Flexible Shipping plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: Flexible Shipping 6.13.11\n"
+"Project-Id-Version: Flexible Shipping 6.13.12\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/flexible-shipping\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-09T09:00:19+00:00\n"
+"POT-Creation-Date: 2026-12-17T08:10:29+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: flexible-shipping\n"
@@ -26,7 +26,7 @@ msgstr ""
 #: src/WPDesk/FS/TableRate/ShippingMethod/CommonMethodSettings.php:180
 #: src/WPDesk/FS/TableRate/ShippingMethod/Duplicate/DuplicateAction.php:81
 #: src/WPDesk/FS/TableRate/ShippingMethod/Duplicate/DuplicateScript.php:68
-#: src/WPDesk/FS/TableRate/ShippingMethodSingle.php:69
+#: src/WPDesk/FS/TableRate/ShippingMethodSingle.php:70
 #: vendor_prefixed/wpdesk/wp-wpdesk-fs-compatibility/src/PluginCompatibilityChecker.php:94
 msgid "Flexible Shipping"
 msgstr ""
@@ -247,7 +247,7 @@ msgid "Shipping method %s updated."
 msgstr ""
 
 #: classes/table-rate/shipping-method.php:568
-#: src/WPDesk/FS/TableRate/ShippingMethodSingle.php:447
+#: src/WPDesk/FS/TableRate/ShippingMethodSingle.php:457
 msgid "Shipping cost added."
 msgstr ""
 
@@ -1591,7 +1591,7 @@ msgid "Enable FS debug mode to verify the shipping methods' configuration, check
 msgstr ""
 
 #: src/WPDesk/FS/TableRate/ShippingMethod/CommonMethodSettings.php:177
-#: src/WPDesk/FS/TableRate/ShippingMethodsIntegration/SettingsFields.php:139
+#: src/WPDesk/FS/TableRate/ShippingMethodsIntegration/SettingsFields.php:140
 msgid "Shipping Cost Calculation Rules"
 msgstr ""
 
@@ -1710,6 +1710,10 @@ msgstr ""
 msgid "Remove logo"
 msgstr ""
 
+#: src/WPDesk/FS/TableRate/ShippingMethod/PostedRules.php:130
+msgid "Shipping rules could not be saved because the rules table is missing or incomplete. Reload the page and try again."
+msgstr ""
+
 #: src/WPDesk/FS/TableRate/ShippingMethod/RateCalculator.php:191
 msgid "Method available only for logged in users, but user is not logged in."
 msgstr ""
@@ -1823,30 +1827,30 @@ msgstr ""
 msgid "Choose whether the shipping cost defined in the rules table should be inclusive or exclusive of tax."
 msgstr ""
 
-#: src/WPDesk/FS/TableRate/ShippingMethodSingle.php:70
+#: src/WPDesk/FS/TableRate/ShippingMethodSingle.php:71
 msgid "A single Flexible Shipping method."
 msgstr ""
 
 #. Translators: docs link.
-#: src/WPDesk/FS/TableRate/ShippingMethodSingle.php:74
+#: src/WPDesk/FS/TableRate/ShippingMethodSingle.php:75
 #, php-format
 msgid "A single Flexible Shipping method. Learn %1$show to configure FS shipping method &rarr;%2$s"
 msgstr ""
 
 #. Translators: documentation link opening tag, closing tag, free shipping threshold amount, zero cost amount.
-#: src/WPDesk/FS/TableRate/ShippingMethodSingle.php:222
+#: src/WPDesk/FS/TableRate/ShippingMethodSingle.php:223
 #, php-format
 msgid "Upewnij się, że zakres od progu darmowej wysyłki wzwyż jest również pokryty odpowiednią regułą w tabeli poniżej, np. KIEDY: Cena jest od %3$s do [puste], koszt wynosi %4$s.<br />%1$sDowiedz się, jak skonfigurować próg darmowej wysyłki w regułach obliczania kosztów →%2$s"
 msgstr ""
 
 #. Translators: documentation link opening tag, closing tag, free shipping threshold amount, zero cost amount.
-#: src/WPDesk/FS/TableRate/ShippingMethodSingle.php:232
+#: src/WPDesk/FS/TableRate/ShippingMethodSingle.php:233
 #, php-format
 msgid "Make sure the range from the free shipping threshold upwards is also covered by the corresponding rule in the table below, e.g. WHEN: Price is from %3$s to [empty], rule cost is %4$s.<br />%1$sLearn how to configure the free shipping threshold in the cost calculation rules →%2$s"
 msgstr ""
 
 #. Translators: code tag opening, code tag closing.
-#: src/WPDesk/FS/TableRate/ShippingMethodSingle.php:388
+#: src/WPDesk/FS/TableRate/ShippingMethodSingle.php:398
 #, php-format
 msgid "The LFFS notice text contains an invalid placeholder format. Use %1$s%%1$s%2$s to display the amount left for free shipping."
 msgstr ""
@@ -1861,58 +1865,58 @@ msgstr ""
 msgid "Base: %1$s, Additional: %2$s"
 msgstr ""
 
-#: src/WPDesk/FS/TableRate/ShippingMethodsIntegration/SettingsFields.php:128
+#: src/WPDesk/FS/TableRate/ShippingMethodsIntegration/SettingsFields.php:129
 msgid "Additional costs by Flexible Shipping Table Rate"
 msgstr ""
 
-#: src/WPDesk/FS/TableRate/ShippingMethodsIntegration/SettingsFields.php:132
+#: src/WPDesk/FS/TableRate/ShippingMethodsIntegration/SettingsFields.php:133
 msgid "Additional Costs"
 msgstr ""
 
-#: src/WPDesk/FS/TableRate/ShippingMethodsIntegration/SettingsFields.php:134
+#: src/WPDesk/FS/TableRate/ShippingMethodsIntegration/SettingsFields.php:135
 msgid "Enable Flexible Shipping Rules Table"
 msgstr ""
 
-#: src/WPDesk/FS/TableRate/views/shipping-method-settings-rules.php:21
+#: src/WPDesk/FS/TableRate/views/shipping-method-settings-rules.php:24
 msgid "Close the FS hints"
 msgstr ""
 
-#: src/WPDesk/FS/TableRate/views/shipping-method-settings-rules.php:21
+#: src/WPDesk/FS/TableRate/views/shipping-method-settings-rules.php:24
 msgid "Check the FS hints"
 msgstr ""
 
 #. Translators: open tag, close tag.
-#: src/WPDesk/FS/TableRate/views/shipping-method-settings-rules.php:33
+#: src/WPDesk/FS/TableRate/views/shipping-method-settings-rules.php:36
 #, php-format
 msgid "Need more? Check %1$sFlexible Shipping PRO%2$s to unleash its full potential and add advanced rules based on shipping classes, products, quantity, include additional handling fees, insurance and much more."
 msgstr ""
 
 #. Translators: open tag, close tag.
-#: src/WPDesk/FS/TableRate/views/shipping-method-settings-rules.php:47
+#: src/WPDesk/FS/TableRate/views/shipping-method-settings-rules.php:50
 #, php-format
 msgid "Want to find out how the table rate works? Hop on board and %1$slet us guide you through the whole setup &rarr;%2$s"
 msgstr ""
 
-#: src/WPDesk/FS/TableRate/views/shipping-method-settings-rules.php:56
+#: src/WPDesk/FS/TableRate/views/shipping-method-settings-rules.php:59
 msgid "Please mind that the ranges you define must not overlap each other and make sure there are no gaps between them."
 msgstr ""
 
 #. Translators: open tag, close tag.
-#: src/WPDesk/FS/TableRate/views/shipping-method-settings-rules.php:62
+#: src/WPDesk/FS/TableRate/views/shipping-method-settings-rules.php:65
 #, php-format
 msgid "%1$sExample%2$s: If your rules are based on %1$sprice%2$s and the first range covers $0-$100, the next one should start from %1$s$100.01%2$s, not from %1$s$101%2$s, etc."
 msgstr ""
 
-#: src/WPDesk/FS/TableRate/views/shipping-method-settings-rules.php:78
+#: src/WPDesk/FS/TableRate/views/shipping-method-settings-rules.php:81
 msgid "Missing rules table - settings cannot be saved!"
 msgstr ""
 
-#: src/WPDesk/FS/TableRate/views/shipping-method-settings-rules.php:88
+#: src/WPDesk/FS/TableRate/views/shipping-method-settings-rules.php:91
 msgid "This is where the rules table should be displayed. If it's not, it is usually caused by the conflict with the other plugins you are currently using, JavaScript error or the caching issue. Clear your browser's cache or deactivate the plugins which may be interfering."
 msgstr ""
 
 #. Translators: open tag, close tag.
-#: src/WPDesk/FS/TableRate/views/shipping-method-settings-rules.php:100
+#: src/WPDesk/FS/TableRate/views/shipping-method-settings-rules.php:103
 #, php-format
 msgid "To use Flexible Shipping Rules Table you need to switch to non-modal mode. %1$sClick here%2$s to edit this shipping method with Rules Table."
 msgstr ""

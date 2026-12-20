@@ -852,7 +852,18 @@ if ( ! class_exists( 'WFFN_REST_Funnels' ) ) {
 				return rest_ensure_response( $result );
 			}
 
+			$funnel          = new WFFN_Funnel( $id );
+			$funnel_step_ids = array_map( 'intval', wp_list_pluck( (array) $funnel->get_steps(), 'id' ) );
+			foreach ( (array) $funnel->get_steps() as $funnel_step ) {
+				foreach ( ( isset( $funnel_step['substeps'] ) ? (array) $funnel_step['substeps'] : array() ) as $substep_ids ) {
+					$funnel_step_ids = array_merge( $funnel_step_ids, array_map( 'intval', (array) $substep_ids ) );
+				}
+			}
+
 			foreach ( $steps as $index => $step ) {
+				if ( ! isset( $step['id'] ) || ! in_array( absint( $step['id'] ), $funnel_step_ids, true ) ) {
+					continue;
+				}
 				$step_type = $step['type'];
 				if ( 'wc_checkout' === $step_type ) {
 					WFACP_Common::save_publish_checkout_pages_in_transient();

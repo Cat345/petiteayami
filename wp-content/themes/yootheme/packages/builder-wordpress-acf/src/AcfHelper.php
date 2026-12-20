@@ -20,7 +20,8 @@ namespace YOOtheme\Builder\Wordpress\Acf;
  *     multiple?: bool,
  *     max?: int,
  *     field_type?: string,
- *     taxonomy?: string
+ *     taxonomy?: string,
+ *     __key?: string
  * }
  */
 class AcfHelper

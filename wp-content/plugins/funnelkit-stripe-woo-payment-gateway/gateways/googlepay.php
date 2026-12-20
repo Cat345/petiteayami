@@ -583,6 +583,8 @@ class GooglePay extends CreditCard {
 		if ( ! $temp_shipping_method ) {
 			return current( $method_ids );
 		}
+
+		return $temp_shipping_method;
 	}
 
 	/**

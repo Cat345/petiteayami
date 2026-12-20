@@ -631,6 +631,10 @@
                     alert(response.data.msg);
                     $('body').css('cursor', 'default');
                     window.location.reload();
+                }, error() {
+                    $.unblockUI();
+                    $('body').css('cursor', 'default');
+                    alert(fkwcs_admin_data.generic_error);
                 },
             });
         } else {

@@ -422,7 +422,7 @@ if ( ! class_exists( 'WFACP_AJAX_Controller' ) ) {
 				'status'   => false,
 				'products' => array(),
 			);
-			if ( isset( $_POST['wfacp_id'] ) && count( $_POST['products'] ) > 0 ) {
+			if ( isset( $_POST['wfacp_id'] ) && isset( $_POST['products'] ) && is_array( $_POST['products'] ) && count( $_POST['products'] ) > 0 ) {
 				$wfacp_id = absint( $_POST['wfacp_id'] );
 				$products = wc_clean( wp_unslash( $_POST['products'] ) );
 
@@ -514,7 +514,7 @@ if ( ! class_exists( 'WFACP_AJAX_Controller' ) ) {
 				'status' => false,
 				'msg'    => '',
 			);
-			if ( isset( $_POST['wfacp_id'] ) && $_POST['wfacp_id'] > 0 && isset( $_POST['product_key'] ) && $_POST['product_key'] != '' ) {
+			if ( isset( $_POST['wfacp_id'] ) && $_POST['wfacp_id'] > 0 && isset( $_POST['product_key'] ) && is_string( $_POST['product_key'] ) && $_POST['product_key'] != '' ) {
 				$wfacp_id         = absint( $_POST['wfacp_id'] );
 				$product_key      = trim( $_POST['product_key'] );
 				$existing_product = WFACP_Common::get_page_product( $wfacp_id );
@@ -539,7 +539,7 @@ if ( ! class_exists( 'WFACP_AJAX_Controller' ) ) {
 				'status'   => false,
 				'products' => array(),
 			);
-			if ( isset( $_POST['products'] ) && count( $_POST['products'] ) > 0 ) {
+			if ( isset( $_POST['products'] ) && is_array( $_POST['products'] ) && count( $_POST['products'] ) > 0 ) {
 				$products = wc_clean( wp_unslash( $_POST['products'] ) );
 				$wfacp_id = $_POST['wfacp_id'];
 				$settings = isset( $_POST['settings'] ) ? $_POST['settings'] : array();
@@ -670,9 +670,9 @@ if ( ! class_exists( 'WFACP_AJAX_Controller' ) ) {
 			);
 			if ( isset( $_POST['wfacp_id'] ) && $_POST['wfacp_id'] > 0 ) {
 				$wfacp_id     = absint( $_POST['wfacp_id'] );
-				$section_type = sanitize_text_field( wp_unslash( $_POST['section'] ) );
-				$index        = sanitize_text_field( wp_unslash( $_POST['index'] ) );
-				if ( '' == $index ) {
+				$section_type = isset( $_POST['section'] ) && is_string( $_POST['section'] ) ? sanitize_text_field( wp_unslash( $_POST['section'] ) ) : '';
+				$index        = isset( $_POST['index'] ) && is_string( $_POST['index'] ) ? sanitize_text_field( wp_unslash( $_POST['index'] ) ) : '';
+				if ( '' === $index || '' === $section_type ) {
 					self::send_resp( $resp );
 				}
 				$custom_fields = WFACP_Common::get_page_custom_fields( $wfacp_id );
@@ -963,7 +963,7 @@ if ( ! class_exists( 'WFACP_AJAX_Controller' ) ) {
 						$custom_data['_wfacp_options']     = $product;
 
 						add_filter( 'wp_redirect', '__return_false', 100 );
-						$cart_key = WC()->cart->add_to_cart( $product_id, $quantity, $variation_id, $attributes, $custom_data );
+						$cart_key = WC()->cart->add_to_cart( $product_id, $quantity, $variation_id, $variation_id > 0 ? $attributes : array(), $custom_data );
 						WFACP_Common::remove_item_remove_cart_item( $item_key );
 
 						if ( is_string( $cart_key ) ) {
@@ -1092,6 +1092,11 @@ if ( ! class_exists( 'WFACP_AJAX_Controller' ) ) {
 			}
 
 			// wp_send_json([$cart_item, $attributes]);
+
+			// Only a variable product may carry variation attributes.
+			if ( $product_variation_id < 1 && empty( $cart_item['variation_id'] ) ) {
+				$attributes = array();
+			}
 
 			if ( isset( $attributes ) ) {
 				foreach ( $attributes as $key => $value ) {
@@ -1295,7 +1300,7 @@ if ( ! class_exists( 'WFACP_AJAX_Controller' ) ) {
 							}
 						}
 						add_filter( 'wp_redirect', '__return_false', 100 );
-						$cart_key = WC()->cart->add_to_cart( $product_id, $quantity, $variation_id, $attributes, $custom_data );
+						$cart_key = WC()->cart->add_to_cart( $product_id, $quantity, $variation_id, $variation_id > 0 ? $attributes : array(), $custom_data );
 						WFACP_Common::order_bump_restored_end();
 						if ( is_string( $cart_key ) ) {
 							if ( ( 'radio' === $field_type && ( empty( $applied_coupons ) && ! empty( $first_applied_coupons ) ) ) || apply_filters( 'wfacp_reapply_coupon_for_switch_product', false, $cart_key, $first_applied_coupons, $field_type ) ) {

@@ -197,13 +197,13 @@ if ( ! class_exists( 'WFOCU_Plugin_Integration_Fkwcs_Multibanco' ) && class_exis
 			$intent   = isset( $response['data'] ) ? $response['data'] : (object) $response;
 
 			if ( ! empty( $intent->error ) ) {
-				WFOCU_Core()->log->log( 'Order #' . $order->get_id() . ' - Offer payment intent create failed, Reason: ' . print_r( $intent->error, true ) );
+				WFOCU_Core()->log->log( 'Order #' . $order->get_id() . ' - Offer payment intent create failed, Reason: ' . wp_json_encode( Helper::redact_for_log( $intent->error ) ) );
 
 				return $intent;
 			}
 
 			if ( ! isset( $intent->status ) ) {
-				WFOCU_Core()->log->log( 'Order #' . $order->get_id() . ' - Invalid intent response: ' . print_r( $intent, true ) );
+				WFOCU_Core()->log->log( 'Order #' . $order->get_id() . ' - Invalid intent response: ' . wp_json_encode( Helper::redact_for_log( $intent ) ) );
 
 				return (object) array( 'error' => array( 'message' => 'Invalid intent response' ) );
 			}
@@ -258,13 +258,13 @@ if ( ! class_exists( 'WFOCU_Plugin_Integration_Fkwcs_Multibanco' ) && class_exis
 			$c_intent = isset( $response['data'] ) ? $response['data'] : (object) $response;
 
 			if ( ! empty( $c_intent->error ) ) {
-				WFOCU_Core()->log->log( 'Order #' . $order->get_id() . ' - Confirm intent failed, Reason: ' . print_r( $c_intent->error, true ) );
+				WFOCU_Core()->log->log( 'Order #' . $order->get_id() . ' - Confirm intent failed, Reason: ' . wp_json_encode( Helper::redact_for_log( $c_intent->error ) ) );
 
 				return $c_intent;
 			}
 
 			if ( ! isset( $c_intent->status ) ) {
-				WFOCU_Core()->log->log( 'Order #' . $order->get_id() . ' - Invalid confirm intent response: ' . print_r( $c_intent, true ) );
+				WFOCU_Core()->log->log( 'Order #' . $order->get_id() . ' - Invalid confirm intent response: ' . wp_json_encode( Helper::redact_for_log( $c_intent ) ) );
 
 				return (object) array( 'error' => array( 'message' => 'Invalid confirm intent response' ) );
 			}
@@ -745,7 +745,7 @@ if ( ! class_exists( 'WFOCU_Plugin_Integration_Fkwcs_Multibanco' ) && class_exis
 					WFOCU_Core()->log->log( 'Multibanco voucher was shown - processing upsell as successful' );
 
 					if ( ! empty( $intent_secret_from_posted ) ) {
-						$get_intent_id_from_posted_secret = WFOCU_Core()->data->get( 'c_intent_secret_' . $intent_secret_from_posted, '', 'gateway' );
+						$get_intent_id_from_posted_secret = Helper::claim_upsell_intent( $intent_secret_from_posted );
 						if ( ! empty( $get_intent_id_from_posted_secret ) ) {
 							// Set transaction ID for tracking
 							WFOCU_Core()->data->set( '_transaction_id', $get_intent_id_from_posted_secret );
@@ -768,7 +768,7 @@ if ( ! class_exists( 'WFOCU_Plugin_Integration_Fkwcs_Multibanco' ) && class_exis
 					$this->handle_api_error( __( 'Offer payment failed. Reason: Intent secret missing from auth', 'funnelkit-stripe-woo-payment-gateway' ), 'Intent secret missing from auth', $get_order, true );
 				}
 
-				$get_intent_id_from_posted_secret = WFOCU_Core()->data->get( 'c_intent_secret_' . $intent_secret_from_posted, '', 'gateway' );
+				$get_intent_id_from_posted_secret = Helper::claim_upsell_intent( $intent_secret_from_posted );
 				if ( empty( $get_intent_id_from_posted_secret ) ) {
 					$this->handle_api_error( __( 'Offer payment failed. Reason: Unable to find matching ID for the secret', 'funnelkit-stripe-woo-payment-gateway' ), 'Unable to find matching ID for the secret', $get_order, true );
 				}
@@ -796,7 +796,7 @@ if ( ! class_exists( 'WFOCU_Plugin_Integration_Fkwcs_Multibanco' ) && class_exis
 					$intent = $this->create_intent( $get_order, $source );
 
 					if ( ! empty( $intent ) && isset( $intent->client_secret ) ) {
-						WFOCU_Core()->data->set( 'c_intent_secret_' . $intent->client_secret, $intent->id, 'gateway' );
+						Helper::remember_upsell_intent( $intent->client_secret, $intent->id );
 						WFOCU_Core()->data->save( 'gateway' );
 					}
 

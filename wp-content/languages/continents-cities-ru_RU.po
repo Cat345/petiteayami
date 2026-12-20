@@ -1,15 +1,15 @@
-# Translation of WordPress - 7.1.x - Development - Continents & Cities in Russian
-# This file is distributed under the same license as the WordPress - 7.1.x - Development - Continents & Cities package.
+# Translation of WordPress - 7.2.x - Development - Continents & Cities in Russian
+# This file is distributed under the same license as the WordPress - 7.2.x - Development - Continents & Cities package.
 msgid ""
 msgstr ""
-"PO-Revision-Date: 2022-10-11 20:23:06+0000\n"
+"PO-Revision-Date: 2026-12-15 20:48:30+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n % 10 == 1 && n % 100 != 11) ? 0 : ((n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)) ? 1 : 2);\n"
 "X-Generator: GlotPress/4.1.0\n"
 "Language: ru\n"
-"Project-Id-Version: WordPress - 7.1.x - Development - Continents & Cities\n"
+"Project-Id-Version: WordPress - 7.2.x - Development - Continents & Cities\n"
 
 #: wp-admin/includes/continents-cities.php:451
 msgid "Kyiv"
@@ -159,13 +159,13 @@ msgstr "Ульяновск"
 msgid "Bougainville"
 msgstr "Бугенвиль"
 
-#: wp-admin/includes/continents-cities.php:510
-msgid "Chuuk"
-msgstr "Трук"
-
 #: wp-admin/includes/continents-cities.php:537
 msgid "Pohnpei"
 msgstr "Понпеи"
+
+#: wp-admin/includes/continents-cities.php:510
+msgid "Chuuk"
+msgstr "Чуук"
 
 #: wp-admin/includes/continents-cities.php:39
 msgid "Juba"
@@ -519,10 +519,6 @@ msgstr "Актау"
 msgid "Aqtobe"
 msgstr "Актобе"
 
-#: wp-admin/includes/continents-cities.php:259
-msgid "Ashkhabad"
-msgstr "Ашхабат"
-
 #: wp-admin/includes/continents-cities.php:261
 msgid "Baghdad"
 msgstr "Багдад"
@@ -707,17 +703,9 @@ msgstr "Новосибирск"
 msgid "Omsk"
 msgstr "Омск"
 
-#: wp-admin/includes/continents-cities.php:314
-msgid "Oral"
-msgstr "Орал"
-
 #: wp-admin/includes/continents-cities.php:315
 msgid "Phnom Penh"
 msgstr "Пномпень"
-
-#: wp-admin/includes/continents-cities.php:316
-msgid "Pontianak"
-msgstr "Понтианаке"
 
 #: wp-admin/includes/continents-cities.php:317
 msgid "Pyongyang"
@@ -795,10 +783,6 @@ msgstr "Тхимпху"
 msgid "Tokyo"
 msgstr "Токио"
 
-#: wp-admin/includes/continents-cities.php:339
-msgid "Ujung Pandang"
-msgstr "Уджунг Панданга"
-
 #: wp-admin/includes/continents-cities.php:340
 msgid "Ulaanbaatar"
 msgstr "Улан-Батор"
@@ -855,14 +839,6 @@ msgstr "Кабо-Верде"
 msgid "Faeroe"
 msgstr "Фарерские острова"
 
-#: wp-admin/includes/continents-cities.php:357
-msgid "Faroe"
-msgstr "Фарер"
-
-#: wp-admin/includes/continents-cities.php:358
-msgid "Jan Mayen"
-msgstr "Ян-Марен"
-
 #: wp-admin/includes/continents-cities.php:359
 msgid "Madeira"
 msgstr "Мадейра"
@@ -883,10 +859,6 @@ msgstr "Стэнли"
 msgid "Australia"
 msgstr "Австралия"
 
-#: wp-admin/includes/continents-cities.php:366
-msgid "ACT"
-msgstr "АСТ"
-
 #: wp-admin/includes/continents-cities.php:367
 msgid "Adelaide"
 msgstr "Аделаида"
@@ -894,10 +866,6 @@ msgstr "Аделаида"
 #: wp-admin/includes/continents-cities.php:368
 msgid "Brisbane"
 msgstr "Брисбен"
-
-#: wp-admin/includes/continents-cities.php:369
-msgid "Broken Hill"
-msgstr "Броукен-Хил"
 
 #: wp-admin/includes/continents-cities.php:370
 msgid "Canberra"
@@ -1567,10 +1535,6 @@ msgstr "Остров Пасхи"
 msgid "Chisinau"
 msgstr "Кишинёв"
 
-#: wp-admin/includes/continents-cities.php:362
-msgid "St Helena"
-msgstr "Остров св. Елены"
-
 #: wp-admin/includes/continents-cities.php:286
 msgid "Hong Kong"
 msgstr "Гонконг"
@@ -1610,6 +1574,42 @@ msgstr "Мариго"
 #: wp-admin/includes/continents-cities.php:149
 msgid "Iqaluit"
 msgstr "Икалуит"
+
+#: wp-admin/includes/continents-cities.php:369
+msgid "Broken Hill"
+msgstr "Брокен-Хилл"
+
+#: wp-admin/includes/continents-cities.php:366
+msgid "ACT"
+msgstr "ACT"
+
+#: wp-admin/includes/continents-cities.php:362
+msgid "St Helena"
+msgstr "Остров Святой Елены"
+
+#: wp-admin/includes/continents-cities.php:358
+msgid "Jan Mayen"
+msgstr "Ян-Майен"
+
+#: wp-admin/includes/continents-cities.php:357
+msgid "Faroe"
+msgstr "Фарерские острова"
+
+#: wp-admin/includes/continents-cities.php:339
+msgid "Ujung Pandang"
+msgstr "Уджунг-Панданг"
+
+#: wp-admin/includes/continents-cities.php:316
+msgid "Pontianak"
+msgstr "Понтианак"
+
+#: wp-admin/includes/continents-cities.php:314
+msgid "Oral"
+msgstr "Уральск"
+
+#: wp-admin/includes/continents-cities.php:259
+msgid "Ashkhabad"
+msgstr "Ашхабад"
 
 #: wp-admin/includes/continents-cities.php:12
 msgid "Africa"
@@ -2011,10 +2011,6 @@ msgstr "Сальвадор"
 msgid "Ensenada"
 msgstr "Энсенада"
 
-#: wp-admin/includes/continents-cities.php:125
-msgid "Fort Wayne"
-msgstr "Форт Уэйн"
-
 #: wp-admin/includes/continents-cities.php:126
 msgid "Fortaleza"
 msgstr "Форталеза"
@@ -2079,10 +2075,6 @@ msgstr "Нокс"
 msgid "Marengo"
 msgstr "Маренго"
 
-#: wp-admin/includes/continents-cities.php:143
-msgid "Petersburg"
-msgstr "Петербург"
-
 #: wp-admin/includes/continents-cities.php:145
 msgid "Vevay"
 msgstr "Вевей"
@@ -2122,3 +2114,11 @@ msgstr "Ниамей"
 #: wp-admin/includes/continents-cities.php:18
 msgid "Asmera"
 msgstr "Асмэра"
+
+#: wp-admin/includes/continents-cities.php:143
+msgid "Petersburg"
+msgstr "Питерсберг"
+
+#: wp-admin/includes/continents-cities.php:125
+msgid "Fort Wayne"
+msgstr "Форт-Уэйн"

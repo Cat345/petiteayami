@@ -3,16 +3,12 @@ import {useEffect, useState} from '@wordpress/element';
 import apiFetch from '@wordpress/api-fetch';
 import StripeDispatchers from '../../store/dispatchers/stripe';
 import BWFPageLoading from '../../components/page-loading';
-import {updateQueryString} from '../../utils/navigation';
-import {parse} from 'qs';
+import {getQuery, updateQueryString} from '../../utils/navigation';
 import {__} from "@wordpress/i18n";
 import Button from '../../components/bwf-button'
 
 const StripeGateway = () => {
-    const query =
-        location && location.search
-            ? parse(location.search.substring(1))
-            : {};
+    const query = getQuery();
     const [activeGateway, setActiveGateway] = useState([]);
     const [isDisabled, setIsDisabled] = useState(true);
     const [isSaved, setIsSaved] = useState(false);

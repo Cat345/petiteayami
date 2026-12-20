@@ -357,7 +357,7 @@ trait Funnelkit_Stripe_Smart_Buttons {
 			}
 		}
 		if ( ( 'variable' === $product_type || 'variable-subscription' === $product_type ) && isset( $_POST['attributes'] ) ) { //phpcs:ignore WordPress.Security.NonceVerification.Missing, FKWCS.CodeAnalysis.FKWCSSpecific.MissingCapabilityCheck, FKWCS.CodeAnalysis.FunnelBuilderSpecific.MissingCapabilityCheck -- Processing checkout form data during payment processing
-			$attributes = wc_clean( wp_unslash( $_POST['attributes'] ) ); //phpcs:ignore WordPress.Security.NonceVerification.Missing, FKWCS.CodeAnalysis.FKWCSSpecific.MissingCapabilityCheck, FKWCS.CodeAnalysis.FunnelBuilderSpecific.MissingCapabilityCheck -- Processing checkout form data during payment processing
+			$attributes = $this->sanitize_variation_attributes( $_POST['attributes'], $product ); //phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.MissingUnslash, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, FKWCS.CodeAnalysis.FKWCSSpecific.MissingCapabilityCheck, FKWCS.CodeAnalysis.FunnelBuilderSpecific.MissingCapabilityCheck -- Unslashed and sanitized in sanitize_variation_attributes()
 
 			$data_store   = \WC_Data_Store::load( 'product' );
 			$variation_id = $data_store->find_matching_product_variation( $product, $attributes );
@@ -387,6 +387,45 @@ trait Funnelkit_Stripe_Smart_Buttons {
 			}
 		);
 		\WC_AJAX::get_refreshed_fragments();
+	}
+
+	/**
+	 * Sanitize client-supplied variation attributes before they reach WC()->cart->add_to_cart().
+	 *
+	 * Same rule as FunnelKit Cart: attributes are honoured only for variable products, keys are
+	 * restricted to the "attribute_" namespace and slugged, and the array is dropped for every
+	 * other product type. Values are passed through unchanged (only unslashed), exactly like
+	 * WC_Form_Handler::add_to_cart_handler_variable(): WooCommerce normalises each value per
+	 * attribute type inside WC_Cart and validates it against the variation's registered values.
+	 *
+	 * @param mixed                  $raw_attributes Raw $_POST['attributes'] value.
+	 * @param \WC_Product|false|null $product        The product being added.
+	 *
+	 * @return array Sanitized variation attributes, or an empty array.
+	 */
+	private function sanitize_variation_attributes( $raw_attributes, $product ) {
+		$attributes = array();
+
+		if ( empty( $raw_attributes ) || ! is_array( $raw_attributes ) ) {
+			return $attributes;
+		}
+
+		if ( ! $product instanceof \WC_Product || ! $product->is_type( 'variable' ) ) {
+			return $attributes;
+		}
+
+		foreach ( $raw_attributes as $key => $value ) {
+			$key = (string) $key;
+
+			/** Only real variation attribute keys are accepted, exactly like WooCommerce core. */
+			if ( 0 !== strpos( $key, 'attribute_' ) ) {
+				continue;
+			}
+
+			$attributes[ sanitize_title( wp_unslash( $key ) ) ] = is_scalar( $value ) ? wp_unslash( $value ) : '';
+		}
+
+		return $attributes;
 	}
 
 	/**

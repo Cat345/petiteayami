@@ -343,6 +343,11 @@ if ( ! class_exists( 'WFFN_Step_Base' ) ) {
 		public function delete_step( $funnel_id, $step_id, $delete_substeps = true ) {
 			$funnel = WFFN_Core()->admin->get_funnel( $funnel_id );
 
+			$funnel_steps = $funnel->get_steps();
+			if ( false === array_search( intval( $step_id ), array_map( 'intval', wp_list_pluck( $funnel_steps, 'id' ) ), true ) ) {
+				return 0;
+			}
+
 			if ( true === $delete_substeps ) {
 				$substeps = $this->get_substeps( $funnel_id, $step_id );
 				foreach ( ( is_array( $substeps ) && count( $substeps ) > 0 ) ? $substeps : array() as $subtype => $substep_ids ) {

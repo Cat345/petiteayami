@@ -163,7 +163,7 @@ if ( ! class_exists( 'WFFN_REST_OPTIN_API_EndPoint' ) ) {
 			$step_id = $request->get_param( 'step_id' );
 			$fields  = $request->get_body();
 
-			if ( absint( $step_id ) > 0 && ! empty( $fields ) ) {
+			if ( absint( $step_id ) > 0 && ! empty( $fields ) && WFOPP_Core()->optin_pages->get_post_type_slug() === get_post_type( $step_id ) ) {
 
 				$data = $this->sanitize_custom( $fields, 1 );
 
@@ -391,11 +391,14 @@ if ( ! class_exists( 'WFFN_REST_OPTIN_API_EndPoint' ) ) {
 
 				$posted_data = $this->sanitize_custom( $data, 1 );
 
-				if ( ! is_array( $posted_data ) && empty( $posted_data['actions'] ) ) {
+				if ( ! is_array( $posted_data ) || empty( $posted_data['actions'] ) || ! is_string( $posted_data['actions'] ) ) {
 					return rest_ensure_response( $resp );
 				}
 
 				$options    = ! empty( $posted_data['actions'] ) ? $this->sanitize_custom( $posted_data['actions'], 1 ) : 0;
+				if ( ! is_array( $options ) ) {
+					return rest_ensure_response( $resp );
+				}
 				$test_email = ( isset( $posted_data['email_testing'] ) ) ? wffn_clean( $posted_data['email_testing'] ) : false;
 
 				if ( 'true' === $test_email ) {

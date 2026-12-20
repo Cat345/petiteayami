@@ -4,7 +4,7 @@ Tags: woocommerce checkout, checkout, funnel builder, order bump, upsell
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 3.20.0
+Stable tag: 3.20.0.1
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -417,6 +417,11 @@ Reach our [Support Team](https://funnelkit.com/support/). We answer questions on
 4. Start creating Funnels.
 
 == Change log ==
+
+= 3.20.0.1 =
+* Improved: Bundles: Compatibility with the OceanWP theme on Bundles Product Page. (#372)
+* Improved: Checkout: Improved compatibility with Mollie. (#10169)
+* Improved: Admin app react router dependency updated to version 7.18.7 (#10165)
 
 = 3.20.0 =
 * Added: Funnel: Added a Merchant Center feed country setting for Google Ads tracking. (#10047)

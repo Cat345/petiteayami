@@ -31,7 +31,7 @@ if ( class_exists( 'WP_Filesystem_Direct' ) ) {
 
 		public function set_component( $component ) {
 			if ( '' !== $component ) {
-				$this->component = $component;
+				$this->component = sanitize_file_name( basename( $component ) );
 			}
 		}
 

@@ -1,7 +1,7 @@
 /**
  * External dependencies
  */
-import {Router} from 'react-router-dom';
+import {unstable_HistoryRouter as HistoryRouter} from 'react-router-dom';
 /**
  * WordPress dependencies
  */
@@ -17,8 +17,8 @@ import {setPublicPath} from './utils';
 setPublicPath();
 
 render(
-	< Router history = {getHistory()} >
+	< HistoryRouter history = {getHistory()} >
 		< App / >
-	< / Router > ,
+	< / HistoryRouter > ,
 	document.getElementById( 'bwfsg-page' )
 );

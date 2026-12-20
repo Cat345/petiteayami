@@ -1,5 +1,5 @@
 /*!
- * Filter Everything admin 1.9.8
+ * Filter Everything admin 1.9.9
  */
 :root {
     --wpc-pro-color: #3858E9;
@@ -3162,6 +3162,15 @@ a.button.wpc-choose-selector{
 
 .wpc-license-card code {
     font-size: 12px;
+}
+
+.wpc-license-support-note {
+    background: #f0f6fc;
+    border-left: 3px solid #3858E9;
+    padding: 8px 12px;
+    margin: 12px 0 4px;
+    max-width: 720px;
+    box-sizing: border-box;
 }
 
 @media (max-width: 960px) {

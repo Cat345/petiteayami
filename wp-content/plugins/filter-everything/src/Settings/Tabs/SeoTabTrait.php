@@ -8,7 +8,12 @@ trait SeoTabTrait
     {
         print('<form action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" method="post" id="wpc-seo-settings">');
 
-        if ( ! empty( $_GET['settings-updated'] ) ) {
+        // The save handler (admin_post_wpc_seo_settings) passes validation errors on in the
+        // «settings_errors» transient, the way options.php does. A rejected save is not a success.
+        $passedErrors = get_transient( 'settings_errors' );
+        $saveRejected = is_array( $passedErrors ) && in_array( 'error', wp_list_pluck( $passedErrors, 'type' ), true );
+
+        if ( ! empty( $_GET['settings-updated'] ) && ! $saveRejected ) {
             add_settings_error(
                 'wpc_seo_settings',
                 'wpc_seo_settings_updated',

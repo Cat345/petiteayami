@@ -447,8 +447,9 @@ trait WC_Pre_Orders_Trait {
 				$this->remove_order_source_before_retry( $order );
 				$this->process_pre_order_release_payment( $order, false );
 			} elseif ( $is_authentication_required ) {
-				$charge = $this->get_latest_charge_from_intent( $response->error->payment_intent );
-				$id     = $charge->id;
+				$auth_intent = ! empty( $response->error->payment_intent ) ? $response->error->payment_intent : $response;
+				$charge      = $this->get_latest_charge_from_intent( $auth_intent );
+				$id          = ! empty( $charge->id ) ? $charge->id : $auth_intent->id;
 
 				$order->set_transaction_id( $id );
 				/* translators: %s is the charge Id */
@@ -461,7 +462,7 @@ trait WC_Pre_Orders_Trait {
 
 				do_action( 'fkwcs_gateway_stripe_process_payment_authentication_required', $order );
 
-				throw new \Exception( print_r( $response, true ) );
+				throw new \Exception( __( 'The customer must authenticate this payment.', 'funnelkit-stripe-woo-payment-gateway' ) );
 			} else {
 				// Successful - get the charge and process the response
 				$charge = $this->get_latest_charge_from_intent( $response );
@@ -614,7 +615,12 @@ trait WC_Pre_Orders_Trait {
 
 			$client   = $this->get_client();
 			$response = $client->payment_intents( 'create', array( $request ) );
-			$obj      = $this->handle_client_response( $response );
+
+			// Keep Stripe's authentication_required error (it carries the PaymentIntent) for the release handler.
+			if ( empty( $response['success'] ) && isset( $response['error']->code ) && 'authentication_required' === $response['error']->code ) {
+				return (object) array( 'error' => $response['error'] );
+			}
+			$obj = $this->handle_client_response( $response );
 
 			return $obj;
 		} catch ( \Exception $e ) {
@@ -663,6 +669,18 @@ trait WC_Pre_Orders_Trait {
 				throw new \Exception( __( 'Invalid payment response.', 'funnelkit-stripe-woo-payment-gateway' ) );
 			}
 
+			if ( 'pending' === $response->status ) {
+				$order->set_transaction_id( $response->id );
+				/* translators: %s: Charge ID */
+				$order->update_status( 'on-hold', sprintf( __( 'Stripe charge awaiting payment: %s.', 'funnelkit-stripe-woo-payment-gateway' ), $response->id ) );
+
+				return;
+			}
+			if ( 'succeeded' !== $response->status ) {
+				/* translators: 1: Charge ID, 2: Stripe charge status */
+				throw new \Exception( sprintf( __( 'Stripe charge %1$s was not successful (status: %2$s).', 'funnelkit-stripe-woo-payment-gateway' ), $response->id, $response->status ) );
+			}
+
 			$order->payment_complete( $response->id );
 			/* translators: %s: Charge ID */
 			$order->add_order_note( sprintf( __( 'Stripe charge complete (Charge ID: %s)', 'funnelkit-stripe-woo-payment-gateway' ), $response->id ) );
@@ -671,7 +689,12 @@ trait WC_Pre_Orders_Trait {
 
 			if ( $order ) {
 				/* translators: %s: Error message */
-				$order->add_order_note( Helper::sanitize_order_note_text( sprintf( __( 'Payment processing error: %s', 'funnelkit-stripe-woo-payment-gateway' ), $e->getMessage() ) ) );
+				$note = Helper::sanitize_order_note_text( sprintf( __( 'Payment processing error: %s', 'funnelkit-stripe-woo-payment-gateway' ), $e->getMessage() ) );
+				if ( ! $order->is_paid() && ! $order->has_status( 'failed' ) ) {
+					$order->update_status( 'failed', $note );
+				} else {
+					$order->add_order_note( $note );
+				}
 			}
 		}
 	}
